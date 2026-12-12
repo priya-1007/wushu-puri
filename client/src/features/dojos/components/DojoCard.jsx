@@ -28,7 +28,7 @@ export default function DojoCard({ dojo, onOpenDetails }) {
             <h3 className="font-headline text-headline-md text-on-surface dark:text-on-dark">
               {dojo.centreName}
             </h3>
-            <p className="font-body text-body-md text-on-surface-variant dark:text-on-dark-muted mt-1">
+            <p className="font-body text-body-md text-on-surface-variant dark:text-on-dark-muted mt-1 line-clamp-2">
               {dojo.shortOverview}
             </p>
           </div>

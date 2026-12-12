@@ -20,7 +20,7 @@ export default function FaqsHeroSection({ hero }) {
           <span className="font-mono text-mono-sm text-temple-gold uppercase tracking-widest">
             {hero.eyebrow}
           </span>
-          <h1 className="font-display text-display-xl text-on-deep-dark-teal uppercase text-balance">
+          <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
             {hero.headingPrimary} <span className="text-temple-gold">{hero.headingAccent}</span>
           </h1>
           <p className="font-body text-body-lg text-on-dark-muted max-w-prose text-pretty">

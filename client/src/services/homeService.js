@@ -14,7 +14,7 @@ import {
   WUSHU_PILLARS,
 } from '../data/homeData.js';
 
-import { getFeaturedDojosPreview } from './dojoService.js';
+import { getLocalityOptions, getPublishedDojos } from './dojoService.js';
 import { getUpcomingEvents } from './eventService.js';
 import { getFeaturedAlbumsPreview } from './galleryService.js';
 import { getPublishedNews } from './newsService.js';
@@ -35,14 +35,22 @@ export function getAboutAssociationPreview() {
 }
 
 export function getDiscoverPuriWushuData() {
-  const featuredDojos = getFeaturedDojosPreview(4);
+  const allDojos = getPublishedDojos();
+  const zones = getLocalityOptions()
+    .filter((opt) => opt.value !== 'all')
+    .map((opt) => opt.label);
+  const zonesLabel =
+    zones.length > 1
+      ? `${zones.slice(0, -1).join(', ')} & ${zones[zones.length - 1]}`
+      : zones[0] || 'Puri District';
+
   const quickCards = QUICK_NAV_CARDS.filter((card) => card.showCard)
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .map((card) => {
-      if (card.id === 'quick-dojos' && featuredDojos.length > 0) {
+      if (card.id === 'quick-dojos' && allDojos.length > 0) {
         return {
           ...card,
-          cardDescription: `Find ${featuredDojos.length} affiliated Wushu training centres across Puri Sadar, Konark, Pipili & Nimapada.`,
+          cardDescription: `Find ${allDojos.length} affiliated Wushu training centres across ${zonesLabel}.`,
         };
       }
       return card;

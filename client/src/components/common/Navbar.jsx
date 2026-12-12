@@ -56,16 +56,16 @@ export default function Navbar() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-page-margin h-20 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
-        <Link to="/" className="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
-          <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-temple-gold bg-deep-dark-teal shrink-0">
+        <Link to="/" className="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-temple-gold bg-deep-dark-teal shrink-0">
             <img
               src={navData.associationLogo}
               alt={navData.associationLogoAlt}
               className="w-full h-full object-cover scale-[1.45]"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-headline text-label-md sm:text-label-lg text-on-deep-dark-teal tracking-wide uppercase">
+          <div className="flex flex-col min-w-0">
+            <span className="font-headline text-label-sm sm:text-label-lg leading-tight text-on-deep-dark-teal tracking-wide uppercase">
               {navData.associationNameInNavbar}
             </span>
             <span className="font-mono text-mono-sm text-temple-gold uppercase">

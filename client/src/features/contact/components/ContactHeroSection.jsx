@@ -15,7 +15,7 @@ export default function ContactHeroSection({ info, children }) {
 
       <div className="relative max-w-7xl mx-auto px-page-margin pt-16">
         <div className="max-w-2xl flex flex-col gap-gutter-md mb-gutter-xl">
-          <h1 className="font-display text-display-xl text-on-deep-dark-teal uppercase text-balance">
+          <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
             {info.headingPrimary} <span className="text-temple-gold">{info.headingAccent}</span>
           </h1>
           <p className="font-body text-body-lg text-on-dark-muted max-w-prose text-pretty">

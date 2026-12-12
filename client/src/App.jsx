@@ -40,7 +40,7 @@ export default function App() {
       <ScrollToTop />
       <div className="bg-surface dark:bg-surface-dark text-on-surface dark:text-on-dark font-body min-h-screen flex flex-col antialiased transition-colors duration-state-change">
         <Navbar />
-        <main className="flex-1">
+        <main className="flex-1 overflow-x-clip">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about-us" element={<AboutUsPage />} />

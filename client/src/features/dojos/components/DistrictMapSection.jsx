@@ -223,55 +223,80 @@ export default function DistrictMapSection({
             MARINE DRIVE
           </text>
 
-          {mapConfig.dojos.map((dojo) => {
-            const isHighlighted =
-              selectedLocality === 'all'
-                ? dojo.id === 'puri-sadar'
-                : selectedLocality === dojo.locationLocality;
-            return (
-              <g
-                key={dojo.id}
-                role="button"
-                tabIndex={0}
-                aria-label={`Focus ${dojo.mapMarkerLabel}`}
-                onClick={() => {
-                  onSelectLocality(dojo.locationLocality);
-                  onOpenDojo?.(dojo.id);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onSelectLocality(dojo.locationLocality);
-                    onOpenDojo?.(dojo.id);
-                  }
-                }}
-                className="cursor-pointer focus:outline-none"
-                transform={`translate(${dojo.mapCoords.x}, ${dojo.mapCoords.y})`}
-              >
-                <circle
-                  r={isHighlighted ? 26 : 22}
-                  fill={isHighlighted ? '#C89B3C' : '#0B2E33'}
-                  fillOpacity={isHighlighted ? 0.28 : 0.12}
-                />
-                <circle
-                  r={isHighlighted ? 13 : 11}
-                  fill={isHighlighted ? '#C89B3C' : '#0B2E33'}
-                  stroke={isHighlighted ? '#0B2E33' : '#C89B3C'}
-                  strokeWidth={isHighlighted ? 3 : 2.5}
-                />
-                <text
-                  x="18"
-                  y="4"
-                  fill="#0B2E33"
-                  fontFamily="Instrument Sans, sans-serif"
-                  fontWeight="700"
-                  fontSize={isHighlighted ? '14' : '13'}
-                >
-                  {dojo.mapMarkerLabel}
-                </text>
-              </g>
+          {(() => {
+            const groupedPins = Object.values(
+              mapConfig.dojos.reduce((acc, dojo) => {
+                const key = dojo.locationLocality || dojo.id;
+                if (!acc[key]) {
+                  acc[key] = {
+                    locality: dojo.locationLocality,
+                    primaryDojo: dojo,
+                    count: 0,
+                  };
+                }
+                acc[key].count += 1;
+                return acc;
+              }, {}),
             );
-          })}
+
+            return groupedPins.map(({ locality, primaryDojo, count }) => {
+              const coords = primaryDojo.mapCoords || { x: 400, y: 220 };
+              const isHighlighted =
+                selectedLocality === 'all'
+                  ? primaryDojo.id === 'puri-sadar'
+                  : selectedLocality === locality;
+              const pinLabel =
+                count > 1 ? `${locality} (${count})` : primaryDojo.mapMarkerLabel;
+
+              return (
+                <g
+                  key={locality || primaryDojo.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Focus ${pinLabel}`}
+                  onClick={() => {
+                    onSelectLocality(locality);
+                    if (count === 1) {
+                      onOpenDojo?.(primaryDojo.id);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectLocality(locality);
+                      if (count === 1) {
+                        onOpenDojo?.(primaryDojo.id);
+                      }
+                    }
+                  }}
+                  className="cursor-pointer focus:outline-none"
+                  transform={`translate(${coords.x}, ${coords.y})`}
+                >
+                  <circle
+                    r={isHighlighted ? 26 : 22}
+                    fill={isHighlighted ? '#C89B3C' : '#0B2E33'}
+                    fillOpacity={isHighlighted ? 0.28 : 0.12}
+                  />
+                  <circle
+                    r={isHighlighted ? 13 : 11}
+                    fill={isHighlighted ? '#C89B3C' : '#0B2E33'}
+                    stroke={isHighlighted ? '#0B2E33' : '#C89B3C'}
+                    strokeWidth={isHighlighted ? 3 : 2.5}
+                  />
+                  <text
+                    x="18"
+                    y="4"
+                    fill="#0B2E33"
+                    fontFamily="Instrument Sans, sans-serif"
+                    fontWeight="700"
+                    fontSize={isHighlighted ? '14' : '13'}
+                  >
+                    {pinLabel}
+                  </text>
+                </g>
+              );
+            });
+          })()}
         </svg>
 
         <a

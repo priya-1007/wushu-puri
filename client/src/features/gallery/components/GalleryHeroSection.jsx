@@ -30,7 +30,7 @@ export default function GalleryHeroSection({ hero }) {
 
       <div className="relative max-w-7xl mx-auto px-page-margin pt-20 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-          <h1 className="font-display text-display-xl text-on-deep-dark-teal uppercase text-balance">
+          <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
             {hero.headingPrimary} <span className="text-temple-gold">{hero.headingAccent}</span>
           </h1>
 
