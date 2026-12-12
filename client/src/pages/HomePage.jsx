@@ -1,0 +1,27 @@
+import AboutAssociationSection from '../features/home/components/AboutAssociationSection';
+import AchievementsPreviewSection from '../features/home/components/AchievementsPreviewSection';
+import DiscoverPuriWushuSection from '../features/home/components/DiscoverPuriWushuSection';
+import GalleryPreviewSection from '../features/home/components/GalleryPreviewSection';
+import HeroSection from '../features/home/components/HeroSection';
+import NewsEventsPreviewSection from '../features/home/components/NewsEventsPreviewSection';
+import SponsorsSection from '../features/home/components/SponsorsSection';
+import TestimonialsSection from '../features/home/components/TestimonialsSection';
+
+/**
+ * Public Homepage assembling all Stitch design sections.
+ * Association Brochure is intentionally excluded from Home (located exclusively on About Us).
+ */
+export default function HomePage() {
+  return (
+    <>
+      <HeroSection />
+      <AboutAssociationSection />
+      <DiscoverPuriWushuSection />
+      <NewsEventsPreviewSection />
+      <AchievementsPreviewSection />
+      <GalleryPreviewSection />
+      <TestimonialsSection />
+      <SponsorsSection />
+    </>
+  );
+}

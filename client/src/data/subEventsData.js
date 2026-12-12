@@ -1,0 +1,103 @@
+/**
+ * Sub-Events schedule records linked to parent EVENT_RECORDS via parentEventId.
+ */
+export const SUB_EVENTS = [
+  {
+    id: 'sub-dc-1',
+    parentEventId: 'district-championship',
+    subEventName: 'Athlete Weigh-In & Document Verification',
+    subEventDescription:
+      'Mandatory Sanda weight-class check, medical clearance review, and Taolu roster confirmation.',
+    subEventDate: '2026-12-20',
+    displayDate: 'Day 1',
+    startTime: '07:30 AM',
+    endTime: '09:30 AM',
+    venueArea: 'Hall B • Verification Desk',
+    participationInformation: 'All Registered Athletes & Team Coaches',
+    displayOrder: 1,
+  },
+  {
+    id: 'sub-dc-2',
+    parentEventId: 'district-championship',
+    subEventName: 'Taolu Barehand & Weapon Divisions',
+    subEventDescription:
+      'Changquan, Nanquan, Taijiquan, Jianshu, Daoshu, Gunshu, and Qiangshu competition rounds.',
+    subEventDate: '2026-12-20',
+    displayDate: 'Day 1',
+    startTime: '10:00 AM',
+    endTime: '04:30 PM',
+    venueArea: 'Main Carpet A',
+    participationInformation: 'Sub-Junior, Junior & Senior Taolu Entrants',
+    displayOrder: 2,
+  },
+  {
+    id: 'sub-dc-3',
+    parentEventId: 'district-championship',
+    subEventName: 'Sanda Lei Tai Preliminaries & Finals',
+    subEventDescription:
+      'Full-contact Sanda bouts across official weight brackets followed by medal ceremonies.',
+    subEventDate: '2026-12-21',
+    displayDate: 'Day 2',
+    startTime: '09:00 AM',
+    endTime: '05:00 PM',
+    venueArea: 'Lei Tai Arena',
+    participationInformation: 'Qualified District Sanda Athletes',
+    displayOrder: 3,
+  },
+  {
+    id: 'sub-tc-1',
+    parentEventId: 'taolu-camp',
+    subEventName: 'Morning Stance & Basic Conditioning',
+    subEventDescription:
+      'Foundational leg flexibility, balance drills, and Changquan/Nanquan transition footwork.',
+    subEventDate: '2026-12-26',
+    displayDate: 'Day 1 – Day 3',
+    startTime: '06:30 AM',
+    endTime: '09:00 AM',
+    venueArea: 'Main Training Floor',
+    participationInformation: 'All Camp Participants',
+    displayOrder: 1,
+  },
+  {
+    id: 'sub-tc-2',
+    parentEventId: 'taolu-camp',
+    subEventName: 'Weapon Handling & Routine Polishing',
+    subEventDescription:
+      'Dedicated Daoshu, Jianshu, and Gunshu apparatus control with coach feedback.',
+    subEventDate: '2026-12-27',
+    displayDate: 'Day 2',
+    startTime: '03:30 PM',
+    endTime: '06:00 PM',
+    venueArea: 'Mat 2',
+    participationInformation: 'Intermediate & Advanced Taolu Athletes',
+    displayOrder: 2,
+  },
+  {
+    id: 'sub-rw-1',
+    parentEventId: 'referee-workshop',
+    subEventName: 'IWUF Taolu & Sanda Rules Update',
+    subEventDescription:
+      'Review of updated deduction criteria, scoring sheets, and mat-side officiating protocol.',
+    subEventDate: '2026-12-30',
+    displayDate: 'Revised Date TBA',
+    startTime: '09:30 AM',
+    endTime: '01:00 PM',
+    venueArea: 'Puri Sadar HQ Conference Hall',
+    participationInformation: 'District Referees & Senior Coaches',
+    displayOrder: 1,
+  },
+  {
+    id: 'sub-rw-2',
+    parentEventId: 'referee-workshop',
+    subEventName: 'Practical Scoring Simulation & Exam',
+    subEventDescription:
+      'Live bout and routine judging simulation followed by written accreditation assessment.',
+    subEventDate: '2026-12-30',
+    displayDate: 'Revised Date TBA',
+    startTime: '02:00 PM',
+    endTime: '05:00 PM',
+    venueArea: 'Puri Sadar HQ Training Floor',
+    participationInformation: 'Accreditation Candidates',
+    displayOrder: 2,
+  },
+];
