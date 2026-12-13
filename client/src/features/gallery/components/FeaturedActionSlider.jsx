@@ -1,60 +1,30 @@
 import { useEffect, useState } from 'react';
 import SiteImage from '../../../components/common/SiteImage';
 
-const FEATURED_SLIDES = [
-  {
-    albumId: 'competitions',
-    photoIndex: 0,
-    tag: 'Competitions',
-    title: 'Taolu Aerial Kick',
-    src: 'gallery/taolu-aerial-kick-finals.webp',
-    alt: 'Wushu athlete executing high-flying aerial kick',
-  },
-  {
-    albumId: 'competitions',
-    photoIndex: 3,
-    tag: 'Taolu Sword',
-    title: 'Jianshu Form Leap',
-    src: 'gallery/jianshu-sword-form-leap.webp',
-    alt: 'Taolu competition sword leap',
-  },
-  {
-    albumId: 'competitions',
-    photoIndex: 4,
-    tag: 'Sanda Finals',
-    title: 'Sanda Championship Exchange',
-    src: 'gallery/sanda-championship-exchange.webp',
-    alt: 'Sanda championship bout exchange',
-  },
-  {
-    albumId: 'achievements',
-    photoIndex: 1,
-    tag: 'Podium',
-    title: 'State Medal Presentation',
-    src: 'gallery/state-podium-celebration.webp',
-    alt: 'State championship medal presentation',
-  },
-];
-
 /**
  * Large vertical featured action photo slider inside the masonry gallery grid.
  */
-export default function FeaturedActionSlider({ onOpenAlbum }) {
+export default function FeaturedActionSlider({ slides = [], onOpenAlbum }) {
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
-  const current = FEATURED_SLIDES[slideIdx];
+
+  const total = slides.length;
+  const safeIdx = total > 0 ? slideIdx % total : 0;
+  const current = slides[safeIdx];
 
   useEffect(() => {
-    if (FEATURED_SLIDES.length <= 1 || paused) return undefined;
+    if (total <= 1 || paused) return undefined;
     const id = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % FEATURED_SLIDES.length);
+      setSlideIdx((prev) => (prev + 1) % total);
     }, 4000);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, total]);
+
+  if (!current) return null;
 
   const handleStep = (e, delta) => {
     e.stopPropagation();
-    setSlideIdx((prev) => (prev + delta + FEATURED_SLIDES.length) % FEATURED_SLIDES.length);
+    setSlideIdx((prev) => (prev + delta + total) % total);
   };
 
   return (
@@ -71,9 +41,9 @@ export default function FeaturedActionSlider({ onOpenAlbum }) {
       >
         <div
           className="flex h-full transition-transform duration-500 ease-out"
-          style={{ transform: `translateX(-${slideIdx * 100}%)` }}
+          style={{ transform: `translateX(-${safeIdx * 100}%)` }}
         >
-          {FEATURED_SLIDES.map((slide) => (
+          {slides.map((slide) => (
             <div key={slide.title} className="cine-frame cine-sweep cine-sweep-auto w-full h-full shrink-0 relative">
               <SiteImage imagePath={slide.src} alt={slide.alt} className="w-full h-full object-cover" />
             </div>
@@ -108,7 +78,7 @@ export default function FeaturedActionSlider({ onOpenAlbum }) {
           <p className="font-headline text-title-lg">{current.title}</p>
         </div>
         <div className="flex items-center gap-1.5 pb-1" role="tablist" aria-label="Featured photo slides">
-          {FEATURED_SLIDES.map((s, idx) => (
+          {slides.map((s, idx) => (
             <button
               key={s.title}
               type="button"
@@ -117,9 +87,9 @@ export default function FeaturedActionSlider({ onOpenAlbum }) {
                 setSlideIdx(idx);
               }}
               aria-label={`Slide ${idx + 1}`}
-              aria-selected={idx === slideIdx}
+              aria-selected={idx === safeIdx}
               className={`h-2 rounded-full transition-all ${
-                idx === slideIdx
+                idx === safeIdx
                   ? 'w-5 bg-temple-gold'
                   : 'w-2 bg-on-dark-muted/50 hover:bg-temple-gold/80'
               }`}

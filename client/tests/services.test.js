@@ -40,6 +40,8 @@ import {
 } from '../src/services/faqService.js';
 import {
   getAlbumWithMedia,
+  getFeaturedActionSlides,
+  getGalleryMasonryTiles,
   getPublishedAlbums,
   getVideoHighlights,
 } from '../src/services/galleryService.js';
@@ -255,6 +257,9 @@ test('Dojos, News, Events & Gallery services exclude unpublished items and filte
   assert.ok(compAlbum.photos.length >= 5);
   assert.ok(compAlbum.relatedEvent);
   assert.ok(getVideoHighlights().length === 6);
+  assert.equal(getFeaturedActionSlides().length, 4);
+  assert.equal(getGalleryMasonryTiles('all').length, 6);
+  assert.equal(getGalleryMasonryTiles('competitions').length, 2);
 
   // Verify unpublished news, notices, albums, draft events, and unapproved testimonials are excluded
   NEWS_ARTICLES.push({ ...NEWS_ARTICLES[0], id: 'temp-draft-news', publishArticle: false });

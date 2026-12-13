@@ -2,80 +2,19 @@ import FeaturedActionSlider from './FeaturedActionSlider';
 import GalleryFilterBar from './GalleryFilterBar';
 import SiteImage from '../../../components/common/SiteImage';
 
-const MASONRY_TILES = [
-  {
-    id: 'tile-floor',
-    category: 'competitions',
-    albumId: 'competitions',
-    photoIndex: 1,
-    badge: 'Competitions',
-    spanClass: 'md:col-span-7',
-    src: 'gallery/taolu-competition-floor.webp',
-    alt: 'Championship Taolu competition floor',
-  },
-  {
-    id: 'tile-weapon',
-    category: 'training',
-    albumId: 'training',
-    photoIndex: 0,
-    badge: 'Training',
-    spanClass: 'md:col-span-4',
-    src: 'gallery/dojo-weapon-form-practice.webp',
-    alt: 'Dojo weapon and form practice',
-  },
-  {
-    id: 'tile-sanda',
-    category: 'competitions',
-    albumId: 'competitions',
-    photoIndex: 2,
-    badge: 'Sanda',
-    spanClass: 'md:col-span-3',
-    src: 'gallery/sanda-leitai-sparring-bout.webp',
-    alt: 'Sanda lei tai sparring',
-  },
-  {
-    id: 'tile-awards',
-    category: 'achievements',
-    albumId: 'achievements',
-    photoIndex: 0,
-    badge: 'Achievements',
-    spanClass: 'md:col-span-4',
-    src: 'gallery/award-ceremony-trophies.webp',
-    alt: 'Award ceremony with trophies and medals',
-  },
-  {
-    id: 'tile-workshop',
-    category: 'workshops',
-    albumId: 'workshops',
-    photoIndex: 0,
-    badge: 'Workshops',
-    spanClass: 'md:col-span-4',
-    src: 'gallery/coaches-referees-workshop.webp',
-    alt: 'Coaches and referees technical workshop',
-  },
-  {
-    id: 'tile-squad',
-    category: 'training',
-    albumId: 'training',
-    photoIndex: 1,
-    badge: 'Team Puri',
-    spanClass: 'md:col-span-4',
-    src: 'gallery/puri-squad-formation.webp',
-    alt: 'Puri District Wushu squad formation',
-  },
-];
-
 /**
  * Filterable masonry-style photo collection + album directory cards.
  */
 export default function MasonryPhotoSection({
+  featuredSlides = [],
+  tiles = [],
   albums = [],
   activeCategory,
   onCategoryChange,
   onOpenAlbum,
 }) {
   const showAll = activeCategory === 'all';
-  const visibleTiles = MASONRY_TILES.filter(
+  const visibleTiles = tiles.filter(
     (tile) => showAll || tile.category === activeCategory,
   );
 
@@ -92,7 +31,7 @@ export default function MasonryPhotoSection({
 
         <div className="grid grid-cols-1 md:grid-cols-12 md:auto-rows-[256px] gap-gutter-md">
           {(showAll || activeCategory === 'competitions') && (
-            <FeaturedActionSlider onOpenAlbum={onOpenAlbum} />
+            <FeaturedActionSlider slides={featuredSlides} onOpenAlbum={onOpenAlbum} />
           )}
 
           {visibleTiles.map((tile) => (

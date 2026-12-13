@@ -7,7 +7,9 @@ import VideoHighlightsSection from '../features/gallery/components/VideoHighligh
 import VideoPreviewModal from '../features/gallery/components/VideoPreviewModal';
 import {
   getAlbumWithMedia,
+  getFeaturedActionSlides,
   getGalleryHeroConfig,
+  getGalleryMasonryTiles,
   getPublishedAlbums,
   getVideoHighlights,
 } from '../services/galleryService';
@@ -28,6 +30,8 @@ export default function GalleryPage() {
   const initialPhotoIndex = lightboxSelection?.photoIndex ?? 0;
 
   const hero = getGalleryHeroConfig();
+  const featuredSlides = getFeaturedActionSlides();
+  const masonryTiles = getGalleryMasonryTiles(activeCategory);
   const albums = getPublishedAlbums(activeCategory);
   const videos = getVideoHighlights();
 
@@ -51,6 +55,8 @@ export default function GalleryPage() {
       <GalleryHeroSection hero={hero} />
 
       <MasonryPhotoSection
+        featuredSlides={featuredSlides}
+        tiles={masonryTiles}
         albums={albums}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
