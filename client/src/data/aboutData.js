@@ -1,4 +1,4 @@
-import emblemLogo from '../assets/images/emblem-logo.png';
+import emblemLogo from '../assets/images/emblem-logo.webp';
 
 /**
  * About Us Page data aligned with DATAFIELD_PURI.docx Section B.

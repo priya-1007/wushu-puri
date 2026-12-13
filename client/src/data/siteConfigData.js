@@ -1,4 +1,4 @@
-import emblemLogo from '../assets/images/emblem-logo.png';
+import emblemLogo from '../assets/images/emblem-logo.webp';
 
 /**
  * Global Website Elements aligned with DATAFIELD_PURI.docx Section J.
