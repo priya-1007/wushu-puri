@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import ModalShell from '../../../components/common/ModalShell';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Interactive video highlight preview modal supporting play/pause simulation,
@@ -50,8 +50,8 @@ export default function VideoPreviewModal({
       {activeVideo && (
         <div className="space-y-4">
           <div className="relative bg-deep-dark-teal rounded-xl h-72 sm:h-[400px] overflow-hidden border border-outline dark:border-outline-dark">
-            <img
-              src={getImageUrl(activeVideo.photographFile)}
+            <SiteImage
+              imagePath={activeVideo.photographFile}
               alt={activeVideo.alternativeText || activeVideo.mediaTitle}
               className="w-full h-full object-cover opacity-85"
             />

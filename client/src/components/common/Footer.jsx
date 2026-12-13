@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { getFooterData } from '../../services/siteService';
-import { getImageUrl } from '../../services/mediaService';
+import SiteImage from './SiteImage';
 
 const SOCIAL_ICON_PATHS = {
   Instagram:
@@ -23,8 +23,8 @@ export default function Footer() {
         <div className="flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
             <div className="w-10 h-10 rounded-full overflow-hidden border border-temple-gold bg-deep-dark-teal shrink-0 hover:shadow-[0_0_14px_rgba(229,169,76,0.4)] transition-shadow duration-300">
-              <img
-                src={getImageUrl(footer.footerLogo)}
+              <SiteImage
+                imagePath={footer.footerLogo}
                 alt={footer.footerLogoAlt}
                 className="w-full h-full object-cover scale-[1.45]"
               />

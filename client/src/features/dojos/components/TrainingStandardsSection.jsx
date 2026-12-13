@@ -1,4 +1,4 @@
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 /**
  * Section 02: Training Standards & Facilities feature card.
  */
@@ -35,8 +35,8 @@ export default function TrainingStandardsSection({ config }) {
             </ul>
           </div>
           <div className="lg:col-span-7 h-full cine-frame cine-sweep">
-            <img
-              src={getImageUrl(config.trainingStandardsImage)}
+            <SiteImage
+              imagePath={config.trainingStandardsImage}
               alt={config.trainingStandardsAlt}
               className="w-full h-80 lg:h-[420px] object-cover"
             />

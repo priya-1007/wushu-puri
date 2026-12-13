@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 const FEATURED_SLIDES = [
   {
@@ -75,7 +75,7 @@ export default function FeaturedActionSlider({ onOpenAlbum }) {
         >
           {FEATURED_SLIDES.map((slide) => (
             <div key={slide.title} className="cine-frame cine-sweep cine-sweep-auto w-full h-full shrink-0 relative">
-              <img src={getImageUrl(slide.src)} alt={slide.alt} className="w-full h-full object-cover" />
+              <SiteImage imagePath={slide.src} alt={slide.alt} className="w-full h-full object-cover" />
             </div>
           ))}
         </div>

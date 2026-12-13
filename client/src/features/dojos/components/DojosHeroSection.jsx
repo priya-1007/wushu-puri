@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import Button from '../../../components/common/Button';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Explore Dojos Hero banner with featured hall visual and curved Temple-Gold wave.
@@ -16,11 +16,12 @@ export default function DojosHeroSection({ config }) {
       className="relative bg-gradient-to-br from-deep-dark-teal via-surface-dark to-deep-dark-teal dark:from-surface-dark dark:via-surface-dark-elevated dark:to-deep-dark-teal text-on-deep-dark-teal overflow-hidden transition-colors duration-state-change"
     >
       <div className="absolute inset-0 pointer-events-none hero-photo-parallax">
-        <img
-          src={getImageUrl(config.heroImage)}
+        <SiteImage
+          imagePath={config.heroImage}
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover object-center opacity-15 hero-ken-burns"
+          priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/90 to-deep-dark-teal/75 dark:from-surface-dark dark:via-surface-dark/90 dark:to-surface-dark/75" />
       </div>
@@ -50,8 +51,8 @@ export default function DojosHeroSection({ config }) {
         <div className="lg:col-span-6 hero-enter-delay-2">
           <div className="p-1 rounded-2xl bg-gradient-to-br from-temple-gold via-ocean-teal to-heritage-red shadow-2xl cine-gold-border">
             <div className="relative rounded-xl overflow-hidden bg-deep-dark-teal cine-frame cine-sweep cine-sweep-auto group">
-              <img
-                src={getImageUrl(config.heroImage)}
+              <SiteImage
+                imagePath={config.heroImage}
                 alt={config.heroImageAlt}
                 className="w-full h-80 lg:h-[420px] object-cover object-center"
               />

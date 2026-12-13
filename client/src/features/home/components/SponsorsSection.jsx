@@ -1,5 +1,5 @@
 import { getPartnersAndSponsors } from '../../../services/homeService';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Section 07: Our Sponsors & Partners affiliation strip.
@@ -17,8 +17,8 @@ export default function SponsorsSection() {
         </div>
 
         <div className="bg-surface rounded-xl px-gutter-lg py-gutter-sm border border-outline dark:border-outline-dark shadow-sm flex items-center justify-center overflow-hidden">
-          <img
-            src={getImageUrl(sponsors.stripImage)}
+          <SiteImage
+            imagePath={sponsors.stripImage}
             alt={sponsors.stripAlt}
             className="w-full max-w-5xl h-auto object-contain cine-sponsor-logo"
             style={{ clipPath: 'inset(6px 28px 18px 6px)' }}

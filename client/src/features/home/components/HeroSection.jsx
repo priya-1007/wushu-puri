@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import Button from '../../../components/common/Button';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import { getHomeHero } from '../../../services/homeService';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 const ALIGNMENT_CLASSES = {
   Left: 'lg:col-span-5 text-left items-start',
@@ -33,10 +33,11 @@ export default function HeroSection() {
               'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, black 38%, black 100%)',
           }}
         >
-          <img
-            src={getImageUrl(hero.heroBackgroundVisual)}
+          <SiteImage
+            imagePath={hero.heroBackgroundVisual}
             alt={hero.heroBackgroundAlt}
             className="w-full h-full object-cover object-center hero-ken-burns"
+          priority
           />
           <div
             aria-hidden="true"

@@ -1,4 +1,4 @@
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 /**
  * Official Recognitions & Affiliations (#recognitions) matching Stitch layout.
  */
@@ -27,8 +27,8 @@ export default function RecognitionsSection({ config, recognitions = [], onSelec
                 aria-label="Inspect affiliation certificates"
                 className="group cine-frame cine-sweep cine-gold-border rounded-xl shadow-md border border-outline dark:border-outline-dark mt-gutter-xs hover:border-temple-gold transition-colors block w-full text-left focus:outline-none focus:ring-2 focus:ring-temple-gold"
               >
-                <img
-                  src={getImageUrl(config.overviewImage)}
+                <SiteImage
+                  imagePath={config.overviewImage}
                   alt={config.overviewAlt}
                   className="w-full h-64 object-cover"
                 />

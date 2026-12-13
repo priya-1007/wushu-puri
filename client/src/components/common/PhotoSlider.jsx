@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getImageUrl } from '../../services/mediaService';
+import SiteImage from './SiteImage';
 
 /**
  * Reusable auto-advancing photo slider with arrow and dot controls.
@@ -39,8 +39,8 @@ export default function PhotoSlider({
       >
         {slides.map((slide, index) => (
           <div key={slide.src || index} className="w-full shrink-0 relative">
-            <img
-              src={getImageUrl(slide.src)}
+            <SiteImage
+              imagePath={slide.src}
               alt={slide.alt}
               className="w-full h-80 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />

@@ -1,5 +1,5 @@
 import SectionHeading from '../../../components/common/SectionHeading';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Interactive Organisational Hierarchy Tree built from reportsTo relationships.
@@ -37,8 +37,8 @@ export default function HierarchyTreeSection({ tree, onSelectMember }) {
               onKeyDown={(e) => handleKeyTrigger(e, root)}
               className="text-center bg-deep-dark-teal dark:bg-surface-dark text-on-deep-dark-teal rounded-xl p-gutter-lg shadow-md border-2 border-temple-gold w-72 flex flex-col items-center gap-gutter-sm cursor-pointer hover:shadow-lg hover:-translate-y-0.5 transition-all duration-state-change focus:outline-none focus:ring-2 focus:ring-temple-gold"
             >
-              <img
-                src={getImageUrl(root.memberPhotograph)}
+              <SiteImage
+                imagePath={root.memberPhotograph}
                 alt={`${root.roleTitle || root.designation} portrait`}
                 className="cine-portrait w-20 h-20 rounded-full object-cover border-2 border-temple-gold"
               />
@@ -77,8 +77,8 @@ export default function HierarchyTreeSection({ tree, onSelectMember }) {
                       onKeyDown={(e) => handleKeyTrigger(e, member)}
                       className="text-center bg-surface dark:bg-surface-dark rounded-xl p-gutter-lg shadow-sm border border-outline dark:border-outline-dark w-full flex flex-col items-center gap-gutter-sm cursor-pointer hover:border-temple-gold hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change focus:outline-none focus:ring-2 focus:ring-temple-gold h-full"
                     >
-                      <img
-                        src={getImageUrl(member.memberPhotograph)}
+                      <SiteImage
+                        imagePath={member.memberPhotograph}
                         alt={`${member.roleTitle || member.designation} portrait`}
                         className="cine-portrait w-16 h-16 rounded-full object-cover border-2 border-ocean-teal"
                       />
@@ -116,8 +116,8 @@ export default function HierarchyTreeSection({ tree, onSelectMember }) {
                     onKeyDown={(e) => handleKeyTrigger(e, member)}
                     className="text-left bg-surface dark:bg-surface-dark rounded-xl p-gutter-md shadow-sm border border-outline dark:border-outline-dark flex items-center gap-gutter-md cursor-pointer hover:border-temple-gold hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change focus:outline-none focus:ring-2 focus:ring-temple-gold"
                   >
-                    <img
-                      src={getImageUrl(member.memberPhotograph)}
+                    <SiteImage
+                      imagePath={member.memberPhotograph}
                       alt={`${member.roleTitle || member.designation} portrait`}
                       className="cine-portrait w-14 h-14 rounded-full object-cover shrink-0 border border-outline dark:border-outline-dark"
                     />

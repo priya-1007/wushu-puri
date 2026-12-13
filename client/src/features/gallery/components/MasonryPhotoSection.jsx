@@ -1,6 +1,6 @@
 import FeaturedActionSlider from './FeaturedActionSlider';
 import GalleryFilterBar from './GalleryFilterBar';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 const MASONRY_TILES = [
   {
@@ -108,8 +108,8 @@ export default function MasonryPhotoSection({
                 aria-label={`Open ${tile.alt} in gallery lightbox`}
                 className="cine-frame cine-gallery-tile cine-sweep w-full h-full block text-left"
               >
-                <img
-                  src={getImageUrl(tile.src)}
+                <SiteImage
+                  imagePath={tile.src}
                   alt={tile.alt}
                   className="w-full h-full object-cover"
                 />
@@ -140,8 +140,8 @@ export default function MasonryPhotoSection({
                 className="group motion-card text-left rounded-xl overflow-hidden bg-sand-ivory dark:bg-surface-dark-elevated border border-outline dark:border-outline-dark hover:border-temple-gold shadow-sm flex flex-col"
               >
                 <div className="relative h-40 w-full overflow-hidden cine-frame cine-gallery-tile cine-sweep">
-                  <img
-                    src={getImageUrl(album.coverImage)}
+                  <SiteImage
+                    imagePath={album.coverImage}
                     alt={album.albumTitle}
                     className="w-full h-full object-cover"
                   />

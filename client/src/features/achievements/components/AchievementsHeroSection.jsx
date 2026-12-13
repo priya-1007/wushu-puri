@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
 import MedalStatsSummary from './MedalStatsSummary';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Celebratory Podium Hero with live auto-calculated Medal Statistics summary.
@@ -16,10 +16,11 @@ export default function AchievementsHeroSection({ config, stats }) {
       className="relative bg-gradient-to-br from-surface-dark via-deep-dark-teal to-ocean-teal dark:from-surface-dark dark:via-surface-dark-elevated dark:to-deep-dark-teal text-on-deep-dark-teal overflow-hidden transition-colors duration-state-change"
     >
       <div className="absolute inset-0 hero-photo-parallax">
-        <img
-          src={getImageUrl(config.heroImage)}
+        <SiteImage
+          imagePath={config.heroImage}
           alt={config.heroImageAlt}
           className="w-full h-full object-cover opacity-50 hero-ken-burns"
+          priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/85 to-deep-dark-teal/35 dark:from-surface-dark dark:via-surface-dark/85 dark:to-surface-dark/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/65 via-transparent to-ocean-teal/20" />

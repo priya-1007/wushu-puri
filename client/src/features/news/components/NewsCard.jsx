@@ -1,4 +1,4 @@
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 /**
  * Secondary News article card.
  */
@@ -7,8 +7,8 @@ export default function NewsCard({ article, onReadMore }) {
     <article className="group motion-card bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-sm border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full">
       {article.mainPhotograph ? (
         <div className="cine-frame cine-sweep">
-          <img
-            src={getImageUrl(article.mainPhotograph)}
+          <SiteImage
+            imagePath={article.mainPhotograph}
             alt={article.mainPhotoAlt || article.headline}
             className="w-full h-52 object-cover"
           />

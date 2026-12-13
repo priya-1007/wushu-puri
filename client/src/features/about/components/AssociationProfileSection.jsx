@@ -1,5 +1,5 @@
 import Button from '../../../components/common/Button';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Comprehensive Association Profile with key stats and overlapping training photography.
@@ -44,16 +44,16 @@ export default function AssociationProfileSection({ profile }) {
 
         <div className="lg:col-span-6 grid grid-cols-12 gap-gutter-md items-start">
           <div className="col-span-7 cine-frame cine-sweep cine-gold-border rounded-xl shadow-md border border-outline dark:border-outline-dark">
-            <img
-              src={getImageUrl(profile.profileImages.primary)}
+            <SiteImage
+              imagePath={profile.profileImages.primary}
               alt={profile.profileImages.primaryAlt}
               className="w-full h-96 object-cover"
             />
           </div>
           <div className="col-span-5 flex flex-col gap-gutter-md">
             <div className="cine-frame cine-sweep rounded-xl shadow-md border border-outline dark:border-outline-dark">
-              <img
-                src={getImageUrl(profile.profileImages.secondary)}
+              <SiteImage
+                imagePath={profile.profileImages.secondary}
                 alt={profile.profileImages.secondaryAlt}
                 className="w-full h-52 object-cover"
               />

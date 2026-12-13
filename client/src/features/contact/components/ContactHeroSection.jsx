@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
-import { getImageUrl } from '../../../services/mediaService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Contact hero banner backdrop framing the two-column Contact Details & Enquiry Form grid.
@@ -14,10 +14,11 @@ export default function ContactHeroSection({ info, children }) {
       className="relative bg-gradient-to-br from-surface-dark via-deep-dark-teal to-ocean-teal dark:from-surface-dark dark:via-surface-dark-elevated dark:to-deep-dark-teal text-on-deep-dark-teal overflow-hidden pb-section transition-colors duration-state-change"
     >
       <div className="absolute inset-0 pointer-events-none hero-photo-parallax">
-        <img
-          src={getImageUrl(info.heroBackgroundImage)}
+        <SiteImage
+          imagePath={info.heroBackgroundImage}
           alt={info.heroBackgroundAlt}
           className="w-full h-full object-cover opacity-35 hero-ken-burns"
+          priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-deep-dark-teal/85 via-deep-dark-teal/90 to-deep-dark-teal dark:from-surface-dark/85 dark:via-surface-dark/90 dark:to-surface-dark" />
       </div>
