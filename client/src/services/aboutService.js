@@ -3,7 +3,7 @@ import {
   ABOUT_WUSHU_DATA,
   ASSOCIATION_BROCHURE_DATA,
   ASSOCIATION_MEMBERS,
-} from '../data/aboutData';
+} from '../data/aboutData.js';
 
 /**
  * About Us page data & organisational hierarchy service.

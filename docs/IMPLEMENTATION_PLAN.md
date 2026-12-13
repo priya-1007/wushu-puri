@@ -5,12 +5,12 @@
 This document defines the complete implementation plan for the **public, visitor-facing website** of the **Puri District Wushu Association (Odisha, India)**.
 
 ### Strict Scope Boundaries
-- **In Scope:** All 9 public visitor-facing pages, interactive UI features (filters, search, carousels, maps, calendars, modals, visitor enquiry & FAQ question submission forms), automatic calculations (medal statistics, live updates aggregation, hierarchy tree resolution), responsive desktop/tablet/mobile layouts, and light/dark mode support.
+- **In Scope:** All 10 public page routes (`/`, `/about-us`, `/explore-dojos`, `/dojos/:slug`, `/news`, `/events`, `/achievements`, `/gallery`, `/faqs`, `/contact-us`) plus the `*` 404 fallback (`NotFoundPage`), interactive UI features (filters, search, carousels, maps, calendars, modals, visitor enquiry & FAQ question submission forms), automatic calculations (medal statistics, live updates aggregation, hierarchy tree resolution), responsive desktop/tablet/mobile layouts, and light/dark mode support.
 - **Out of Scope (Future Phase Only):** Admin dashboard, admin login/authentication, admin registration, CMS editing UI, role management, permission enforcement UI, and admin CRUD interfaces.
 - **Reference Documents:**
   - `DATAFIELD_PURI.docx` — Primary schema and content reference for every page, section, field, relationship, and privacy rule.
   - `PERMISSIONS_PURI.docx` — Future-phase admin reference only; informs data-service separation (One-item vs Many-item vs Visitor-submitted collections) without implementing admin features now.
-  - `stitch_puri_wushu_association_website.zip` — Visual identity, color palette, typography, spacing, and section layout reference across all 9 pages.
+  - `stitch_puri_wushu_association_website.zip` — Visual identity, color palette, typography, spacing, and section layout reference across the 9 Stitch HTML templates.
 
 ### Key Architectural Corrections Identified During Project Inspection
 1. **Brochure Placement:** The existing `client/src/pages/Home.jsx` and `AboutAssociationSection.jsx` rendered a `View Brochure` button and `BrochureModal` on the Home page. Per scope rules and the Stitch Home design, **the Association Brochure must appear only on the About Us page, not on the Home page**.
@@ -25,12 +25,12 @@ This document defines the complete implementation plan for the **public, visitor
 
 ```text
 client/src/
-├── App.jsx                         # Root router & global layout shell (Navbar + Routes + Footer)
+├── App.jsx                         # Root router (10 public page routes incl. /dojos/:slug + 404) & layout shell
 ├── main.jsx                        # Vite React entry point
 ├── index.css / App.css             # Tailwind layers & keyframe animations (sparkle, live-ticker)
 ├── assets/images/                  # Local visual assets (emblem-logo.png, sponsors-strip.png)
 ├── components/
-│   └── common/                     # Shared reusable UI primitives & global layout
+│   └── common/                     # Shared primitives & layout (consistent with AGENTS.md)
 │       ├── Navbar.jsx
 │       ├── HeaderAnnouncementBar.jsx
 │       ├── Footer.jsx
@@ -43,7 +43,7 @@ client/src/
 │       ├── FilterPills.jsx
 │       ├── SearchInput.jsx
 │       └── EmptyState.jsx
-├── data/                           # Structured sample datasets aligned 1:1 with DATAFIELD_PURI.docx
+├── data/                           # Local datasets (current mode) aligned with DATAFIELD_PURI.docx
 │   ├── siteConfigData.js           # Navbar, header message, footer, global contact/socials, brochure
 │   ├── homeData.js                 # Home hero, quick nav cards, about preview, testimonials, partners
 │   ├── aboutData.js                # Association profile, Wushu info, mission/vision, history, members
@@ -55,7 +55,7 @@ client/src/
 │   ├── faqsData.js                 # Published FAQs & Ask a Question form configuration
 │   └── contactData.js              # Contact details, address/map, phones/emails, enquiry form config
 ├── services/                       # Data-access, relationships, auto-calculations & form persistence
-│   ├── apiClient.js                # Future CMS/REST API boundary adapter
+│   ├── apiClient.js                # Local storage & future API mode boundary adapter (`local` mode active; `api` mode is future capability)
 │   ├── publicRecordPrivacyFilter.js # Section K privacy & consent record sanitizer
 │   ├── siteService.js              # Navbar, footer, header message, auto+manual Live Updates
 │   ├── homeService.js              # Dynamic homepage previews from source records
@@ -77,7 +77,7 @@ client/src/
 │   ├── gallery/components/
 │   ├── faqs/components/
 │   └── contact/components/
-└── pages/                          # Thin route page orchestrators
+└── pages/                          # Thin route page orchestrators (10 public page routes + 404 fallback)
     ├── HomePage.jsx
     ├── AboutUsPage.jsx
     ├── ExploreDojosPage.jsx
@@ -110,7 +110,7 @@ client/src/
 7. **Gallery → Related Events (`galleryService.js`):**
    - Joins `AlbumMediaItems` to `GalleryAlbums` via `parentAlbumId` and links albums to `EventRecords` via `relatedEventId`.
 8. **Visitor Form Submissions (`contactService.js`, `faqService.js`):**
-   - Validates visitor inputs against each form's configuration (`formEnabled`, optional fields, consent requirement), stores submitted records in `localStorage` under dedicated keys (`pwa_enquiries`, `pwa_submitted_questions`) with immutable timestamped payloads (ready for future backend `POST` endpoints), and displays configured confirmation messages.
+   - Validates visitor inputs against each form's configuration (`formEnabled`, optional fields, consent requirement) and stores submitted records in the visitor's browser `localStorage` (`pwa_enquiries`, `pwa_submitted_questions`) in the current `local` operating mode. These local submissions remain in the visitor's browser and are **not automatically delivered to association administrators**. Switching to backend `POST` endpoints via `apiClient.js` (`api` mode) is a future integration capability.
 
 ---
 
@@ -135,4 +135,4 @@ Preserved from `client/tailwind.config.js` and Stitch HTML templates:
 8. **M8:** Gallery Page (Category Filters, Masonry Grid, Action Slider, Lightbox & Video Reels)
 9. **M9:** FAQs Page (Category Filters, Search, Accordion & Ask a Question Form)
 10. **M10:** Contact Us Page (Contact Details, Enquiry Form & Headquarters Location Map)
-11. **M11:** Cross-Page Integration, Responsiveness, Accessibility & End-to-End QA
+11. **M11:** Cross-Page Integration, Responsiveness, Accessibility & End-to-End QA *(M11 Task 03 live browser end-to-end verification remains pending until completed in an isolated, safe browser environment)*
