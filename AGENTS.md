@@ -8,14 +8,14 @@ Mandatory project rules for every AI coding agent and contributor working in thi
   - Public routes only: `/`, `/about-us`, `/explore-dojos`, `/dojos/:slug`, `/news`, `/events`, `/achievements`, `/gallery`, `/faqs`, `/contact-us`, and `*` fallback (`NotFoundPage`).
   - **Strict Restriction — NO Admin Features in Current Scope:**
     - Do **NOT** implement admin dashboards, admin login/registration/authentication, CMS content editors, admin CRUD panels, role management UIs, or live permission enforcement.
-    - Use `DATAFIELD_PURI.docx` as the content/schema reference and `PERMISSIONS_PURI.docx` strictly as **future architecture reference** (`docs/ARCHITECTURE.md`).
+    - Use `docs/requirements/DATAFIELD_PURI.docx` as the content/schema reference and `docs/requirements/PERMISSIONS_PURI.docx` strictly as **future architecture reference** (`docs/ARCHITECTURE.md`).
 - **Brochure Rule:** Association Brochure (`BrochureSection` + `BrochureModal`) renders **exclusively** on `/about-us`, **never** on `/`.
 
 ## 2. Folder Structure & File Naming Conventions
 - Keep all frontend code feature-based inside `client/src/`:
   - `components/common/` — Shared reusable UI primitives & global layout (`Navbar`, `Footer`, `Button`, `ModalShell`, `FilterPills`, `SearchInput`, `EmptyState`, `PageHeroWave`, `BrochureModal`, `HeaderAnnouncementBar`, `PhotoSlider`, `SectionHeading`).
   - `features/<feature>/components/` — Feature-scoped UI components (`home`, `about`, `dojos`, `news`, `events`, `achievements`, `gallery`, `faqs`, `contact`).
-  - `data/` — Structured domain datasets aligned with `DATAFIELD_PURI.docx`.
+  - `data/` — Structured domain datasets aligned with `docs/requirements/DATAFIELD_PURI.docx`.
   - `services/` — Business rules, data relationships, automatic calculations, privacy filtering, and adapter boundaries (`apiClient.js`).
   - `pages/` — Thin route orchestrators connecting services to feature components.
 - Keep all planning & technical docs inside `docs/` (`m1-*`..`m11-*`, `MILESTONES_INDEX.md`, `PROGRESS_TRACKER.md`, `IMPLEMENTATION_PLAN.md`, `ARCHITECTURE.md`).

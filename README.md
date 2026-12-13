@@ -22,13 +22,14 @@ Full stack trade-offs and architectural design are documented in [`docs/ARCHITEC
 wushu-puri/
 ├── AGENTS.md                        # Mandatory AI agent & contributor rules
 ├── README.md                        # Repository setup, workflow & CI guide
-├── DATAFIELD_PURI.docx              # Content & data schema reference
-├── PERMISSIONS_PURI.docx            # Future Admin RBAC reference (out of current scope)
 ├── docs/                            # Project architecture, milestones (M1–M11) & task docs
 │   ├── ARCHITECTURE.md
 │   ├── IMPLEMENTATION_PLAN.md
 │   ├── MILESTONES_INDEX.md
 │   ├── PROGRESS_TRACKER.md
+│   ├── requirements/
+│   │   ├── DATAFIELD_PURI.docx      # Content & data schema reference
+│   │   └── PERMISSIONS_PURI.docx    # Future Admin RBAC reference (out of current scope)
 │   └── m1-* ... m11-*               # Individual task specification files
 ├── server/                          # Express + MongoDB backend scaffold (.env.example)
 └── client/                          # Public visitor React + Vite application
@@ -40,7 +41,7 @@ wushu-puri/
     └── src/
         ├── App.jsx                  # Public routes (10 page routes + 404 fallback)
         ├── components/common/       # Shared Navbar, Footer, ModalShell, FilterPills, SearchInput, EmptyState
-        ├── data/                    # Domain datasets aligned with DATAFIELD_PURI.docx
+        ├── data/                    # Domain datasets aligned with docs/requirements/DATAFIELD_PURI.docx
         ├── services/                # Business rules, auto-calculations, privacy filters & apiClient adapter
         ├── features/<domain>/       # Feature-scoped components per page/domain
         └── pages/                   # Thin page orchestrators
