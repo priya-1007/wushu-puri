@@ -13,7 +13,7 @@ Mandatory project rules for every AI coding agent and contributor working in thi
 
 ## 2. Folder Structure & File Naming Conventions
 - Keep all frontend code feature-based inside `client/src/`:
-  - `components/common/` — Shared reusable UI primitives & global layout (`Navbar`, `Footer`, `Button`, `ModalShell`, `FilterPills`, `SearchInput`, `EmptyState`, `PageHeroWave`, `BrochureModal`, `HeaderAnnouncementBar`, `PhotoSlider`, `SectionHeading`).
+  - `components/common/` — Shared reusable UI primitives & global layout (`Navbar`, `Footer`, `Button`, `ModalShell`, `FilterPills`, `SearchInput`, `EmptyState`, `PageHeroWave`, `BrochureModal`, `HeaderAnnouncementBar`, `PhotoSlider`, `SectionHeading`, `SiteImage`, `PageLoading`).
   - `features/<feature>/components/` — Feature-scoped UI components (`home`, `about`, `dojos`, `news`, `events`, `achievements`, `gallery`, `faqs`, `contact`).
   - `data/` — Structured domain datasets aligned with `docs/requirements/DATAFIELD_PURI.docx`.
   - `services/` — Business rules, data relationships, automatic calculations, privacy filtering, and adapter boundaries (`apiClient.js`).
@@ -23,12 +23,16 @@ Mandatory project rules for every AI coding agent and contributor working in thi
 
 ## 3. Component & Code Quality Standards
 - **Single Responsibility:** One clear purpose per file; keep page composition (`pages/*.jsx`), data (`data/*.js`), business logic (`services/*.js`), and UI components separate.
-- **400-Line Guideline:** Keep every `.js` and `.jsx` file **under 400 lines**. Split large sections, modals, or datasets into smaller focused files (`dojoCoachesAndMediaData.js`, `subEventsData.js`, `recognitionsAndSpotlightsData.js`).
+- **No Content Inside Components:** Components never contain content (text lists, image lists). Content lives in `data/` and is read through a service.
+- **Image Rendering (`SiteImage`):** Render images only through `SiteImage`. It is lazy by default, and only the first hero image gets `priority`.
+- **400-Line Limit:** Every file, CSS included, stays **under 400 lines** (`.js`, `.jsx`, `.css`). Split large sections, stylesheets, modals, or datasets into smaller focused files (`dojoCoachesAndMediaData.js`, `subEventsData.js`, `recognitionsAndSpotlightsData.js`).
 - **Design System Integrity:** Preserve Stitch typography (`Wix Madefor Display`, `Instrument Sans`, `Spline Sans Mono`), palette tokens (`deep-dark-teal`, `ocean-teal`, `sand-ivory`, `temple-gold`, `heritage-red`), dark mode support (`dark:` variants), and responsive breakpoints (`sm:`, `md:`, `lg:`).
 - **No Unverified Claims / Official Facts:** Never invent phone numbers, addresses, emails, official registrations, or personal names. Keep unverified fields clearly marked placeholders (e.g., `[President Name]`, `+91-XXXXXXXXXX`, `contact@example.org`).
 
-## 4. External Service & Architecture Rules
+## 4. External Service, Media & Architecture Rules
 - Feature components must **never** call third-party provider SDKs or raw `fetch` URLs directly. Call domain services (`services/*.js`), which delegate network/storage/media calls through `client/src/services/apiClient.js`.
+- **Media Storage & URLs:** Never link images from outside sites. Store images in `client/public/images/`, as WebP under 200 KB, and get URLs only through `getImageUrl()`.
+- **Form Submissions:** All form submissions go through `submitVisitorRecord()`. Never call `appendLocalSubmission()` from a service.
 - Name adapter functions by capability (`uploadFile`, `sendNotification`, `fetchPublicCollection`, `submitVisitorRecord`), not by vendor.
 - Keep provider URLs and configuration keys in `.env` variables documented in `.env.example`.
 
@@ -39,11 +43,13 @@ Mandatory project rules for every AI coding agent and contributor working in thi
 - Never use `dangerouslySetInnerHTML`, `eval`, or `innerHTML`.
 - All external links with `target="_blank"` must include `rel="noopener noreferrer"`.
 
-## 6. Linting, Formatting, Testing & CI
-- Always preserve working configs in `client/.oxlintrc.json`, `.editorconfig`, and `client/.prettierrc.json`.
-- Before finishing any milestone or task, run the single CI command inside `client/`:
+## 6. Linting, Formatting, Testing, Git & CI
+- Always preserve working configs in `client/.oxlintrc.json`, `server/.oxlintrc.json`, `.editorconfig`, and `client/.prettierrc.json`.
+- **Git & Pull Request Workflow:** One branch and one pull request per milestone. Commit after every task, and run `npm run ci` (in both `client/` and `server/`) before every pull request.
+- Before finishing any milestone or task, run the CI command in both `client/` and `server/`:
   ```powershell
   npm run ci
   ```
-  (`npm run lint && npm run format:check && npm test && npm run build`).
+  - `client/`: `npm run lint && npm run format:check && npm run hygiene:check && npm test && npm run build`
+  - `server/`: `npm run lint && npm test`
 - Never mark any milestone or task complete in `docs/PROGRESS_TRACKER.md` or `docs/MILESTONES_INDEX.md` until all CI checks pass and all task requirements are verified.
