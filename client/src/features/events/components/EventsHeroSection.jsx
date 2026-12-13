@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Full-width Competitions & Camps Hero section.
@@ -14,10 +15,11 @@ export default function EventsHeroSection({ config }) {
       className="relative bg-gradient-to-br from-surface-dark via-deep-dark-teal to-ocean-teal dark:from-surface-dark dark:via-surface-dark-elevated dark:to-deep-dark-teal text-on-deep-dark-teal overflow-hidden transition-colors duration-state-change"
     >
       <div className="absolute inset-0 hero-photo-parallax">
-        <img
-          src={config.heroImage}
+        <SiteImage
+          imagePath={config.heroImage}
           alt={config.heroImageAlt}
           className="w-full h-full object-cover opacity-55 hero-ken-burns"
+          priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/80 to-deep-dark-teal/35 dark:from-surface-dark dark:via-surface-dark/80 dark:to-surface-dark/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/65 via-transparent to-ocean-teal/20" />

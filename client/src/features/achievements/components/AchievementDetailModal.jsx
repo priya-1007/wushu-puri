@@ -1,16 +1,13 @@
 import { Link } from 'react-router-dom';
 import ModalShell from '../../../components/common/ModalShell';
 import { getAchievementWithRelations } from '../../../services/achievementService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Achievement detail modal displaying athlete, competition, supporting media,
  * and cross-links to related News Articles and Events.
  */
-export default function AchievementDetailModal({
-  achievementId,
-  onClose,
-  onInspectRecognitions,
-}) {
+export default function AchievementDetailModal({ achievementId, onClose, onInspectRecognitions }) {
   const record = achievementId ? getAchievementWithRelations(achievementId) : null;
 
   return (
@@ -18,9 +15,7 @@ export default function AchievementDetailModal({
       isOpen={Boolean(record)}
       onClose={onClose}
       title={record?.achievementTitle || ''}
-      eyebrow={
-        record ? `${record.achievementCategory} • ${record.medalType} Medal` : undefined
-      }
+      eyebrow={record ? `${record.achievementCategory} • ${record.medalType} Medal` : undefined}
       icon="emoji_events"
       closeLabel="Close achievement details modal"
       maxWidthClass="max-w-2xl"
@@ -28,8 +23,8 @@ export default function AchievementDetailModal({
       {record && (
         <div className="space-y-6">
           <div className="rounded-xl overflow-hidden border border-outline dark:border-outline-dark">
-            <img
-              src={record.achievementPhotograph}
+            <SiteImage
+              imagePath={record.achievementPhotograph}
               alt={record.achievementTitle}
               className="w-full h-64 object-cover"
             />
@@ -81,9 +76,9 @@ export default function AchievementDetailModal({
               </h3>
               <div className="grid grid-cols-2 gap-3">
                 {record.supportingPhotographs.map((photo, index) => (
-                  <img
+                  <SiteImage
                     key={`${record.id}-photo-${index}`}
-                    src={photo}
+                    imagePath={photo}
                     alt={`${record.achievementTitle} moment ${index + 1}`}
                     className="w-full h-36 object-cover rounded-lg border border-outline dark:border-outline-dark"
                   />

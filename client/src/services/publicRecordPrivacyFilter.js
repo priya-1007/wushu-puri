@@ -58,7 +58,12 @@ export function sanitizePublicAthleteRecord(record) {
  * visibility/consent flags if present on the record, and removes private contact fields by default.
  */
 export function sanitizePublicCoachRecord(coach) {
-  if (!coach || typeof coach !== 'object' || Array.isArray(coach) || coach.showCoachProfile !== true) {
+  if (
+    !coach ||
+    typeof coach !== 'object' ||
+    Array.isArray(coach) ||
+    coach.showCoachProfile !== true
+  ) {
     return null;
   }
   if ('publicVisibility' in coach && coach.publicVisibility !== 'Public') {

@@ -13,11 +13,7 @@ const MEDAL_PILL_CLASS = {
 /**
  * Searchable & Filterable Medal Archive table with tournament selector and multi-filters.
  */
-export default function MedalArchiveSection({
-  statsConfig,
-  filterOptions,
-  onSelectAchievement,
-}) {
+export default function MedalArchiveSection({ statsConfig, filterOptions, onSelectAchievement }) {
   const [tournament, setTournament] = useState('all');
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState('all');

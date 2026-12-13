@@ -1,4 +1,5 @@
 import Button from '../../../components/common/Button';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Featured Upcoming Competition card paired beside the Event Calendar widget.
@@ -13,8 +14,8 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
     <div className="lg:col-span-7 flex flex-col gap-gutter-lg h-full">
       <article className="group motion-card cine-gold-border bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col md:flex-row items-stretch flex-1 h-full">
         <div className="w-full md:w-64 h-60 md:h-auto shrink-0 cine-frame cine-sweep">
-          <img
-            src={featured.poster}
+          <SiteImage
+            imagePath={featured.poster}
             alt={featured.eventName}
             className="w-full h-full object-cover"
           />
@@ -47,14 +48,20 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
 
             <div className="flex flex-col gap-1.5 pt-2 border-t border-outline dark:border-outline-dark font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted">
               <p className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold"
+                  aria-hidden="true"
+                >
                   location_on
                 </span>
                 <span>{featured.venueName}</span>
               </p>
               {featured.startTime ? (
                 <p className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold"
+                    aria-hidden="true"
+                  >
                     schedule
                   </span>
                   <span>
@@ -66,7 +73,10 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
               ) : null}
               {featured.registrationInformation ? (
                 <p className="flex items-start gap-1.5">
-                  <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold shrink-0 mt-0.5" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  >
                     info
                   </span>
                   <span>{featured.registrationInformation}</span>

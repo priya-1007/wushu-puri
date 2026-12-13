@@ -1,6 +1,7 @@
 import Button from '../../../components/common/Button';
 import SectionHeading from '../../../components/common/SectionHeading';
 import { getDiscoverPuriWushuData } from '../../../services/homeService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Section 02: About Wushu (Taolu & Sanda) & Discover Puri Wushu 3-card quick navigation grid.
@@ -28,8 +29,8 @@ export default function DiscoverPuriWushuSection() {
             </p>
             {data.wushuImage ? (
               <div className="cine-frame cine-sweep cine-gold-border rounded-xl border border-outline-dark mt-gutter-xs">
-                <img
-                  src={data.wushuImage}
+                <SiteImage
+                  imagePath={data.wushuImage}
                   alt="Wushu Taolu and Sanda demonstration"
                   className="w-full h-44 object-cover"
                 />
@@ -60,9 +61,7 @@ export default function DiscoverPuriWushuSection() {
                     {pillar.title}
                   </h4>
                 </div>
-                <p className="font-body text-body-sm text-on-dark-muted">
-                  {pillar.description}
-                </p>
+                <p className="font-body text-body-sm text-on-dark-muted">{pillar.description}</p>
               </div>
             ))}
           </div>
@@ -76,8 +75,8 @@ export default function DiscoverPuriWushuSection() {
             >
               {card.cardImage ? (
                 <div className="cine-frame cine-sweep">
-                  <img
-                    src={card.cardImage}
+                  <SiteImage
+                    imagePath={card.cardImage}
                     alt={card.alt}
                     className="w-full h-52 object-cover"
                   />

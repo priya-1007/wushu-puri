@@ -7,7 +7,10 @@ import VideoHighlightsSection from '../features/gallery/components/VideoHighligh
 import VideoPreviewModal from '../features/gallery/components/VideoPreviewModal';
 import {
   getAlbumWithMedia,
+  getFeaturedActionSlides,
+  getGalleryCategoryOptions,
   getGalleryHeroConfig,
+  getGalleryMasonryTiles,
   getPublishedAlbums,
   getVideoHighlights,
 } from '../services/galleryService';
@@ -28,6 +31,9 @@ export default function GalleryPage() {
   const initialPhotoIndex = lightboxSelection?.photoIndex ?? 0;
 
   const hero = getGalleryHeroConfig();
+  const categoryOptions = getGalleryCategoryOptions();
+  const featuredSlides = getFeaturedActionSlides();
+  const masonryTiles = getGalleryMasonryTiles(activeCategory);
   const albums = getPublishedAlbums(activeCategory);
   const videos = getVideoHighlights();
 
@@ -51,18 +57,16 @@ export default function GalleryPage() {
       <GalleryHeroSection hero={hero} />
 
       <MasonryPhotoSection
+        featuredSlides={featuredSlides}
+        tiles={masonryTiles}
         albums={albums}
+        categoryOptions={categoryOptions}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
-        onOpenAlbum={(albumId, photoIndex = 0) =>
-          setLightboxSelection({ albumId, photoIndex })
-        }
+        onOpenAlbum={(albumId, photoIndex = 0) => setLightboxSelection({ albumId, photoIndex })}
       />
 
-      <VideoHighlightsSection
-        videos={videos}
-        onSelectVideo={(idx) => setActiveVideoIdx(idx)}
-      />
+      <VideoHighlightsSection videos={videos} onSelectVideo={(idx) => setActiveVideoIdx(idx)} />
 
       <AlbumLightboxModal
         key={activeAlbum ? `${activeAlbum.id}-${initialPhotoIndex}` : 'closed-album'}

@@ -1,0 +1,39 @@
+/* Scroll-triggered section, staggered card, and image reveal transitions */
+[data-reveal='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal-card='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+[data-reveal-card='visible'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger-idx, 0) * 70ms),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger-idx, 0) * 70ms);
+}
+
+[data-reveal-img='pending'] {
+  opacity: 0;
+  transform: scale(0.975);
+}
+
+[data-reveal-img='visible'] {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--img-stagger-idx, 0) * 65ms),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--img-stagger-idx, 0) * 65ms);
+}

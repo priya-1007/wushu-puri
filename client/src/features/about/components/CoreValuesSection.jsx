@@ -1,4 +1,5 @@
 import SectionHeading from '../../../components/common/SectionHeading';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Core values grid and training & coaching photography strip.
@@ -42,8 +43,8 @@ export default function CoreValuesSection({ values, galleryStrip }) {
                 data-reveal-item
                 className="group cine-frame cine-sweep rounded-xl shadow-sm border border-outline dark:border-outline-dark h-60"
               >
-                <img
-                  src={photo.src}
+                <SiteImage
+                  imagePath={photo.src}
                   alt={photo.alt}
                   className="w-full h-full object-cover"
                 />

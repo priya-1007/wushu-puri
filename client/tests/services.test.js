@@ -40,17 +40,20 @@ import {
 } from '../src/services/faqService.js';
 import {
   getAlbumWithMedia,
+  getFeaturedActionSlides,
+  getGalleryMasonryTiles,
   getPublishedAlbums,
   getVideoHighlights,
 } from '../src/services/galleryService.js';
 import { getActiveNotices, getPublishedNews } from '../src/services/newsService.js';
+import { getImageUrl } from '../src/services/mediaService.js';
 import {
   isPubliclyApproved,
   sanitizePublicAthleteRecord,
   sanitizePublicCoachRecord,
 } from '../src/services/publicRecordPrivacyFilter.js';
 
-const withMockLocalStorage = (fn) => {
+const withMockLocalStorage = async (fn) => {
   const store = new Map();
   const prevWindow = globalThis.window;
   globalThis.window = {
@@ -61,14 +64,17 @@ const withMockLocalStorage = (fn) => {
     },
   };
   try {
-    fn(store);
+    await fn(store);
   } finally {
     globalThis.window = prevWindow;
   }
 };
 
 test('Section K privacy filter strips athlete PII and hidden coach contacts', () => {
-  assert.equal(isPubliclyApproved({ publicVisibility: 'Private', consentStatus: 'Approved' }), false);
+  assert.equal(
+    isPubliclyApproved({ publicVisibility: 'Private', consentStatus: 'Approved' }),
+    false,
+  );
   assert.equal(isPubliclyApproved({ publicVisibility: 'Public', consentStatus: 'Pending' }), false);
   assert.equal(isPubliclyApproved({ publicVisibility: 'Public', consentStatus: 'Approved' }), true);
 
@@ -77,7 +83,10 @@ test('Section K privacy filter strips athlete PII and hidden coach contacts', ()
   assert.equal(isPubliclyApproved(null), false);
   assert.equal(isPubliclyApproved({ publicVisibility: 'Public' }), false);
   assert.equal(isPubliclyApproved({ consentStatus: 'Approved' }), false);
-  assert.equal(isPubliclyApproved({ publicVisibility: 'Admin only', consentStatus: 'Not approved' }), false);
+  assert.equal(
+    isPubliclyApproved({ publicVisibility: 'Admin only', consentStatus: 'Not approved' }),
+    false,
+  );
 
   const sanitizedAthlete = sanitizePublicAthleteRecord({
     athleteDisplayName: '[Athlete Name]',
@@ -95,7 +104,10 @@ test('Section K privacy filter strips athlete PII and hidden coach contacts', ()
   assert.equal('address' in sanitizedAthlete, false);
 
   // Hidden coach profiles & missing showCoachProfile must return null
-  assert.equal(sanitizePublicCoachRecord({ coachName: 'Coach Hidden', showCoachProfile: false }), null);
+  assert.equal(
+    sanitizePublicCoachRecord({ coachName: 'Coach Hidden', showCoachProfile: false }),
+    null,
+  );
   assert.equal(sanitizePublicCoachRecord({ coachName: 'Coach Missing Flag' }), null);
   assert.equal(
     sanitizePublicCoachRecord({
@@ -254,19 +266,45 @@ test('Dojos, News, Events & Gallery services exclude unpublished items and filte
   assert.ok(compAlbum.photos.length >= 5);
   assert.ok(compAlbum.relatedEvent);
   assert.ok(getVideoHighlights().length === 6);
+  assert.equal(getFeaturedActionSlides().length, 4);
+  assert.equal(getGalleryMasonryTiles('all').length, 6);
+  assert.equal(getGalleryMasonryTiles('competitions').length, 2);
 
   // Verify unpublished news, notices, albums, draft events, and unapproved testimonials are excluded
   NEWS_ARTICLES.push({ ...NEWS_ARTICLES[0], id: 'temp-draft-news', publishArticle: false });
-  ANNOUNCEMENTS_NOTICES.push({ ...ANNOUNCEMENTS_NOTICES[0], id: 'temp-hidden-notice', publishNotice: false });
+  ANNOUNCEMENTS_NOTICES.push({
+    ...ANNOUNCEMENTS_NOTICES[0],
+    id: 'temp-hidden-notice',
+    publishNotice: false,
+  });
   GALLERY_ALBUMS.push({ ...GALLERY_ALBUMS[0], id: 'temp-hidden-album', publishAlbum: false });
-  DOJO_TESTIMONIALS.push({ ...DOJO_TESTIMONIALS[0], id: 'temp-unapproved-testi', approvedForPublication: false });
+  DOJO_TESTIMONIALS.push({
+    ...DOJO_TESTIMONIALS[0],
+    id: 'temp-unapproved-testi',
+    approvedForPublication: false,
+  });
   EVENT_RECORDS.push({ ...EVENT_RECORDS[0], id: 'temp-draft-event', eventStatus: 'Draft' });
   try {
-    assert.equal(getPublishedNews().some((n) => n.id === 'temp-draft-news'), false);
-    assert.equal(getActiveNotices().some((n) => n.id === 'temp-hidden-notice'), false);
-    assert.equal(getPublishedAlbums('all').some((a) => a.id === 'temp-hidden-album'), false);
-    assert.equal(getDojoTestimonials().some((t) => t.id === 'temp-unapproved-testi'), false);
-    assert.equal(getUpcomingEvents().some((e) => e.id === 'temp-draft-event'), false);
+    assert.equal(
+      getPublishedNews().some((n) => n.id === 'temp-draft-news'),
+      false,
+    );
+    assert.equal(
+      getActiveNotices().some((n) => n.id === 'temp-hidden-notice'),
+      false,
+    );
+    assert.equal(
+      getPublishedAlbums('all').some((a) => a.id === 'temp-hidden-album'),
+      false,
+    );
+    assert.equal(
+      getDojoTestimonials().some((t) => t.id === 'temp-unapproved-testi'),
+      false,
+    );
+    assert.equal(
+      getUpcomingEvents().some((e) => e.id === 'temp-draft-event'),
+      false,
+    );
   } finally {
     NEWS_ARTICLES.pop();
     ANNOUNCEMENTS_NOTICES.pop();
@@ -276,12 +314,12 @@ test('Dojos, News, Events & Gallery services exclude unpublished items and filte
   }
 });
 
-test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, and browser localStorage', () => {
+test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, and honest local demo mode without storing PII', async () => {
   const contactData = getContactPageData();
   assert.ok(contactData.contacts.length >= 2);
 
   // Invalid fields: missing name, empty/short message, missing consent, invalid phone
-  const missingFields = submitEnquiry({
+  const missingFields = await submitEnquiry({
     visitorName: '  ',
     visitorEmail: 'valid@example.com',
     visitorPhone: '',
@@ -295,7 +333,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   assert.ok(missingFields.errors.message);
   assert.ok(missingFields.errors.privacyConsentProvided);
 
-  const phone11Err = submitEnquiry({
+  const phone11Err = await submitEnquiry({
     visitorName: 'Visitor',
     visitorEmail: 'valid@example.com',
     visitorPhone: '98765432101',
@@ -306,7 +344,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   assert.equal(phone11Err.ok, false);
   assert.ok(phone11Err.errors.visitorPhone);
 
-  const phoneAlphaErr = submitEnquiry({
+  const phoneAlphaErr = await submitEnquiry({
     visitorName: 'Visitor',
     visitorEmail: 'valid@example.com',
     visitorPhone: '98765abcde',
@@ -318,7 +356,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   assert.ok(phoneAlphaErr.errors.visitorPhone);
 
   assert.equal(getPublishedFaqs().length, 6);
-  const badFaq = submitVisitorQuestion({
+  const badFaq = await submitVisitorQuestion({
     visitorName: '',
     visitorEmail: 'bad..email@domain.c',
     questionText: '',
@@ -336,7 +374,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   CONTACT_FORM_CONFIG.formEnabled = false;
   ASK_QUESTION_FORM_CONFIG.formEnabled = false;
   try {
-    const disabledEnquiry = submitEnquiry({
+    const disabledEnquiry = await submitEnquiry({
       visitorName: 'Visitor',
       visitorEmail: 'valid@example.com',
       visitorPhone: '9876543210',
@@ -347,7 +385,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
     assert.equal(disabledEnquiry.ok, false);
     assert.ok(disabledEnquiry.errors.form);
 
-    const disabledFaq = submitVisitorQuestion({
+    const disabledFaq = await submitVisitorQuestion({
       visitorName: 'Parent',
       visitorEmail: 'parent@example.com',
       questionText: 'Question when form is disabled?',
@@ -360,9 +398,9 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
     ASK_QUESTION_FORM_CONFIG.formEnabled = origFaqEnabled;
   }
 
-  // Verify successful local browser localStorage persistence (stored in browser only, not delivered to admins)
-  withMockLocalStorage(() => {
-    const validEnquiry = submitEnquiry({
+  // Verify local demo mode shows honest notice and NEVER persists visitor PII in localStorage
+  await withMockLocalStorage(async (store) => {
+    const validEnquiry = await submitEnquiry({
       visitorName: 'Visitor',
       visitorEmail: 'valid@example.com',
       visitorPhone: '9876543210',
@@ -372,12 +410,12 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
       privacyConsentProvided: true,
     });
     assert.equal(validEnquiry.ok, true);
-    const savedEnquiries = readLocalCollection(ENQUIRIES_STORAGE_KEY);
-    assert.equal(savedEnquiries.length, 1);
-    assert.equal(savedEnquiries[0].visitorEmail, 'valid@example.com');
-    assert.ok(savedEnquiries[0].id && savedEnquiries[0].submittedAt);
+    assert.equal(validEnquiry.mode, 'local');
+    assert.match(validEnquiry.message, /Demo mode: this message is not sent anywhere yet/i);
+    assert.deepEqual(readLocalCollection(ENQUIRIES_STORAGE_KEY), []);
+    assert.equal(store.size, 0);
 
-    const validFaq = submitVisitorQuestion({
+    const validFaq = await submitVisitorQuestion({
       visitorName: 'Parent',
       visitorEmail: 'parent@example.com',
       questionTopic: 'Admissions & Training',
@@ -385,9 +423,24 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
       consentAccepted: true,
     });
     assert.equal(validFaq.ok, true);
-    const savedFaqs = readLocalCollection(FAQ_QUESTIONS_STORAGE_KEY);
-    assert.equal(savedFaqs.length, 1);
-    assert.equal(savedFaqs[0].visitorEmail, 'parent@example.com');
-    assert.ok(savedFaqs[0].id && savedFaqs[0].submittedAt);
+    assert.equal(validFaq.mode, 'local');
+    assert.match(validFaq.message, /Demo mode: this message is not sent anywhere yet/i);
+    assert.deepEqual(readLocalCollection(FAQ_QUESTIONS_STORAGE_KEY), []);
+    assert.equal(store.size, 0);
   });
+});
+
+test('mediaService.getImageUrl resolves relative paths with base URL fallback and passthrough prefixes', () => {
+  assert.equal(getImageUrl(''), '');
+  assert.equal(getImageUrl(null), '');
+  assert.equal(
+    getImageUrl('home/hero-golden-duel-motion.webp'),
+    '/images/home/hero-golden-duel-motion.webp',
+  );
+  assert.equal(
+    getImageUrl('home/hero-golden-duel-motion.webp', 'https://cdn.example.com/media/'),
+    'https://cdn.example.com/media/home/hero-golden-duel-motion.webp',
+  );
+  assert.equal(getImageUrl('/assets/emblem-logo-123.png'), '/assets/emblem-logo-123.png');
+  assert.equal(getImageUrl('data:image/png;base64,abc'), 'data:image/png;base64,abc');
 });

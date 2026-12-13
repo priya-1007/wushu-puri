@@ -24,7 +24,7 @@ let sourceFiles = [];
 if (!fs.existsSync(SRC_DIR) || !fs.statSync(SRC_DIR).isDirectory()) {
   errors.push(`Source directory not found: ${SRC_DIR}`);
 } else {
-  sourceFiles = collectFiles(SRC_DIR, ['.js', '.jsx']);
+  sourceFiles = collectFiles(SRC_DIR, ['.js', '.jsx', '.css']);
 }
 
 for (const filePath of sourceFiles) {

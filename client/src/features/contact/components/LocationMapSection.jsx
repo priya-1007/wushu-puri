@@ -17,9 +17,7 @@ export default function LocationMapSection({ addressAndMap }) {
             <h2 className="font-headline text-headline-md text-on-deep-dark-teal">
               Puri District Headquarters
             </h2>
-            <p className="font-body text-body-md text-on-dark-muted">
-              {addressAndMap.description}
-            </p>
+            <p className="font-body text-body-md text-on-dark-muted">{addressAndMap.description}</p>
             <div className="pt-gutter-xs flex flex-wrap gap-gutter-sm">
               {addressAndMap.mapEmbedLink && (
                 <a

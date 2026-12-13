@@ -11,6 +11,7 @@ import {
   NEWS_EVENTS_PREVIEW_CONFIG,
   PARTNERS_AND_SPONSORS,
   QUICK_NAV_CARDS,
+  TESTIMONIALS_SECTION_CONFIG,
   WUSHU_PILLARS,
 } from '../data/homeData.js';
 
@@ -65,8 +66,7 @@ export function getDiscoverPuriWushuData() {
 
 export function getNewsEventsPreview() {
   const featuredNews = getPublishedNews().find((a) => a.showOnHomepage) || getPublishedNews()[0];
-  const featuredEvent =
-    getUpcomingEvents().find((e) => e.showOnHomepage) || getUpcomingEvents()[0];
+  const featuredEvent = getUpcomingEvents().find((e) => e.showOnHomepage) || getUpcomingEvents()[0];
   return {
     ...NEWS_EVENTS_PREVIEW_CONFIG,
     cards: [
@@ -115,13 +115,20 @@ export function getGalleryPreview() {
 
 export function getHomeTestimonialsSlides() {
   const visible = HOME_TESTIMONIALS.filter((item) => item.showTestimonialOnHomepage).sort(
-    (a, b) => a.displayOrder - b.displayOrder
+    (a, b) => a.displayOrder - b.displayOrder,
   );
   const groups = [];
   for (let i = 0; i < visible.length; i += 3) {
     groups.push(visible.slice(i, i + 3));
   }
   return groups;
+}
+
+export function getHomeTestimonialsSection() {
+  return {
+    ...TESTIMONIALS_SECTION_CONFIG,
+    slides: getHomeTestimonialsSlides(),
+  };
 }
 
 export function getPartnersAndSponsors() {

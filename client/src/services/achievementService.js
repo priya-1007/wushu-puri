@@ -2,6 +2,7 @@ import {
   ACHIEVEMENT_RECORDS,
   ACHIEVEMENTS_HERO_CONFIG,
   MEDAL_STATISTICS_CONFIG,
+  ROLL_OF_HONOR_CONFIG,
 } from '../data/achievementsData.js';
 import {
   ASSOCIATION_RECOGNITIONS,
@@ -11,10 +12,7 @@ import {
 } from '../data/recognitionsAndSpotlightsData.js';
 import { getEventDetailsById } from './eventService.js';
 import { getNewsArticleById } from './newsService.js';
-import {
-  isPubliclyApproved,
-  sanitizePublicAthleteRecord,
-} from './publicRecordPrivacyFilter.js';
+import { isPubliclyApproved, sanitizePublicAthleteRecord } from './publicRecordPrivacyFilter.js';
 
 const deriveYear = (dateStr) => {
   if (!dateStr) return '';
@@ -30,6 +28,14 @@ export function getAchievementsHeroConfig() {
   return { ...ACHIEVEMENTS_HERO_CONFIG };
 }
 
+export function getRollOfHonorConfig() {
+  return {
+    ...ROLL_OF_HONOR_CONFIG,
+    levelOptions: [...ROLL_OF_HONOR_CONFIG.levelOptions],
+    ageOptions: [...ROLL_OF_HONOR_CONFIG.ageOptions],
+  };
+}
+
 export function getPublishedAchievements(filters = {}) {
   const {
     level = 'all',
@@ -42,14 +48,12 @@ export function getPublishedAchievements(filters = {}) {
 
   const normalizedQuery = query.trim().toLowerCase();
 
-  return ACHIEVEMENT_RECORDS.filter(
-    (rec) => rec.publishRecord && isPubliclyApproved(rec)
-  )
+  return ACHIEVEMENT_RECORDS.filter((rec) => rec.publishRecord && isPubliclyApproved(rec))
     .map((rec) =>
       sanitizePublicAthleteRecord({
         ...rec,
         competitionYear: deriveYear(rec.competitionDate),
-      })
+      }),
     )
     .filter((rec) => (level === 'all' ? true : rec.achievementCategory === level))
     .filter((rec) => (ageGroup === 'all' ? true : rec.ageCategory === ageGroup))
@@ -117,7 +121,7 @@ export function calculateMedalStatistics() {
 export function getArchiveFilterOptions() {
   const records = getPublishedAchievements();
   const years = Array.from(new Set(records.map((r) => r.competitionYear).filter(Boolean))).sort(
-    (a, b) => Number(b) - Number(a)
+    (a, b) => Number(b) - Number(a),
   );
   const tournamentsMap = new Map();
   for (const r of records) {
@@ -149,9 +153,7 @@ export function getAchievementWithRelations(id) {
 export function getPublishedSpotlights() {
   return {
     config: SPOTLIGHTS_SECTION_CONFIG,
-    items: ATHLETE_SPOTLIGHTS.filter(
-      (s) => s.publishSpotlight && isPubliclyApproved(s)
-    )
+    items: ATHLETE_SPOTLIGHTS.filter((s) => s.publishSpotlight && isPubliclyApproved(s))
       .map(sanitizePublicAthleteRecord)
       .sort((a, b) => a.displayOrder - b.displayOrder),
   };
@@ -161,7 +163,7 @@ export function getPublishedRecognitions() {
   return {
     config: RECOGNITIONS_SECTION_CONFIG,
     items: ASSOCIATION_RECOGNITIONS.filter((r) => r.publishRecognition).sort(
-      (a, b) => a.displayOrder - b.displayOrder
+      (a, b) => a.displayOrder - b.displayOrder,
     ),
   };
 }

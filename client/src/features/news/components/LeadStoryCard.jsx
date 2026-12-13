@@ -1,3 +1,4 @@
+import SiteImage from '../../../components/common/SiteImage';
 /**
  * Featured Editorial Lead Story card.
  */
@@ -9,8 +10,8 @@ export default function LeadStoryCard({ article, onReadMore }) {
       <article className="group motion-card cine-gold-border rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold bg-sand-ivory dark:bg-surface-dark-elevated grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {article.mainPhotograph ? (
           <div className="lg:col-span-7 cine-frame cine-sweep">
-            <img
-              src={article.mainPhotograph}
+            <SiteImage
+              imagePath={article.mainPhotograph}
               alt={article.mainPhotoAlt || article.headline}
               className="w-full h-80 lg:h-96 object-cover"
             />

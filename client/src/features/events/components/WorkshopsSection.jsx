@@ -1,12 +1,14 @@
 import Button from '../../../components/common/Button';
 import SectionHeading from '../../../components/common/SectionHeading';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Workshops, Training Camps & Seminars section (Sand Ivory background).
  */
 export default function WorkshopsSection({ events = [], onSelectEvent }) {
   const workshops = events.filter(
-    (ev) => ev.eventType === 'Training Camp' || ev.eventType === 'Workshop' || ev.eventType === 'Seminar'
+    (ev) =>
+      ev.eventType === 'Training Camp' || ev.eventType === 'Workshop' || ev.eventType === 'Seminar',
   );
   if (!workshops.length) return null;
 
@@ -26,8 +28,8 @@ export default function WorkshopsSection({ events = [], onSelectEvent }) {
               className="group motion-card bg-surface dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full"
             >
               <div className="cine-frame cine-sweep">
-                <img
-                  src={ev.poster}
+                <SiteImage
+                  imagePath={ev.poster}
                   alt={ev.eventName}
                   className="w-full h-60 object-cover"
                 />

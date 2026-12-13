@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { getFooterData } from '../../services/siteService';
+import SiteImage from './SiteImage';
 
 const SOCIAL_ICON_PATHS = {
   Instagram:
@@ -22,8 +23,8 @@ export default function Footer() {
         <div className="flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
             <div className="w-10 h-10 rounded-full overflow-hidden border border-temple-gold bg-deep-dark-teal shrink-0 hover:shadow-[0_0_14px_rgba(229,169,76,0.4)] transition-shadow duration-300">
-              <img
-                src={footer.footerLogo}
+              <SiteImage
+                imagePath={footer.footerLogo}
                 alt={footer.footerLogoAlt}
                 className="w-full h-full object-cover scale-[1.45]"
               />
@@ -53,9 +54,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-gutter-sm">
-          <h3 className="font-headline text-label-lg text-temple-gold uppercase">
-            Contact
-          </h3>
+          <h3 className="font-headline text-label-lg text-temple-gold uppercase">Contact</h3>
           <ul className="flex flex-col gap-gutter-xs font-body text-body-sm text-on-dark-muted">
             <li>{footer.footerAddressLine}</li>
             {footer.footerContactLines.map((line) => (
@@ -65,9 +64,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-gutter-sm">
-          <h3 className="font-headline text-label-lg text-temple-gold uppercase">
-            Follow Us
-          </h3>
+          <h3 className="font-headline text-label-lg text-temple-gold uppercase">Follow Us</h3>
           <div className="flex items-center gap-gutter-md pt-gutter-xs">
             {footer.socialLinks.map((social) => (
               <a

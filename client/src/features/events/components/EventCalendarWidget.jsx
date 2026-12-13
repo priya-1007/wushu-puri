@@ -3,28 +3,19 @@ import EmptyState from '../../../components/common/EmptyState';
 import FilterPills from '../../../components/common/FilterPills';
 import { getCalendarMonthData } from '../../../services/eventService';
 
-const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-const TIMEFRAME_OPTIONS = [
-  { value: 'All', label: 'All' },
-  { value: 'Upcoming', label: 'Upcoming' },
-  { value: 'Past', label: 'Past' },
-];
-
-/**
- * Visual Event Calendar widget reusing EventRecords with Month/List views,
- * timeframe filter, month navigation, and clickable event dates.
- */
 export default function EventCalendarWidget({
   calendarConfig,
   timeframe,
   onTimeframeChange,
   onSelectEvent,
 }) {
-  const [cursor, setCursor] = useState({ year: 2026, month: 11 });
-  const [viewMode, setViewMode] = useState(
-    calendarConfig.showCalendarView ? 'calendar' : 'list'
+  const [cursor, setCursor] = useState(
+    () => calendarConfig.defaultCursor || { year: 2026, month: 11 },
   );
+  const [viewMode, setViewMode] = useState(calendarConfig.showCalendarView ? 'calendar' : 'list');
   const [selectedDateStr, setSelectedDateStr] = useState(null);
+  const weekdays = calendarConfig.weekdays || [];
+  const timeframeOptions = calendarConfig.timeframeOptions || [];
 
   const monthData = getCalendarMonthData(cursor.year, cursor.month, timeframe);
 
@@ -45,7 +36,7 @@ export default function EventCalendarWidget({
       <div className="flex flex-col gap-gutter-md flex-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <FilterPills
-            options={TIMEFRAME_OPTIONS}
+            options={timeframeOptions}
             value={timeframe}
             onChange={(val) => {
               setSelectedDateStr(null);
@@ -114,7 +105,7 @@ export default function EventCalendarWidget({
         {viewMode === 'calendar' ? (
           <>
             <div className="grid grid-cols-7 gap-1 text-center font-mono text-mono-sm text-on-surface-variant dark:text-on-dark-muted">
-              {WEEKDAYS.map((day) => (
+              {weekdays.map((day) => (
                 <span key={day}>{day}</span>
               ))}
             </div>
@@ -130,9 +121,7 @@ export default function EventCalendarWidget({
                     key={cell.key}
                     type="button"
                     onClick={() =>
-                      setSelectedDateStr((prev) =>
-                        prev === cell.dateStr ? null : cell.dateStr
-                      )
+                      setSelectedDateStr((prev) => (prev === cell.dateStr ? null : cell.dateStr))
                     }
                     aria-label={`${cell.dateStr}${hasEvents ? `, ${cell.events.length} event(s)` : ''}`}
                     className={`py-2 rounded transition-all ${
@@ -159,7 +148,9 @@ export default function EventCalendarWidget({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 font-mono text-mono-sm text-ocean-teal dark:text-temple-gold">
-                      <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${ev.calendarDotClass}`} />
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${ev.calendarDotClass}`}
+                      />
                       {ev.displayDate || ev.startDate}
                     </span>
                     <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold uppercase">
@@ -191,11 +182,7 @@ export default function EventCalendarWidget({
           {selectedDateStr ? (
             <div className="flex items-center justify-between text-mono-sm font-mono text-ocean-teal dark:text-temple-gold mb-1">
               <span>Events on {selectedDateStr}</span>
-              <button
-                type="button"
-                onClick={() => setSelectedDateStr(null)}
-                className="underline"
-              >
+              <button type="button" onClick={() => setSelectedDateStr(null)} className="underline">
                 Show Month
               </button>
             </div>

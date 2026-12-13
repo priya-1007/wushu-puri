@@ -178,9 +178,7 @@ test('All 10 visitor routes, 404 fallback, Brochure rule, and global Navbar/Foot
   assert.ok(faqsText.includes('Submit Question'));
 
   // 10. Contact Us ('/contact-us')
-  const contactText = visibleText(
-    await renderRoute('/src/pages/ContactUsPage.jsx', '/contact-us'),
-  );
+  const contactText = visibleText(await renderRoute('/src/pages/ContactUsPage.jsx', '/contact-us'));
   assert.ok(contactText.includes('Connect With Puri Wushu'));
   assert.ok(contactText.includes('Association Contact Details'));
   assert.ok(contactText.includes('Enquiry Form'));
@@ -192,4 +190,31 @@ test('All 10 visitor routes, 404 fallback, Brochure rule, and global Navbar/Foot
   assert.ok(notFoundText.includes('404'));
   assert.ok(notFoundText.includes('Page Not Found'));
   assert.ok(notFoundText.includes('Back to Home'));
+
+  // SiteImage lazy/eager behavior check
+  const siteImageMod = await viteServer.ssrLoadModule('/src/components/common/SiteImage.jsx');
+  const SiteImage = siteImageMod.default;
+  const lazyHtml = renderToStaticMarkup(
+    React.createElement(SiteImage, {
+      imagePath: 'gallery/taolu-competition-floor.webp',
+      alt: 'Lazy test',
+      width: 800,
+      height: 600,
+    }),
+  );
+  assert.ok(lazyHtml.includes('loading="lazy"'));
+  assert.ok(lazyHtml.includes('decoding="async"'));
+  assert.ok(lazyHtml.includes('src="/images/gallery/taolu-competition-floor.webp"'));
+  assert.equal(lazyHtml.includes('fetchpriority="high"'), false);
+
+  const eagerHtml = renderToStaticMarkup(
+    React.createElement(SiteImage, {
+      imagePath: 'home/hero-golden-duel-motion.webp',
+      alt: 'Hero test',
+      priority: true,
+    }),
+  );
+  assert.ok(eagerHtml.includes('loading="eager"'));
+  assert.ok(eagerHtml.includes('decoding="async"'));
+  assert.match(eagerHtml, /fetchpriority="high"/i);
 });

@@ -5,7 +5,8 @@ import {
   PHONE_AND_EMAIL_LIST,
   SOCIAL_MEDIA_LINKS,
 } from '../data/contactData.js';
-import { appendLocalSubmission } from './apiClient.js';
+import { DEMO_SUBMISSION_NOTICE, submitVisitorRecord } from './apiClient.js';
+import { isValidEmailAddress } from './visitorInputValidation.js';
 
 export const ENQUIRIES_STORAGE_KEY = 'pwa_enquiries';
 
@@ -29,11 +30,7 @@ export function getContactPageData() {
   };
 }
 
-export const isValidEmailAddress = (email) => {
-  const trimmed = String(email || '').trim();
-  if (!trimmed || trimmed.includes('..') || /\s/.test(trimmed)) return false;
-  return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmed);
-};
+export { isValidEmailAddress };
 
 export function validateEnquiryPayload(payload, config = CONTACT_FORM_CONFIG) {
   const errors = {};
@@ -71,7 +68,7 @@ export function validateEnquiryPayload(payload, config = CONTACT_FORM_CONFIG) {
   return errors;
 }
 
-export function submitEnquiry(payload) {
+export async function submitEnquiry(payload) {
   const config = { ...CONTACT_FORM_CONFIG };
   if (!config.formEnabled) {
     return {
@@ -85,22 +82,31 @@ export function submitEnquiry(payload) {
     return { ok: false, errors };
   }
 
-  const record = appendLocalSubmission(ENQUIRIES_STORAGE_KEY, {
-    visitorName: payload.visitorName.trim(),
-    visitorEmail: payload.visitorEmail.trim(),
-    visitorPhone: payload.visitorPhone?.trim() || '',
-    enquiryTopic: payload.enquiryTopic,
-    preferredContactMethod: config.showPreferredContactMethodField
-      ? payload.preferredContactMethod || config.preferredContactMethodOptions[0]
-      : 'Email',
-    message: payload.message.trim(),
-    privacyConsentProvided: Boolean(payload.privacyConsentProvided),
-    recipientRouting: config.enquiryEmailRecipient,
-  });
+  try {
+    const record = await submitVisitorRecord(ENQUIRIES_STORAGE_KEY, 'enquiries', {
+      visitorName: payload.visitorName.trim(),
+      visitorEmail: payload.visitorEmail.trim(),
+      visitorPhone: payload.visitorPhone?.trim() || '',
+      enquiryTopic: payload.enquiryTopic,
+      preferredContactMethod: config.showPreferredContactMethodField
+        ? payload.preferredContactMethod || config.preferredContactMethodOptions[0]
+        : 'Email',
+      message: payload.message.trim(),
+      privacyConsentProvided: Boolean(payload.privacyConsentProvided),
+      recipientRouting: config.enquiryEmailRecipient,
+    });
 
-  return {
-    ok: true,
-    record,
-    message: config.confirmationMessage,
-  };
+    const isDemo = record?.mode !== 'api';
+    return {
+      ok: true,
+      mode: isDemo ? 'local' : 'api',
+      record,
+      message: isDemo ? DEMO_SUBMISSION_NOTICE : config.confirmationMessage,
+    };
+  } catch {
+    return {
+      ok: false,
+      errors: { form: "We couldn't send your message. Please try again or call us." },
+    };
+  }
 }

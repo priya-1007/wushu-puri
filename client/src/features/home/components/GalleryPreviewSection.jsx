@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Button from '../../../components/common/Button';
 import SectionHeading from '../../../components/common/SectionHeading';
 import { getGalleryPreview } from '../../../services/homeService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Section 05: Featured Gallery Albums preview grid.
@@ -37,8 +38,8 @@ export default function GalleryPreviewSection() {
               className="group motion-card bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full"
             >
               <div className="relative h-56 overflow-hidden cine-frame cine-gallery-tile cine-sweep">
-                <img
-                  src={album.image}
+                <SiteImage
+                  imagePath={album.image}
                   alt={album.alt}
                   className="w-full h-full object-cover"
                 />

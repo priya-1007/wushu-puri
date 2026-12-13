@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import ModalShell from '../../../components/common/ModalShell';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Full News Article & Official Notice detail modal with extra photos, video preview,
@@ -33,7 +34,7 @@ export default function NewsArticleModal({
       <div className="p-gutter-xl flex flex-col gap-gutter-md">
         {heroImg ? (
           <div className="rounded-xl overflow-hidden border border-outline dark:border-outline-dark">
-            <img src={heroImg} alt={title} className="w-full h-56 object-cover" />
+            <SiteImage imagePath={heroImg} alt={title} className="w-full h-56 object-cover" />
           </div>
         ) : null}
 
@@ -80,9 +81,9 @@ export default function NewsArticleModal({
             {article.additionalPhotographs?.length > 0 ? (
               <div className="grid grid-cols-2 gap-gutter-sm">
                 {article.additionalPhotographs.map((photo) => (
-                  <img
+                  <SiteImage
                     key={photo.alt}
-                    src={photo.src}
+                    imagePath={photo.src}
                     alt={photo.alt}
                     className="w-full h-32 object-cover rounded-lg border border-outline dark:border-outline-dark"
                   />
@@ -92,8 +93,8 @@ export default function NewsArticleModal({
 
             {article.videoPoster ? (
               <div className="relative rounded-xl overflow-hidden border border-outline dark:border-outline-dark bg-deep-dark-teal h-36 flex items-center justify-between px-gutter-lg gap-gutter-md">
-                <img
-                  src={article.videoPoster}
+                <SiteImage
+                  imagePath={article.videoPoster}
                   alt="News video highlight"
                   className="absolute inset-0 w-full h-full object-cover opacity-35"
                 />

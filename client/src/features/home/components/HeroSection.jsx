@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import Button from '../../../components/common/Button';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import { getHomeHero } from '../../../services/homeService';
+import SiteImage from '../../../components/common/SiteImage';
 
 const ALIGNMENT_CLASSES = {
   Left: 'lg:col-span-5 text-left items-start',
@@ -32,10 +33,11 @@ export default function HeroSection() {
               'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, black 38%, black 100%)',
           }}
         >
-          <img
-            src={hero.heroBackgroundVisual}
+          <SiteImage
+            imagePath={hero.heroBackgroundVisual}
             alt={hero.heroBackgroundAlt}
             className="w-full h-full object-cover object-center hero-ken-burns"
+            priority
           />
           <div
             aria-hidden="true"
@@ -54,7 +56,9 @@ export default function HeroSection() {
         <div className={`${alignClass} flex flex-col gap-gutter-md`}>
           <h1 className="hero-enter hero-title-depth font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
             {hero.heroHeadingPrimary}{' '}
-            <span className="text-temple-gold hero-gold-gleam block mt-1">{hero.heroHeadingAccent}</span>
+            <span className="text-temple-gold hero-gold-gleam block mt-1">
+              {hero.heroHeadingAccent}
+            </span>
           </h1>
 
           <div className="hero-bar-draw w-28 h-1 rounded-full bg-gradient-to-r from-temple-gold to-heritage-red" />

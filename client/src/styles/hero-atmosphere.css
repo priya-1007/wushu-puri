@@ -1,0 +1,275 @@
+@keyframes heroMeshDrift {
+  0% {
+    transform: scale(1.04) translate3d(-1.5%, -1%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(1.5%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(-0.5%, 1.5%, 0);
+  }
+}
+
+@keyframes heroAuroraWave {
+  0% {
+    opacity: 0.42;
+    transform: rotate(-12deg) translate3d(-6%, 0, 0) scaleY(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: rotate(-10deg) translate3d(4%, -2%, 0) scaleY(1.08);
+  }
+  100% {
+    opacity: 0.48;
+    transform: rotate(-12deg) translate3d(-3%, 2%, 0) scaleY(0.96);
+  }
+}
+
+@keyframes heroStreakPass {
+  0% {
+    opacity: 0;
+    transform: translate3d(-30%, 20%, 0) rotate(-18deg);
+  }
+  20% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.15;
+    transform: translate3d(110%, -25%, 0) rotate(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(115%, -25%, 0) rotate(-18deg);
+  }
+}
+
+@keyframes heroArcFlow {
+  0% {
+    stroke-dashoffset: 1600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes heroParticleFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.7);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -110px, 0) scale(1.15);
+  }
+}
+
+@keyframes heroAtmoIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes heroLightPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes heroParticleFloatLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.7);
+  }
+  25% {
+    opacity: 0.82;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-22px, -118px, 0) scale(1.1);
+  }
+}
+
+.hero-mesh-overlay {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(48% 58% at 18% 24%, rgba(38, 162, 181, 0.22) 0%, transparent 70%),
+    radial-gradient(44% 54% at 82% 20%, rgba(229, 169, 76, 0.16) 0%, transparent 68%),
+    radial-gradient(50% 60% at 55% 84%, rgba(21, 82, 94, 0.34) 0%, transparent 72%);
+  animation: heroMeshDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-aurora-ribbon {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  top: 12%;
+  height: 55%;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(21, 82, 94, 0.28) 38%,
+    rgba(229, 169, 76, 0.14) 52%,
+    rgba(38, 162, 181, 0.18) 65%,
+    transparent 85%
+  );
+  filter: blur(28px);
+  animation: heroAuroraWave 15s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.hero-cursor-spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    440px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(229, 169, 76, 0.15) 0%,
+    rgba(21, 82, 94, 0.22) 42%,
+    transparent 74%
+  );
+  transition: opacity 280ms ease-out;
+}
+
+.hero-light-streak {
+  position: absolute;
+  width: 48%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(229, 169, 76, 0.15) 35%,
+    rgba(255, 238, 220, 0.65) 55%,
+    rgba(229, 169, 76, 0.2) 75%,
+    transparent 100%
+  );
+  filter: blur(0.6px);
+}
+
+.hero-light-streak-1 {
+  top: 26%;
+  left: 0;
+  animation: heroStreakPass 13s ease-in-out 1.5s infinite;
+}
+
+.hero-light-streak-2 {
+  top: 64%;
+  left: 0;
+  width: 38%;
+  animation: heroStreakPass 17s ease-in-out 6s infinite;
+}
+
+.hero-light-streak-3 {
+  top: 44%;
+  left: 0;
+  width: 42%;
+  opacity: 0.7;
+  animation: heroStreakPass 21s ease-in-out 10s infinite;
+}
+
+.hero-arc-flow {
+  stroke-dasharray: 440 1160;
+  animation: heroArcFlow 12.5s linear infinite;
+}
+
+.hero-arc-flow-slow {
+  stroke-dasharray: 340 1260;
+  animation: heroArcFlow 17.5s linear infinite reverse;
+}
+
+.hero-arc-flow-back {
+  stroke-dasharray: 520 1080;
+  animation: heroArcFlow 24s linear infinite;
+}
+
+.hero-arc-flow-alt {
+  stroke-dasharray: 380 1220;
+  animation: heroArcFlow 19s linear infinite reverse;
+}
+
+.hero-atmo-enter {
+  animation: heroAtmoIn 700ms ease-out both;
+}
+
+.hero-light-pulse-teal {
+  position: absolute;
+  top: -15%;
+  left: -8%;
+  width: 55%;
+  height: 90%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(38, 162, 181, 0.16) 0%,
+    rgba(21, 82, 94, 0.1) 45%,
+    transparent 72%
+  );
+  animation: heroLightPulse 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-light-pulse-gold {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(229, 169, 76, 0.18) 0%,
+    rgba(229, 169, 76, 0.06) 45%,
+    transparent 72%
+  );
+  animation: heroLightPulse 15s ease-in-out 2.5s infinite;
+  will-change: transform, opacity;
+}
+
+.hero-rim-split {
+  top: 5%;
+  right: 4%;
+  width: 48%;
+  height: 92%;
+}
+
+.hero-rim-ambient {
+  top: 10%;
+  right: 12%;
+  width: 44%;
+  height: 82%;
+}
+
+.hero-gold-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffe8bc 0%, #e5a94c 60%, transparent 100%);
+  box-shadow: 0 0 10px rgba(229, 169, 76, 0.55);
+  animation-name: heroParticleFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.hero-gold-particle-back {
+  opacity: 0.5;
+  box-shadow: 0 0 6px rgba(229, 169, 76, 0.35);
+}
+
+.hero-particle-left {
+  animation-name: heroParticleFloatLeft;
+}

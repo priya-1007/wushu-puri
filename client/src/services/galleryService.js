@@ -1,15 +1,46 @@
 import {
   ALBUM_MEDIA_ITEMS,
   GALLERY_ALBUMS,
+  GALLERY_FILTER_OPTIONS,
   GALLERY_HERO_CONFIG,
 } from '../data/galleryData.js';
+import { FEATURED_GALLERY_SLIDES, GALLERY_MASONRY_TILES } from '../data/galleryHighlightsData.js';
 import { getEventDetailsById } from './eventService.js';
+
+const resolveHighlightMedia = (mediaItemId) => {
+  const mediaItem = ALBUM_MEDIA_ITEMS.find(
+    (item) => item.id === mediaItemId && item.mediaType === 'Photograph',
+  );
+  if (!mediaItem) return null;
+
+  const album = GALLERY_ALBUMS.find(
+    (item) => item.id === mediaItem.parentAlbumId && item.publishAlbum,
+  );
+  if (!album) return null;
+
+  const albumPhotos = ALBUM_MEDIA_ITEMS.filter(
+    (item) => item.parentAlbumId === album.id && item.mediaType === 'Photograph',
+  ).sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const photoIndex = albumPhotos.findIndex((item) => item.id === mediaItem.id);
+  return {
+    albumId: album.id,
+    category: album.filterKey || album.albumCategory,
+    photoIndex: photoIndex >= 0 ? photoIndex : 0,
+    src: mediaItem.photographFile,
+    alt: mediaItem.alternativeText || mediaItem.mediaTitle,
+  };
+};
 
 /**
  * Visitor-facing Gallery Albums & Media Items service.
  */
 export function getGalleryHeroConfig() {
   return { ...GALLERY_HERO_CONFIG };
+}
+
+export function getGalleryCategoryOptions() {
+  return [...GALLERY_FILTER_OPTIONS];
 }
 
 export function getPublishedAlbums(filterKey = 'all') {
@@ -55,4 +86,38 @@ export function getVideoHighlights() {
   return ALBUM_MEDIA_ITEMS.filter(
     (media) => media.mediaType === 'Video' && publishedAlbumIds.has(media.parentAlbumId),
   ).sort((a, b) => a.displayOrder - b.displayOrder);
+}
+
+export function getFeaturedActionSlides() {
+  return FEATURED_GALLERY_SLIDES.map((slide) => {
+    const resolved = resolveHighlightMedia(slide.mediaItemId);
+    if (!resolved) return null;
+    return {
+      albumId: resolved.albumId,
+      photoIndex: resolved.photoIndex,
+      tag: slide.tag,
+      title: slide.title,
+      src: resolved.src,
+      alt: slide.alt || resolved.alt,
+    };
+  }).filter(Boolean);
+}
+
+export function getGalleryMasonryTiles(filterKey = 'all') {
+  return GALLERY_MASONRY_TILES.map((tile) => {
+    const resolved = resolveHighlightMedia(tile.mediaItemId);
+    if (!resolved) return null;
+    return {
+      id: tile.id,
+      category: resolved.category,
+      albumId: resolved.albumId,
+      photoIndex: resolved.photoIndex,
+      badge: tile.badge,
+      spanClass: tile.spanClass,
+      src: resolved.src,
+      alt: tile.alt || resolved.alt,
+    };
+  })
+    .filter(Boolean)
+    .filter((tile) => !filterKey || filterKey === 'all' || tile.category === filterKey);
 }

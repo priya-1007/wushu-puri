@@ -2,8 +2,8 @@ import {
   ABOUT_ASSOCIATION_DATA,
   ABOUT_WUSHU_DATA,
   ASSOCIATION_BROCHURE_DATA,
-  ASSOCIATION_MEMBERS,
 } from '../data/aboutData.js';
+import { ASSOCIATION_MEMBERS } from '../data/associationMembersData.js';
 
 /**
  * About Us page data & organisational hierarchy service.
@@ -53,13 +53,15 @@ export function getHierarchyTree() {
 
   const coreRoles = new Set(['Vice President', 'Secretary', 'Treasurer']);
   const levelTwo = visible.filter(
-    (m) => m.reportsTo && rootIds.has(m.reportsTo) && coreRoles.has(m.designation) && m.displayOrder <= 4
+    (m) =>
+      m.reportsTo &&
+      rootIds.has(m.reportsTo) &&
+      coreRoles.has(m.designation) &&
+      m.displayOrder <= 4,
   );
   const levelTwoIds = new Set(levelTwo.map((m) => m.id));
 
-  const levelThree = visible.filter(
-    (m) => !rootIds.has(m.id) && !levelTwoIds.has(m.id)
-  );
+  const levelThree = visible.filter((m) => !rootIds.has(m.id) && !levelTwoIds.has(m.id));
 
   return {
     roots,

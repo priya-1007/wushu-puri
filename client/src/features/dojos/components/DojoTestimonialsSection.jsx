@@ -11,7 +11,7 @@ export default function DojoTestimonialsSection({
   onSelectLocality,
 }) {
   const pillOptions = localityOptions.map((opt) =>
-    opt.value === 'all' ? { value: 'all', label: 'All Dojos' } : opt
+    opt.value === 'all' ? { value: 'all', label: 'All Dojos' } : opt,
   );
 
   return (

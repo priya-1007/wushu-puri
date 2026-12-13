@@ -1,4 +1,5 @@
 import Button from '../../../components/common/Button';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Individual affiliated Wushu Dojo directory card.
@@ -8,8 +9,8 @@ export default function DojoCard({ dojo, onOpenDetails }) {
     <article className="group motion-card bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full">
       <div className="relative">
         <div className="cine-frame cine-sweep">
-          <img
-            src={dojo.cardPhotograph}
+          <SiteImage
+            imagePath={dojo.cardPhotograph}
             alt={dojo.cardAlt}
             className="w-full h-64 object-cover"
           />
@@ -109,11 +110,7 @@ export default function DojoCard({ dojo, onOpenDetails }) {
             <Button to="/contact-us" variant="primary" icon="arrow_forward">
               Join This Dojo
             </Button>
-            <Button
-              onClick={() => onOpenDetails?.(dojo.id)}
-              variant="outlineTeal"
-              icon="info"
-            >
+            <Button onClick={() => onOpenDetails?.(dojo.id)} variant="outlineTeal" icon="info">
               Coach &amp; Info
             </Button>
           </div>

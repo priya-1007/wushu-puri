@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { getNavbarData } from '../../services/siteService';
 import HeaderAnnouncementBar from './HeaderAnnouncementBar';
+import SiteImage from './SiteImage';
 
 /**
  * Sticky public navigation bar with optional header message, theme toggle, share button, and mobile drawer.
@@ -10,9 +11,7 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const navData = getNavbarData();
 
-  const [isDark, setIsDark] = useState(
-    () => localStorage.getItem('pwa-theme') === 'dark'
-  );
+  const [isDark, setIsDark] = useState(() => localStorage.getItem('pwa-theme') === 'dark');
   const [copied, setCopied] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -61,8 +60,8 @@ export default function Navbar() {
           className="flex items-center gap-gutter-sm lg:gap-3 xl:gap-gutter-md min-w-0 shrink lg:shrink-0"
         >
           <div className="w-10 h-10 min-[1160px]:w-11 min-[1160px]:h-11 rounded-full overflow-hidden border-2 border-temple-gold bg-deep-dark-teal shrink-0 hover:shadow-[0_0_14px_rgba(229,169,76,0.45)] transition-shadow duration-300">
-            <img
-              src={navData.associationLogo}
+            <SiteImage
+              imagePath={navData.associationLogo}
               alt={navData.associationLogoAlt}
               className="w-full h-full object-cover scale-[1.45]"
             />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Interactive dojo facility & training photograph carousel inside DojoDetailModal.
@@ -42,8 +43,8 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
       </div>
 
       <div className="relative rounded-xl overflow-hidden border border-outline dark:border-outline-dark bg-deep-dark-teal h-52 sm:h-64 cine-frame cine-sweep cine-gold-border">
-        <img
-          src={active.mediaThumbnail}
+        <SiteImage
+          imagePath={active.mediaThumbnail}
           alt={active.galleryItemTitle}
           className="w-full h-full object-cover"
         />
@@ -73,9 +74,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
         ) : null}
 
         <div className="z-10 absolute inset-x-0 bottom-0 px-gutter-md py-2 bg-gradient-to-t from-deep-dark-teal/95 to-transparent text-on-deep-dark-teal">
-          <p className="font-body text-body-sm text-on-deep-dark-teal">
-            {active.galleryItemTitle}
-          </p>
+          <p className="font-body text-body-sm text-on-deep-dark-teal">{active.galleryItemTitle}</p>
         </div>
       </div>
 
@@ -93,8 +92,8 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
                   : 'border-transparent opacity-60 hover:opacity-90'
               }`}
             >
-              <img
-                src={item.mediaThumbnail}
+              <SiteImage
+                imagePath={item.mediaThumbnail}
                 alt={item.galleryItemTitle}
                 className="w-full h-full object-cover"
               />

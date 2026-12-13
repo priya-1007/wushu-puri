@@ -14,6 +14,7 @@ import {
   getPublishedAchievements,
   getPublishedRecognitions,
   getPublishedSpotlights,
+  getRollOfHonorConfig,
 } from '../services/achievementService';
 
 /**
@@ -26,6 +27,7 @@ export default function AchievementsPage() {
 
   const heroConfig = getAchievementsHeroConfig();
   const medalStats = calculateMedalStatistics();
+  const rollOfHonorConfig = getRollOfHonorConfig();
   const rollOfHonorRecords = getPublishedAchievements();
   const filterOptions = getArchiveFilterOptions();
   const spotlightsData = getPublishedSpotlights();
@@ -51,6 +53,7 @@ export default function AchievementsPage() {
       <AchievementsHeroSection config={heroConfig} stats={medalStats} />
 
       <RollOfHonorSection
+        config={rollOfHonorConfig}
         records={rollOfHonorRecords}
         onSelectAchievement={setSelectedAchievementId}
       />
@@ -61,10 +64,7 @@ export default function AchievementsPage() {
         onSelectAchievement={setSelectedAchievementId}
       />
 
-      <AthleteSpotlightsSection
-        config={spotlightsData.config}
-        spotlights={spotlightsData.items}
-      />
+      <AthleteSpotlightsSection config={spotlightsData.config} spotlights={spotlightsData.items} />
 
       <RecognitionsSection
         config={recognitionsData.config}

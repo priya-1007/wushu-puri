@@ -7,8 +7,7 @@ export const EVENTS_HERO_CONFIG = {
   headingAccent: '& Camps',
   subtitle:
     'Official district championships, coaching camps, and certified seminars across Puri, Odisha.',
-  heroImage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCKbPcHPF6Z4UMd7u_m7wdwNjD6GbZweb7rS_XXC6Zhlqkm5ozUrAwe1wGKeCI1cVSyYwonhWrZ8-aBWq4lgMQ0LUdfYg5yjxN7gPO77A_4oart-QwbDJ7RxI_peHK8ZkNE1ksr_dkt_Fg8l3bkgdkMpFSCoRZG2C3hHr9tlBn_InXZw0tg7QykPdYrBVCUIzea5wewFj6PCV_OtZdLQCZ7VkCNUfd3C8bK7yCIpkldYRMCupuNIyl81bqx6A',
+  heroImage: 'events/hero-championship-arena.webp',
   heroImageAlt: 'Indoor Wushu championship arena in India',
 };
 
@@ -20,6 +19,13 @@ export const EVENT_CALENDAR_CONFIG = {
   showListView: true,
   calendarDisplayRange: 'Month',
   emptyStateMessage: 'No events to display for this selection.',
+  defaultCursor: { year: 2026, month: 11 },
+  weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+  timeframeOptions: [
+    { value: 'All', label: 'All' },
+    { value: 'Upcoming', label: 'Upcoming' },
+    { value: 'Past', label: 'Past' },
+  ],
 };
 
 export const EVENT_RECORDS = [
@@ -43,8 +49,7 @@ export const EVENT_RECORDS = [
     registrationInformation:
       'Submit dojo-endorsed entry forms and DOB/Aadhaar verification 7 days prior to weigh-in.',
     registrationLink: '/contact-us',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAd1Up6Iama3m9fmvvoVeU_jCg443LZjgejehGIzCONhse1PzsejpRbvyUbed9EUvr4YP7upFHkPQ0Ag10CUm3vrQDWGMWyWhlpq7irn7eb5oioi9Xbx9cSIn0fLdGLPM94uad36AmqmOllNBeoiCn-KaaXAQXi-aq0BZXjPcGf4exEz1kazaDW_JoULez6CPKJovMBlAy-QGPm928St67ScAU9Bx285-pYE4h4jXuv9Avm6xSpvfEoBd7tGBaJ-O5XtTpKsP3W',
+    poster: 'events/poster-district-championship.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Open for Entries',
@@ -80,8 +85,7 @@ export const EVENT_RECORDS = [
     registrationInformation:
       'Open to affiliated Puri district dojo students. Register through your dojo head coach.',
     registrationLink: '/contact-us',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBXyz0K08OvH_VxCd_gyMscC_Q3BZt2ckPiBYkgTBcvzSpev6qbi4tLMj9d9pU3KTSxuPFQiKC-rudHWiMRPDjrGujygkcEjuirnDHhezU4DxGc6Sgp936FSrxsW82SKqGr7LOAc0hd5GO6XQV4N3SAL2SPIirQdjBXcvmD6ZC0ceVrgvnldaAarJHlnIPO-sMoF3IlygOfEvP0ZX6HrO7u7TNGwKe7SatwdsLquoTikUGz34oItwhjMGQHyA',
+    poster: 'events/poster-taolu-training-camp.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Scheduled',
@@ -117,8 +121,7 @@ export const EVENT_RECORDS = [
     registrationInformation:
       'Application open for certified coaches and existing district technical officials.',
     registrationLink: '/contact-us',
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBXv7nMOfVeIp_jUwnWNK-MKlOeMEIMOEeBQ0yrRsH1OEQI2stsvIFEZZhqXZIdFV2RcUHgG9Dfyeb-GN-uO-je6cyIbHV-ratSTGNxR-_22TMLoZphOOtWXV41I1-oAV9a9ztDjkLAXUucTI4m61hQHGGb99V4wpZ-DkxF45_VTIpTjwZJEJNAwvA5hOQOSywxYjHmV6-uVR_qdiklh8M-T96M7PEIWkM4ZabxLRzKbKplzpI2yTsCfQATP_FN4zvEbA',
+    poster: 'events/poster-referee-seminar.webp',
     relatedPhotographs: [],
     eventStatus: 'Cancelled',
     statusBadge: 'Rescheduled / Cancelled Notice',
@@ -152,8 +155,7 @@ export const EVENT_RECORDS = [
     eventType: 'Championship',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAxviVwC86iLSIMiIf2TkObXWGUJ0KCMqOz3kskfZpk1WNXb9jsMK5yIXp0FdIN7BwlRDE_XXcpvDyQM280xHVG6bHZB1sRZDn9trX7cfOwkNs07yBikCrlBR03vFviKU1fb5GySpkOdvPAT1JjZE86KklZgNomF1I6VxM0ZX7odGZRMj3KuKrl-qjDuuhKnhuPLbq1rrUyJb42Pw5kbf35AdBpQr6HPDTDgWOdwDKqRWhgNqaBYrke34kF',
+    poster: 'events/poster-state-championship-2025.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -184,8 +186,7 @@ export const EVENT_RECORDS = [
     eventType: 'Championship',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBVP-1ov2IHxu_zJdrPMYbEg5cmDIjOhTPMk4K_GrPzUFd9ighMn0YomKLwFZpCNjGJl3EWL5kds0XZXz_VPJYsP8eGJ633ciLWoGNkaUVwttBeHPkNamuRUfy12I5XS2EEzNyLf6aHcr4cOpxk8UH_MxUOGrW2DHBOJ81-iYcVVyBYhghh5wcugeAJiqLd1fkmvA3gqyxbatG_phrAD-EVR-grx5lB4XagjvRs2JAgXrY0vPg3-wzF9iC-L2Xz4FNVWnw',
+    poster: 'events/poster-sanda-sparring-camp.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -196,7 +197,8 @@ export const EVENT_RECORDS = [
   {
     id: 'past-sunrise-demo',
     eventName: 'Sunrise Wushu Demonstration',
-    shortSummary: 'Public exhibition of traditional forms celebrating martial arts fitness in Puri.',
+    shortSummary:
+      'Public exhibition of traditional forms celebrating martial arts fitness in Puri.',
     fullEventDescription:
       'Community morning showcase of Taijiquan, Changquan, and traditional weaponry along the Puri beachfront.',
     startDate: '2025-08-08',
@@ -211,8 +213,7 @@ export const EVENT_RECORDS = [
     eventType: 'Demonstration',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBHhTIA_oV4zH7fIB5QpUN24EzZmERr4nzuHKEVcP9QLMqkdOMbIvYIiIMPWLjppPqnVAc2q2pxuMS3wrSVsTgijYBwRaNEWuPr05PLPGptsoqyA3B_clNRgM0Wl01wntLza7p4dQTQtNU6ivzmGlEl9Xdv7ZKxj6vi5MAFCLltdBUC7D-eL7nrL3uY-NQtngDXJm1ip_spxjhNRB4ZYGUUnzYAkAjg9GH8HVP3uIOaeOnAPz1_T1N2X6Zfdw2jxmRXdmI',
+    poster: 'events/poster-beachfront-sunrise-demo.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -238,8 +239,7 @@ export const EVENT_RECORDS = [
     eventType: 'Championship',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDMRuNnlbZGARF24rCeXULVLuIMLElaHy1MX6GAJspkeeN171z48PZG6awUrgTdNVsXFNmgsq345W9r7Nxc2iBAg0pgJNvdfgXaVn6c8U-56c_jFoCv_fUyb5mZ73ieYEMykX5dqXwSGqMNDJ0skMsdl1IOy2mbNmHvFYLPTBXg2OMBwDioG7vAB4gzR0GGJr29ULDYO3KyL1Ue-73oiaRTWglpVF6W3Lpfud7un0UOpHX-d_yksAzdp3n8k1vn',
+    poster: 'events/poster-school-awareness-camp.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -264,8 +264,7 @@ export const EVENT_RECORDS = [
     eventType: 'Training Camp',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBXyz0K08OvH_VxCd_gyMscC_Q3BZt2ckPiBYkgTBcvzSpev6qbi4tLMj9d9pU3KTSxuPFQiKC-rudHWiMRPDjrGujygkcEjuirnDHhezU4DxGc6Sgp936FSrxsW82SKqGr7LOAc0hd5GO6XQV4N3SAL2SPIirQdjBXcvmD6ZC0ceVrgvnldaAarJHlnIPO-sMoF3IlygOfEvP0ZX6HrO7u7TNGwKe7SatwdsLquoTikUGz34oItwhjMGQHyA',
+    poster: 'events/poster-taolu-training-camp.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -276,7 +275,8 @@ export const EVENT_RECORDS = [
   {
     id: 'past-referee-seminar',
     eventName: 'District Referee Seminar',
-    shortSummary: 'Rules accreditation and lei tai scoring calibration for Puri technical officials.',
+    shortSummary:
+      'Rules accreditation and lei tai scoring calibration for Puri technical officials.',
     fullEventDescription: 'District officiating calibration workshop for referees and judges.',
     startDate: '2025-03-15',
     endDate: '2025-03-15',
@@ -290,8 +290,7 @@ export const EVENT_RECORDS = [
     eventType: 'Seminar',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBXv7nMOfVeIp_jUwnWNK-MKlOeMEIMOEeBQ0yrRsH1OEQI2stsvIFEZZhqXZIdFV2RcUHgG9Dfyeb-GN-uO-je6cyIbHV-ratSTGNxR-_22TMLoZphOOtWXV41I1-oAV9a9ztDjkLAXUucTI4m61hQHGGb99V4wpZ-DkxF45_VTIpTjwZJEJNAwvA5hOQOSywxYjHmV6-uVR_qdiklh8M-T96M7PEIWkM4ZabxLRzKbKplzpI2yTsCfQATP_FN4zvEbA',
+    poster: 'events/poster-referee-seminar.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',

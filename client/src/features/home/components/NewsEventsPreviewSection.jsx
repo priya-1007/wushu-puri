@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SectionHeading from '../../../components/common/SectionHeading';
 import { getNewsEventsPreview } from '../../../services/homeService';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Section 03: Latest News & Events 2-column showcase.
@@ -22,8 +23,8 @@ export default function NewsEventsPreviewSection() {
               className="group motion-card rounded-xl overflow-hidden shadow-md bg-deep-dark-teal border border-transparent hover:border-temple-gold flex flex-col h-full"
             >
               <div className="cine-frame cine-sweep">
-                <img
-                  src={item.image}
+                <SiteImage
+                  imagePath={item.image}
                   alt={item.alt}
                   className="w-full h-72 object-cover"
                 />

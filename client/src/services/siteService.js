@@ -1,8 +1,4 @@
-import {
-  ADDRESS_AND_MAP,
-  PHONE_AND_EMAIL_LIST,
-  SOCIAL_MEDIA_LINKS,
-} from '../data/contactData.js';
+import { ADDRESS_AND_MAP, PHONE_AND_EMAIL_LIST, SOCIAL_MEDIA_LINKS } from '../data/contactData.js';
 import { LIVE_UPDATES_CONFIG } from '../data/homeData.js';
 import { FOOTER_CONFIG, NAVBAR_CONFIG } from '../data/siteConfigData.js';
 import { getActiveNotices, getPublishedNews } from './newsService.js';

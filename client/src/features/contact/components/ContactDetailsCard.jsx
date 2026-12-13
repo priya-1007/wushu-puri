@@ -1,12 +1,7 @@
 /**
  * Association Contact Details card showing office hours, address, phone/email rows, and socials.
  */
-export default function ContactDetailsCard({
-  info,
-  addressAndMap,
-  contacts = [],
-  socials = [],
-}) {
+export default function ContactDetailsCard({ info, addressAndMap, contacts = [], socials = [] }) {
   return (
     <aside className="lg:col-span-5 flex flex-col gap-gutter-lg">
       <div className="bg-sand-ivory dark:bg-surface-dark-elevated text-on-surface dark:text-on-dark rounded-xl p-gutter-xl shadow-md border border-outline dark:border-outline-dark flex flex-col gap-gutter-lg">

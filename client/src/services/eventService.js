@@ -1,8 +1,4 @@
-import {
-  EVENT_CALENDAR_CONFIG,
-  EVENT_RECORDS,
-  EVENTS_HERO_CONFIG,
-} from '../data/eventsData.js';
+import { EVENT_CALENDAR_CONFIG, EVENT_RECORDS, EVENTS_HERO_CONFIG } from '../data/eventsData.js';
 import { SUB_EVENTS } from '../data/subEventsData.js';
 
 /**
@@ -35,7 +31,7 @@ export function getUpcomingEvents() {
 
 export function getPastEventsSlides() {
   const past = getVisibleEvents({ timeframe: 'Past' }).sort(
-    (a, b) => new Date(b.startDate) - new Date(a.startDate)
+    (a, b) => new Date(b.startDate) - new Date(a.startDate),
   );
   const slides = [];
   for (let i = 0; i < past.length; i += 3) {
@@ -95,8 +91,12 @@ export function getCalendarMonthData(year, month, timeframe = 'All') {
     year: 'numeric',
   });
 
-  return { monthLabel, days, eventsInMonth: events.filter((ev) => {
-    const prefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-    return ev.startDate.startsWith(prefix) || (ev.endDate || '').startsWith(prefix);
-  }) };
+  return {
+    monthLabel,
+    days,
+    eventsInMonth: events.filter((ev) => {
+      const prefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+      return ev.startDate.startsWith(prefix) || (ev.endDate || '').startsWith(prefix);
+    }),
+  };
 }

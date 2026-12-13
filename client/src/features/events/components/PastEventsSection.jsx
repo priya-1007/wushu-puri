@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
 import SectionHeading from '../../../components/common/SectionHeading';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Past Events & Highlights interactive multi-card slider (Deep Dark Teal).
  */
-export default function PastEventsSection({
-  slides = [],
-  onOpenGallery,
-  onSelectEvent,
-}) {
+export default function PastEventsSection({ slides = [], onOpenGallery, onSelectEvent }) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = slides.length;
@@ -65,8 +62,8 @@ export default function PastEventsSection({
                       className="group motion-card bg-surface-dark-elevated rounded-xl overflow-hidden border border-outline-dark hover:border-temple-gold flex flex-col h-full cursor-pointer"
                     >
                       <div className="cine-frame cine-sweep">
-                        <img
-                          src={ev.poster}
+                        <SiteImage
+                          imagePath={ev.poster}
                           alt={ev.eventName}
                           className="w-full h-48 object-cover"
                         />

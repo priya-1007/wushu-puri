@@ -6,9 +6,9 @@ export const RECOGNITIONS_SECTION_CONFIG = {
   heading: 'Official Recognitions & Affiliations',
   description:
     'Puri District Wushu Association operates under recognized state and national governing bodies, ensuring every district medal, belt grading, and referee credential carries official standing. Click any card to view certifications.',
-  overviewImage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBJCB_tWVuf8kEYMyxf-DhCKH_h9UnHGBq77kJ4FrUEcVm1Kdl4L5ura_j5FMfPi7yrUlbAhiZnol1Nx91jS_cb950Plt2kXl_LGBrSxJBmjVdVf6mwj-r4BrN5Uv60vFZCnciVYHRhXTECsYxa68UcBnrrjpkrv_3co4WDPZTCVdQhgTM5EOmoY34ns2_MhCFX4P-hnlNAryE4vmkVS8aMByQQx94sp4WYUlJAyOzQgdb3CQuE5R5yx_oumIGuA8KFMInoOl8-lvBd',
-  overviewAlt: 'Official recognition certificates and affiliation plaques of Puri District Wushu Association',
+  overviewImage: 'achievements/recognition-certificates-plaques.webp',
+  overviewAlt:
+    'Official recognition certificates and affiliation plaques of Puri District Wushu Association',
 };
 
 export const ASSOCIATION_RECOGNITIONS = [
@@ -23,8 +23,7 @@ export const ASSOCIATION_RECOGNITIONS = [
       'Official district governing unit for Puri under Wushu Association of Odisha, authorizing state qualifiers.',
     effectiveDate: '2024-04-01',
     expiryDate: '2028-03-31',
-    evidenceCertificateImage:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBJCB_tWVuf8kEYMyxf-DhCKH_h9UnHGBq77kJ4FrUEcVm1Kdl4L5ura_j5FMfPi7yrUlbAhiZnol1Nx91jS_cb950Plt2kXl_LGBrSxJBmjVdVf6mwj-r4BrN5Uv60vFZCnciVYHRhXTECsYxa68UcBnrrjpkrv_3co4WDPZTCVdQhgTM5EOmoY34ns2_MhCFX4P-hnlNAryE4vmkVS8aMByQQx94sp4WYUlJAyOzQgdb3CQuE5R5yx_oumIGuA8KFMInoOl8-lvBd',
+    evidenceCertificateImage: 'achievements/recognition-certificates-plaques.webp',
     officialReferenceLink: '[Official Verification URL]',
     displayOrder: 1,
     publishRecognition: true,
@@ -57,8 +56,7 @@ export const ASSOCIATION_RECOGNITIONS = [
       'Aligned with Wushu Association of India & IWUF Taolu and Sanda competition rules and registration.',
     effectiveDate: '2024-04-01',
     expiryDate: '2028-03-31',
-    evidenceCertificateImage:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBJCB_tWVuf8kEYMyxf-DhCKH_h9UnHGBq77kJ4FrUEcVm1Kdl4L5ura_j5FMfPi7yrUlbAhiZnol1Nx91jS_cb950Plt2kXl_LGBrSxJBmjVdVf6mwj-r4BrN5Uv60vFZCnciVYHRhXTECsYxa68UcBnrrjpkrv_3co4WDPZTCVdQhgTM5EOmoY34ns2_MhCFX4P-hnlNAryE4vmkVS8aMByQQx94sp4WYUlJAyOzQgdb3CQuE5R5yx_oumIGuA8KFMInoOl8-lvBd',
+    evidenceCertificateImage: 'achievements/recognition-certificates-plaques.webp',
     officialReferenceLink: '[Official Verification URL]',
     displayOrder: 2,
     publishRecognition: true,
@@ -91,8 +89,7 @@ export const ASSOCIATION_RECOGNITIONS = [
       'Supporting grassroots athlete development, school talent scouting, and state-recognized merit certificates.',
     effectiveDate: '2025-01-01',
     expiryDate: null,
-    evidenceCertificateImage:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBJCB_tWVuf8kEYMyxf-DhCKH_h9UnHGBq77kJ4FrUEcVm1Kdl4L5ura_j5FMfPi7yrUlbAhiZnol1Nx91jS_cb950Plt2kXl_LGBrSxJBmjVdVf6mwj-r4BrN5Uv60vFZCnciVYHRhXTECsYxa68UcBnrrjpkrv_3co4WDPZTCVdQhgTM5EOmoY34ns2_MhCFX4P-hnlNAryE4vmkVS8aMByQQx94sp4WYUlJAyOzQgdb3CQuE5R5yx_oumIGuA8KFMInoOl8-lvBd',
+    evidenceCertificateImage: 'achievements/recognition-certificates-plaques.webp',
     officialReferenceLink: '[Official Verification URL]',
     displayOrder: 3,
     publishRecognition: true,
@@ -125,8 +122,7 @@ export const ASSOCIATION_RECOGNITIONS = [
       'District coaching clinics and referee panels accredited for fair scoring across all age divisions.',
     effectiveDate: '2025-01-01',
     expiryDate: null,
-    evidenceCertificateImage:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBXvcbJXFxxNGCcSZozHUNBV3Yb9zbnofO1h87zaACkkOzIHJ2-D8yFqhwox5-LYhcZOr5pFBWNgX2fEBOnaCGgzw3ubXsOei--3c0E8EU5BSv6D2p2LhURPbT0fMkyD1gaATfNbNXKHWyOdl_ZbHFMhst_Mv7fsA0APx4Zw2Up0sDOiAKo5rxPCkPpuxHHY32XG7TQsxDbsHhVxOvpMufxGXfYhGToMIx5OO06nOpZmbA4MFjb1394AvT6MxZ5cFKnBsKwyw',
+    evidenceCertificateImage: 'about/judges-coaches-briefing.webp',
     officialReferenceLink: '[Official Verification URL]',
     displayOrder: 4,
     publishRecognition: true,
@@ -162,8 +158,7 @@ export const ATHLETE_SPOTLIGHTS = [
     spotlightDisplayName: '[Champion Name]',
     spotlightCategoryLevel: 'Athlete • State & National',
     disciplineEvent: 'Taolu • Changquan & Sword',
-    profilePhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrB4ZJtUO9a658XTx84J7ZuKPNLopBHMKpYvVoZsU2Udh8ztYz-VdpE_glPjAJxaP0lnFX8t05cFCKmw0v65lveLbQ-tZW1gHfp-4F9tZDoAQz6eqR1GSvc1_vBNmMquqUSU0kqefl9vcgr1ZbbrwiQ6ajzrcn-y4NViurynLYkYiJhrnNJcEXYJXRdO8MKCsmzgA9ZCgvFrDmLb5KEY5sDr3PhhoOQFI-6WMLjCWCbcNv184EkZfDfnBUIoupguE4dPctU',
+    profilePhotograph: 'achievements/spotlight-taolu-champion.webp',
     shortProfileSummary:
       'Multi-time Odisha State gold medalist and national squad representative training out of Puri Sadar Central Dojo.',
     achievementHighlightBadge: '[XX State • XX National Medals]',
@@ -179,8 +174,7 @@ export const ATHLETE_SPOTLIGHTS = [
     spotlightDisplayName: '[Champion Name]',
     spotlightCategoryLevel: 'Athlete • National',
     disciplineEvent: 'Sanda • Free Fighting 60 kg',
-    profilePhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD7QJvuYuTPgeRpKZuvccRzWcShFf-g2vxgyaqekkwB7zHSumWmQ5qIcdRoYP03eY5VKCAfy-7no3FaUwi43Ga7RirLBPCxXKZJDZ6St-Lj_bVWnnHzHsuGE6YRfRxsn0REXYxpmwuY6QDDyvT4RW93iB0MViiULxqxhkTi7OqkdcLI8upoZpsI-LngLNbKqyNh64QNSN24ISsLduAeHXcdReWeLw38B8ZwTSJvCzwYm3-ujXD7CPNAmJ55r4qxb9H7ZQI',
+    profilePhotograph: 'achievements/spotlight-sanda-champion.webp',
     shortProfileSummary:
       'Known for sharp takedowns and ring discipline, mentoring junior Sanda fighters across Puri district camps.',
     achievementHighlightBadge: '[Senior National Medalist]',
@@ -196,8 +190,7 @@ export const ATHLETE_SPOTLIGHTS = [
     spotlightDisplayName: '[Student Name]',
     spotlightCategoryLevel: 'Student • Sub-Junior',
     disciplineEvent: 'Rising Star • Sub-Junior',
-    profilePhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD7dLI3kLTCGuzHidxLXmiGHCTvIUB-uTKjiONA8Zc2xzQNEohxEUVhqWjHnHUsVS4psuwEmvUDFNV1iMPYg74NHUddYGEiKa7a5RWeOvhLBYgO-tDGeW-6EA9ERJgJfc3dcKVFs5YdEcdIbG-ylEtqguZoT3qQc7VVjrf1d66VhwpoBzZIoidkLBX9l7RE0Ejh30RjcOnC1Z6VDkySdvRE-TZWZ17agVkQIO1NgvkyUxFeGEzjCHqpQgMSVY75gI_g',
+    profilePhotograph: 'about/taolu-sword-training.webp',
     shortProfileSummary:
       'Breakout performer in Nanquan and staff routines, earning consecutive district and state podium finishes.',
     achievementHighlightBadge: '[Pipili & Konark Squad]',

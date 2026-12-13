@@ -1,4 +1,5 @@
 import ModalShell from './ModalShell';
+import SiteImage from './SiteImage';
 
 /**
  * Modal preview for the official Association Brochure (used exclusively on the About Us page).
@@ -8,8 +9,7 @@ export default function BrochureModal({ isOpen, onClose, brochure }) {
 
   const hasValidLink =
     brochure.brochureFileLink &&
-    (brochure.brochureFileLink.startsWith('http') ||
-      brochure.brochureFileLink.endsWith('.pdf'));
+    (brochure.brochureFileLink.startsWith('http') || brochure.brochureFileLink.endsWith('.pdf'));
 
   return (
     <ModalShell
@@ -23,8 +23,8 @@ export default function BrochureModal({ isOpen, onClose, brochure }) {
       <div className="p-gutter-xl grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
         <div className="sm:col-span-5 flex justify-center">
           <div className="w-44 aspect-[3/4] rounded-xl overflow-hidden shadow-md border border-temple-gold/60 bg-deep-dark-teal">
-            <img
-              src={brochure.brochureCover}
+            <SiteImage
+              imagePath={brochure.brochureCover}
               alt={`${brochure.brochureTitle} cover`}
               className="w-full h-full object-cover"
             />

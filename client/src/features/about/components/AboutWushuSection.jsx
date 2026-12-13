@@ -1,4 +1,5 @@
 import Button from '../../../components/common/Button';
+import SiteImage from '../../../components/common/SiteImage';
 
 /**
  * Dedicated About Wushu section explaining Taolu, Sanda, and governing-body links.
@@ -73,8 +74,8 @@ export default function AboutWushuSection({ wushu }) {
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
             {wushu.wushuFeatureImage ? (
               <div className="cine-frame cine-sweep cine-gold-border rounded-2xl shadow-lg border border-outline dark:border-outline-dark h-72 sm:h-80">
-                <img
-                  src={wushu.wushuFeatureImage}
+                <SiteImage
+                  imagePath={wushu.wushuFeatureImage}
                   alt={wushu.wushuFeatureAlt}
                   className="w-full h-full object-cover"
                 />
@@ -87,8 +88,8 @@ export default function AboutWushuSection({ wushu }) {
                     key={photo.alt}
                     className="cine-frame cine-sweep rounded-xl shadow-sm border border-outline dark:border-outline-dark h-40"
                   >
-                    <img
-                      src={photo.src}
+                    <SiteImage
+                      imagePath={photo.src}
                       alt={photo.alt}
                       className="w-full h-full object-cover"
                     />

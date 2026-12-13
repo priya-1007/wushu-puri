@@ -22,13 +22,14 @@ Full stack trade-offs and architectural design are documented in [`docs/ARCHITEC
 wushu-puri/
 ├── AGENTS.md                        # Mandatory AI agent & contributor rules
 ├── README.md                        # Repository setup, workflow & CI guide
-├── DATAFIELD_PURI.docx              # Content & data schema reference
-├── PERMISSIONS_PURI.docx            # Future Admin RBAC reference (out of current scope)
 ├── docs/                            # Project architecture, milestones (M1–M11) & task docs
 │   ├── ARCHITECTURE.md
 │   ├── IMPLEMENTATION_PLAN.md
 │   ├── MILESTONES_INDEX.md
 │   ├── PROGRESS_TRACKER.md
+│   ├── requirements/
+│   │   ├── DATAFIELD_PURI.docx      # Content & data schema reference
+│   │   └── PERMISSIONS_PURI.docx    # Future Admin RBAC reference (out of current scope)
 │   └── m1-* ... m11-*               # Individual task specification files
 ├── server/                          # Express + MongoDB backend scaffold (.env.example)
 └── client/                          # Public visitor React + Vite application
@@ -40,7 +41,7 @@ wushu-puri/
     └── src/
         ├── App.jsx                  # Public routes (10 page routes + 404 fallback)
         ├── components/common/       # Shared Navbar, Footer, ModalShell, FilterPills, SearchInput, EmptyState
-        ├── data/                    # Domain datasets aligned with DATAFIELD_PURI.docx
+        ├── data/                    # Domain datasets aligned with docs/requirements/DATAFIELD_PURI.docx
         ├── services/                # Business rules, auto-calculations, privacy filters & apiClient adapter
         ├── features/<domain>/       # Feature-scoped components per page/domain
         └── pages/                   # Thin page orchestrators
@@ -99,13 +100,23 @@ Run these commands inside `client/`:
 # Run Oxlint static analysis
 npm run lint
 
-# Run formatting, 400-line limit, security & scope hygiene checks
+# Run Prettier formatting check
 npm run format:check
+
+# Run 400-line limit, security & scope hygiene checks
+npm run hygiene:check
 
 # Run automated service, validation, privacy & SSR component tests
 npm test
 
-# Single CI command (runs lint + format/hygiene + tests + production build)
+# Single CI command (runs lint + format:check + hygiene:check + tests + production build)
+npm run ci
+```
+
+Run these commands inside `server/` before every pull request:
+
+```powershell
+# Run Oxlint static analysis and Node tests
 npm run ci
 ```
 
@@ -114,7 +125,7 @@ npm run ci
 ## 6. Coding, Security & Agent Workflow Standards
 
 - Read [`AGENTS.md`](AGENTS.md) at the start of every session.
-- Maintain **single responsibility** per file, descriptive filenames, and **strictly `< 400` lines** per `.js`/`.jsx` file.
+- Maintain **single responsibility** per file, descriptive filenames, and **strictly `< 400` lines** per `.js`/`.jsx`/`.css` file.
 - Association Brochure renders **only** on `/about-us`, **never** on `/`.
 - All public athlete/coach records pass through [`client/src/services/publicRecordPrivacyFilter.js`](client/src/services/publicRecordPrivacyFilter.js) (Section K privacy rules).
 - Feature code interacts with external storage/APIs strictly through capability-named adapters in [`client/src/services/apiClient.js`](client/src/services/apiClient.js).
