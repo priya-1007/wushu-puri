@@ -1,0 +1,70 @@
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2,
+  .hero-bar-draw,
+  .hero-ken-burns,
+  .hero-ambient-aura,
+  .hero-mesh-overlay,
+  .hero-aurora-ribbon,
+  .hero-light-streak,
+  .hero-arc-flow,
+  .hero-arc-flow-slow,
+  .hero-arc-flow-back,
+  .hero-arc-flow-alt,
+  .hero-atmo-enter,
+  .hero-light-pulse-teal,
+  .hero-light-pulse-gold,
+  .hero-gold-particle,
+  .hero-gold-gleam,
+  .cine-sweep-auto::after,
+  .lightbox-photo-enter,
+  .modal-backdrop-enter,
+  .modal-panel-enter,
+  .gold-sparkle,
+  .live-ticker-track {
+    animation: none !important;
+  }
+
+  .hero-parallax-slow,
+  .hero-parallax-mid,
+  .hero-parallax-fast,
+  .hero-photo-parallax {
+    transform: none !important;
+  }
+
+  [data-reveal='pending'],
+  [data-reveal='visible'],
+  [data-reveal-card='pending'],
+  [data-reveal-card='visible'],
+  [data-reveal-img='pending'],
+  [data-reveal-img='visible'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .motion-card,
+  .cine-frame::before,
+  .cine-frame img,
+  .cine-sweep::after,
+  .cine-gold-border,
+  .cine-portrait,
+  .cine-sponsor-logo,
+  .nav-link-sweep::after {
+    transition: none !important;
+  }
+
+  .cine-frame:hover img,
+  .group:hover .cine-frame img,
+  .cine-portrait:hover,
+  .group:hover .cine-portrait,
+  article:hover .cine-portrait,
+  .cine-sponsor-logo:hover {
+    transform: none !important;
+  }
+}
