@@ -53,7 +53,7 @@ import {
   sanitizePublicCoachRecord,
 } from '../src/services/publicRecordPrivacyFilter.js';
 
-const withMockLocalStorage = (fn) => {
+const withMockLocalStorage = async (fn) => {
   const store = new Map();
   const prevWindow = globalThis.window;
   globalThis.window = {
@@ -64,7 +64,7 @@ const withMockLocalStorage = (fn) => {
     },
   };
   try {
-    fn(store);
+    await fn(store);
   } finally {
     globalThis.window = prevWindow;
   }
@@ -282,12 +282,12 @@ test('Dojos, News, Events & Gallery services exclude unpublished items and filte
   }
 });
 
-test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, and browser localStorage', () => {
+test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, and honest local demo mode without storing PII', async () => {
   const contactData = getContactPageData();
   assert.ok(contactData.contacts.length >= 2);
 
   // Invalid fields: missing name, empty/short message, missing consent, invalid phone
-  const missingFields = submitEnquiry({
+  const missingFields = await submitEnquiry({
     visitorName: '  ',
     visitorEmail: 'valid@example.com',
     visitorPhone: '',
@@ -301,7 +301,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   assert.ok(missingFields.errors.message);
   assert.ok(missingFields.errors.privacyConsentProvided);
 
-  const phone11Err = submitEnquiry({
+  const phone11Err = await submitEnquiry({
     visitorName: 'Visitor',
     visitorEmail: 'valid@example.com',
     visitorPhone: '98765432101',
@@ -312,7 +312,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   assert.equal(phone11Err.ok, false);
   assert.ok(phone11Err.errors.visitorPhone);
 
-  const phoneAlphaErr = submitEnquiry({
+  const phoneAlphaErr = await submitEnquiry({
     visitorName: 'Visitor',
     visitorEmail: 'valid@example.com',
     visitorPhone: '98765abcde',
@@ -324,7 +324,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   assert.ok(phoneAlphaErr.errors.visitorPhone);
 
   assert.equal(getPublishedFaqs().length, 6);
-  const badFaq = submitVisitorQuestion({
+  const badFaq = await submitVisitorQuestion({
     visitorName: '',
     visitorEmail: 'bad..email@domain.c',
     questionText: '',
@@ -342,7 +342,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   CONTACT_FORM_CONFIG.formEnabled = false;
   ASK_QUESTION_FORM_CONFIG.formEnabled = false;
   try {
-    const disabledEnquiry = submitEnquiry({
+    const disabledEnquiry = await submitEnquiry({
       visitorName: 'Visitor',
       visitorEmail: 'valid@example.com',
       visitorPhone: '9876543210',
@@ -353,7 +353,7 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
     assert.equal(disabledEnquiry.ok, false);
     assert.ok(disabledEnquiry.errors.form);
 
-    const disabledFaq = submitVisitorQuestion({
+    const disabledFaq = await submitVisitorQuestion({
       visitorName: 'Parent',
       visitorEmail: 'parent@example.com',
       questionText: 'Question when form is disabled?',
@@ -366,9 +366,9 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
     ASK_QUESTION_FORM_CONFIG.formEnabled = origFaqEnabled;
   }
 
-  // Verify successful local browser localStorage persistence (stored in browser only, not delivered to admins)
-  withMockLocalStorage(() => {
-    const validEnquiry = submitEnquiry({
+  // Verify local demo mode shows honest notice and NEVER persists visitor PII in localStorage
+  await withMockLocalStorage(async (store) => {
+    const validEnquiry = await submitEnquiry({
       visitorName: 'Visitor',
       visitorEmail: 'valid@example.com',
       visitorPhone: '9876543210',
@@ -378,12 +378,12 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
       privacyConsentProvided: true,
     });
     assert.equal(validEnquiry.ok, true);
-    const savedEnquiries = readLocalCollection(ENQUIRIES_STORAGE_KEY);
-    assert.equal(savedEnquiries.length, 1);
-    assert.equal(savedEnquiries[0].visitorEmail, 'valid@example.com');
-    assert.ok(savedEnquiries[0].id && savedEnquiries[0].submittedAt);
+    assert.equal(validEnquiry.mode, 'local');
+    assert.match(validEnquiry.message, /Demo mode: this message is not sent anywhere yet/i);
+    assert.deepEqual(readLocalCollection(ENQUIRIES_STORAGE_KEY), []);
+    assert.equal(store.size, 0);
 
-    const validFaq = submitVisitorQuestion({
+    const validFaq = await submitVisitorQuestion({
       visitorName: 'Parent',
       visitorEmail: 'parent@example.com',
       questionTopic: 'Admissions & Training',
@@ -391,10 +391,10 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
       consentAccepted: true,
     });
     assert.equal(validFaq.ok, true);
-    const savedFaqs = readLocalCollection(FAQ_QUESTIONS_STORAGE_KEY);
-    assert.equal(savedFaqs.length, 1);
-    assert.equal(savedFaqs[0].visitorEmail, 'parent@example.com');
-    assert.ok(savedFaqs[0].id && savedFaqs[0].submittedAt);
+    assert.equal(validFaq.mode, 'local');
+    assert.match(validFaq.message, /Demo mode: this message is not sent anywhere yet/i);
+    assert.deepEqual(readLocalCollection(FAQ_QUESTIONS_STORAGE_KEY), []);
+    assert.equal(store.size, 0);
   });
 });
 

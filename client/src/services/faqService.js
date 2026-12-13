@@ -4,7 +4,7 @@ import {
   FAQ_ITEMS,
   FAQS_HERO_CONFIG,
 } from '../data/faqsData.js';
-import { appendLocalSubmission } from './apiClient.js';
+import { DEMO_SUBMISSION_NOTICE, submitVisitorRecord } from './apiClient.js';
 
 export const FAQ_QUESTIONS_STORAGE_KEY = 'pwa_submitted_questions';
 
@@ -71,7 +71,7 @@ export function validateVisitorQuestion(payload, config = ASK_QUESTION_FORM_CONF
   return errors;
 }
 
-export function submitVisitorQuestion(payload) {
+export async function submitVisitorQuestion(payload) {
   const config = getQuestionFormConfig();
   if (!config.formEnabled) {
     return {
@@ -85,17 +85,26 @@ export function submitVisitorQuestion(payload) {
     return { ok: false, errors };
   }
 
-  const record = appendLocalSubmission(FAQ_QUESTIONS_STORAGE_KEY, {
-    visitorName: payload.visitorName?.trim() || '',
-    visitorEmail: payload.visitorEmail?.trim() || '',
-    questionTopic: payload.questionTopic || config.questionCategoryOptions[0],
-    questionText: payload.questionText.trim(),
-    consentAccepted: Boolean(payload.consentAccepted),
-  });
+  try {
+    const record = await submitVisitorRecord(FAQ_QUESTIONS_STORAGE_KEY, 'faq-questions', {
+      visitorName: payload.visitorName?.trim() || '',
+      visitorEmail: payload.visitorEmail?.trim() || '',
+      questionTopic: payload.questionTopic || config.questionCategoryOptions[0],
+      questionText: payload.questionText.trim(),
+      consentAccepted: Boolean(payload.consentAccepted),
+    });
 
-  return {
-    ok: true,
-    record,
-    message: config.confirmationMessage,
-  };
+    const isDemo = record?.mode !== 'api';
+    return {
+      ok: true,
+      mode: isDemo ? 'local' : 'api',
+      record,
+      message: isDemo ? DEMO_SUBMISSION_NOTICE : config.confirmationMessage,
+    };
+  } catch {
+    return {
+      ok: false,
+      errors: { form: "We couldn't send your message. Please try again or call us." },
+    };
+  }
 }

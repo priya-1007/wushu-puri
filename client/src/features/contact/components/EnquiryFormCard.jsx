@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DATA_SOURCE_MODE, DEMO_SUBMISSION_NOTICE } from '../../../services/apiClient';
 import { submitEnquiry } from '../../../services/contactService';
 
 /**
@@ -21,6 +22,8 @@ export default function EnquiryFormCard({ config, initialTopic }) {
   });
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isLocalMode = DATA_SOURCE_MODE !== 'api';
 
   if (!config.formEnabled) {
     return (
@@ -40,26 +43,32 @@ export default function EnquiryFormCard({ config, initialTopic }) {
     if (statusMessage) setStatusMessage('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const res = submitEnquiry(values);
-    if (!res.ok) {
-      setErrors(res.errors);
-      setStatusMessage('');
-      return;
-    }
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      const res = await submitEnquiry(values);
+      if (!res.ok) {
+        setErrors(res.errors);
+        setStatusMessage('');
+        return;
+      }
 
-    setErrors({});
-    setStatusMessage(res.message);
-    setValues({
-      visitorName: '',
-      visitorEmail: '',
-      visitorPhone: '',
-      enquiryTopic: defaultTopic,
-      preferredContactMethod: config.preferredContactMethodOptions?.[0] || 'Phone Call',
-      message: '',
-      privacyConsentProvided: false,
-    });
+      setErrors({});
+      setStatusMessage(res.message);
+      setValues({
+        visitorName: '',
+        visitorEmail: '',
+        visitorPhone: '',
+        enquiryTopic: defaultTopic,
+        preferredContactMethod: config.preferredContactMethodOptions?.[0] || 'Phone Call',
+        message: '',
+        privacyConsentProvided: false,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -227,12 +236,28 @@ export default function EnquiryFormCard({ config, initialTopic }) {
           )}
         </label>
 
+        {errors.form && (
+          <div
+            role="alert"
+            className="rounded-lg border border-heritage-red/40 bg-heritage-red/10 px-gutter-md py-2.5 font-body text-body-sm text-heritage-red"
+          >
+            {errors.form}
+          </div>
+        )}
+
+        {isLocalMode && !statusMessage && (
+          <p className="font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted">
+            {DEMO_SUBMISSION_NOTICE}
+          </p>
+        )}
+
         <div className="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-temple-gold text-on-temple-gold font-label text-label-lg hover:opacity-90 transition-opacity"
+            disabled={isSubmitting}
+            className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-temple-gold text-on-temple-gold font-label text-label-lg hover:opacity-90 disabled:opacity-60 transition-opacity"
           >
-            <span>Send Enquiry</span>
+            <span>{isSubmitting ? 'Sending...' : 'Send Enquiry'}</span>
             <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
               send
             </span>
