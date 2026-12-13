@@ -23,13 +23,15 @@ export default function WorkshopsSection({ events = [], onSelectEvent }) {
           {workshops.map((ev) => (
             <article
               key={ev.id}
-              className="bg-surface dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-outline dark:border-outline-dark flex flex-col h-full"
+              className="group motion-card bg-surface dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full"
             >
-              <img
-                src={ev.poster}
-                alt={ev.eventName}
-                className="w-full h-60 object-cover"
-              />
+              <div className="cine-frame cine-sweep">
+                <img
+                  src={ev.poster}
+                  alt={ev.eventName}
+                  className="w-full h-60 object-cover"
+                />
+              </div>
               <div className="p-gutter-xl flex flex-col justify-between gap-gutter-md flex-1">
                 <div>
                   <div className="flex items-center justify-between gap-2 flex-wrap">

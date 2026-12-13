@@ -41,8 +41,8 @@ export default function EventCalendarWidget({
     : monthData.eventsInMonth;
 
   return (
-    <aside className="lg:col-span-5 bg-sand-ivory dark:bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline dark:border-outline-dark shadow-sm h-full flex flex-col justify-between gap-gutter-md">
-      <div className="flex flex-col gap-gutter-md">
+    <aside className="lg:col-span-5 bg-sand-ivory dark:bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline dark:border-outline-dark shadow-sm h-full flex flex-col gap-gutter-md">
+      <div className="flex flex-col gap-gutter-md flex-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <FilterPills
             options={TIMEFRAME_OPTIONS}
@@ -147,51 +147,89 @@ export default function EventCalendarWidget({
               })}
             </div>
           </>
-        ) : null}
-      </div>
-
-      <div className="pt-gutter-md border-t border-outline dark:border-outline-dark flex flex-col gap-gutter-xs">
-        {selectedDateStr ? (
-          <div className="flex items-center justify-between text-mono-sm font-mono text-ocean-teal dark:text-temple-gold mb-1">
-            <span>Events on {selectedDateStr}</span>
-            <button
-              type="button"
-              onClick={() => setSelectedDateStr(null)}
-              className="underline"
-            >
-              Show Month
-            </button>
-          </div>
-        ) : null}
-
-        {activeListEvents.length > 0 ? (
-          activeListEvents.map((ev) => (
-            <button
-              key={ev.id}
-              type="button"
-              onClick={() => onSelectEvent?.(ev.id)}
-              className="flex items-center justify-between gap-gutter-sm text-left px-2.5 py-1.5 rounded-lg hover:bg-surface dark:hover:bg-surface-dark transition-colors"
-            >
-              <span className="flex items-center gap-gutter-sm min-w-0">
-                <span className={`w-3 h-3 rounded-full shrink-0 ${ev.calendarDotClass}`} />
-                <span className="font-body text-body-sm text-on-surface dark:text-on-dark truncate">
-                  {ev.eventName}
-                </span>
-              </span>
-              <span className="font-mono text-mono-sm text-on-surface-variant dark:text-on-dark-muted shrink-0">
-                {ev.startDate}
-              </span>
-            </button>
-          ))
         ) : (
-          <EmptyState
-            icon="event_busy"
-            title="No scheduled events"
-            message={calendarConfig.emptyStateMessage}
-            className="p-gutter-md"
-          />
+          <div className="flex flex-col gap-gutter-sm flex-1">
+            {activeListEvents.length > 0 ? (
+              activeListEvents.map((ev) => (
+                <button
+                  key={ev.id}
+                  type="button"
+                  onClick={() => onSelectEvent?.(ev.id)}
+                  className="w-full text-left p-gutter-md rounded-xl bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark hover:border-temple-gold transition-colors flex flex-col gap-1"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-mono text-mono-sm text-ocean-teal dark:text-temple-gold">
+                      <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${ev.calendarDotClass}`} />
+                      {ev.displayDate || ev.startDate}
+                    </span>
+                    <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold uppercase">
+                      {ev.eventType}
+                    </span>
+                  </div>
+                  <h4 className="font-headline text-title-md text-on-surface dark:text-on-dark">
+                    {ev.eventName}
+                  </h4>
+                  <p className="font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted line-clamp-2">
+                    {ev.venueName} — {ev.shortSummary}
+                  </p>
+                </button>
+              ))
+            ) : (
+              <EmptyState
+                icon="event_busy"
+                title="No scheduled events"
+                message={calendarConfig.emptyStateMessage}
+                className="p-gutter-md my-auto"
+              />
+            )}
+          </div>
         )}
       </div>
+
+      {viewMode === 'calendar' ? (
+        <div className="pt-gutter-md border-t border-outline dark:border-outline-dark flex flex-col gap-gutter-xs mt-auto">
+          {selectedDateStr ? (
+            <div className="flex items-center justify-between text-mono-sm font-mono text-ocean-teal dark:text-temple-gold mb-1">
+              <span>Events on {selectedDateStr}</span>
+              <button
+                type="button"
+                onClick={() => setSelectedDateStr(null)}
+                className="underline"
+              >
+                Show Month
+              </button>
+            </div>
+          ) : null}
+
+          {activeListEvents.length > 0 ? (
+            activeListEvents.map((ev) => (
+              <button
+                key={ev.id}
+                type="button"
+                onClick={() => onSelectEvent?.(ev.id)}
+                className="flex items-center justify-between gap-gutter-sm text-left px-2.5 py-1.5 rounded-lg hover:bg-surface dark:hover:bg-surface-dark transition-colors"
+              >
+                <span className="flex items-center gap-gutter-sm min-w-0">
+                  <span className={`w-3 h-3 rounded-full shrink-0 ${ev.calendarDotClass}`} />
+                  <span className="font-body text-body-sm text-on-surface dark:text-on-dark truncate">
+                    {ev.eventName}
+                  </span>
+                </span>
+                <span className="font-mono text-mono-sm text-on-surface-variant dark:text-on-dark-muted shrink-0">
+                  {ev.startDate}
+                </span>
+              </button>
+            ))
+          ) : (
+            <EmptyState
+              icon="event_busy"
+              title="No scheduled events"
+              message={calendarConfig.emptyStateMessage}
+              className="p-gutter-md"
+            />
+          )}
+        </div>
+      ) : null}
     </aside>
   );
 }

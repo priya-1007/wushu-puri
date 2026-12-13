@@ -25,17 +25,19 @@ export default function AthleteSpotlightsSection({ config, spotlights = [] }) {
             return (
               <article
                 key={spot.id}
-                className={`rounded-xl overflow-hidden shadow-md border flex flex-col h-full transition-colors duration-state-change ${
+                className={`group motion-card rounded-xl overflow-hidden shadow-md border hover:border-temple-gold flex flex-col h-full ${
                   isDark
                     ? 'bg-deep-dark-teal dark:bg-surface-dark-elevated text-on-deep-dark-teal border-outline-dark'
                     : 'bg-sand-ivory dark:bg-surface-dark-elevated text-on-surface dark:text-on-dark border-outline dark:border-outline-dark'
                 }`}
               >
-                <img
-                  src={spot.profilePhotograph}
-                  alt={`${spot.spotlightDisplayName} — ${spot.disciplineEvent}`}
-                  className="w-full h-64 object-cover"
-                />
+                <div className="cine-frame cine-sweep">
+                  <img
+                    src={spot.profilePhotograph}
+                    alt={`${spot.spotlightDisplayName} — ${spot.disciplineEvent}`}
+                    className="w-full h-64 object-cover"
+                  />
+                </div>
 
                 <div className="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
                   <div className="flex flex-col gap-gutter-xs">

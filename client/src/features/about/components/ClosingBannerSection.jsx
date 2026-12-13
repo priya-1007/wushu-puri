@@ -13,9 +13,6 @@ export default function ClosingBannerSection({ image, imageAlt }) {
       />
       <div className="relative max-w-7xl mx-auto px-page-margin py-20 flex flex-col md:flex-row items-center justify-between gap-gutter-xl">
         <div className="max-w-xl flex flex-col gap-gutter-sm">
-          <span className="font-mono text-mono-sm text-temple-gold uppercase">
-            Train With Us
-          </span>
           <h2 className="font-headline text-headline-lg text-on-deep-dark-teal">
             Begin Your Wushu Journey in Puri
           </h2>

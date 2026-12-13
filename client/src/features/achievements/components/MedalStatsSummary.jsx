@@ -7,7 +7,7 @@ export default function MedalStatsSummary({ stats }) {
   return (
     <div className="flex flex-col gap-gutter-md">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
-        <div className="bg-deep-dark-teal/95 rounded-xl px-2 py-gutter-md border border-temple-gold text-center flex flex-col items-center gap-gutter-xs">
+        <div className="motion-card bg-deep-dark-teal/95 rounded-xl px-2 py-gutter-md border border-temple-gold text-center flex flex-col items-center gap-gutter-xs">
           <span
             className="material-symbols-outlined text-headline-md text-temple-gold"
             aria-hidden="true"
@@ -22,7 +22,7 @@ export default function MedalStatsSummary({ stats }) {
           </span>
         </div>
 
-        <div className="bg-surface-dark-elevated/95 rounded-xl px-2 py-gutter-md border border-temple-gold text-center flex flex-col items-center gap-gutter-xs">
+        <div className="motion-card bg-surface-dark-elevated/95 rounded-xl px-2 py-gutter-md border border-temple-gold text-center flex flex-col items-center gap-gutter-xs">
           <span
             className="material-symbols-outlined text-headline-md text-temple-gold"
             aria-hidden="true"
@@ -37,7 +37,7 @@ export default function MedalStatsSummary({ stats }) {
           </span>
         </div>
 
-        <div className="bg-surface-dark-elevated/95 rounded-xl px-2 py-gutter-md border border-outline-dark text-center flex flex-col items-center gap-gutter-xs">
+        <div className="motion-card bg-surface-dark-elevated/95 rounded-xl px-2 py-gutter-md border border-outline-dark text-center flex flex-col items-center gap-gutter-xs">
           <span
             className="material-symbols-outlined text-headline-md text-on-dark-muted"
             aria-hidden="true"
@@ -52,7 +52,7 @@ export default function MedalStatsSummary({ stats }) {
           </span>
         </div>
 
-        <div className="bg-surface-dark-elevated/95 rounded-xl px-2 py-gutter-md border border-outline-dark text-center flex flex-col items-center gap-gutter-xs">
+        <div className="motion-card bg-surface-dark-elevated/95 rounded-xl px-2 py-gutter-md border border-outline-dark text-center flex flex-col items-center gap-gutter-xs">
           <span
             className="material-symbols-outlined text-headline-md text-heritage-red"
             aria-hidden="true"
@@ -68,7 +68,7 @@ export default function MedalStatsSummary({ stats }) {
         </div>
       </div>
 
-      <div className="bg-surface-dark-elevated/95 rounded-xl p-gutter-md border border-outline-dark grid grid-cols-3 gap-gutter-sm text-center">
+      <div className="motion-card bg-surface-dark-elevated/95 rounded-xl p-gutter-md border border-outline-dark grid grid-cols-3 gap-gutter-sm text-center">
         <div className="flex flex-col">
           <span className="font-display text-title-lg text-on-deep-dark-teal tabular-nums">
             {stats.byLevel.State}

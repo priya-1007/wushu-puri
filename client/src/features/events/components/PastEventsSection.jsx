@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SectionHeading from '../../../components/common/SectionHeading';
 
 /**
@@ -10,7 +10,17 @@ export default function PastEventsSection({
   onSelectEvent,
 }) {
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
   const total = slides.length;
+
+  useEffect(() => {
+    if (total <= 1 || paused) return undefined;
+    const id = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % total);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [total, paused]);
+
   if (!total) return null;
 
   const goTo = (idx) => setCurrent((idx + total) % total);
@@ -33,7 +43,11 @@ export default function PastEventsSection({
           </button>
         </div>
 
-        <div className="relative">
+        <div
+          className="relative"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
           <div className="overflow-hidden rounded-xl">
             <div
               className="flex transition-transform duration-500 ease-out"
@@ -48,13 +62,15 @@ export default function PastEventsSection({
                     <article
                       key={ev.id}
                       onClick={() => onSelectEvent?.(ev.id)}
-                      className="bg-surface-dark-elevated rounded-xl overflow-hidden border border-outline-dark hover:border-temple-gold flex flex-col h-full cursor-pointer transition-colors"
+                      className="group motion-card bg-surface-dark-elevated rounded-xl overflow-hidden border border-outline-dark hover:border-temple-gold flex flex-col h-full cursor-pointer"
                     >
-                      <img
-                        src={ev.poster}
-                        alt={ev.eventName}
-                        className="w-full h-48 object-cover"
-                      />
+                      <div className="cine-frame cine-sweep">
+                        <img
+                          src={ev.poster}
+                          alt={ev.eventName}
+                          className="w-full h-48 object-cover"
+                        />
+                      </div>
                       <div className="p-gutter-lg flex flex-col gap-gutter-xs">
                         <span className="font-mono text-mono-sm text-temple-gold">
                           {ev.displayDate}

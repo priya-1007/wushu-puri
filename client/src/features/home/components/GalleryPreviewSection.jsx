@@ -34,15 +34,15 @@ export default function GalleryPreviewSection() {
             <Link
               key={album.id || album.title}
               to={album.to || preview.viewAllDestination}
-              className="group bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark flex flex-col h-full"
+              className="group motion-card bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full"
             >
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-56 overflow-hidden cine-frame cine-gallery-tile cine-sweep">
                 <img
                   src={album.image}
                   alt={album.alt}
-                  className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105"
+                  className="w-full h-full object-cover"
                 />
-                <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-deep-dark-teal/90 text-temple-gold font-mono text-mono-sm uppercase">
+                <span className="z-10 absolute bottom-3 left-3 px-2.5 py-1 rounded bg-deep-dark-teal/90 text-temple-gold font-mono text-mono-sm uppercase">
                   {album.badge}
                 </span>
               </div>

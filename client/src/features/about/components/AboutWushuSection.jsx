@@ -12,9 +12,6 @@ export default function AboutWushuSection({ wushu }) {
       <div className="max-w-7xl mx-auto px-page-margin">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold uppercase tracking-widest">
-              {wushu.eyebrow}
-            </span>
             <h2 className="font-headline text-headline-lg text-on-surface dark:text-on-dark text-balance">
               {wushu.sectionHeading}
             </h2>
@@ -75,7 +72,7 @@ export default function AboutWushuSection({ wushu }) {
 
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
             {wushu.wushuFeatureImage ? (
-              <div className="rounded-2xl overflow-hidden shadow-lg border border-outline dark:border-outline-dark h-72 sm:h-80">
+              <div className="cine-frame cine-sweep cine-gold-border rounded-2xl shadow-lg border border-outline dark:border-outline-dark h-72 sm:h-80">
                 <img
                   src={wushu.wushuFeatureImage}
                   alt={wushu.wushuFeatureAlt}
@@ -88,7 +85,7 @@ export default function AboutWushuSection({ wushu }) {
                 {wushu.additionalWushuPhotographs.map((photo) => (
                   <div
                     key={photo.alt}
-                    className="rounded-xl overflow-hidden shadow-sm border border-outline dark:border-outline-dark h-40"
+                    className="cine-frame cine-sweep rounded-xl shadow-sm border border-outline dark:border-outline-dark h-40"
                   >
                     <img
                       src={photo.src}

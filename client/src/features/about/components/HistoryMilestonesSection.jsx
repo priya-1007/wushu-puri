@@ -18,7 +18,8 @@ export default function HistoryMilestonesSection({ milestones }) {
           {milestones.map((item) => (
             <div
               key={item.id}
-              className="bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline-dark flex flex-col gap-gutter-sm h-full"
+              data-reveal-item
+              className="motion-card bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline-dark hover:border-temple-gold flex flex-col gap-gutter-sm h-full"
             >
               <span className="font-mono text-mono-sm text-temple-gold tabular-nums">
                 {item.milestoneYear}

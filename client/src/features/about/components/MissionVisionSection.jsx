@@ -7,18 +7,18 @@ export default function MissionVisionSection({ mission, vision }) {
   return (
     <section className="bg-sand-ivory dark:bg-surface-dark-elevated py-section border-y border-outline dark:border-outline-dark transition-colors duration-state-change">
       <div className="max-w-7xl mx-auto px-page-margin">
-        <SectionHeading eyebrow="Our Purpose" title="Mission & Vision" className="mb-gutter-xl" />
+        <SectionHeading title="Mission & Vision" className="mb-gutter-xl" />
 
         <div className="flex flex-col gap-12 lg:gap-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-md lg:gap-0">
-            <div className="lg:col-start-1 lg:col-end-8 lg:row-start-1 relative h-72 sm:h-80 lg:h-[400px] rounded-2xl overflow-hidden shadow-lg border border-temple-gold/40 bg-deep-dark-teal">
+            <div className="lg:col-start-1 lg:col-end-8 lg:row-start-1 relative h-72 sm:h-80 lg:h-[400px] cine-frame cine-sweep cine-gold-border rounded-2xl shadow-lg border border-temple-gold/40 bg-deep-dark-teal">
               <img
                 src={mission.image}
                 alt={mission.imageAlt}
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/85 via-deep-dark-teal/20 to-transparent" />
-              <div className="absolute bottom-5 left-6 flex items-center gap-2">
+              <div className="z-10 absolute inset-0 bg-gradient-to-t from-deep-dark-teal/85 via-deep-dark-teal/20 to-transparent" />
+              <div className="z-10 absolute bottom-5 left-6 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-temple-gold" />
                 <span className="font-mono text-mono-sm text-on-deep-dark-teal uppercase tracking-wider">
                   {mission.imageCaption}
@@ -34,14 +34,9 @@ export default function MissionVisionSection({ mission, vision }) {
                       flag
                     </span>
                   </span>
-                  <div>
-                    <span className="font-mono text-mono-sm text-ocean-teal dark:text-temple-gold uppercase tracking-widest block">
-                      {mission.eyebrow}
-                    </span>
-                    <h3 className="font-headline text-headline-md text-on-surface dark:text-on-dark">
-                      {mission.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-headline text-headline-md text-on-surface dark:text-on-dark">
+                    {mission.title}
+                  </h3>
                 </div>
                 <span
                   className="font-display text-display-lg text-temple-gold/25 leading-none select-none hidden sm:block"
@@ -83,14 +78,9 @@ export default function MissionVisionSection({ mission, vision }) {
                       visibility
                     </span>
                   </span>
-                  <div>
-                    <span className="font-mono text-mono-sm text-temple-gold uppercase tracking-widest block">
-                      {vision.eyebrow}
-                    </span>
-                    <h3 className="font-headline text-headline-md text-on-deep-dark-teal">
-                      {vision.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-headline text-headline-md text-on-deep-dark-teal">
+                    {vision.title}
+                  </h3>
                 </div>
                 <span
                   className="font-display text-display-lg text-temple-gold/25 leading-none select-none hidden sm:block"
@@ -122,14 +112,14 @@ export default function MissionVisionSection({ mission, vision }) {
               </ul>
             </article>
 
-            <div className="lg:col-start-6 lg:col-end-13 lg:row-start-1 relative order-1 lg:order-2 h-72 sm:h-80 lg:h-[400px] rounded-2xl overflow-hidden shadow-lg border border-temple-gold/40 bg-surface-dark">
+            <div className="lg:col-start-6 lg:col-end-13 lg:row-start-1 relative order-1 lg:order-2 h-72 sm:h-80 lg:h-[400px] cine-frame cine-sweep cine-gold-border rounded-2xl shadow-lg border border-temple-gold/40 bg-surface-dark">
               <img
                 src={vision.image}
                 alt={vision.imageAlt}
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/85 via-deep-dark-teal/20 to-transparent" />
-              <div className="absolute bottom-5 right-6 flex items-center gap-2">
+              <div className="z-10 absolute inset-0 bg-gradient-to-t from-deep-dark-teal/85 via-deep-dark-teal/20 to-transparent" />
+              <div className="z-10 absolute bottom-5 right-6 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-heritage-red" />
                 <span className="font-mono text-mono-sm text-on-deep-dark-teal uppercase tracking-wider">
                   {vision.imageCaption}

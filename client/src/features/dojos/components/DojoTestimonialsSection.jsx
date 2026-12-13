@@ -41,7 +41,7 @@ export default function DojoTestimonialsSection({
           {testimonials.map((item) => (
             <article
               key={item.id}
-              className="bg-surface dark:bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline dark:border-outline-dark shadow-sm flex flex-col justify-between gap-gutter-md h-full"
+              className="motion-card bg-surface dark:bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline dark:border-outline-dark hover:border-temple-gold shadow-sm flex flex-col justify-between gap-gutter-md h-full"
             >
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-mono text-mono-sm text-ocean-teal dark:text-temple-gold uppercase">

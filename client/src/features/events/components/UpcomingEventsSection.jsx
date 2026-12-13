@@ -11,18 +11,27 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
 
   return (
     <div className="lg:col-span-7 flex flex-col gap-gutter-lg h-full">
-      <article className="bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark flex flex-col md:flex-row items-stretch flex-1 h-full">
-        <img
-          src={featured.poster}
-          alt={featured.eventName}
-          className="w-full md:w-72 h-60 md:h-auto object-cover shrink-0"
-        />
-        <div className="p-gutter-xl flex flex-col justify-between gap-gutter-md flex-1">
-          <div className="flex flex-col gap-gutter-xs">
+      <article className="group motion-card cine-gold-border bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col md:flex-row items-stretch flex-1 h-full">
+        <div className="w-full md:w-64 h-60 md:h-auto shrink-0 cine-frame cine-sweep">
+          <img
+            src={featured.poster}
+            alt={featured.eventName}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="p-gutter-xl flex flex-col justify-center gap-gutter-lg flex-1">
+          <div className="flex flex-col gap-gutter-sm">
             <div className="flex items-center justify-between gap-gutter-sm flex-wrap">
-              <span className="px-gutter-sm py-0.5 rounded bg-gold-tint text-on-temple-gold font-label text-label-md">
-                {featured.eventType}
-              </span>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-gutter-sm py-0.5 rounded bg-gold-tint text-on-temple-gold font-label text-label-md">
+                  {featured.eventType}
+                </span>
+                {featured.statusBadge ? (
+                  <span className="px-gutter-sm py-0.5 rounded bg-teal-tint text-deep-dark-teal font-label text-label-sm">
+                    {featured.statusBadge}
+                  </span>
+                ) : null}
+              </div>
               <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold">
                 {featured.displayDate}
               </span>
@@ -32,21 +41,48 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
               {featured.eventName}
             </h3>
 
-            <p className="font-body text-body-md text-on-surface-variant dark:text-on-dark-muted mt-1">
+            <p className="font-body text-body-md text-on-surface-variant dark:text-on-dark-muted">
               {featured.shortSummary}
             </p>
 
-            <p className="font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted flex items-center gap-1 mt-1">
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                location_on
-              </span>
-              {featured.venueName}
-            </p>
+            <div className="flex flex-col gap-1.5 pt-2 border-t border-outline dark:border-outline-dark font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted">
+              <p className="flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold" aria-hidden="true">
+                  location_on
+                </span>
+                <span>{featured.venueName}</span>
+              </p>
+              {featured.startTime ? (
+                <p className="flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold" aria-hidden="true">
+                    schedule
+                  </span>
+                  <span>
+                    {featured.startTime}
+                    {featured.endTime ? ` – ${featured.endTime}` : ''}
+                    {featured.eventLevel ? ` • ${featured.eventLevel} Level` : ''}
+                  </span>
+                </p>
+              ) : null}
+              {featured.registrationInformation ? (
+                <p className="flex items-start gap-1.5">
+                  <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold shrink-0 mt-0.5" aria-hidden="true">
+                    info
+                  </span>
+                  <span>{featured.registrationInformation}</span>
+                </p>
+              ) : null}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-gutter-sm">
             {featured.registrationLink ? (
-              <Button to={featured.registrationLink} variant="primary" icon="arrow_forward">
+              <Button
+                to={featured.registrationLink}
+                variant="primary"
+                icon="arrow_forward"
+                className="whitespace-nowrap"
+              >
                 Register Athlete
               </Button>
             ) : null}
@@ -54,6 +90,7 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
               onClick={() => onSelectEvent?.(featured.id)}
               variant="outlineTeal"
               icon="event_note"
+              className="whitespace-nowrap"
             >
               Schedule &amp; Sub-events
             </Button>

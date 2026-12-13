@@ -20,10 +20,10 @@ export default function NoticesPanel({ notices = [], onSelectNotice }) {
           {notices.map((notice) => (
             <article
               key={notice.id}
-              className={`rounded-xl p-gutter-lg border flex flex-col justify-between gap-gutter-md h-full ${
+              className={`motion-card rounded-xl p-gutter-lg border flex flex-col justify-between gap-gutter-md h-full ${
                 notice.pinToTop
                   ? 'bg-surface dark:bg-surface-dark border-temple-gold shadow-md'
-                  : 'bg-surface dark:bg-surface-dark border-outline dark:border-outline-dark shadow-sm'
+                  : 'bg-surface dark:bg-surface-dark border-outline dark:border-outline-dark hover:border-temple-gold shadow-sm'
               }`}
             >
               <div className="flex flex-col gap-gutter-sm">

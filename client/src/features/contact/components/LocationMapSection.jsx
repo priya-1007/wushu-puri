@@ -14,7 +14,6 @@ export default function LocationMapSection({ addressAndMap }) {
       <div className="max-w-7xl mx-auto px-page-margin">
         <div className="bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline-dark grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-5 p-gutter-xl flex flex-col justify-center gap-gutter-md">
-            <span className="font-mono text-mono-sm text-temple-gold uppercase">Visit Us</span>
             <h2 className="font-headline text-headline-md text-on-deep-dark-teal">
               Puri District Headquarters
             </h2>

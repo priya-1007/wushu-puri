@@ -29,7 +29,7 @@ export default function FilterPills({
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange?.(optionValue)}
-            className={`${sizeClass} rounded-full font-label transition-colors duration-state-change border ${
+            className={`${sizeClass} rounded-full font-label transition-all duration-state-change border hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-temple-gold ${
               isActive
                 ? 'bg-deep-dark-teal dark:bg-temple-gold text-on-deep-dark-teal dark:text-on-temple-gold border-deep-dark-teal dark:border-temple-gold shadow-sm'
                 : 'bg-surface dark:bg-surface-dark-elevated text-on-surface-variant dark:text-on-dark-muted border-outline dark:border-outline-dark hover:border-deep-dark-teal dark:hover:border-temple-gold'

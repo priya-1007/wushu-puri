@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import Button from '../../../components/common/Button';
+import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import { getHomeHero } from '../../../services/homeService';
 
 const ALIGNMENT_CLASSES = {
@@ -11,12 +13,16 @@ const ALIGNMENT_CLASSES = {
  * Full-bleed Homepage Hero section with Temple-Gold curved wave transition.
  */
 export default function HeroSection() {
+  const heroRef = useRef(null);
   const hero = getHomeHero();
   const alignClass = ALIGNMENT_CLASSES[hero.heroTextAlignment] || ALIGNMENT_CLASSES.Left;
 
   return (
-    <section className="relative bg-gradient-to-br from-surface-dark via-deep-dark-teal to-ocean-teal dark:from-surface-dark dark:via-surface-dark-elevated dark:to-deep-dark-teal text-on-deep-dark-teal overflow-hidden transition-colors duration-state-change">
-      <div className="absolute inset-0 pointer-events-none overflow-hidden flex justify-end">
+    <section
+      ref={heroRef}
+      className="relative bg-gradient-to-br from-surface-dark via-deep-dark-teal to-ocean-teal dark:from-surface-dark dark:via-surface-dark-elevated dark:to-deep-dark-teal text-on-deep-dark-teal overflow-hidden transition-colors duration-state-change"
+    >
+      <div className="absolute inset-0 pointer-events-none overflow-hidden flex justify-end hero-photo-parallax">
         <div
           className="relative w-full lg:w-[68%] h-full"
           style={{
@@ -29,27 +35,33 @@ export default function HeroSection() {
           <img
             src={hero.heroBackgroundVisual}
             alt={hero.heroBackgroundAlt}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-center hero-ken-burns"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/70 via-transparent to-ocean-teal/20"
           />
         </div>
       </div>
 
+      <HeroAtmosphere sectionRef={heroRef} />
+
       <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-20 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center min-h-[480px] lg:min-h-[520px]">
         <div className={`${alignClass} flex flex-col gap-gutter-md`}>
-          <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
+          <h1 className="hero-enter hero-title-depth font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
             {hero.heroHeadingPrimary}{' '}
-            <span className="text-temple-gold block mt-1">{hero.heroHeadingAccent}</span>
+            <span className="text-temple-gold hero-gold-gleam block mt-1">{hero.heroHeadingAccent}</span>
           </h1>
 
-          <div className="w-28 h-1 rounded-full bg-gradient-to-r from-temple-gold to-heritage-red" />
+          <div className="hero-bar-draw w-28 h-1 rounded-full bg-gradient-to-r from-temple-gold to-heritage-red" />
 
           {hero.supportingStatement ? (
-            <p className="font-body text-body-lg text-on-dark-muted max-w-prose text-pretty">
+            <p className="hero-enter-delay-1 font-body text-body-lg text-on-dark-muted max-w-prose text-pretty">
               {hero.supportingStatement}
             </p>
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+          <div className="hero-enter-delay-2 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
             <Button to={hero.primaryButtonDestination} variant="primaryLg" icon="arrow_forward">
               {hero.primaryButtonLabel}
             </Button>
@@ -62,7 +74,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="relative w-full overflow-hidden leading-none">
+      <div className="relative z-10 w-full overflow-hidden leading-none">
         <svg
           viewBox="0 0 1440 120"
           fill="none"

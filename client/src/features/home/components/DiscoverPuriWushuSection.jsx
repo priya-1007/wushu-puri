@@ -20,9 +20,6 @@ export default function DiscoverPuriWushuSection() {
 
         <div className="mb-gutter-xl bg-deep-dark-teal dark:bg-surface-dark text-on-deep-dark-teal rounded-2xl p-gutter-xl border border-outline-dark shadow-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-sm">
-            <span className="font-mono text-mono-sm text-temple-gold uppercase tracking-widest">
-              {data.eyebrow}
-            </span>
             <h3 className="font-headline text-headline-md text-on-deep-dark-teal text-balance">
               {data.cardHeading}
             </h3>
@@ -30,11 +27,13 @@ export default function DiscoverPuriWushuSection() {
               {data.introductoryText}
             </p>
             {data.wushuImage ? (
-              <img
-                src={data.wushuImage}
-                alt="Wushu Taolu and Sanda demonstration"
-                className="w-full h-44 object-cover rounded-xl border border-outline-dark mt-gutter-xs"
-              />
+              <div className="cine-frame cine-sweep cine-gold-border rounded-xl border border-outline-dark mt-gutter-xs">
+                <img
+                  src={data.wushuImage}
+                  alt="Wushu Taolu and Sanda demonstration"
+                  className="w-full h-44 object-cover"
+                />
+              </div>
             ) : null}
             <div className="pt-gutter-xs">
               <Button to={data.buttonDestination} variant="link" icon="arrow_forward">
@@ -47,7 +46,8 @@ export default function DiscoverPuriWushuSection() {
             {data.pillars.map((pillar) => (
               <div
                 key={pillar.title}
-                className="bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline-dark flex flex-col gap-gutter-xs"
+                data-reveal-item
+                className="motion-card bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline-dark hover:border-temple-gold/60 flex flex-col gap-gutter-xs"
               >
                 <div className="flex items-center gap-gutter-sm">
                   <span
@@ -72,10 +72,16 @@ export default function DiscoverPuriWushuSection() {
           {data.quickCards.map((card) => (
             <article
               key={card.id}
-              className="bg-sand-ivory dark:bg-surface-dark rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark flex flex-col h-full"
+              className="group motion-card bg-sand-ivory dark:bg-surface-dark rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full"
             >
               {card.cardImage ? (
-                <img src={card.cardImage} alt={card.alt} className="w-full h-52 object-cover" />
+                <div className="cine-frame cine-sweep">
+                  <img
+                    src={card.cardImage}
+                    alt={card.alt}
+                    className="w-full h-52 object-cover"
+                  />
+                </div>
               ) : null}
               <div className="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
                 <div className="flex flex-col gap-gutter-xs">

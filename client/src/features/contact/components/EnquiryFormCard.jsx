@@ -68,10 +68,7 @@ export default function EnquiryFormCard({ config, initialTopic }) {
       className="lg:col-span-7 bg-sand-ivory dark:bg-surface-dark-elevated rounded-xl p-gutter-xl border border-outline dark:border-outline-dark shadow-md text-on-surface dark:text-on-dark"
     >
       <div className="mb-gutter-lg">
-        <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold uppercase">
-          {config.eyebrow}
-        </span>
-        <h2 className="font-headline text-headline-md text-on-surface dark:text-on-dark mt-1">
+        <h2 className="font-headline text-headline-md text-on-surface dark:text-on-dark">
           {config.formHeading}
         </h2>
         <p className="font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted mt-1">

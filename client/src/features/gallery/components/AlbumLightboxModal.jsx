@@ -66,11 +66,12 @@ export default function AlbumLightboxModal({ album, initialPhotoIndex = 0, onClo
           </div>
 
           {currentPhoto && (
-            <div className="relative bg-deep-dark-teal rounded-xl flex items-center justify-center h-64 sm:h-[380px] overflow-hidden border border-outline dark:border-outline-dark">
+            <div className="relative bg-deep-dark-teal rounded-xl flex items-center justify-center h-64 sm:h-[380px] overflow-hidden border border-outline dark:border-outline-dark cine-gold-border">
               <img
+                key={currentPhoto.id || photoIdx}
                 src={currentPhoto.photographFile}
                 alt={currentPhoto.alternativeText || currentPhoto.mediaTitle}
-                className="w-full h-full object-contain bg-deep-dark-teal"
+                className="lightbox-photo-enter w-full h-full object-contain bg-deep-dark-teal"
               />
 
               {photos.length > 1 && (
@@ -81,7 +82,7 @@ export default function AlbumLightboxModal({ album, initialPhotoIndex = 0, onClo
                       setPhotoIdx((prev) => (prev - 1 + photos.length) % photos.length)
                     }
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-deep-dark-teal/85 text-on-deep-dark-teal border border-temple-gold/60 hover:bg-temple-gold hover:text-on-temple-gold flex items-center justify-center transition-colors"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-deep-dark-teal/85 text-on-deep-dark-teal border border-temple-gold/60 hover:bg-temple-gold hover:text-on-temple-gold hover:scale-105 active:scale-95 flex items-center justify-center transition-all"
                   >
                     <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                       chevron_left
@@ -91,7 +92,7 @@ export default function AlbumLightboxModal({ album, initialPhotoIndex = 0, onClo
                     type="button"
                     onClick={() => setPhotoIdx((prev) => (prev + 1) % photos.length)}
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-deep-dark-teal/85 text-on-deep-dark-teal border border-temple-gold/60 hover:bg-temple-gold hover:text-on-temple-gold flex items-center justify-center transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-deep-dark-teal/85 text-on-deep-dark-teal border border-temple-gold/60 hover:bg-temple-gold hover:text-on-temple-gold hover:scale-105 active:scale-95 flex items-center justify-center transition-all"
                   >
                     <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                       chevron_right

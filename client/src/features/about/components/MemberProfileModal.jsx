@@ -22,7 +22,7 @@ export default function MemberProfileModal({ member, onClose }) {
           <img
             src={member.memberPhotograph}
             alt={`${displayRole} portrait`}
-            className="w-20 h-20 rounded-full object-cover border-2 border-temple-gold shrink-0"
+            className="cine-portrait w-20 h-20 rounded-full object-cover border-2 border-temple-gold shrink-0"
           />
           <div>
             <span className="inline-block px-gutter-sm py-0.5 rounded-full bg-temple-gold text-on-temple-gold font-label text-label-md uppercase mb-1">

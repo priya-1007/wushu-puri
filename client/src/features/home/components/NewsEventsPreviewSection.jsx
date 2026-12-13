@@ -18,13 +18,16 @@ export default function NewsEventsPreviewSection() {
             <Link
               key={item.title}
               to={item.to}
-              className="group rounded-xl overflow-hidden shadow-md bg-deep-dark-teal flex flex-col h-full"
+              data-reveal-item
+              className="group motion-card rounded-xl overflow-hidden shadow-md bg-deep-dark-teal border border-transparent hover:border-temple-gold flex flex-col h-full"
             >
-              <img
-                src={item.image}
-                alt={item.alt}
-                className="w-full h-72 object-cover transition-transform duration-surface-enter group-hover:scale-105"
-              />
+              <div className="cine-frame cine-sweep">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  className="w-full h-72 object-cover"
+                />
+              </div>
               <div className="bg-deep-dark-teal px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
                 <div className="min-w-0">
                   <h3 className="font-headline text-headline-md text-on-deep-dark-teal">
@@ -37,7 +40,7 @@ export default function NewsEventsPreviewSection() {
                   ) : null}
                 </div>
                 <span
-                  className="material-symbols-outlined text-temple-gold text-headline-md shrink-0"
+                  className="material-symbols-outlined text-temple-gold text-headline-md shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 >
                   arrow_forward

@@ -87,20 +87,20 @@ export default function RollOfHonorSection({ records = [], onSelectAchievement }
                     onSelectAchievement?.(rec.id);
                   }
                 }}
-                className={`rounded-xl overflow-hidden shadow-md border flex flex-col h-full cursor-pointer hover:border-temple-gold transition-colors focus:outline-none focus:ring-2 focus:ring-temple-gold ${
+                className={`group motion-card rounded-xl overflow-hidden shadow-md border flex flex-col h-full cursor-pointer hover:border-temple-gold focus:outline-none focus:ring-2 focus:ring-temple-gold ${
                   rec.darkFeatureCard
                     ? 'bg-deep-dark-teal dark:bg-surface-dark-elevated text-on-deep-dark-teal border-outline-dark'
                     : 'bg-sand-ivory dark:bg-surface-dark-elevated border-outline dark:border-outline-dark'
                 }`}
               >
-                <div className="relative h-64">
+                <div className="relative h-64 cine-frame cine-sweep">
                   <img
                     src={rec.achievementPhotograph}
                     alt={rec.achievementTitle}
                     className="w-full h-full object-cover"
                   />
                   <span
-                    className={`absolute top-4 right-4 px-gutter-md py-1 rounded-full font-label text-label-md inline-flex items-center gap-1 shadow ${
+                    className={`z-10 absolute top-4 right-4 px-gutter-md py-1 rounded-full font-label text-label-md inline-flex items-center gap-1 shadow ${
                       MEDAL_BADGE_CLASS[rec.medalType] || MEDAL_BADGE_CLASS.Gold
                     }`}
                   >

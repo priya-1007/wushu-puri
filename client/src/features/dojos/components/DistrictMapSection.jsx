@@ -26,10 +26,7 @@ export default function DistrictMapSection({
     >
       <div className="lg:col-span-4 p-gutter-lg bg-deep-dark-teal text-on-deep-dark-teal flex flex-col justify-between gap-gutter-md">
         <div>
-          <span className="font-mono text-mono-sm text-temple-gold uppercase">
-            District Locator
-          </span>
-          <h3 className="font-headline text-headline-md text-on-deep-dark-teal mt-1">
+          <h3 className="font-headline text-headline-md text-on-deep-dark-teal">
             {mapConfig.mapSectionHeading}
           </h3>
           <p className="font-body text-body-sm text-on-dark-muted mt-1">

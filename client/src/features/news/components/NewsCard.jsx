@@ -3,13 +3,15 @@
  */
 export default function NewsCard({ article, onReadMore }) {
   return (
-    <article className="bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-sm border border-outline dark:border-outline-dark flex flex-col h-full">
+    <article className="group motion-card bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-sm border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full">
       {article.mainPhotograph ? (
-        <img
-          src={article.mainPhotograph}
-          alt={article.mainPhotoAlt || article.headline}
-          className="w-full h-52 object-cover"
-        />
+        <div className="cine-frame cine-sweep">
+          <img
+            src={article.mainPhotograph}
+            alt={article.mainPhotoAlt || article.headline}
+            className="w-full h-52 object-cover"
+          />
+        </div>
       ) : null}
       <div className="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
         <div>

@@ -1,8 +1,7 @@
 /**
- * Reusable section heading with optional eyebrow tag and subtitle.
+ * Reusable section heading with optional subtitle.
  */
 export default function SectionHeading({
-  eyebrow,
   title,
   subtitle,
   align = 'left',
@@ -19,11 +18,6 @@ export default function SectionHeading({
 
   return (
     <div className={`flex flex-col gap-gutter-xs ${alignClass} ${className}`.trim()}>
-      {eyebrow ? (
-        <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold uppercase tracking-widest">
-          {eyebrow}
-        </span>
-      ) : null}
       <h2 className={`font-headline text-headline-lg text-balance ${titleColor}`}>
         {title}
       </h2>

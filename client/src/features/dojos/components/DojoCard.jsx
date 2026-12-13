@@ -5,13 +5,15 @@ import Button from '../../../components/common/Button';
  */
 export default function DojoCard({ dojo, onOpenDetails }) {
   return (
-    <article className="bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark flex flex-col h-full">
+    <article className="group motion-card bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col h-full">
       <div className="relative">
-        <img
-          src={dojo.cardPhotograph}
-          alt={dojo.cardAlt}
-          className="w-full h-64 object-cover"
-        />
+        <div className="cine-frame cine-sweep">
+          <img
+            src={dojo.cardPhotograph}
+            alt={dojo.cardAlt}
+            className="w-full h-64 object-cover"
+          />
+        </div>
         <div className="px-gutter-lg py-gutter-sm bg-deep-dark-teal flex items-center justify-between">
           <span className="font-mono text-mono-sm text-temple-gold uppercase">
             {dojo.locationLocality} Zone

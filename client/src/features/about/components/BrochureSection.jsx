@@ -15,7 +15,7 @@ export default function BrochureSection({ brochure, onOpenBrochure }) {
         <div className="bg-sand-ivory dark:bg-surface-dark-elevated rounded-2xl border border-outline dark:border-outline-dark shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
           {brochure.brochureCover ? (
             <div className="lg:col-span-4 bg-deep-dark-teal p-gutter-xl flex items-center justify-center">
-              <div className="w-56 sm:w-64 aspect-[3/4] rounded-xl overflow-hidden shadow-xl border-2 border-temple-gold/70 bg-surface-dark">
+              <div className="cine-frame cine-sweep cine-gold-border w-56 sm:w-64 aspect-[3/4] rounded-xl shadow-xl border-2 border-temple-gold/70 bg-surface-dark">
                 <img
                   src={brochure.brochureCover}
                   alt={`${brochure.brochureTitle} cover`}

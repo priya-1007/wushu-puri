@@ -58,10 +58,10 @@ export default function TestimonialsSection() {
                   {group.map((item) => (
                     <article
                       key={item.id}
-                      className={`rounded-xl p-gutter-xl shadow-md border flex flex-col justify-between gap-gutter-lg h-full ${
+                      className={`motion-card rounded-xl p-gutter-xl shadow-md border flex flex-col justify-between gap-gutter-lg h-full ${
                         item.darkCard
-                          ? 'bg-deep-dark-teal dark:bg-surface-dark-elevated text-on-deep-dark-teal border-outline-dark'
-                          : 'bg-surface dark:bg-surface-dark-elevated border-outline dark:border-outline-dark'
+                          ? 'bg-deep-dark-teal dark:bg-surface-dark-elevated text-on-deep-dark-teal border-outline-dark hover:border-temple-gold'
+                          : 'bg-surface dark:bg-surface-dark-elevated border-outline dark:border-outline-dark hover:border-temple-gold'
                       }`}
                     >
                       <div className="flex flex-col gap-gutter-md">
@@ -102,7 +102,7 @@ export default function TestimonialsSection() {
                           <img
                             src={item.profilePhotograph}
                             alt={item.contextLine || item.roleLabel}
-                            className="w-12 h-12 rounded-full object-cover border-2 border-temple-gold shrink-0"
+                            className="cine-portrait w-12 h-12 rounded-full object-cover border-2 border-temple-gold shrink-0"
                           />
                         ) : null}
                         <div>
@@ -139,7 +139,7 @@ export default function TestimonialsSection() {
                 type="button"
                 onClick={() => goTo(current - 1)}
                 aria-label="Previous testimonials"
-                className="w-9 h-9 rounded-full bg-deep-dark-teal text-temple-gold border border-temple-gold/60 flex items-center justify-center hover:bg-temple-gold hover:text-on-temple-gold transition-colors"
+                className="w-9 h-9 rounded-full bg-deep-dark-teal text-temple-gold border border-temple-gold/60 flex items-center justify-center hover:bg-temple-gold hover:text-on-temple-gold hover:scale-105 active:scale-95 transition-all"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   chevron_left
@@ -162,7 +162,7 @@ export default function TestimonialsSection() {
                 type="button"
                 onClick={() => goTo(current + 1)}
                 aria-label="Next testimonials"
-                className="w-9 h-9 rounded-full bg-deep-dark-teal text-temple-gold border border-temple-gold/60 flex items-center justify-center hover:bg-temple-gold hover:text-on-temple-gold transition-colors"
+                className="w-9 h-9 rounded-full bg-deep-dark-teal text-temple-gold border border-temple-gold/60 flex items-center justify-center hover:bg-temple-gold hover:text-on-temple-gold hover:scale-105 active:scale-95 transition-all"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   chevron_right

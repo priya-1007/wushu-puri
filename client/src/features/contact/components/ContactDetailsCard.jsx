@@ -11,10 +11,7 @@ export default function ContactDetailsCard({
     <aside className="lg:col-span-5 flex flex-col gap-gutter-lg">
       <div className="bg-sand-ivory dark:bg-surface-dark-elevated text-on-surface dark:text-on-dark rounded-xl p-gutter-xl shadow-md border border-outline dark:border-outline-dark flex flex-col gap-gutter-lg">
         <div>
-          <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold uppercase">
-            Secretariat
-          </span>
-          <h2 className="font-headline text-headline-md text-on-surface dark:text-on-dark mt-1">
+          <h2 className="font-headline text-headline-md text-on-surface dark:text-on-dark">
             {info.contactSectionHeading}
           </h2>
           <p className="font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted mt-1">

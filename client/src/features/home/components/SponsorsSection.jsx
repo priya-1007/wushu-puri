@@ -19,7 +19,7 @@ export default function SponsorsSection() {
           <img
             src={sponsors.stripImage}
             alt={sponsors.stripAlt}
-            className="w-full max-w-5xl h-auto object-contain"
+            className="w-full max-w-5xl h-auto object-contain cine-sponsor-logo"
             style={{ clipPath: 'inset(6px 28px 18px 6px)' }}
           />
         </div>

@@ -1,10 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /**
  * Interactive dojo facility & training photograph carousel inside DojoDetailModal.
  */
 export default function DojoFacilityGallerySlider({ items = [] }) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (items.length <= 1 || paused) return undefined;
+    const id = setInterval(() => {
+      setIndex((prev) => (prev + 1) % items.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [items.length, paused]);
 
   if (!items.length) return null;
 
@@ -16,7 +25,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
   };
 
   return (
-    <div>
+    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="flex items-center justify-between gap-2 mb-gutter-sm">
         <h4 className="font-headline text-title-md text-on-surface dark:text-on-dark flex items-center gap-2">
           <span
@@ -32,7 +41,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
         </span>
       </div>
 
-      <div className="relative rounded-xl overflow-hidden border border-outline dark:border-outline-dark bg-deep-dark-teal h-52 sm:h-64">
+      <div className="relative rounded-xl overflow-hidden border border-outline dark:border-outline-dark bg-deep-dark-teal h-52 sm:h-64 cine-frame cine-sweep cine-gold-border">
         <img
           src={active.mediaThumbnail}
           alt={active.galleryItemTitle}
@@ -44,7 +53,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
               type="button"
               onClick={() => goTo(safeIndex - 1)}
               aria-label="Previous dojo photo"
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-deep-dark-teal/85 text-on-deep-dark-teal border border-temple-gold/60 hover:bg-temple-gold hover:text-on-temple-gold flex items-center justify-center transition-colors"
+              className="z-10 absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-deep-dark-teal/85 text-on-deep-dark-teal border border-temple-gold/60 hover:bg-temple-gold hover:text-on-temple-gold flex items-center justify-center transition-colors"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 chevron_left
@@ -54,7 +63,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
               type="button"
               onClick={() => goTo(safeIndex + 1)}
               aria-label="Next dojo photo"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-deep-dark-teal/85 text-on-deep-dark-teal border border-temple-gold/60 hover:bg-temple-gold hover:text-on-temple-gold flex items-center justify-center transition-colors"
+              className="z-10 absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-deep-dark-teal/85 text-on-deep-dark-teal border border-temple-gold/60 hover:bg-temple-gold hover:text-on-temple-gold flex items-center justify-center transition-colors"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 chevron_right
@@ -63,7 +72,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
           </>
         ) : null}
 
-        <div className="absolute inset-x-0 bottom-0 px-gutter-md py-2 bg-gradient-to-t from-deep-dark-teal/95 to-transparent text-on-deep-dark-teal">
+        <div className="z-10 absolute inset-x-0 bottom-0 px-gutter-md py-2 bg-gradient-to-t from-deep-dark-teal/95 to-transparent text-on-deep-dark-teal">
           <p className="font-body text-body-sm text-on-deep-dark-teal">
             {active.galleryItemTitle}
           </p>

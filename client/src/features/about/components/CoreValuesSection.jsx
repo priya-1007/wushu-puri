@@ -13,7 +13,8 @@ export default function CoreValuesSection({ values, galleryStrip }) {
           {values.map((val) => (
             <div
               key={val.coreValueTitle}
-              className="bg-sand-ivory dark:bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline dark:border-outline-dark flex flex-col gap-gutter-sm h-full"
+              data-reveal-item
+              className="motion-card bg-sand-ivory dark:bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col gap-gutter-sm h-full"
             >
               <div className="flex items-center gap-gutter-sm">
                 <span
@@ -38,9 +39,14 @@ export default function CoreValuesSection({ values, galleryStrip }) {
             {galleryStrip.map((photo) => (
               <div
                 key={photo.alt}
-                className="rounded-xl overflow-hidden shadow-sm border border-outline dark:border-outline-dark h-60"
+                data-reveal-item
+                className="group cine-frame cine-sweep rounded-xl shadow-sm border border-outline dark:border-outline-dark h-60"
               >
-                <img src={photo.src} alt={photo.alt} className="w-full h-full object-cover" />
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="w-full h-full object-cover"
+                />
               </div>
             ))}
           </div>

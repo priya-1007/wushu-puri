@@ -5,7 +5,7 @@ export default function PageHeroWave({
   fillClass = 'fill-sand-ivory dark:fill-surface-dark',
 }) {
   return (
-    <div className="relative w-full overflow-hidden leading-none">
+    <div className="relative z-10 w-full overflow-hidden leading-none">
       <svg
         viewBox="0 0 1440 120"
         fill="none"

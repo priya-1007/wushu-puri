@@ -39,7 +39,7 @@ export default function HierarchyTreeSection({ tree, onSelectMember }) {
               <img
                 src={root.memberPhotograph}
                 alt={`${root.roleTitle || root.designation} portrait`}
-                className="w-20 h-20 rounded-full object-cover border-2 border-temple-gold"
+                className="cine-portrait w-20 h-20 rounded-full object-cover border-2 border-temple-gold"
               />
               <div>
                 <span className="inline-block px-gutter-sm py-0.5 rounded-full bg-temple-gold text-on-temple-gold font-label text-label-md uppercase mb-1">
@@ -79,7 +79,7 @@ export default function HierarchyTreeSection({ tree, onSelectMember }) {
                       <img
                         src={member.memberPhotograph}
                         alt={`${member.roleTitle || member.designation} portrait`}
-                        className="w-16 h-16 rounded-full object-cover border-2 border-ocean-teal"
+                        className="cine-portrait w-16 h-16 rounded-full object-cover border-2 border-ocean-teal"
                       />
                       <div>
                         <span className="inline-block px-gutter-sm py-0.5 rounded-full bg-teal-tint text-ocean-teal font-label text-label-md uppercase mb-1">
@@ -118,7 +118,7 @@ export default function HierarchyTreeSection({ tree, onSelectMember }) {
                     <img
                       src={member.memberPhotograph}
                       alt={`${member.roleTitle || member.designation} portrait`}
-                      className="w-14 h-14 rounded-full object-cover shrink-0 border border-outline dark:border-outline-dark"
+                      className="cine-portrait w-14 h-14 rounded-full object-cover shrink-0 border border-outline dark:border-outline-dark"
                     />
                     <div className="min-w-0">
                       <span className="font-label text-label-md text-ocean-teal dark:text-temple-gold uppercase block truncate">

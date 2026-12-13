@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const FEATURED_SLIDES = [
   {
@@ -40,7 +40,16 @@ const FEATURED_SLIDES = [
  */
 export default function FeaturedActionSlider({ onOpenAlbum }) {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
   const current = FEATURED_SLIDES[slideIdx];
+
+  useEffect(() => {
+    if (FEATURED_SLIDES.length <= 1 || paused) return undefined;
+    const id = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % FEATURED_SLIDES.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [paused]);
 
   const handleStep = (e, delta) => {
     e.stopPropagation();
@@ -48,7 +57,11 @@ export default function FeaturedActionSlider({ onOpenAlbum }) {
   };
 
   return (
-    <figure className="md:col-span-5 md:row-span-2 relative rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark group h-96 md:h-full">
+    <figure
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="md:col-span-5 md:row-span-2 relative rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark cine-gold-border group h-96 md:h-full"
+    >
       <button
         type="button"
         onClick={() => onOpenAlbum?.(current.albumId, current.photoIndex)}
@@ -60,7 +73,7 @@ export default function FeaturedActionSlider({ onOpenAlbum }) {
           style={{ transform: `translateX(-${slideIdx * 100}%)` }}
         >
           {FEATURED_SLIDES.map((slide) => (
-            <div key={slide.title} className="w-full h-full shrink-0 relative">
+            <div key={slide.title} className="cine-frame cine-sweep cine-sweep-auto w-full h-full shrink-0 relative">
               <img src={slide.src} alt={slide.alt} className="w-full h-full object-cover" />
             </div>
           ))}

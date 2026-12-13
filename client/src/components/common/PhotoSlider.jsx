@@ -30,7 +30,7 @@ export default function PhotoSlider({
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={`relative rounded-xl overflow-hidden shadow-md border ${borderClass} bg-deep-dark-teal ${className}`.trim()}
+      className={`group cine-frame cine-sweep cine-gold-border relative rounded-xl overflow-hidden shadow-md border ${borderClass} bg-deep-dark-teal ${className}`.trim()}
     >
       <div
         className="flex transition-transform duration-500 ease-out"
@@ -41,7 +41,7 @@ export default function PhotoSlider({
             <img
               src={slide.src}
               alt={slide.alt}
-              className="w-full h-80 object-cover"
+              className="w-full h-80 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           </div>
         ))}
@@ -53,7 +53,7 @@ export default function PhotoSlider({
             type="button"
             onClick={() => goTo(current - 1)}
             aria-label="Previous photo"
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-deep-dark-teal/85 text-temple-gold border border-temple-gold/60 flex items-center justify-center hover:bg-temple-gold hover:text-on-temple-gold transition-colors"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-deep-dark-teal/85 text-temple-gold border border-temple-gold/60 flex items-center justify-center hover:bg-temple-gold hover:text-on-temple-gold hover:scale-105 active:scale-95 transition-all"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               chevron_left
@@ -63,7 +63,7 @@ export default function PhotoSlider({
             type="button"
             onClick={() => goTo(current + 1)}
             aria-label="Next photo"
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-deep-dark-teal/85 text-temple-gold border border-temple-gold/60 flex items-center justify-center hover:bg-temple-gold hover:text-on-temple-gold transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-deep-dark-teal/85 text-temple-gold border border-temple-gold/60 flex items-center justify-center hover:bg-temple-gold hover:text-on-temple-gold hover:scale-105 active:scale-95 transition-all"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               chevron_right

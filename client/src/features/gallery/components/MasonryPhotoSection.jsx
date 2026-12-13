@@ -99,20 +99,20 @@ export default function MasonryPhotoSection({
               key={tile.id}
               className={`${
                 showAll ? tile.spanClass : 'md:col-span-6'
-              } relative rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark group h-64 md:h-full`}
+              } motion-card relative rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold group h-64 md:h-full`}
             >
               <button
                 type="button"
                 onClick={() => onOpenAlbum?.(tile.albumId, tile.photoIndex)}
                 aria-label={`Open ${tile.alt} in gallery lightbox`}
-                className="w-full h-full block text-left"
+                className="cine-frame cine-gallery-tile cine-sweep w-full h-full block text-left"
               >
                 <img
                   src={tile.src}
                   alt={tile.alt}
-                  className="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105"
+                  className="w-full h-full object-cover"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 px-gutter-md py-gutter-sm bg-deep-dark-teal/95 text-on-deep-dark-teal flex items-center justify-between">
+                <figcaption className="z-10 absolute inset-x-0 bottom-0 px-gutter-md py-gutter-sm bg-deep-dark-teal/95 text-on-deep-dark-teal flex items-center justify-between">
                   <span className="font-mono text-mono-sm text-temple-gold uppercase">
                     {tile.badge}
                   </span>
@@ -136,15 +136,15 @@ export default function MasonryPhotoSection({
                 key={album.id}
                 type="button"
                 onClick={() => onOpenAlbum?.(album.id, 0)}
-                className="group text-left rounded-xl overflow-hidden bg-sand-ivory dark:bg-surface-dark-elevated border border-outline dark:border-outline-dark hover:border-temple-gold shadow-sm transition-colors flex flex-col"
+                className="group motion-card text-left rounded-xl overflow-hidden bg-sand-ivory dark:bg-surface-dark-elevated border border-outline dark:border-outline-dark hover:border-temple-gold shadow-sm flex flex-col"
               >
-                <div className="relative h-40 w-full overflow-hidden">
+                <div className="relative h-40 w-full overflow-hidden cine-frame cine-gallery-tile cine-sweep">
                   <img
                     src={album.coverImage}
                     alt={album.albumTitle}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover"
                   />
-                  <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-deep-dark-teal/90 text-temple-gold font-mono text-mono-sm uppercase">
+                  <span className="z-10 absolute bottom-2 left-2 px-2 py-0.5 rounded bg-deep-dark-teal/90 text-temple-gold font-mono text-mono-sm uppercase">
                     {album.albumCategory}
                   </span>
                 </div>

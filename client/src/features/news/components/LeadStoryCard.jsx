@@ -6,13 +6,15 @@ export default function LeadStoryCard({ article, onReadMore }) {
 
   return (
     <div className="mb-gutter-xl">
-      <article className="rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark bg-sand-ivory dark:bg-surface-dark-elevated grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <article className="group motion-card cine-gold-border rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold bg-sand-ivory dark:bg-surface-dark-elevated grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {article.mainPhotograph ? (
-          <img
-            src={article.mainPhotograph}
-            alt={article.mainPhotoAlt || article.headline}
-            className="lg:col-span-7 w-full h-80 lg:h-96 object-cover"
-          />
+          <div className="lg:col-span-7 cine-frame cine-sweep">
+            <img
+              src={article.mainPhotograph}
+              alt={article.mainPhotoAlt || article.headline}
+              className="w-full h-80 lg:h-96 object-cover"
+            />
+          </div>
         ) : null}
         <div
           className={`${

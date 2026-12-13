@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/common/Footer';
 import Navbar from './components/common/Navbar';
+import ScrollEffectsManager from './components/common/ScrollEffectsManager';
 import AboutUsPage from './pages/AboutUsPage';
 import AchievementsPage from './pages/AchievementsPage';
 import ContactUsPage from './pages/ContactUsPage';
@@ -38,6 +39,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <ScrollEffectsManager />
       <div className="bg-surface dark:bg-surface-dark text-on-surface dark:text-on-dark font-body min-h-screen flex flex-col antialiased transition-colors duration-state-change">
         <Navbar />
         <main className="flex-1 overflow-x-clip">

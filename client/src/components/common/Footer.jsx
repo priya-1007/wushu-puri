@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-page-margin py-14 grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
         <div className="flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
-            <div className="w-10 h-10 rounded-full overflow-hidden border border-temple-gold bg-deep-dark-teal shrink-0">
+            <div className="w-10 h-10 rounded-full overflow-hidden border border-temple-gold bg-deep-dark-teal shrink-0 hover:shadow-[0_0_14px_rgba(229,169,76,0.4)] transition-shadow duration-300">
               <img
                 src={footer.footerLogo}
                 alt={footer.footerLogoAlt}
@@ -77,7 +77,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label={social.platform}
                 title={social.label}
-                className="w-9 h-9 rounded-full bg-surface-dark-elevated border border-outline-dark flex items-center justify-center text-on-deep-dark-teal hover:bg-temple-gold hover:text-on-temple-gold transition-colors"
+                className="w-9 h-9 rounded-full bg-surface-dark-elevated border border-outline-dark flex items-center justify-center text-on-deep-dark-teal hover:bg-temple-gold hover:text-on-temple-gold hover:-translate-y-0.5 active:scale-95 transition-all"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d={SOCIAL_ICON_PATHS[social.platform] || SOCIAL_ICON_PATHS.Instagram} />

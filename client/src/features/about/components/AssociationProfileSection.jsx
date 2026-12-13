@@ -8,21 +8,6 @@ export default function AssociationProfileSection({ profile }) {
     <section className="bg-surface dark:bg-surface-dark pt-4 pb-section transition-colors duration-state-change">
       <div className="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-          <div className="flex items-center gap-gutter-sm">
-            {profile.associationLogo ? (
-              <div className="w-10 h-10 rounded-full overflow-hidden border border-temple-gold bg-deep-dark-teal shrink-0">
-                <img
-                  src={profile.associationLogo}
-                  alt={profile.officialAssociationName}
-                  className="w-full h-full object-cover scale-[1.45]"
-                />
-              </div>
-            ) : null}
-            <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold uppercase tracking-widest">
-              {profile.profileEyebrow}
-            </span>
-          </div>
-
           <h2 className="font-headline text-headline-lg text-on-surface dark:text-on-dark text-balance">
             {profile.profileHeading}
           </h2>
@@ -57,7 +42,7 @@ export default function AssociationProfileSection({ profile }) {
         </div>
 
         <div className="lg:col-span-6 grid grid-cols-12 gap-gutter-md items-start">
-          <div className="col-span-7 rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark">
+          <div className="col-span-7 cine-frame cine-sweep cine-gold-border rounded-xl shadow-md border border-outline dark:border-outline-dark">
             <img
               src={profile.profileImages.primary}
               alt={profile.profileImages.primaryAlt}
@@ -65,7 +50,7 @@ export default function AssociationProfileSection({ profile }) {
             />
           </div>
           <div className="col-span-5 flex flex-col gap-gutter-md">
-            <div className="rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark">
+            <div className="cine-frame cine-sweep rounded-xl shadow-md border border-outline dark:border-outline-dark">
               <img
                 src={profile.profileImages.secondary}
                 alt={profile.profileImages.secondaryAlt}

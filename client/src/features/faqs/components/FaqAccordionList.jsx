@@ -36,7 +36,8 @@ export default function FaqAccordionList({ items = [], onResetFilters }) {
         return (
           <div
             key={item.id}
-            className="bg-sand-ivory dark:bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline dark:border-outline-dark transition-colors duration-state-change"
+            data-reveal-item
+            className="motion-card bg-sand-ivory dark:bg-surface-dark-elevated rounded-xl p-gutter-lg border border-outline dark:border-outline-dark hover:border-temple-gold"
           >
             <button
               type="button"

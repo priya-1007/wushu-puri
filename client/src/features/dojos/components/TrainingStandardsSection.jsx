@@ -33,7 +33,7 @@ export default function TrainingStandardsSection({ config }) {
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-7 h-full">
+          <div className="lg:col-span-7 h-full cine-frame cine-sweep">
             <img
               src={config.trainingStandardsImage}
               alt={config.trainingStandardsAlt}

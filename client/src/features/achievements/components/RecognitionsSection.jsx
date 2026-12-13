@@ -24,7 +24,7 @@ export default function RecognitionsSection({ config, recognitions = [], onSelec
                 type="button"
                 onClick={() => onSelectRecognition?.(leadRecognition)}
                 aria-label="Inspect affiliation certificates"
-                className="rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark mt-gutter-xs hover:border-temple-gold transition-colors block w-full text-left focus:outline-none focus:ring-2 focus:ring-temple-gold"
+                className="group cine-frame cine-sweep cine-gold-border rounded-xl shadow-md border border-outline dark:border-outline-dark mt-gutter-xs hover:border-temple-gold transition-colors block w-full text-left focus:outline-none focus:ring-2 focus:ring-temple-gold"
               >
                 <img
                   src={config.overviewImage}
@@ -43,7 +43,8 @@ export default function RecognitionsSection({ config, recognitions = [], onSelec
                   key={rec.id}
                   type="button"
                   onClick={() => onSelectRecognition?.(rec)}
-                  className={`rounded-xl p-gutter-lg border flex flex-col justify-between gap-gutter-sm h-full text-left hover:border-temple-gold hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-temple-gold ${
+                  data-reveal-item
+                  className={`motion-card rounded-xl p-gutter-lg border flex flex-col justify-between gap-gutter-sm h-full text-left hover:border-temple-gold focus:outline-none focus:ring-2 focus:ring-temple-gold ${
                     isDark
                       ? 'bg-deep-dark-teal dark:bg-surface-dark-elevated text-on-deep-dark-teal border-outline-dark'
                       : 'bg-sand-ivory dark:bg-surface-dark-elevated text-on-surface dark:text-on-dark border-outline dark:border-outline-dark'

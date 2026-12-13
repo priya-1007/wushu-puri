@@ -38,7 +38,7 @@ export default function ModalShell({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-deep-dark-teal/80 backdrop-blur-xs"
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-4 bg-deep-dark-teal/80 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -49,7 +49,7 @@ export default function ModalShell({
       }}
     >
       <div
-        className={`relative w-full ${maxWidthClass} max-h-[90vh] flex flex-col bg-surface dark:bg-surface-dark rounded-2xl shadow-xl border-2 border-temple-gold overflow-hidden`}
+        className={`modal-panel-enter relative w-full ${maxWidthClass} max-h-[90vh] flex flex-col bg-surface dark:bg-surface-dark rounded-2xl shadow-xl border-2 border-temple-gold overflow-hidden`}
       >
         <div className="bg-deep-dark-teal dark:bg-surface-dark-elevated px-gutter-lg sm:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md border-b border-temple-gold/40 shrink-0">
           <div className="flex items-start sm:items-center gap-gutter-sm min-w-0">
