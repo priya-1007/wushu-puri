@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import SectionHeading from '../../../components/common/SectionHeading';
 import { getHomeTestimonialsSlides } from '../../../services/homeService';
+import { getImageUrl } from '../../../services/mediaService';
 
 const TAG_CLASSES = {
   teal: 'text-ocean-teal dark:text-temple-gold',
@@ -100,7 +101,7 @@ export default function TestimonialsSection() {
                       >
                         {item.profilePhotograph ? (
                           <img
-                            src={item.profilePhotograph}
+                            src={getImageUrl(item.profilePhotograph)}
                             alt={item.contextLine || item.roleLabel}
                             className="cine-portrait w-12 h-12 rounded-full object-cover border-2 border-temple-gold shrink-0"
                           />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Interactive dojo facility & training photograph carousel inside DojoDetailModal.
@@ -43,7 +44,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
 
       <div className="relative rounded-xl overflow-hidden border border-outline dark:border-outline-dark bg-deep-dark-teal h-52 sm:h-64 cine-frame cine-sweep cine-gold-border">
         <img
-          src={active.mediaThumbnail}
+          src={getImageUrl(active.mediaThumbnail)}
           alt={active.galleryItemTitle}
           className="w-full h-full object-cover"
         />
@@ -94,7 +95,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
               }`}
             >
               <img
-                src={item.mediaThumbnail}
+                src={getImageUrl(item.mediaThumbnail)}
                 alt={item.galleryItemTitle}
                 className="w-full h-full object-cover"
               />

@@ -1,4 +1,5 @@
 import ModalShell from '../../../components/common/ModalShell';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Modal displaying full profile details and reporting line for an Association Member.
@@ -20,7 +21,7 @@ export default function MemberProfileModal({ member, onClose }) {
       <div className="p-gutter-xl flex flex-col gap-gutter-md">
         <div className="flex items-center gap-gutter-md pb-gutter-md border-b border-outline dark:border-outline-dark">
           <img
-            src={member.memberPhotograph}
+            src={getImageUrl(member.memberPhotograph)}
             alt={`${displayRole} portrait`}
             className="cine-portrait w-20 h-20 rounded-full object-cover border-2 border-temple-gold shrink-0"
           />

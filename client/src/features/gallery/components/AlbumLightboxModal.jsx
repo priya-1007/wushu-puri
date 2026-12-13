@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ModalShell from '../../../components/common/ModalShell';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Multi-photo album lightbox modal with keyboard arrow navigation, credits,
@@ -69,7 +70,7 @@ export default function AlbumLightboxModal({ album, initialPhotoIndex = 0, onClo
             <div className="relative bg-deep-dark-teal rounded-xl flex items-center justify-center h-64 sm:h-[380px] overflow-hidden border border-outline dark:border-outline-dark cine-gold-border">
               <img
                 key={currentPhoto.id || photoIdx}
-                src={currentPhoto.photographFile}
+                src={getImageUrl(currentPhoto.photographFile)}
                 alt={currentPhoto.alternativeText || currentPhoto.mediaTitle}
                 className="lightbox-photo-enter w-full h-full object-contain bg-deep-dark-teal"
               />
@@ -136,7 +137,7 @@ export default function AlbumLightboxModal({ album, initialPhotoIndex = 0, onClo
                   }`}
                 >
                   <img
-                    src={photo.photographFile}
+                    src={getImageUrl(photo.photographFile)}
                     alt={photo.alternativeText || photo.mediaTitle}
                     className="w-full h-full object-cover"
                   />

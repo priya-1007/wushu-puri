@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import SectionHeading from '../../../components/common/SectionHeading';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Past Events & Highlights interactive multi-card slider (Deep Dark Teal).
@@ -66,7 +67,7 @@ export default function PastEventsSection({
                     >
                       <div className="cine-frame cine-sweep">
                         <img
-                          src={ev.poster}
+                          src={getImageUrl(ev.poster)}
                           alt={ev.eventName}
                           className="w-full h-48 object-cover"
                         />

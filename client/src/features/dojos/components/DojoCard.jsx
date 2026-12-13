@@ -1,4 +1,5 @@
 import Button from '../../../components/common/Button';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Individual affiliated Wushu Dojo directory card.
@@ -9,7 +10,7 @@ export default function DojoCard({ dojo, onOpenDetails }) {
       <div className="relative">
         <div className="cine-frame cine-sweep">
           <img
-            src={dojo.cardPhotograph}
+            src={getImageUrl(dojo.cardPhotograph)}
             alt={dojo.cardAlt}
             className="w-full h-64 object-cover"
           />

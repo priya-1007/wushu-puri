@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import Button from '../../../components/common/Button';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import { getHomeHero } from '../../../services/homeService';
+import { getImageUrl } from '../../../services/mediaService';
 
 const ALIGNMENT_CLASSES = {
   Left: 'lg:col-span-5 text-left items-start',
@@ -33,7 +34,7 @@ export default function HeroSection() {
           }}
         >
           <img
-            src={hero.heroBackgroundVisual}
+            src={getImageUrl(hero.heroBackgroundVisual)}
             alt={hero.heroBackgroundAlt}
             className="w-full h-full object-cover object-center hero-ken-burns"
           />

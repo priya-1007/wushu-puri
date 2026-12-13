@@ -1,4 +1,5 @@
 import Button from '../../../components/common/Button';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Exclusive Association Brochure section rendered ONLY on the About Us page.
@@ -17,7 +18,7 @@ export default function BrochureSection({ brochure, onOpenBrochure }) {
             <div className="lg:col-span-4 bg-deep-dark-teal p-gutter-xl flex items-center justify-center">
               <div className="cine-frame cine-sweep cine-gold-border w-56 sm:w-64 aspect-[3/4] rounded-xl shadow-xl border-2 border-temple-gold/70 bg-surface-dark">
                 <img
-                  src={brochure.brochureCover}
+                  src={getImageUrl(brochure.brochureCover)}
                   alt={`${brochure.brochureTitle} cover`}
                   className="w-full h-full object-cover"
                 />

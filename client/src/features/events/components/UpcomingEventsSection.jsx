@@ -1,4 +1,5 @@
 import Button from '../../../components/common/Button';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Featured Upcoming Competition card paired beside the Event Calendar widget.
@@ -14,7 +15,7 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
       <article className="group motion-card cine-gold-border bg-surface dark:bg-surface-dark-elevated rounded-xl overflow-hidden shadow-md border border-outline dark:border-outline-dark hover:border-temple-gold flex flex-col md:flex-row items-stretch flex-1 h-full">
         <div className="w-full md:w-64 h-60 md:h-auto shrink-0 cine-frame cine-sweep">
           <img
-            src={featured.poster}
+            src={getImageUrl(featured.poster)}
             alt={featured.eventName}
             className="w-full h-full object-cover"
           />

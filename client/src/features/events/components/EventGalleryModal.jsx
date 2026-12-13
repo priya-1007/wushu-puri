@@ -1,5 +1,6 @@
 import Button from '../../../components/common/Button';
 import ModalShell from '../../../components/common/ModalShell';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Past Events archive gallery modal with direct link to the full Gallery page.
@@ -22,7 +23,7 @@ export default function EventGalleryModal({ isOpen, onClose, pastEvents = [] }) 
               className="rounded-xl overflow-hidden border border-outline dark:border-outline-dark bg-deep-dark-teal"
             >
               <img
-                src={ev.poster}
+                src={getImageUrl(ev.poster)}
                 alt={ev.eventName}
                 className="w-full h-40 object-cover"
               />

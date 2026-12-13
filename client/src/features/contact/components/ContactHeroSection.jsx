@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Contact hero banner backdrop framing the two-column Contact Details & Enquiry Form grid.
@@ -14,7 +15,7 @@ export default function ContactHeroSection({ info, children }) {
     >
       <div className="absolute inset-0 pointer-events-none hero-photo-parallax">
         <img
-          src={info.heroBackgroundImage}
+          src={getImageUrl(info.heroBackgroundImage)}
           alt={info.heroBackgroundAlt}
           className="w-full h-full object-cover opacity-35 hero-ken-burns"
         />

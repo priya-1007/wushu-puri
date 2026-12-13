@@ -15,7 +15,7 @@ export const DOJO_COACHES = [
     shortProfile:
       'Leads district Taolu bare-hand and weapon form preparation for state and national podium contenders.',
     coachPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCjPcETMNt4JfZ6EiObvdurQAdLe6zcYLmQ-AF4yBm8qQR5tVZRBz_gjoIpoPExsnnp_t8MUh8uEDaBd6B9mYgZ87lSzDDvLY_eKrP-1VWCIRT4fI0L-GEg9fqly6TGYL5jvz5Sw7_kZAzPBtFmV3f_q6tVzfxFc-EAXtWn73UPhzFVH6q45Pk-YmMwio0EXon-mUJH1CFo-M1PcqkXo-RbQU8Mc5jP3NRzi521-4JYV1qz3iyDviocB5LyGQ',
+      'about/coach-head-taolu.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -34,7 +34,7 @@ export const DOJO_COACHES = [
     shortProfile:
       'Specializes in lei tai ring strategy, takedown defense, and weight-division conditioning.',
     coachPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDTPObyMG-efEqXKxY5Kp9i8-jHoTwBf8JFO9EZISYBoxSZo_Jj3xZdoo0A3aq6q7F3SzYTqBjE8W_fWmyqXnmlmC23sGeTLT_5kqYoixiXiaQ8oH1AA7tThOtpM6546ZOnpGe8RbCO1muWQVWNELleMEHZPzyNTgIXBv3h7KignqMnNwa8efhLKGep0l7mlvQWl1pruDqjnGLgiFlN61RsItMwzI0hDjeX3M1-k3Z0RbThdanpfVV63aAfDQ',
+      'about/coach-head-sanda.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -53,7 +53,7 @@ export const DOJO_COACHES = [
     shortProfile:
       'Guides coastal athletes from foundational stances to district-level Changquan and Taijiquan forms.',
     coachPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCjPcETMNt4JfZ6EiObvdurQAdLe6zcYLmQ-AF4yBm8qQR5tVZRBz_gjoIpoPExsnnp_t8MUh8uEDaBd6B9mYgZ87lSzDDvLY_eKrP-1VWCIRT4fI0L-GEg9fqly6TGYL5jvz5Sw7_kZAzPBtFmV3f_q6tVzfxFc-EAXtWn73UPhzFVH6q45Pk-YmMwio0EXon-mUJH1CFo-M1PcqkXo-RbQU8Mc5jP3NRzi521-4JYV1qz3iyDviocB5LyGQ',
+      'about/coach-head-taolu.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -72,7 +72,7 @@ export const DOJO_COACHES = [
     shortProfile:
       'Focuses on youth flexibility, basic kicks, and school-level beginner onboarding.',
     coachPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAwZm6aCJahyib90tSPxJOzpC18Ovhw9d2lyfxvMJpa3Seu0kCDkwhAMKC3xP_eZUFCAkCQg47TEWhijnStsnv4tGkQDNlv50KkttlpbtbStajRf6o6rsFVzE0v0VS8R-obFkr92EIdEQVKhIam0QyAtihes7lKUI-V3cGZJpBgTkqBf2DdP1BOtMkpvNfseoMY_3guZDnuX8ZU4eLOEDqFFjgQcmyL6Yz2baSZWhZ2L2pGBxnaUdRvu5jW6u6x',
+      'about/advisor-sports-welfare.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -91,7 +91,7 @@ export const DOJO_COACHES = [
     shortProfile:
       'Mentors Sub-Junior and Junior Taolu athletes on jumping kicks, balance, and competition form execution.',
     coachPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAwZm6aCJahyib90tSPxJOzpC18Ovhw9d2lyfxvMJpa3Seu0kCDkwhAMKC3xP_eZUFCAkCQg47TEWhijnStsnv4tGkQDNlv50KkttlpbtbStajRf6o6rsFVzE0v0VS8R-obFkr92EIdEQVKhIam0QyAtihes7lKUI-V3cGZJpBgTkqBf2DdP1BOtMkpvNfseoMY_3guZDnuX8ZU4eLOEDqFFjgQcmyL6Yz2baSZWhZ2L2pGBxnaUdRvu5jW6u6x',
+      'about/advisor-sports-welfare.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -110,7 +110,7 @@ export const DOJO_COACHES = [
     shortProfile:
       'Oversees competition scoring rules, form deductions, and weekend technical clinics.',
     coachPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCuEfBVKvX-76FE01KGk7acUFDNHCnrLiPGcfxDRmCitx6LIKDs67hPaGRJmEi7x3xRGryczgsSrQLsQ43Ieu0F2crTq43f0PQnMbZhO5wfmwIdc7sLvuEW7yLbDoFmQDaLSr-jBbd_p0gwJ8WMgIDf8z4XU3arRDgFVRvQjcBrwOWVwUK_eJMyKvi4pBRFvRGIeMFko8LORX2hAuD4gnMvABbpFud1y7pWRNHvJIUmRfyn6X41-i9D1spea33y',
+      'about/official-technical-referee.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -129,7 +129,7 @@ export const DOJO_COACHES = [
     shortProfile:
       'Directs full-contact Sanda sparring, clinch throws, and tactical bout preparation for state squads.',
     coachPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDTPObyMG-efEqXKxY5Kp9i8-jHoTwBf8JFO9EZISYBoxSZo_Jj3xZdoo0A3aq6q7F3SzYTqBjE8W_fWmyqXnmlmC23sGeTLT_5kqYoixiXiaQ8oH1AA7tThOtpM6546ZOnpGe8RbCO1muWQVWNELleMEHZPzyNTgIXBv3h7KignqMnNwa8efhLKGep0l7mlvQWl1pruDqjnGLgiFlN61RsItMwzI0hDjeX3M1-k3Z0RbThdanpfVV63aAfDQ',
+      'about/coach-head-sanda.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -148,7 +148,7 @@ export const DOJO_COACHES = [
     shortProfile:
       'Runs heavy-bag padwork, agility ladders, and weight-class endurance programming.',
     coachPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAwZm6aCJahyib90tSPxJOzpC18Ovhw9d2lyfxvMJpa3Seu0kCDkwhAMKC3xP_eZUFCAkCQg47TEWhijnStsnv4tGkQDNlv50KkttlpbtbStajRf6o6rsFVzE0v0VS8R-obFkr92EIdEQVKhIam0QyAtihes7lKUI-V3cGZJpBgTkqBf2DdP1BOtMkpvNfseoMY_3guZDnuX8ZU4eLOEDqFFjgQcmyL6Yz2baSZWhZ2L2pGBxnaUdRvu5jW6u6x',
+      'about/advisor-sports-welfare.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -180,7 +180,7 @@ export const DOJO_GALLERY_ITEMS = [
     dojoId: 'puri-sadar',
     galleryItemTitle: 'Traditional Wushu Weaponry Wall',
     mediaThumbnail:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAxYbXlQWNtnWCYK5CN0dHZj0EkrbONGOJNB-zu_4sLplX7p35M8PpJ7sh4ttraxl4xJZ1VwUEVmSdKEf3O3m9hCVcY3k9LLqjpEPDGO4rDq0aI2PtR74UArIVMc_G7km5xUWoe1VUsGueJdxm5cr4cTxsiu9r0eWBpiZDOnW0bCDhVqwZCp2UDtQv6KCvaffIXC8tuToX-iBNrtAU3QyZyjV0zSFtZ3wYID3HgDE5f8pB2Og20agj9qPTE5AVyiXI',
+      'about/traditional-weapon-rack.webp',
     mediaType: 'Photograph',
     displayOrder: 3,
   },
@@ -197,7 +197,7 @@ export const DOJO_GALLERY_ITEMS = [
     dojoId: 'konark',
     galleryItemTitle: 'Traditional Staff & Weaponry Practice',
     mediaThumbnail:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAhrxvGvuBx5q5JrVqKzfB4efa2KD0wYnjAQ5y8RyNPJ7Ap4GV-Zq_9N8CYqtD_C6EPC1iX4ohAMsOFfE5tBwlGfCOYU5Wmplrz-ediUli-g2d6fIdf-I9Y9T39kNjhQG3CvX3DGXe6JYWQBoy8aGIiHLyszAOK1GTy3cEO7xPJoHESvTOAZvPEWdPh-PVETkdMPbWNsfIfEBSnON7viaLtEYBy1WGfDYuANpCofNU_WyW7DhaMvOtcuA',
+      'gallery/dojo-weapon-form-practice.webp',
     mediaType: 'Photograph',
     displayOrder: 2,
   },
@@ -214,7 +214,7 @@ export const DOJO_GALLERY_ITEMS = [
     dojoId: 'pipili',
     galleryItemTitle: 'Sub-Junior Salutation & Discipline',
     mediaThumbnail:
-      'https://lh3.googleusercontent.com/aida/ALJJyrB2TeeHlTpTFtDW7XVdPq1MMixOVkj9rEqx9rcYNPkIGZ9k0EJE6BouYnmKD585b4tJ-CI0qmTJgW-2xGpys-gmVVsX2g1IEp0cfxAddi2-OsfNJRl59GdROiK2hchA2z9T759pZVXfa_eZUfR2McAtvJ3bHkF8LeDmteQkuj1I2q9clfJTbM0nHBYMZWSva8Awp9FB5DCn7CiKIuPZIHJCFFKkMbsc7_-EnakAXIBvSbfaMc6224f5Y71i1gSV',
+      'about/youth-athletes-bowing.webp',
     mediaType: 'Photograph',
     displayOrder: 2,
   },
@@ -231,7 +231,7 @@ export const DOJO_GALLERY_ITEMS = [
     dojoId: 'nimapada',
     galleryItemTitle: 'Sanda Protective Gear Sparring',
     mediaThumbnail:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBVfDClonYe5MXsPpISUmEYeuvthsgNRK4lDGE7h_OHbVuJP0G-lalvn9bVRilZodhHCDW4cDy5xVZ3ONQhKflhanMW2BzL-9MDfiu-NqQGE8yiBD-x6hevAu8PdamWKgStJ5C3MmpY-qcnBlfh2SMoyFxV5tgE8c7Q8qCX7v8Q1XWiIyoMvOvCjnwvOQFAcMkpC1TYetQzdt62BnP6UNvnFqnqdnpy_BR_dx1hHvtMeB-808VHGyUXhvqNSE3CwA',
+      'about/sanda-sparring-session.webp',
     mediaType: 'Photograph',
     displayOrder: 2,
   },

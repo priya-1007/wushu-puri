@@ -1,6 +1,7 @@
 import Button from '../../../components/common/Button';
 import ModalShell from '../../../components/common/ModalShell';
 import DojoFacilityGallerySlider from './DojoFacilityGallerySlider';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Full Dojo & Coach Info Modal displaying schedule, coaching staff, facilities, and gallery.
@@ -61,7 +62,7 @@ export default function DojoDetailModal({ dojo, onClose }) {
               >
                 <div className="flex items-center gap-gutter-sm">
                   <img
-                    src={coach.coachPhotograph}
+                    src={getImageUrl(coach.coachPhotograph)}
                     alt={`${coach.coachName} portrait`}
                     className="w-12 h-12 rounded-full object-cover border border-temple-gold shrink-0"
                   />

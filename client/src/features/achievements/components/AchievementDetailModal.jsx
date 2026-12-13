@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ModalShell from '../../../components/common/ModalShell';
 import { getAchievementWithRelations } from '../../../services/achievementService';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Achievement detail modal displaying athlete, competition, supporting media,
@@ -29,7 +30,7 @@ export default function AchievementDetailModal({
         <div className="space-y-6">
           <div className="rounded-xl overflow-hidden border border-outline dark:border-outline-dark">
             <img
-              src={record.achievementPhotograph}
+              src={getImageUrl(record.achievementPhotograph)}
               alt={record.achievementTitle}
               className="w-full h-64 object-cover"
             />
@@ -83,7 +84,7 @@ export default function AchievementDetailModal({
                 {record.supportingPhotographs.map((photo, index) => (
                   <img
                     key={`${record.id}-photo-${index}`}
-                    src={photo}
+                    src={getImageUrl(photo)}
                     alt={`${record.achievementTitle} moment ${index + 1}`}
                     className="w-full h-36 object-cover rounded-lg border border-outline dark:border-outline-dark"
                   />

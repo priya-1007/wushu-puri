@@ -9,7 +9,7 @@ export const FAQS_HERO_CONFIG = {
   subtitle:
     'Clear answers on admissions, Taolu and Sanda training, district selection trials, affiliated dojos, and association governance.',
   backgroundImage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCAKCruVW2EorBAgJht6d4crGZjldCGI5i-VVbAMiBsFlIyhrao3pcnzWfyCO9yiHc19KXE7bXpLuMk8lsFQY9sZ2RIrdcjNyy2PFn4sqvddNmL-9mTMqoIuqSd-7vv2LS3-WajnAANkSJf93jYGjzgKKkq6orZSyPL7K2T85iAhfC198ito2MCHiYGws8rnSXCLBcpPLhptdOpObD-OCVuXW05k41Lnz3LQjrsapwBH5k4DENSmqCTZ8OScPZDD6-G3arX',
+    'about/hero-squad-formation.webp',
   backgroundAlt: 'Puri District Wushu Association athletes',
 };
 

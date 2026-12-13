@@ -1,3 +1,4 @@
+import { getImageUrl } from '../../../services/mediaService';
 /**
  * Secondary News article card.
  */
@@ -7,7 +8,7 @@ export default function NewsCard({ article, onReadMore }) {
       {article.mainPhotograph ? (
         <div className="cine-frame cine-sweep">
           <img
-            src={article.mainPhotograph}
+            src={getImageUrl(article.mainPhotograph)}
             alt={article.mainPhotoAlt || article.headline}
             className="w-full h-52 object-cover"
           />

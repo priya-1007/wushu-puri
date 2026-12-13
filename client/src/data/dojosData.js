@@ -4,12 +4,12 @@
  */
 export const DOJOS_PAGE_CONFIG = {
   heroImage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCxelSEiBYYqRgR5FfXskdHb84lo8W93dlxFzKUgS2KMQXti8-TjPJOzs40RpYcNmLzBHMio1xd3yZbV9475fXsdH81i0uUgR2JQ6MkjLff2trP1opi8jg7IQHDb63tpFjD09kmSOrsWvzTz0kPicxDE1MvPfGqNe-_Yn9iU3pCvmKUjo5lRV01f6ga97FSh95m1ramwGiiZ0_Y5QOF33194NZoMY2uyQ-stU1F0y0Y0cGWEHGB9M_DDg',
+    'dojos/hero-training-hall-mats.webp',
   heroImageAlt: 'Flagship Puri District Wushu Association training hall with competition mats',
   mapSectionHeading: 'Find a Dojo Near You',
   showDistrictMap: true,
   trainingStandardsImage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrATFfY_xPIotlTBtplsOuLesZWmgu1S6XXltd_ua1yTHUOG8olQpos2XyurlO194cyp_aOBFrMeyHrqeyAnMwX8VR4qMD0gDqNseDpH2VMwUNWUzPnmYqd4AqqXN_Kul72QsCNfFsKpFrZvce5-M53ZrVedp3V_6X3NXLq5Rzwo_nkKV43Y4y02Hb1r9vswLUe4KMbf7N-0m3jkeB6X22V160xHUThRs0ln_3j073lHSOiJU4LeBlq365zqHfNhmw',
+    'dojos/training-standards-lei-tai.webp',
   trainingStandardsAlt: 'Elevated Sanda lei tai platform and weaponry wall inside Puri Wushu training facility',
 };
 
@@ -27,7 +27,7 @@ export const DOJO_RECORDS = [
     locationLocality: 'Puri Sadar',
     searchKeywords: 'Puri Sadar HQ Taolu Sanda Indoor Hall Flagship',
     cardPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrANLiCRHGMleMlh6MNm581crDMxZBVrxr7kyWRWPNEkYDzXFQWLRBy1hvP_7VKmZ3oR-M0vVhh55VWO3DiPvNoFdujeuuUPoNl9AxRMt62Z24s8qGItaCcFZALc1DjRkTTZOHWiZcz1o1kuKnWUdc-Twws8GG0eZrCSMJKoO3MNzQyQuyONAcONvvmoCwTER5jsMwF3dbN5uR8mOwfcOwrL2SMMR-lChjMEEge3T4NElyVdkxe71zHYVu0',
+      'dojos/dojo-puri-sadar-hall.webp',
     cardAlt: 'Evening Taolu and Sanda class at Puri Sadar Wushu Dojo',
     contactPhone: '+91-XXXXXXXXXX',
     contactEmail: 'centre@example.org',
@@ -67,7 +67,7 @@ export const DOJO_RECORDS = [
     locationLocality: 'Konark',
     searchKeywords: 'Konark Coastal Taolu Basics Weapons Taiji Beginner',
     cardPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBfcIgGkgEMbO5BPPjq6J4Yku7yT8Tv5Vz3EBSo9SWGxwAw1mcHNVwRXCfZCNipceqh2e_SRVGSRn8v-zRO31A39CogS2gaaJieiSxHzjNqnpEiZKaACV9uzttlQYkwJ4YyN3iXtfpCUJa-MVkqj1ucZvPpEysdL4EzuKdRnrb-YYzA7LcwhpTb3kgCSVJ9XwsdOu2rZvFELiw_qlXuW3HA_YAnymuVAJgq76SYH92u0UA2O1WR',
+      'dojos/dojo-konark-coastal.webp',
     cardAlt: 'Sunlit coastal Wushu training hall in Konark',
     contactPhone: '+91-XXXXXXXXXX',
     contactEmail: 'centre@example.org',
@@ -107,7 +107,7 @@ export const DOJO_RECORDS = [
     locationLocality: 'Pipili',
     searchKeywords: 'Pipili Youth School Sub-Junior Taolu Flexibility',
     cardPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCzO2VQgd6J-SQnuhUBUgBi40Zz9y6b616O1Cgery0brMjJ7ZNg_TJXOxH82Zmw_Rzsi88XNut6qXB4ho3JIbdV8nUsNrf0RwfttERUXgsAyXOMInuHGs8kzGNs5X8GQaa_NgZjvMQEoL01HrU_mWU9fFgHCxE0mUCl9V4AvzGJce4GTd7nbUuTHffE56I9DOtAOrhtOjUolB4I6pEcPAvPP8KerZ_H6gM_AF1tJg3eQATNCONO',
+      'dojos/dojo-pipili-youth.webp',
     cardAlt: 'Youth Wushu stretching and basics session in Pipili',
     contactPhone: '+91-XXXXXXXXXX',
     contactEmail: 'centre@example.org',
@@ -147,7 +147,7 @@ export const DOJO_RECORDS = [
     locationLocality: 'Nimapada',
     searchKeywords: 'Nimapada Sanda Combat Kickboxing Sparring Fitness',
     cardPhotograph:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCfAg2v0EQ-OUUBwIG7d1zrKq6K5n3vFwEZksAKemoSjbJBXP6gBKuAzrO4ZMVdYx9YihsvGgSCqSsIEvyOhujnGQSjxmD9XGKySI9ORZkL5Wzf08BxY0IIlHxW6PF-_qiZ6Dibzb50ZFcOTg4PKdh2gilxiIXyRUg3Nbf0LhrqM9mUKQPBEEjfDbIS6LzFydBlGLmfk2t8--oJJu-vL_sgUDAIcT_NR0r302AJY7iCGccn5p0A16VZ',
+      'dojos/dojo-nimapada-sanda.webp',
     cardAlt: 'Sanda heavy-bag and padwork conditioning area in Nimapada',
     contactPhone: '+91-XXXXXXXXXX',
     contactEmail: 'centre@example.org',

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import EmptyState from '../../../components/common/EmptyState';
 import FilterPills from '../../../components/common/FilterPills';
 import SectionHeading from '../../../components/common/SectionHeading';
+import { getImageUrl } from '../../../services/mediaService';
 
 const LEVEL_OPTIONS = [
   { value: 'all', label: 'All' },
@@ -95,7 +96,7 @@ export default function RollOfHonorSection({ records = [], onSelectAchievement }
               >
                 <div className="relative h-64 cine-frame cine-sweep">
                   <img
-                    src={rec.achievementPhotograph}
+                    src={getImageUrl(rec.achievementPhotograph)}
                     alt={rec.achievementTitle}
                     className="w-full h-full object-cover"
                   />

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SectionHeading from '../../../components/common/SectionHeading';
 import { getNewsEventsPreview } from '../../../services/homeService';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Section 03: Latest News & Events 2-column showcase.
@@ -23,7 +24,7 @@ export default function NewsEventsPreviewSection() {
             >
               <div className="cine-frame cine-sweep">
                 <img
-                  src={item.image}
+                  src={getImageUrl(item.image)}
                   alt={item.alt}
                   className="w-full h-72 object-cover"
                 />

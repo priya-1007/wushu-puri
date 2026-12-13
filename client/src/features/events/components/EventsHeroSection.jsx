@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Full-width Competitions & Camps Hero section.
@@ -15,7 +16,7 @@ export default function EventsHeroSection({ config }) {
     >
       <div className="absolute inset-0 hero-photo-parallax">
         <img
-          src={config.heroImage}
+          src={getImageUrl(config.heroImage)}
           alt={config.heroImageAlt}
           className="w-full h-full object-cover opacity-55 hero-ken-burns"
         />

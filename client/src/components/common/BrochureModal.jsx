@@ -1,4 +1,5 @@
 import ModalShell from './ModalShell';
+import { getImageUrl } from '../../services/mediaService';
 
 /**
  * Modal preview for the official Association Brochure (used exclusively on the About Us page).
@@ -24,7 +25,7 @@ export default function BrochureModal({ isOpen, onClose, brochure }) {
         <div className="sm:col-span-5 flex justify-center">
           <div className="w-44 aspect-[3/4] rounded-xl overflow-hidden shadow-md border border-temple-gold/60 bg-deep-dark-teal">
             <img
-              src={brochure.brochureCover}
+              src={getImageUrl(brochure.brochureCover)}
               alt={`${brochure.brochureTitle} cover`}
               className="w-full h-full object-cover"
             />

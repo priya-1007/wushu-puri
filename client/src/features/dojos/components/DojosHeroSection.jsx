@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import Button from '../../../components/common/Button';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Explore Dojos Hero banner with featured hall visual and curved Temple-Gold wave.
@@ -16,7 +17,7 @@ export default function DojosHeroSection({ config }) {
     >
       <div className="absolute inset-0 pointer-events-none hero-photo-parallax">
         <img
-          src={config.heroImage}
+          src={getImageUrl(config.heroImage)}
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover object-center opacity-15 hero-ken-burns"
@@ -50,7 +51,7 @@ export default function DojosHeroSection({ config }) {
           <div className="p-1 rounded-2xl bg-gradient-to-br from-temple-gold via-ocean-teal to-heritage-red shadow-2xl cine-gold-border">
             <div className="relative rounded-xl overflow-hidden bg-deep-dark-teal cine-frame cine-sweep cine-sweep-auto group">
               <img
-                src={config.heroImage}
+                src={getImageUrl(config.heroImage)}
                 alt={config.heroImageAlt}
                 className="w-full h-80 lg:h-[420px] object-cover object-center"
               />

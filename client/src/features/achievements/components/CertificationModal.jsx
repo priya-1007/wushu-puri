@@ -1,4 +1,5 @@
 import ModalShell from '../../../components/common/ModalShell';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Official recognition & affiliation certificate viewer modal.
@@ -22,7 +23,7 @@ export default function CertificationModal({ recognition, onClose }) {
         <div className="space-y-6">
           <div className="rounded-xl overflow-hidden border border-outline dark:border-outline-dark bg-surface-container dark:bg-surface-dark-elevated">
             <img
-              src={recognition.evidenceCertificateImage}
+              src={getImageUrl(recognition.evidenceCertificateImage)}
               alt={`${recognition.recognitionAffiliationName} official certificate`}
               className="w-full h-60 object-cover"
             />

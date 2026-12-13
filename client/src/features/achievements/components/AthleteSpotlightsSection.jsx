@@ -1,3 +1,4 @@
+import { getImageUrl } from '../../../services/mediaService';
 /**
  * Athlete & Student Spotlights cards highlighting verified Puri district champions.
  */
@@ -33,7 +34,7 @@ export default function AthleteSpotlightsSection({ config, spotlights = [] }) {
               >
                 <div className="cine-frame cine-sweep">
                   <img
-                    src={spot.profilePhotograph}
+                    src={getImageUrl(spot.profilePhotograph)}
                     alt={`${spot.spotlightDisplayName} — ${spot.disciplineEvent}`}
                     className="w-full h-64 object-cover"
                   />

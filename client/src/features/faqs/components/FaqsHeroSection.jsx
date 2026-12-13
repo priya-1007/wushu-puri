@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * FAQs hero banner with subtle team background and wave divider.
@@ -15,7 +16,7 @@ export default function FaqsHeroSection({ hero }) {
     >
       <div className="absolute inset-0 hero-photo-parallax">
         <img
-          src={hero.backgroundImage}
+          src={getImageUrl(hero.backgroundImage)}
           alt={hero.backgroundAlt}
           className="w-full h-full object-cover opacity-35 hero-ken-burns"
         />

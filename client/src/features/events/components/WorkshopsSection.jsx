@@ -1,5 +1,6 @@
 import Button from '../../../components/common/Button';
 import SectionHeading from '../../../components/common/SectionHeading';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Workshops, Training Camps & Seminars section (Sand Ivory background).
@@ -27,7 +28,7 @@ export default function WorkshopsSection({ events = [], onSelectEvent }) {
             >
               <div className="cine-frame cine-sweep">
                 <img
-                  src={ev.poster}
+                  src={getImageUrl(ev.poster)}
                   alt={ev.eventName}
                   className="w-full h-60 object-cover"
                 />

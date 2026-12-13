@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Gallery hero section with dual animated preview photo frames and wave transition.
@@ -25,7 +26,7 @@ export default function GalleryHeroSection({ hero }) {
     >
       <div className="absolute inset-0 hero-photo-parallax">
         <img
-          src={hero.backgroundImage}
+          src={getImageUrl(hero.backgroundImage)}
           alt={hero.backgroundAlt}
           className="w-full h-full object-cover opacity-55 hero-ken-burns"
         />
@@ -79,7 +80,7 @@ export default function GalleryHeroSection({ hero }) {
               {hero.sliderOne.map((img, idx) => (
                 <img
                   key={img.alt}
-                  src={img.src}
+                  src={getImageUrl(img.src)}
                   alt={img.alt}
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
                     idx === slideIndex ? 'opacity-100' : 'opacity-0'
@@ -94,7 +95,7 @@ export default function GalleryHeroSection({ hero }) {
               {hero.sliderTwo.map((img, idx) => (
                 <img
                   key={img.alt}
-                  src={img.src}
+                  src={getImageUrl(img.src)}
                   alt={img.alt}
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
                     idx === slideIndex ? 'opacity-100' : 'opacity-0'

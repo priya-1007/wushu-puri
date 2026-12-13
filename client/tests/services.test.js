@@ -44,6 +44,7 @@ import {
   getVideoHighlights,
 } from '../src/services/galleryService.js';
 import { getActiveNotices, getPublishedNews } from '../src/services/newsService.js';
+import { getImageUrl } from '../src/services/mediaService.js';
 import {
   isPubliclyApproved,
   sanitizePublicAthleteRecord,
@@ -390,4 +391,19 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
     assert.equal(savedFaqs[0].visitorEmail, 'parent@example.com');
     assert.ok(savedFaqs[0].id && savedFaqs[0].submittedAt);
   });
+});
+
+test('mediaService.getImageUrl resolves relative paths with base URL fallback and passthrough prefixes', () => {
+  assert.equal(getImageUrl(''), '');
+  assert.equal(getImageUrl(null), '');
+  assert.equal(
+    getImageUrl('home/hero-golden-duel-motion.webp'),
+    '/images/home/hero-golden-duel-motion.webp',
+  );
+  assert.equal(
+    getImageUrl('home/hero-golden-duel-motion.webp', 'https://cdn.example.com/media/'),
+    'https://cdn.example.com/media/home/hero-golden-duel-motion.webp',
+  );
+  assert.equal(getImageUrl('/assets/emblem-logo-123.png'), '/assets/emblem-logo-123.png');
+  assert.equal(getImageUrl('data:image/png;base64,abc'), 'data:image/png;base64,abc');
 });

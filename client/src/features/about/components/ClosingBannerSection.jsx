@@ -1,4 +1,5 @@
 import Button from '../../../components/common/Button';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Closing photographic CTA banner on the About Us page.
@@ -7,7 +8,7 @@ export default function ClosingBannerSection({ image, imageAlt }) {
   return (
     <section className="relative bg-deep-dark-teal dark:bg-surface-dark text-on-deep-dark-teal overflow-hidden transition-colors duration-state-change">
       <img
-        src={image}
+        src={getImageUrl(image)}
         alt={imageAlt}
         className="absolute inset-0 w-full h-full object-cover opacity-35"
       />

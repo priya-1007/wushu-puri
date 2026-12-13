@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
 import MedalStatsSummary from './MedalStatsSummary';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Celebratory Podium Hero with live auto-calculated Medal Statistics summary.
@@ -16,7 +17,7 @@ export default function AchievementsHeroSection({ config, stats }) {
     >
       <div className="absolute inset-0 hero-photo-parallax">
         <img
-          src={config.heroImage}
+          src={getImageUrl(config.heroImage)}
           alt={config.heroImageAlt}
           className="w-full h-full object-cover opacity-50 hero-ken-burns"
         />

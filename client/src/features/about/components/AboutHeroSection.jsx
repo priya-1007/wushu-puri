@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import HeroAtmosphere from '../../../components/common/HeroAtmosphere';
 import PageHeroWave from '../../../components/common/PageHeroWave';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * About Us Hero section with team photography and curved Temple-Gold transition.
@@ -15,7 +16,7 @@ export default function AboutHeroSection({ profile }) {
     >
       <div className="absolute inset-0 hero-photo-parallax">
         <img
-          src={profile.heroImage}
+          src={getImageUrl(profile.heroImage)}
           alt={profile.heroImageAlt}
           className="w-full h-full object-cover object-center opacity-50 hero-ken-burns"
         />

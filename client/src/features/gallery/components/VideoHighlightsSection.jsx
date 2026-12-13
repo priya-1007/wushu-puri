@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Dark-teal Video Highlights carousel displaying 3 highlight cards per slide.
@@ -90,7 +91,7 @@ export default function VideoHighlightsSection({ videos = [], onSelectVideo }) {
                     >
                       <div className="relative h-52 overflow-hidden cine-frame cine-gallery-tile cine-sweep">
                         <img
-                          src={vid.photographFile}
+                          src={getImageUrl(vid.photographFile)}
                           alt={vid.alternativeText || vid.mediaTitle}
                           className="w-full h-full object-cover opacity-80"
                         />

@@ -1,5 +1,6 @@
 import FeaturedActionSlider from './FeaturedActionSlider';
 import GalleryFilterBar from './GalleryFilterBar';
+import { getImageUrl } from '../../../services/mediaService';
 
 const MASONRY_TILES = [
   {
@@ -9,7 +10,7 @@ const MASONRY_TILES = [
     photoIndex: 1,
     badge: 'Competitions',
     spanClass: 'md:col-span-7',
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrBZdqpQ6T0AicRa70PdqSqvC4dCUQ_ojGolRI7_TV2Eu7OsdpWc9Klf3VFOZUwrQFjbu-s6kMOcIO0e73Necuy-JhGw0F_cm4Quo0e4BMvNcbvgCbbSwYh4R1MAjGBIYYuEjvpLrqLJs4yyiuupMpA3M5WfRFAM-ElHJIcZ3S--jpZ9EHKm_z81bfpZGMHuLkk0BQkDCbEYb2JkfVQNgds01nH1yKOM3N9gzCMfzGOEh18WeOI1UwGSUA',
+    src: 'gallery/taolu-competition-floor.webp',
     alt: 'Championship Taolu competition floor',
   },
   {
@@ -19,7 +20,7 @@ const MASONRY_TILES = [
     photoIndex: 0,
     badge: 'Training',
     spanClass: 'md:col-span-4',
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrAhrxvGvuBx5q5JrVqKzfB4efa2KD0wYnjAQ5y8RyNPJ7Ap4GV-Zq_9N8CYqtD_C6EPC1iX4ohAMsOFfE5tBwlGfCOYU5Wmplrz-ediUli-g2d6fIdf-I9Y9T39kNjhQG3CvX3DGXe6JYWQBoy8aGIiHLyszAOK1GTy3cEO7xPJoHESvTOAZvPEWdPh-PVETkdMPbWNsfIfEBSnON7viaLtEYBy1WGfDYuANpCofNU_WyW7DhaMvOtcuA',
+    src: 'gallery/dojo-weapon-form-practice.webp',
     alt: 'Dojo weapon and form practice',
   },
   {
@@ -29,7 +30,7 @@ const MASONRY_TILES = [
     photoIndex: 2,
     badge: 'Sanda',
     spanClass: 'md:col-span-3',
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrAUQBCYUKM2RZIklCc2fpJeFDF3Zo5LKbk4h-jQyu7U3QAnqPDEiNQy1vxMiysWz1vcDf2-5ulkpquZXRczyehWrYt9gYpoXY29X6LOC4tA4ljlKpzSmO-IlB0hU0sVGzG7sYG9IW1xgyHDER6W8I661oV1gp6F3Y_JWjiINfDSGmHDlCh6L5tW9nzTdwz5vgv1rhzRywteE6yFqBYRPz8vWYxu4wKxsKvQhA70_s3Fajy8_wc5gx44nQ',
+    src: 'gallery/sanda-leitai-sparring-bout.webp',
     alt: 'Sanda lei tai sparring',
   },
   {
@@ -39,7 +40,7 @@ const MASONRY_TILES = [
     photoIndex: 0,
     badge: 'Achievements',
     spanClass: 'md:col-span-4',
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrAdPpuedzU0Ejrqn1JgoxpnbpibNcN0FQt-axzkYVWvUMZNMaCwvVH0iVzh0HdWyAHoaVS1heqqREo1VPRr0pnBH3xks_hI1RScknPlWuJ5KNPSxo-jBbjdsouJavNwUhfPKhPPhsmW1Gl5vI3xZCVDOQyfH-k8CyNbmviFl8h9Sk0A1hIU5GcumJMdztGQ4eJ9yFY0s55KJm-qlYdsMlcju1_UrwIYmOeyvSCXvawR3cbwVeEiu59LEIM',
+    src: 'gallery/award-ceremony-trophies.webp',
     alt: 'Award ceremony with trophies and medals',
   },
   {
@@ -49,7 +50,7 @@ const MASONRY_TILES = [
     photoIndex: 0,
     badge: 'Workshops',
     spanClass: 'md:col-span-4',
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrDLJcjhpk6fAK1A9O9w-5t7HUVli4BjO_b10Le60AGxdrHe7PleS-7Lng2uuxPK0VA0bPFKkTAyTkcF2kO55IRFeXKEAdscYc-GsSr-LaVBm3sxXonMTNWTLLN7lMhYmooy4uQU8fn6iEsDntHfKy8nr4V-GCmr0uvKr3VnCQqBTNK34ZG7rHbwlh4TBV0EWM26ON5ENS3cYvJnAY1ji-J1SDPaYmAlCg7FqQzRHniEnIKnrKZa27lpF4IWqw',
+    src: 'gallery/coaches-referees-workshop.webp',
     alt: 'Coaches and referees technical workshop',
   },
   {
@@ -59,7 +60,7 @@ const MASONRY_TILES = [
     photoIndex: 1,
     badge: 'Team Puri',
     spanClass: 'md:col-span-4',
-    src: 'https://lh3.googleusercontent.com/aida/ALJJyrDsNbXtSX2lQTkO094d0baDqMDG1DNeqjnk0HhCl3-GXFqXcg0HTtHZnxaGAnnmohw2RogPxkfM_xAGjAgGz6l6vEK_7tQ80RDJhr4s6GpCXh37WggSMlirCsb4rCdzv4qbNxUb0Qc14fDurJJCC8dfOZNjBUHegz-IHaes9Wecjo-rY8tWYfZc5ZCxKvDjqi7CwSbHX89OuAuuYjgeAzXWKp_bNsb7NTGomJcJVMkT9zS3qLzwqsxs',
+    src: 'gallery/puri-squad-formation.webp',
     alt: 'Puri District Wushu squad formation',
   },
 ];
@@ -108,7 +109,7 @@ export default function MasonryPhotoSection({
                 className="cine-frame cine-gallery-tile cine-sweep w-full h-full block text-left"
               >
                 <img
-                  src={tile.src}
+                  src={getImageUrl(tile.src)}
                   alt={tile.alt}
                   className="w-full h-full object-cover"
                 />
@@ -140,7 +141,7 @@ export default function MasonryPhotoSection({
               >
                 <div className="relative h-40 w-full overflow-hidden cine-frame cine-gallery-tile cine-sweep">
                   <img
-                    src={album.coverImage}
+                    src={getImageUrl(album.coverImage)}
                     alt={album.albumTitle}
                     className="w-full h-full object-cover"
                   />

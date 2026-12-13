@@ -1,4 +1,5 @@
 import SectionHeading from '../../../components/common/SectionHeading';
+import { getImageUrl } from '../../../services/mediaService';
 
 /**
  * Editorial Z-pattern Mission & Vision showcase.
@@ -13,7 +14,7 @@ export default function MissionVisionSection({ mission, vision }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-md lg:gap-0">
             <div className="lg:col-start-1 lg:col-end-8 lg:row-start-1 relative h-72 sm:h-80 lg:h-[400px] cine-frame cine-sweep cine-gold-border rounded-2xl shadow-lg border border-temple-gold/40 bg-deep-dark-teal">
               <img
-                src={mission.image}
+                src={getImageUrl(mission.image)}
                 alt={mission.imageAlt}
                 className="w-full h-full object-cover object-center"
               />
@@ -114,7 +115,7 @@ export default function MissionVisionSection({ mission, vision }) {
 
             <div className="lg:col-start-6 lg:col-end-13 lg:row-start-1 relative order-1 lg:order-2 h-72 sm:h-80 lg:h-[400px] cine-frame cine-sweep cine-gold-border rounded-2xl shadow-lg border border-temple-gold/40 bg-surface-dark">
               <img
-                src={vision.image}
+                src={getImageUrl(vision.image)}
                 alt={vision.imageAlt}
                 className="w-full h-full object-cover object-center"
               />

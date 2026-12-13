@@ -1,3 +1,4 @@
+import { getImageUrl } from '../../../services/mediaService';
 /**
  * Featured Editorial Lead Story card.
  */
@@ -10,7 +11,7 @@ export default function LeadStoryCard({ article, onReadMore }) {
         {article.mainPhotograph ? (
           <div className="lg:col-span-7 cine-frame cine-sweep">
             <img
-              src={article.mainPhotograph}
+              src={getImageUrl(article.mainPhotograph)}
               alt={article.mainPhotoAlt || article.headline}
               className="w-full h-80 lg:h-96 object-cover"
             />
