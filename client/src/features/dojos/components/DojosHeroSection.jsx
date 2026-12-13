@@ -24,7 +24,7 @@ export default function DojosHeroSection({ config }) {
         <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/90 to-deep-dark-teal/75 dark:from-surface-dark dark:via-surface-dark/90 dark:to-surface-dark/75" />
       </div>
 
-      <HeroAtmosphere sectionRef={heroRef} />
+      <HeroAtmosphere sectionRef={heroRef} variant="split" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-20 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-6 flex flex-col gap-gutter-md">

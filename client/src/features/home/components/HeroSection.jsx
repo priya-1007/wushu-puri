@@ -39,12 +39,16 @@ export default function HeroSection() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/70 via-transparent to-ocean-teal/20"
+            className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/75 via-transparent to-ocean-teal/20"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_68%_45%,rgba(229,169,76,0.12)_0%,transparent_60%)]"
           />
         </div>
       </div>
 
-      <HeroAtmosphere sectionRef={heroRef} />
+      <HeroAtmosphere sectionRef={heroRef} variant="split" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-20 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center min-h-[480px] lg:min-h-[520px]">
         <div className={`${alignClass} flex flex-col gap-gutter-md`}>

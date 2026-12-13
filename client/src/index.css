@@ -265,13 +265,107 @@ html {
 }
 
 .hero-arc-flow {
-  stroke-dasharray: 420 1180;
-  animation: heroArcFlow 14s linear infinite;
+  stroke-dasharray: 440 1160;
+  animation: heroArcFlow 12.5s linear infinite;
 }
 
 .hero-arc-flow-slow {
-  stroke-dasharray: 320 1280;
-  animation: heroArcFlow 20s linear infinite reverse;
+  stroke-dasharray: 340 1260;
+  animation: heroArcFlow 17.5s linear infinite reverse;
+}
+
+.hero-arc-flow-back {
+  stroke-dasharray: 520 1080;
+  animation: heroArcFlow 24s linear infinite;
+}
+
+.hero-arc-flow-alt {
+  stroke-dasharray: 380 1220;
+  animation: heroArcFlow 19s linear infinite reverse;
+}
+
+.hero-atmo-enter {
+  animation: heroAtmoIn 700ms ease-out both;
+}
+
+@keyframes heroAtmoIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes heroLightPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.hero-light-pulse-teal {
+  position: absolute;
+  top: -15%;
+  left: -8%;
+  width: 55%;
+  height: 90%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(38, 162, 181, 0.16) 0%, rgba(21, 82, 94, 0.1) 45%, transparent 72%);
+  animation: heroLightPulse 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-light-pulse-gold {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(229, 169, 76, 0.18) 0%, rgba(229, 169, 76, 0.06) 45%, transparent 72%);
+  animation: heroLightPulse 15s ease-in-out 2.5s infinite;
+  will-change: transform, opacity;
+}
+
+.hero-rim-split {
+  top: 5%;
+  right: 4%;
+  width: 48%;
+  height: 92%;
+}
+
+.hero-rim-ambient {
+  top: 10%;
+  right: 12%;
+  width: 44%;
+  height: 82%;
+}
+
+.hero-light-streak-3 {
+  top: 44%;
+  left: 0;
+  width: 42%;
+  opacity: 0.7;
+  animation: heroStreakPass 21s ease-in-out 10s infinite;
+}
+
+@keyframes heroParticleFloatLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.7);
+  }
+  25% {
+    opacity: 0.82;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-22px, -118px, 0) scale(1.1);
+  }
 }
 
 .hero-gold-particle {
@@ -282,6 +376,15 @@ html {
   animation-name: heroParticleFloat;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
+}
+
+.hero-gold-particle-back {
+  opacity: 0.5;
+  box-shadow: 0 0 6px rgba(229, 169, 76, 0.35);
+}
+
+.hero-particle-left {
+  animation-name: heroParticleFloatLeft;
 }
 
 .hero-title-depth {
@@ -560,6 +663,11 @@ html {
   .hero-light-streak,
   .hero-arc-flow,
   .hero-arc-flow-slow,
+  .hero-arc-flow-back,
+  .hero-arc-flow-alt,
+  .hero-atmo-enter,
+  .hero-light-pulse-teal,
+  .hero-light-pulse-gold,
   .hero-gold-particle,
   .hero-gold-gleam,
   .cine-sweep-auto::after,

@@ -24,7 +24,7 @@ export default function AchievementsHeroSection({ config, stats }) {
         <div className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/65 via-transparent to-ocean-teal/20" />
       </div>
 
-      <HeroAtmosphere sectionRef={heroRef} />
+      <HeroAtmosphere sectionRef={heroRef} variant="split" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-20 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
