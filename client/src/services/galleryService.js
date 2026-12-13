@@ -1,4 +1,9 @@
-import { ALBUM_MEDIA_ITEMS, GALLERY_ALBUMS, GALLERY_HERO_CONFIG } from '../data/galleryData.js';
+import {
+  ALBUM_MEDIA_ITEMS,
+  GALLERY_ALBUMS,
+  GALLERY_FILTER_OPTIONS,
+  GALLERY_HERO_CONFIG,
+} from '../data/galleryData.js';
 import { FEATURED_GALLERY_SLIDES, GALLERY_MASONRY_TILES } from '../data/galleryHighlightsData.js';
 import { getEventDetailsById } from './eventService.js';
 
@@ -32,6 +37,10 @@ const resolveHighlightMedia = (mediaItemId) => {
  */
 export function getGalleryHeroConfig() {
   return { ...GALLERY_HERO_CONFIG };
+}
+
+export function getGalleryCategoryOptions() {
+  return [...GALLERY_FILTER_OPTIONS];
 }
 
 export function getPublishedAlbums(filterKey = 'all') {

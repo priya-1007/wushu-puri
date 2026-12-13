@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DATA_SOURCE_MODE, DEMO_SUBMISSION_NOTICE } from '../../../services/apiClient';
+import { DEMO_SUBMISSION_NOTICE, IS_LOCAL_DEMO_MODE } from '../../../services/apiClient';
 import { submitEnquiry } from '../../../services/contactService';
 
 /**
@@ -23,7 +23,7 @@ export default function EnquiryFormCard({ config, initialTopic }) {
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const isLocalMode = DATA_SOURCE_MODE !== 'api';
+  const isLocalMode = IS_LOCAL_DEMO_MODE;
 
   if (!config.formEnabled) {
     return (

@@ -113,6 +113,13 @@ npm test
 npm run ci
 ```
 
+Run these commands inside `server/` before every pull request:
+
+```powershell
+# Run Oxlint static analysis and Node tests
+npm run ci
+```
+
 ---
 
 ## 6. Coding, Security & Agent Workflow Standards

@@ -8,6 +8,7 @@ import VideoPreviewModal from '../features/gallery/components/VideoPreviewModal'
 import {
   getAlbumWithMedia,
   getFeaturedActionSlides,
+  getGalleryCategoryOptions,
   getGalleryHeroConfig,
   getGalleryMasonryTiles,
   getPublishedAlbums,
@@ -30,6 +31,7 @@ export default function GalleryPage() {
   const initialPhotoIndex = lightboxSelection?.photoIndex ?? 0;
 
   const hero = getGalleryHeroConfig();
+  const categoryOptions = getGalleryCategoryOptions();
   const featuredSlides = getFeaturedActionSlides();
   const masonryTiles = getGalleryMasonryTiles(activeCategory);
   const albums = getPublishedAlbums(activeCategory);
@@ -58,6 +60,7 @@ export default function GalleryPage() {
         featuredSlides={featuredSlides}
         tiles={masonryTiles}
         albums={albums}
+        categoryOptions={categoryOptions}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
         onOpenAlbum={(albumId, photoIndex = 0) => setLightboxSelection({ albumId, photoIndex })}

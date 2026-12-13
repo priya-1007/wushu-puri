@@ -2,8 +2,8 @@ import {
   ABOUT_ASSOCIATION_DATA,
   ABOUT_WUSHU_DATA,
   ASSOCIATION_BROCHURE_DATA,
-  ASSOCIATION_MEMBERS,
 } from '../data/aboutData.js';
+import { ASSOCIATION_MEMBERS } from '../data/associationMembersData.js';
 
 /**
  * About Us page data & organisational hierarchy service.

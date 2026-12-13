@@ -11,6 +11,7 @@ import {
   NEWS_EVENTS_PREVIEW_CONFIG,
   PARTNERS_AND_SPONSORS,
   QUICK_NAV_CARDS,
+  TESTIMONIALS_SECTION_CONFIG,
   WUSHU_PILLARS,
 } from '../data/homeData.js';
 
@@ -121,6 +122,13 @@ export function getHomeTestimonialsSlides() {
     groups.push(visible.slice(i, i + 3));
   }
   return groups;
+}
+
+export function getHomeTestimonialsSection() {
+  return {
+    ...TESTIMONIALS_SECTION_CONFIG,
+    slides: getHomeTestimonialsSlides(),
+  };
 }
 
 export function getPartnersAndSponsors() {

@@ -1,11 +1,9 @@
-import emblemLogo from '../assets/images/emblem-logo.webp';
-
 /**
  * Global Website Elements aligned with DATAFIELD_PURI.docx Section J.
  * Unverified values remain clearly marked placeholders pending official association confirmation.
  */
 export const NAVBAR_CONFIG = {
-  associationLogo: emblemLogo,
+  associationLogo: 'site/emblem-logo.webp',
   associationLogoAlt: 'Puri District Wushu Association official emblem',
   associationNameInNavbar: 'Puri District Wushu Association',
   associationLocationSubtext: 'Odisha, India',
@@ -94,7 +92,7 @@ export const NAVBAR_CONFIG = {
 
 export const FOOTER_CONFIG = {
   brandTitle: 'Puri Wushu',
-  footerLogo: emblemLogo,
+  footerLogo: 'site/emblem-logo.webp',
   footerLogoAlt: 'Puri Wushu emblem',
   footerAssociationSummary:
     'Official District Wushu Association for Puri, Odisha. Affiliated with Wushu Association of Odisha.',

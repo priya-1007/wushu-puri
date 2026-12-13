@@ -39,6 +39,14 @@ export const GALLERY_HERO_CONFIG = {
   ],
 };
 
+export const GALLERY_FILTER_OPTIONS = [
+  { value: 'all', label: 'All' },
+  { value: 'training', label: 'Training' },
+  { value: 'competitions', label: 'Competitions' },
+  { value: 'achievements', label: 'Achievements' },
+  { value: 'workshops', label: 'Workshops' },
+];
+
 export const GALLERY_ALBUMS = [
   {
     id: 'competitions',

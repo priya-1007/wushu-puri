@@ -5,6 +5,7 @@ import {
   FAQS_HERO_CONFIG,
 } from '../data/faqsData.js';
 import { DEMO_SUBMISSION_NOTICE, submitVisitorRecord } from './apiClient.js';
+import { isValidEmailAddress } from './visitorInputValidation.js';
 
 export const FAQ_QUESTIONS_STORAGE_KEY = 'pwa_submitted_questions';
 
@@ -38,12 +39,6 @@ export function getPublishedFaqs({ category = 'all', query = '' } = {}) {
 export function getQuestionFormConfig() {
   return { ...ASK_QUESTION_FORM_CONFIG };
 }
-
-const isValidEmailAddress = (email) => {
-  const trimmed = String(email || '').trim();
-  if (!trimmed || trimmed.includes('..') || /\s/.test(trimmed)) return false;
-  return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmed);
-};
 
 export function validateVisitorQuestion(payload, config = ASK_QUESTION_FORM_CONFIG) {
   const errors = {};

@@ -6,6 +6,7 @@ import {
   SOCIAL_MEDIA_LINKS,
 } from '../data/contactData.js';
 import { DEMO_SUBMISSION_NOTICE, submitVisitorRecord } from './apiClient.js';
+import { isValidEmailAddress } from './visitorInputValidation.js';
 
 export const ENQUIRIES_STORAGE_KEY = 'pwa_enquiries';
 
@@ -29,11 +30,7 @@ export function getContactPageData() {
   };
 }
 
-export const isValidEmailAddress = (email) => {
-  const trimmed = String(email || '').trim();
-  if (!trimmed || trimmed.includes('..') || /\s/.test(trimmed)) return false;
-  return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmed);
-};
+export { isValidEmailAddress };
 
 export function validateEnquiryPayload(payload, config = CONTACT_FORM_CONFIG) {
   const errors = {};

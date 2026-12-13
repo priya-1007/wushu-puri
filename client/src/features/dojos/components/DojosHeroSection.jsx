@@ -31,21 +31,21 @@ export default function DojosHeroSection({ config }) {
       <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-20 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-6 flex flex-col gap-gutter-md">
           <h1 className="hero-enter hero-title-depth font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
-            EXPLORE OUR DOJOS.{' '}
-            <span className="text-temple-gold hero-gold-gleam block mt-1">TRAIN ACROSS PURI.</span>
+            {config.heroHeadingPrimary}{' '}
+            <span className="text-temple-gold hero-gold-gleam block mt-1">
+              {config.heroHeadingAccent}
+            </span>
           </h1>
 
           <div className="hero-bar-draw w-28 h-1 rounded-full bg-gradient-to-r from-temple-gold to-heritage-red" />
 
           <p className="hero-enter-delay-1 font-body text-body-lg text-on-dark-muted max-w-prose text-pretty">
-            Discover Wushu Association of Odisha-affiliated training centres across Puri Sadar,
-            Konark, Pipili, and Nimapada—built for disciplined Taolu forms and Sanda combat
-            conditioning.
+            {config.heroSubtitle}
           </p>
 
           <div className="hero-enter-delay-2 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-            <Button href="#dojo-directory" variant="primaryLg" icon="arrow_downward">
-              Browse Centres
+            <Button href={config.heroButtonDestination} variant="primaryLg" icon="arrow_downward">
+              {config.heroButtonLabel}
             </Button>
           </div>
         </div>

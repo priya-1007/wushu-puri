@@ -19,6 +19,13 @@ export const EVENT_CALENDAR_CONFIG = {
   showListView: true,
   calendarDisplayRange: 'Month',
   emptyStateMessage: 'No events to display for this selection.',
+  defaultCursor: { year: 2026, month: 11 },
+  weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+  timeframeOptions: [
+    { value: 'All', label: 'All' },
+    { value: 'Upcoming', label: 'Upcoming' },
+    { value: 'Past', label: 'Past' },
+  ],
 };
 
 export const EVENT_RECORDS = [

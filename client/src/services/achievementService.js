@@ -2,6 +2,7 @@ import {
   ACHIEVEMENT_RECORDS,
   ACHIEVEMENTS_HERO_CONFIG,
   MEDAL_STATISTICS_CONFIG,
+  ROLL_OF_HONOR_CONFIG,
 } from '../data/achievementsData.js';
 import {
   ASSOCIATION_RECOGNITIONS,
@@ -25,6 +26,14 @@ const deriveYear = (dateStr) => {
  */
 export function getAchievementsHeroConfig() {
   return { ...ACHIEVEMENTS_HERO_CONFIG };
+}
+
+export function getRollOfHonorConfig() {
+  return {
+    ...ROLL_OF_HONOR_CONFIG,
+    levelOptions: [...ROLL_OF_HONOR_CONFIG.levelOptions],
+    ageOptions: [...ROLL_OF_HONOR_CONFIG.ageOptions],
+  };
 }
 
 export function getPublishedAchievements(filters = {}) {

@@ -27,6 +27,29 @@ export const MEDAL_STATISTICS_CONFIG = {
   ],
 };
 
+export const ROLL_OF_HONOR_CONFIG = {
+  eyebrow: 'Explore Achievements',
+  title: 'Roll of Honor',
+  subtitle: 'Browse verified competition records. Select a level and age group to narrow the list.',
+  emptyTitle: 'No matching achievements',
+  emptyMessage: 'No featured cards match that exact competition level and age group combination.',
+  emptyActionLabel: 'Show All Achievements',
+  levelOptions: [
+    { value: 'all', label: 'All' },
+    { value: 'International', label: 'International' },
+    { value: 'National', label: 'National' },
+    { value: 'State', label: 'State' },
+    { value: 'District', label: 'District' },
+  ],
+  ageOptions: [
+    { value: 'all', label: 'All' },
+    { value: 'Super Junior', label: 'Super Junior' },
+    { value: 'Sub-Junior', label: 'Sub-Junior' },
+    { value: 'Junior', label: 'Junior' },
+    { value: 'Senior', label: 'Senior' },
+  ],
+};
+
 export const ACHIEVEMENT_RECORDS = [
   {
     id: 'ach-intl-2026-taolu',

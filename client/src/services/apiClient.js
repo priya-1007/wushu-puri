@@ -24,7 +24,13 @@ export function getApiConfig() {
   };
 }
 
+export const isLocalDemoMode = () => {
+  const { dataSourceMode, apiBaseUrl } = getApiConfig();
+  return dataSourceMode !== 'api' || !apiBaseUrl;
+};
+
 export const DATA_SOURCE_MODE = getApiConfig().dataSourceMode;
+export const IS_LOCAL_DEMO_MODE = isLocalDemoMode();
 export const DEMO_SUBMISSION_NOTICE = 'Demo mode: this message is not sent anywhere yet.';
 
 const getStorage = () => {
@@ -99,8 +105,8 @@ export async function fetchPublicCollection(resourceKey, localFallback = []) {
  * In local demo mode, personal details are never persisted to browser localStorage.
  */
 export async function submitVisitorRecord(storageKey, endpointPath, payload) {
-  const { dataSourceMode, apiBaseUrl } = getApiConfig();
-  if (dataSourceMode === 'api' && apiBaseUrl) {
+  const { apiBaseUrl } = getApiConfig();
+  if (!isLocalDemoMode()) {
     const response = await fetch(`${apiBaseUrl}/api/${endpointPath}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

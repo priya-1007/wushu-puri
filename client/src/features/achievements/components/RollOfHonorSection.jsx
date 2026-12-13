@@ -4,22 +4,6 @@ import FilterPills from '../../../components/common/FilterPills';
 import SectionHeading from '../../../components/common/SectionHeading';
 import SiteImage from '../../../components/common/SiteImage';
 
-const LEVEL_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'International', label: 'International' },
-  { value: 'National', label: 'National' },
-  { value: 'State', label: 'State' },
-  { value: 'District', label: 'District' },
-];
-
-const AGE_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'Super Junior', label: 'Super Junior' },
-  { value: 'Sub-Junior', label: 'Sub-Junior' },
-  { value: 'Junior', label: 'Junior' },
-  { value: 'Senior', label: 'Senior' },
-];
-
 const MEDAL_BADGE_CLASS = {
   Gold: 'bg-temple-gold text-on-temple-gold',
   Silver:
@@ -30,9 +14,11 @@ const MEDAL_BADGE_CLASS = {
 /**
  * Roll of Honor section with dual Competition Level & Age Group filters.
  */
-export default function RollOfHonorSection({ records = [], onSelectAchievement }) {
+export default function RollOfHonorSection({ config, records = [], onSelectAchievement }) {
   const [levelFilter, setLevelFilter] = useState('all');
   const [ageFilter, setAgeFilter] = useState('all');
+  const levelOptions = config?.levelOptions || [];
+  const ageOptions = config?.ageOptions || [];
 
   const visible = records.filter((rec) => {
     const matchLevel = levelFilter === 'all' || rec.achievementCategory === levelFilter;
@@ -50,21 +36,21 @@ export default function RollOfHonorSection({ records = [], onSelectAchievement }
       <div className="max-w-7xl mx-auto px-page-margin">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl">
           <SectionHeading
-            eyebrow="Explore Achievements"
-            title="Roll of Honor"
-            subtitle="Browse verified competition records. Select a level and age group to narrow the list."
+            eyebrow={config?.eyebrow}
+            title={config?.title}
+            subtitle={config?.subtitle}
           />
 
           <div className="flex flex-col items-start lg:items-end gap-gutter-sm">
             <FilterPills
-              options={LEVEL_OPTIONS}
+              options={levelOptions}
               value={levelFilter}
               onChange={setLevelFilter}
               ariaLabel="Filter by competition level"
               size="sm"
             />
             <FilterPills
-              options={AGE_OPTIONS}
+              options={ageOptions}
               value={ageFilter}
               onChange={setAgeFilter}
               ariaLabel="Filter by age group"
@@ -156,9 +142,9 @@ export default function RollOfHonorSection({ records = [], onSelectAchievement }
           </div>
         ) : (
           <EmptyState
-            title="No matching achievements"
-            message="No featured cards match that exact competition level and age group combination."
-            actionLabel="Show All Achievements"
+            title={config?.emptyTitle}
+            message={config?.emptyMessage}
+            actionLabel={config?.emptyActionLabel}
             onAction={handleReset}
           />
         )}

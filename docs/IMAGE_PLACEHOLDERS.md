@@ -1,6 +1,6 @@
 # Image Placeholders Inventory
 
-All 74 WebP images under `client/public/images/` were exported from the Google Stitch design previews and converted to local WebP files (all under 200 KB).
+All 76 WebP images under `client/public/images/` were exported from the Google Stitch design previews (and local brand assets) and converted to local WebP files (all under 200 KB).
 
 > [!IMPORTANT]
 > Every image listed below is an **AI-generated placeholder** from the design phase. Before public launch, replace each placeholder with an authentic Puri District Wushu Association photograph with documented athlete/parent/coach consent (`PERMISSIONS_PURI.docx` / `DATAFIELD_PURI.docx`).
@@ -77,7 +77,9 @@ All 74 WebP images under `client/public/images/` were exported from the Google S
 | `home/hero-golden-duel-motion.webp` | 512x424 | 53.6 | Hero (Home) |
 | `home/preview-latest-news.webp` | 512x286 | 37.1 | Card (Home News Preview) |
 | `home/preview-upcoming-events.webp` | 512x286 | 46.2 | Card (Home Events Preview) |
+| `home/sponsors-strip.webp` | 1024x160 | 6.2 | Affiliation Strip (Home Sponsors) |
 | `news/article-national-camp-selected.webp` | 512x382 | 45.4 | Article Full View (News) |
 | `news/article-sanda-sparring-camp.webp` | 512x382 | 40.4 | Article Full View (News) |
 | `news/article-state-championship-awards.webp` | 512x286 | 42.3 | Article Full View (News) |
 | `news/hero-state-trials-warmup.webp` | 512x286 | 46.1 | Hero (News) |
+| `site/emblem-logo.webp` | 512x512 | 4.4 | Emblem Logo (Navbar, Footer, About) |

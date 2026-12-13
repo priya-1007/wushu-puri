@@ -9,6 +9,7 @@ export default function MasonryPhotoSection({
   featuredSlides = [],
   tiles = [],
   albums = [],
+  categoryOptions = [],
   activeCategory,
   onCategoryChange,
   onOpenAlbum,
@@ -22,7 +23,11 @@ export default function MasonryPhotoSection({
       className="bg-surface dark:bg-surface-dark pt-4 pb-section transition-colors duration-state-change"
     >
       <div className="max-w-7xl mx-auto px-page-margin">
-        <GalleryFilterBar activeCategory={activeCategory} onCategoryChange={onCategoryChange} />
+        <GalleryFilterBar
+          options={categoryOptions}
+          activeCategory={activeCategory}
+          onCategoryChange={onCategoryChange}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-12 md:auto-rows-[256px] gap-gutter-md">
           {(showAll || activeCategory === 'competitions') && (

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import SectionHeading from '../../../components/common/SectionHeading';
-import { getHomeTestimonialsSlides } from '../../../services/homeService';
+import { getHomeTestimonialsSection } from '../../../services/homeService';
 import SiteImage from '../../../components/common/SiteImage';
 
 const TAG_CLASSES = {
@@ -13,7 +13,7 @@ const TAG_CLASSES = {
  * Section 06: Athlete, Parent & Coach Testimonials interactive carousel.
  */
 export default function TestimonialsSection() {
-  const slides = getHomeTestimonialsSlides();
+  const { eyebrow, title, subtitle, slides } = getHomeTestimonialsSection();
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = slides.length;
@@ -35,9 +35,9 @@ export default function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-page-margin">
         <SectionHeading
           align="center"
-          eyebrow="Community Voices"
-          title="What Our Athletes & Parents Say"
-          subtitle="Stories of discipline, confidence, and championship growth across Puri district dojos."
+          eyebrow={eyebrow}
+          title={title}
+          subtitle={subtitle}
           className="mb-gutter-xl"
         />
 

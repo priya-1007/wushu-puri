@@ -1,5 +1,3 @@
-import sponsorsStrip from '../assets/images/sponsors-strip.png';
-
 /**
  * Home Page content & preview configurations aligned with DATAFIELD_PURI.docx Section A.
  * Association Brochure is intentionally excluded from Home (appears only on About Us).
@@ -315,9 +313,16 @@ export const HOME_TESTIMONIALS = [
   },
 ];
 
+export const TESTIMONIALS_SECTION_CONFIG = {
+  eyebrow: 'Community Voices',
+  title: 'What Our Athletes & Parents Say',
+  subtitle:
+    'Stories of discipline, confidence, and championship growth across Puri district dojos.',
+};
+
 export const PARTNERS_AND_SPONSORS = {
   sectionHeading: 'Our Sponsors & Partners',
-  stripImage: sponsorsStrip,
+  stripImage: 'home/sponsors-strip.webp',
   stripAlt:
     'Our Sponsors and Partners: Odisha Sports, Sports and Youth Services Department, WAI, Ministry of Youth Affairs and Sports, SAI, International Olympic Committee, Indian Olympic Association',
   items: [

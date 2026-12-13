@@ -4,7 +4,7 @@ import SiteImage from '../../../components/common/SiteImage';
 /**
  * Interactive Organisational Hierarchy Tree built from reportsTo relationships.
  */
-export default function HierarchyTreeSection({ tree, onSelectMember }) {
+export default function HierarchyTreeSection({ tree, section, onSelectMember }) {
   const handleKeyTrigger = (event, member) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
@@ -20,9 +20,9 @@ export default function HierarchyTreeSection({ tree, onSelectMember }) {
       <div id="members" className="max-w-7xl mx-auto px-page-margin">
         <SectionHeading
           align="center"
-          eyebrow="Governance & Leadership"
-          title="Association Members Hierarchy"
-          subtitle="Organisational structure guiding Puri District Wushu Association from executive leadership to coaching and technical committees. Click any member to view full profile details."
+          eyebrow={section.eyebrow}
+          title={section.title}
+          subtitle={section.subtitle}
           className="mb-gutter-xl"
         />
 
