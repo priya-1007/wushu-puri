@@ -36,27 +36,15 @@ export default function AboutUsPage() {
       <AboutWushuSection wushu={wushu} />
       <MissionVisionSection mission={profile.mission} vision={profile.vision} />
       <HistoryMilestonesSection milestones={profile.historyMilestones} />
-      <CoreValuesSection
-        values={profile.coreValues}
-        galleryStrip={profile.trainingGalleryStrip}
-      />
+      <CoreValuesSection values={profile.coreValues} galleryStrip={profile.trainingGalleryStrip} />
       <HierarchyTreeSection
         tree={hierarchyTree}
         onSelectMember={(member) => setSelectedMember(member)}
       />
-      <BrochureSection
-        brochure={brochure}
-        onOpenBrochure={() => setBrochureOpen(true)}
-      />
-      <ClosingBannerSection
-        image={profile.vision.image}
-        imageAlt={profile.vision.imageAlt}
-      />
+      <BrochureSection brochure={brochure} onOpenBrochure={() => setBrochureOpen(true)} />
+      <ClosingBannerSection image={profile.vision.image} imageAlt={profile.vision.imageAlt} />
 
-      <MemberProfileModal
-        member={selectedMember}
-        onClose={() => setSelectedMember(null)}
-      />
+      <MemberProfileModal member={selectedMember} onClose={() => setSelectedMember(null)} />
       <BrochureModal
         isOpen={brochureOpen}
         onClose={() => setBrochureOpen(false)}

@@ -18,7 +18,8 @@ export default function TrainingStandardsSection({ config }) {
               Built for Championship Readiness
             </h2>
             <p className="font-body text-body-md text-on-dark-muted">
-              Every affiliated Puri Wushu dojo maintains standardized safety flooring, regulated sparring gear, and WAO-certified coaching.
+              Every affiliated Puri Wushu dojo maintains standardized safety flooring, regulated
+              sparring gear, and WAO-certified coaching.
             </p>
             <ul className="flex flex-col gap-gutter-sm pt-gutter-xs font-body text-body-md text-on-deep-dark-teal">
               {standards.map((text) => (

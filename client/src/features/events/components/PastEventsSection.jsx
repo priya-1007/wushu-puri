@@ -5,11 +5,7 @@ import SiteImage from '../../../components/common/SiteImage';
 /**
  * Past Events & Highlights interactive multi-card slider (Deep Dark Teal).
  */
-export default function PastEventsSection({
-  slides = [],
-  onOpenGallery,
-  onSelectEvent,
-}) {
+export default function PastEventsSection({ slides = [], onOpenGallery, onSelectEvent }) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = slides.length;

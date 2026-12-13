@@ -14,9 +14,7 @@ export default function MasonryPhotoSection({
   onOpenAlbum,
 }) {
   const showAll = activeCategory === 'all';
-  const visibleTiles = tiles.filter(
-    (tile) => showAll || tile.category === activeCategory,
-  );
+  const visibleTiles = tiles.filter((tile) => showAll || tile.category === activeCategory);
 
   return (
     <section
@@ -24,10 +22,7 @@ export default function MasonryPhotoSection({
       className="bg-surface dark:bg-surface-dark pt-4 pb-section transition-colors duration-state-change"
     >
       <div className="max-w-7xl mx-auto px-page-margin">
-        <GalleryFilterBar
-          activeCategory={activeCategory}
-          onCategoryChange={onCategoryChange}
-        />
+        <GalleryFilterBar activeCategory={activeCategory} onCategoryChange={onCategoryChange} />
 
         <div className="grid grid-cols-1 md:grid-cols-12 md:auto-rows-[256px] gap-gutter-md">
           {(showAll || activeCategory === 'competitions') && (

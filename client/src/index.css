@@ -316,7 +316,12 @@ html {
   width: 55%;
   height: 90%;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(38, 162, 181, 0.16) 0%, rgba(21, 82, 94, 0.1) 45%, transparent 72%);
+  background: radial-gradient(
+    circle,
+    rgba(38, 162, 181, 0.16) 0%,
+    rgba(21, 82, 94, 0.1) 45%,
+    transparent 72%
+  );
   animation: heroLightPulse 12s ease-in-out infinite;
   will-change: transform, opacity;
 }
@@ -324,7 +329,12 @@ html {
 .hero-light-pulse-gold {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(229, 169, 76, 0.18) 0%, rgba(229, 169, 76, 0.06) 45%, transparent 72%);
+  background: radial-gradient(
+    circle,
+    rgba(229, 169, 76, 0.18) 0%,
+    rgba(229, 169, 76, 0.06) 45%,
+    transparent 72%
+  );
   animation: heroLightPulse 15s ease-in-out 2.5s infinite;
   will-change: transform, opacity;
 }
@@ -571,7 +581,12 @@ html {
   .cine-gallery-tile::before {
     background:
       radial-gradient(ellipse at 25% 20%, rgba(229, 169, 76, 0.12) 0%, transparent 55%),
-      linear-gradient(to top, rgba(11, 17, 20, 0.45) 0%, rgba(15, 49, 57, 0.1) 50%, transparent 100%);
+      linear-gradient(
+        to top,
+        rgba(11, 17, 20, 0.45) 0%,
+        rgba(15, 49, 57, 0.1) 50%,
+        transparent 100%
+      );
     opacity: 0.72;
   }
 
@@ -719,7 +734,8 @@ html {
 }
 
 @keyframes goldSparkle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.25;
     transform: scale(0.85);
   }
@@ -734,13 +750,26 @@ html {
   transform-origin: center;
   animation: goldSparkle 2.8s ease-in-out infinite;
 }
-.gold-sparkle-delay-1 { animation-delay: 0.7s; animation-duration: 3.2s; }
-.gold-sparkle-delay-2 { animation-delay: 1.4s; animation-duration: 2.5s; }
-.gold-sparkle-delay-3 { animation-delay: 2.1s; animation-duration: 3.6s; }
+.gold-sparkle-delay-1 {
+  animation-delay: 0.7s;
+  animation-duration: 3.2s;
+}
+.gold-sparkle-delay-2 {
+  animation-delay: 1.4s;
+  animation-duration: 2.5s;
+}
+.gold-sparkle-delay-3 {
+  animation-delay: 2.1s;
+  animation-duration: 3.6s;
+}
 
 @keyframes liveTicker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .live-ticker-track {

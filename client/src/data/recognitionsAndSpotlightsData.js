@@ -6,9 +6,9 @@ export const RECOGNITIONS_SECTION_CONFIG = {
   heading: 'Official Recognitions & Affiliations',
   description:
     'Puri District Wushu Association operates under recognized state and national governing bodies, ensuring every district medal, belt grading, and referee credential carries official standing. Click any card to view certifications.',
-  overviewImage:
-    'achievements/recognition-certificates-plaques.webp',
-  overviewAlt: 'Official recognition certificates and affiliation plaques of Puri District Wushu Association',
+  overviewImage: 'achievements/recognition-certificates-plaques.webp',
+  overviewAlt:
+    'Official recognition certificates and affiliation plaques of Puri District Wushu Association',
 };
 
 export const ASSOCIATION_RECOGNITIONS = [
@@ -23,8 +23,7 @@ export const ASSOCIATION_RECOGNITIONS = [
       'Official district governing unit for Puri under Wushu Association of Odisha, authorizing state qualifiers.',
     effectiveDate: '2024-04-01',
     expiryDate: '2028-03-31',
-    evidenceCertificateImage:
-      'achievements/recognition-certificates-plaques.webp',
+    evidenceCertificateImage: 'achievements/recognition-certificates-plaques.webp',
     officialReferenceLink: '[Official Verification URL]',
     displayOrder: 1,
     publishRecognition: true,
@@ -57,8 +56,7 @@ export const ASSOCIATION_RECOGNITIONS = [
       'Aligned with Wushu Association of India & IWUF Taolu and Sanda competition rules and registration.',
     effectiveDate: '2024-04-01',
     expiryDate: '2028-03-31',
-    evidenceCertificateImage:
-      'achievements/recognition-certificates-plaques.webp',
+    evidenceCertificateImage: 'achievements/recognition-certificates-plaques.webp',
     officialReferenceLink: '[Official Verification URL]',
     displayOrder: 2,
     publishRecognition: true,
@@ -91,8 +89,7 @@ export const ASSOCIATION_RECOGNITIONS = [
       'Supporting grassroots athlete development, school talent scouting, and state-recognized merit certificates.',
     effectiveDate: '2025-01-01',
     expiryDate: null,
-    evidenceCertificateImage:
-      'achievements/recognition-certificates-plaques.webp',
+    evidenceCertificateImage: 'achievements/recognition-certificates-plaques.webp',
     officialReferenceLink: '[Official Verification URL]',
     displayOrder: 3,
     publishRecognition: true,
@@ -125,8 +122,7 @@ export const ASSOCIATION_RECOGNITIONS = [
       'District coaching clinics and referee panels accredited for fair scoring across all age divisions.',
     effectiveDate: '2025-01-01',
     expiryDate: null,
-    evidenceCertificateImage:
-      'about/judges-coaches-briefing.webp',
+    evidenceCertificateImage: 'about/judges-coaches-briefing.webp',
     officialReferenceLink: '[Official Verification URL]',
     displayOrder: 4,
     publishRecognition: true,
@@ -162,8 +158,7 @@ export const ATHLETE_SPOTLIGHTS = [
     spotlightDisplayName: '[Champion Name]',
     spotlightCategoryLevel: 'Athlete • State & National',
     disciplineEvent: 'Taolu • Changquan & Sword',
-    profilePhotograph:
-      'achievements/spotlight-taolu-champion.webp',
+    profilePhotograph: 'achievements/spotlight-taolu-champion.webp',
     shortProfileSummary:
       'Multi-time Odisha State gold medalist and national squad representative training out of Puri Sadar Central Dojo.',
     achievementHighlightBadge: '[XX State • XX National Medals]',
@@ -179,8 +174,7 @@ export const ATHLETE_SPOTLIGHTS = [
     spotlightDisplayName: '[Champion Name]',
     spotlightCategoryLevel: 'Athlete • National',
     disciplineEvent: 'Sanda • Free Fighting 60 kg',
-    profilePhotograph:
-      'achievements/spotlight-sanda-champion.webp',
+    profilePhotograph: 'achievements/spotlight-sanda-champion.webp',
     shortProfileSummary:
       'Known for sharp takedowns and ring discipline, mentoring junior Sanda fighters across Puri district camps.',
     achievementHighlightBadge: '[Senior National Medalist]',
@@ -196,8 +190,7 @@ export const ATHLETE_SPOTLIGHTS = [
     spotlightDisplayName: '[Student Name]',
     spotlightCategoryLevel: 'Student • Sub-Junior',
     disciplineEvent: 'Rising Star • Sub-Junior',
-    profilePhotograph:
-      'about/taolu-sword-training.webp',
+    profilePhotograph: 'about/taolu-sword-training.webp',
     shortProfileSummary:
       'Breakout performer in Nanquan and staff routines, earning consecutive district and state podium finishes.',
     achievementHighlightBadge: '[Pipili & Konark Squad]',

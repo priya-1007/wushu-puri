@@ -7,7 +7,8 @@ import SiteImage from '../../../components/common/SiteImage';
  */
 export default function WorkshopsSection({ events = [], onSelectEvent }) {
   const workshops = events.filter(
-    (ev) => ev.eventType === 'Training Camp' || ev.eventType === 'Workshop' || ev.eventType === 'Seminar'
+    (ev) =>
+      ev.eventType === 'Training Camp' || ev.eventType === 'Workshop' || ev.eventType === 'Seminar',
   );
   if (!workshops.length) return null;
 

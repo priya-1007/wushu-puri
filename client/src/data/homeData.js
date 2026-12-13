@@ -9,8 +9,7 @@ export const HERO_CONFIG = {
   heroHeadingAccent: 'THE PRIDE OF PURI.',
   supportingStatement:
     'Official district governing body nurturing disciplined Taolu and Sanda martial artists across Puri, affiliated with the Wushu Association of Odisha.',
-  heroBackgroundVisual:
-    'home/hero-golden-duel-motion.webp',
+  heroBackgroundVisual: 'home/hero-golden-duel-motion.webp',
   heroBackgroundAlt: 'Two Wushu martial artists in golden duel in motion',
   primaryButtonLabel: 'Explore Association',
   primaryButtonDestination: '/about-us',
@@ -61,8 +60,7 @@ export const ABOUT_PREVIEW_CONFIG = {
   sectionHeading: 'About Puri Wushu Association',
   previewText:
     'The Puri Wushu Association (or Puri District Wushu Association) is the district-level governing body responsible for promoting, training, and organizing Wushu athletes across the Puri district of Odisha. It operates as an affiliated district unit under the Wushu Association of Odisha (WAO).',
-  previewImage:
-    'about/sanda-sparring-session.webp',
+  previewImage: 'about/sanda-sparring-session.webp',
   buttonLabel: 'Explore More',
   buttonDestination: '/about-us',
 };
@@ -121,8 +119,7 @@ export const QUICK_NAV_CARDS = [
     cardDescription: 'Meet the people who lead and support Puri Wushu Association.',
     ctaLabel: 'Meet Members',
     cardDestination: '/about-us#hierarchy',
-    cardImage:
-      'home/card-association-leadership.webp',
+    cardImage: 'home/card-association-leadership.webp',
     alt: 'Puri Wushu Association leadership and members',
     displayOrder: 1,
     showCard: true,
@@ -133,8 +130,7 @@ export const QUICK_NAV_CARDS = [
     cardDescription: 'Find Wushu training centres across Puri district.',
     ctaLabel: 'Explore Dojos',
     cardDestination: '/explore-dojos',
-    cardImage:
-      'home/group-training-dojos.webp',
+    cardImage: 'home/group-training-dojos.webp',
     alt: 'Wushu training centres across Puri district',
     displayOrder: 2,
     showCard: true,
@@ -145,8 +141,7 @@ export const QUICK_NAV_CARDS = [
     cardDescription: 'Discover the official recognitions and affiliations of our association.',
     ctaLabel: 'View Recognitions',
     cardDestination: '/achievements#recognitions',
-    cardImage:
-      'home/card-official-recognitions.webp',
+    cardImage: 'home/card-official-recognitions.webp',
     alt: 'Official recognitions and affiliations',
     displayOrder: 3,
     showCard: true,
@@ -157,13 +152,11 @@ export const NEWS_EVENTS_PREVIEW_CONFIG = {
   sectionHeading: 'Latest News & Events',
   latestNewsLabel: 'Latest News',
   latestNewsDestination: '/news',
-  latestNewsImage:
-    'home/preview-latest-news.webp',
+  latestNewsImage: 'home/preview-latest-news.webp',
   latestNewsAlt: 'Latest News from Puri Wushu Association',
   upcomingEventsLabel: 'Upcoming Events',
   upcomingEventsDestination: '/events',
-  upcomingEventsImage:
-    'home/preview-upcoming-events.webp',
+  upcomingEventsImage: 'home/preview-upcoming-events.webp',
   upcomingEventsAlt: 'Upcoming Wushu Events and Championships',
   numberOfItemsToShow: 3,
 };
@@ -213,18 +206,15 @@ export const GALLERY_ALBUMS_FALLBACK = [
     title: 'District & State Meets',
     description:
       'Podium moments, opening ceremonies, and medal presentations from Odisha tournaments.',
-    image:
-      'gallery/butterfly-kick-midair.webp',
+    image: 'gallery/butterfly-kick-midair.webp',
     alt: 'District and State Championship highlights album',
   },
   {
     id: 'album-taolu',
     badge: 'Taolu & Weapons',
     title: 'Taolu & Weaponry',
-    description:
-      'Changquan, Taijiquan, straight sword, and staff routines captured in Puri dojos.',
-    image:
-      'gallery/dojo-weapon-form-practice.webp',
+    description: 'Changquan, Taijiquan, straight sword, and staff routines captured in Puri dojos.',
+    image: 'gallery/dojo-weapon-form-practice.webp',
     alt: 'Taolu forms and traditional weaponry album',
   },
   {
@@ -233,8 +223,7 @@ export const GALLERY_ALBUMS_FALLBACK = [
     title: 'Sanda Sparring & Camps',
     description:
       'High-intensity lei tai bouts, padwork drills, and district selection training camps.',
-    image:
-      'gallery/sanda-leitai-sparring-bout.webp',
+    image: 'gallery/sanda-leitai-sparring-bout.webp',
     alt: 'Sanda lei tai sparring and conditioning camps album',
   },
 ];
@@ -249,8 +238,7 @@ export const HOME_TESTIMONIALS = [
     tagVariant: 'teal',
     testimonialText:
       '“Training at Puri Sadar Central Dojo gave me the technical foundation and mental focus to represent Odisha at the National Wushu Championship.”',
-    profilePhotograph:
-      'achievements/spotlight-taolu-champion.webp',
+    profilePhotograph: 'achievements/spotlight-taolu-champion.webp',
     displayOrder: 1,
     showTestimonialOnHomepage: true,
     darkCard: false,
@@ -264,8 +252,7 @@ export const HOME_TESTIMONIALS = [
     tagVariant: 'red',
     testimonialText:
       '“The coaches prioritize safety, respect, and steady fitness. My son’s posture, focus in school, and confidence have transformed since joining.”',
-    profilePhotograph:
-      'about/advisor-sports-welfare.webp',
+    profilePhotograph: 'about/advisor-sports-welfare.webp',
     displayOrder: 2,
     showTestimonialOnHomepage: true,
     darkCard: false,
@@ -279,8 +266,7 @@ export const HOME_TESTIMONIALS = [
     tagVariant: 'gold',
     testimonialText:
       '“Structured lei tai sparring camps and accredited referee guidance helped me step into state-level Sanda competition completely prepared.”',
-    profilePhotograph:
-      'achievements/spotlight-sanda-champion.webp',
+    profilePhotograph: 'achievements/spotlight-sanda-champion.webp',
     displayOrder: 3,
     showTestimonialOnHomepage: true,
     darkCard: true,
@@ -294,8 +280,7 @@ export const HOME_TESTIMONIALS = [
     tagVariant: 'teal',
     testimonialText:
       '“Starting Wushu in Pipili taught me flexibility, patience, and how to perform Changquan routines with confidence in front of state judges.”',
-    profilePhotograph:
-      'about/coach-head-taolu.webp',
+    profilePhotograph: 'about/coach-head-taolu.webp',
     displayOrder: 4,
     showTestimonialOnHomepage: true,
     darkCard: false,
@@ -309,8 +294,7 @@ export const HOME_TESTIMONIALS = [
     tagVariant: 'red',
     testimonialText:
       '“Having WAO-affiliated coaching right in Puri district gives our children a clear, safe pathway from school sports to state championships.”',
-    profilePhotograph:
-      'about/member-vice-president.webp',
+    profilePhotograph: 'about/member-vice-president.webp',
     displayOrder: 5,
     showTestimonialOnHomepage: true,
     darkCard: false,
@@ -324,8 +308,7 @@ export const HOME_TESTIMONIALS = [
     tagVariant: 'gold',
     testimonialText:
       '“Our district workshops keep every dojo aligned with WAI and IWUF rules so athletes transition seamlessly onto national mats.”',
-    profilePhotograph:
-      'about/coach-head-sanda.webp',
+    profilePhotograph: 'about/coach-head-sanda.webp',
     displayOrder: 6,
     showTestimonialOnHomepage: true,
     darkCard: true,

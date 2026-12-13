@@ -1,11 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const CARD_SELECTOR = [
-  'main article',
-  'main figure',
-  'main [data-reveal-item]',
-].join(', ');
+const CARD_SELECTOR = ['main article', 'main figure', 'main [data-reveal-item]'].join(', ');
 
 /**
  * Lightweight IntersectionObserver controller that triggers smooth section reveals
@@ -17,9 +13,7 @@ export default function ScrollEffectsManager() {
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return undefined;
 
-    const prefersReducedMotion = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)'
-    )?.matches;
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 
     const sections = Array.from(document.querySelectorAll('main > section'));
     const cards = Array.from(document.querySelectorAll(CARD_SELECTOR));
@@ -90,7 +84,7 @@ export default function ScrollEffectsManager() {
           observer.unobserve(el);
         });
       },
-      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' },
     );
 
     targets.forEach((el) => observer.observe(el));

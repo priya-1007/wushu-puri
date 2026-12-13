@@ -110,11 +110,7 @@ export default function DojoCard({ dojo, onOpenDetails }) {
             <Button to="/contact-us" variant="primary" icon="arrow_forward">
               Join This Dojo
             </Button>
-            <Button
-              onClick={() => onOpenDetails?.(dojo.id)}
-              variant="outlineTeal"
-              icon="info"
-            >
+            <Button onClick={() => onOpenDetails?.(dojo.id)} variant="outlineTeal" icon="info">
               Coach &amp; Info
             </Button>
           </div>

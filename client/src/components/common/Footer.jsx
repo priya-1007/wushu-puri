@@ -54,9 +54,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-gutter-sm">
-          <h3 className="font-headline text-label-lg text-temple-gold uppercase">
-            Contact
-          </h3>
+          <h3 className="font-headline text-label-lg text-temple-gold uppercase">Contact</h3>
           <ul className="flex flex-col gap-gutter-xs font-body text-body-sm text-on-dark-muted">
             <li>{footer.footerAddressLine}</li>
             {footer.footerContactLines.map((line) => (
@@ -66,9 +64,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-gutter-sm">
-          <h3 className="font-headline text-label-lg text-temple-gold uppercase">
-            Follow Us
-          </h3>
+          <h3 className="font-headline text-label-lg text-temple-gold uppercase">Follow Us</h3>
           <div className="flex items-center gap-gutter-md pt-gutter-xs">
             {footer.socialLinks.map((social) => (
               <a

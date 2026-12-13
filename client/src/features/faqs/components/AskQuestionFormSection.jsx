@@ -184,7 +184,9 @@ export default function AskQuestionFormSection({ config }) {
                 </span>
               </span>
               {errors.consentAccepted && (
-                <span className="text-xs text-heritage-red font-body">{errors.consentAccepted}</span>
+                <span className="text-xs text-heritage-red font-body">
+                  {errors.consentAccepted}
+                </span>
               )}
             </label>
 

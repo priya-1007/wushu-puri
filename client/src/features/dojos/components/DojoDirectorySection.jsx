@@ -23,8 +23,7 @@ export default function DojoDirectorySection({
   const [showAll, setShowAll] = useState(false);
   const isFiltered = selectedLocality !== 'all' || Boolean(searchQuery.trim());
   const canToggleMore = !isFiltered && dojos.length > INITIAL_DIRECTORY_LIMIT;
-  const visibleDojos =
-    canToggleMore && !showAll ? dojos.slice(0, INITIAL_DIRECTORY_LIMIT) : dojos;
+  const visibleDojos = canToggleMore && !showAll ? dojos.slice(0, INITIAL_DIRECTORY_LIMIT) : dojos;
 
   return (
     <div className="flex flex-col gap-gutter-xl">

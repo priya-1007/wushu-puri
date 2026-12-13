@@ -60,15 +60,10 @@ export default function GalleryPage() {
         albums={albums}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
-        onOpenAlbum={(albumId, photoIndex = 0) =>
-          setLightboxSelection({ albumId, photoIndex })
-        }
+        onOpenAlbum={(albumId, photoIndex = 0) => setLightboxSelection({ albumId, photoIndex })}
       />
 
-      <VideoHighlightsSection
-        videos={videos}
-        onSelectVideo={(idx) => setActiveVideoIdx(idx)}
-      />
+      <VideoHighlightsSection videos={videos} onSelectVideo={(idx) => setActiveVideoIdx(idx)} />
 
       <AlbumLightboxModal
         key={activeAlbum ? `${activeAlbum.id}-${initialPhotoIndex}` : 'closed-album'}

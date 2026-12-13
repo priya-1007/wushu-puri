@@ -11,7 +11,8 @@ export default function NotFoundPage() {
           404 — Page Not Found
         </h1>
         <p className="font-body text-body-lg text-on-surface-variant dark:text-on-dark-muted max-w-xl">
-          The requested page does not exist. Return to the Puri District Wushu Association homepage or explore our dojos and upcoming events.
+          The requested page does not exist. Return to the Puri District Wushu Association homepage
+          or explore our dojos and upcoming events.
         </p>
         <div className="pt-gutter-sm flex flex-wrap items-center justify-center gap-gutter-md">
           <Button to="/" variant="primary" icon="arrow_back">

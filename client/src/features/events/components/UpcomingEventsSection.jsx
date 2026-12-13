@@ -48,14 +48,20 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
 
             <div className="flex flex-col gap-1.5 pt-2 border-t border-outline dark:border-outline-dark font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted">
               <p className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold"
+                  aria-hidden="true"
+                >
                   location_on
                 </span>
                 <span>{featured.venueName}</span>
               </p>
               {featured.startTime ? (
                 <p className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold"
+                    aria-hidden="true"
+                  >
                     schedule
                   </span>
                   <span>
@@ -67,7 +73,10 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
               ) : null}
               {featured.registrationInformation ? (
                 <p className="flex items-start gap-1.5">
-                  <span className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold shrink-0 mt-0.5" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-body-md text-ocean-teal dark:text-temple-gold shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  >
                     info
                   </span>
                   <span>{featured.registrationInformation}</span>

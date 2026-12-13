@@ -1,8 +1,4 @@
-import {
-  ANNOUNCEMENTS_NOTICES,
-  NEWS_ARTICLES,
-  NEWS_HERO_CONFIG,
-} from '../data/newsData.js';
+import { ANNOUNCEMENTS_NOTICES, NEWS_ARTICLES, NEWS_HERO_CONFIG } from '../data/newsData.js';
 
 const isNoticeActive = (notice, now = new Date()) => {
   if (!notice.publishNotice) return false;
@@ -96,10 +92,10 @@ export function getNewsArticleById(id) {
   if (!article) return null;
 
   const relatedNotices = ANNOUNCEMENTS_NOTICES.filter(
-    (n) => isNoticeActive(n) && (article.relatedNoticeIds || []).includes(n.id)
+    (n) => isNoticeActive(n) && (article.relatedNoticeIds || []).includes(n.id),
   );
   const relatedArticles = NEWS_ARTICLES.filter(
-    (a) => a.publishArticle && (article.relatedArticleIds || []).includes(a.id)
+    (a) => a.publishArticle && (article.relatedArticleIds || []).includes(a.id),
   );
 
   return {

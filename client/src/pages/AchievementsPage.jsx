@@ -61,10 +61,7 @@ export default function AchievementsPage() {
         onSelectAchievement={setSelectedAchievementId}
       />
 
-      <AthleteSpotlightsSection
-        config={spotlightsData.config}
-        spotlights={spotlightsData.items}
-      />
+      <AthleteSpotlightsSection config={spotlightsData.config} spotlights={spotlightsData.items} />
 
       <RecognitionsSection
         config={recognitionsData.config}

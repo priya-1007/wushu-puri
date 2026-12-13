@@ -18,7 +18,8 @@ export default function ClosingBannerSection({ image, imageAlt }) {
             Begin Your Wushu Journey in Puri
           </h2>
           <p className="font-body text-body-md text-on-dark-muted">
-            Open to beginners, school athletes, and competitive martial artists across Puri district.
+            Open to beginners, school athletes, and competitive martial artists across Puri
+            district.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-md shrink-0">

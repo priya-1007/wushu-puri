@@ -71,7 +71,10 @@ const withMockLocalStorage = async (fn) => {
 };
 
 test('Section K privacy filter strips athlete PII and hidden coach contacts', () => {
-  assert.equal(isPubliclyApproved({ publicVisibility: 'Private', consentStatus: 'Approved' }), false);
+  assert.equal(
+    isPubliclyApproved({ publicVisibility: 'Private', consentStatus: 'Approved' }),
+    false,
+  );
   assert.equal(isPubliclyApproved({ publicVisibility: 'Public', consentStatus: 'Pending' }), false);
   assert.equal(isPubliclyApproved({ publicVisibility: 'Public', consentStatus: 'Approved' }), true);
 
@@ -80,7 +83,10 @@ test('Section K privacy filter strips athlete PII and hidden coach contacts', ()
   assert.equal(isPubliclyApproved(null), false);
   assert.equal(isPubliclyApproved({ publicVisibility: 'Public' }), false);
   assert.equal(isPubliclyApproved({ consentStatus: 'Approved' }), false);
-  assert.equal(isPubliclyApproved({ publicVisibility: 'Admin only', consentStatus: 'Not approved' }), false);
+  assert.equal(
+    isPubliclyApproved({ publicVisibility: 'Admin only', consentStatus: 'Not approved' }),
+    false,
+  );
 
   const sanitizedAthlete = sanitizePublicAthleteRecord({
     athleteDisplayName: '[Athlete Name]',
@@ -98,7 +104,10 @@ test('Section K privacy filter strips athlete PII and hidden coach contacts', ()
   assert.equal('address' in sanitizedAthlete, false);
 
   // Hidden coach profiles & missing showCoachProfile must return null
-  assert.equal(sanitizePublicCoachRecord({ coachName: 'Coach Hidden', showCoachProfile: false }), null);
+  assert.equal(
+    sanitizePublicCoachRecord({ coachName: 'Coach Hidden', showCoachProfile: false }),
+    null,
+  );
   assert.equal(sanitizePublicCoachRecord({ coachName: 'Coach Missing Flag' }), null);
   assert.equal(
     sanitizePublicCoachRecord({
@@ -263,16 +272,39 @@ test('Dojos, News, Events & Gallery services exclude unpublished items and filte
 
   // Verify unpublished news, notices, albums, draft events, and unapproved testimonials are excluded
   NEWS_ARTICLES.push({ ...NEWS_ARTICLES[0], id: 'temp-draft-news', publishArticle: false });
-  ANNOUNCEMENTS_NOTICES.push({ ...ANNOUNCEMENTS_NOTICES[0], id: 'temp-hidden-notice', publishNotice: false });
+  ANNOUNCEMENTS_NOTICES.push({
+    ...ANNOUNCEMENTS_NOTICES[0],
+    id: 'temp-hidden-notice',
+    publishNotice: false,
+  });
   GALLERY_ALBUMS.push({ ...GALLERY_ALBUMS[0], id: 'temp-hidden-album', publishAlbum: false });
-  DOJO_TESTIMONIALS.push({ ...DOJO_TESTIMONIALS[0], id: 'temp-unapproved-testi', approvedForPublication: false });
+  DOJO_TESTIMONIALS.push({
+    ...DOJO_TESTIMONIALS[0],
+    id: 'temp-unapproved-testi',
+    approvedForPublication: false,
+  });
   EVENT_RECORDS.push({ ...EVENT_RECORDS[0], id: 'temp-draft-event', eventStatus: 'Draft' });
   try {
-    assert.equal(getPublishedNews().some((n) => n.id === 'temp-draft-news'), false);
-    assert.equal(getActiveNotices().some((n) => n.id === 'temp-hidden-notice'), false);
-    assert.equal(getPublishedAlbums('all').some((a) => a.id === 'temp-hidden-album'), false);
-    assert.equal(getDojoTestimonials().some((t) => t.id === 'temp-unapproved-testi'), false);
-    assert.equal(getUpcomingEvents().some((e) => e.id === 'temp-draft-event'), false);
+    assert.equal(
+      getPublishedNews().some((n) => n.id === 'temp-draft-news'),
+      false,
+    );
+    assert.equal(
+      getActiveNotices().some((n) => n.id === 'temp-hidden-notice'),
+      false,
+    );
+    assert.equal(
+      getPublishedAlbums('all').some((a) => a.id === 'temp-hidden-album'),
+      false,
+    );
+    assert.equal(
+      getDojoTestimonials().some((t) => t.id === 'temp-unapproved-testi'),
+      false,
+    );
+    assert.equal(
+      getUpcomingEvents().some((e) => e.id === 'temp-draft-event'),
+      false,
+    );
   } finally {
     NEWS_ARTICLES.pop();
     ANNOUNCEMENTS_NOTICES.pop();

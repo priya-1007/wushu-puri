@@ -10,7 +10,8 @@ export default function HistoryMilestonesSection({ milestones }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
           <SectionHeading dark eyebrow="Our Journey" title="History & Milestones" />
           <p className="font-body text-body-md text-on-dark-muted max-w-md">
-            From a single training mat in Puri town to an organized district-wide martial arts movement.
+            From a single training mat in Puri town to an organized district-wide martial arts
+            movement.
           </p>
         </div>
 

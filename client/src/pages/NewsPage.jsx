@@ -96,11 +96,7 @@ export default function NewsPage() {
               {secondaryArticles.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
                   {secondaryArticles.map((article) => (
-                    <NewsCard
-                      key={article.id}
-                      article={article}
-                      onReadMore={handleOpenArticle}
-                    />
+                    <NewsCard key={article.id} article={article} onReadMore={handleOpenArticle} />
                   ))}
                 </div>
               ) : null}

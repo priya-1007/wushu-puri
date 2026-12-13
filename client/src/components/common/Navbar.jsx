@@ -11,9 +11,7 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const navData = getNavbarData();
 
-  const [isDark, setIsDark] = useState(
-    () => localStorage.getItem('pwa-theme') === 'dark'
-  );
+  const [isDark, setIsDark] = useState(() => localStorage.getItem('pwa-theme') === 'dark');
   const [copied, setCopied] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 

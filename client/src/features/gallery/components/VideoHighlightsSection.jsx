@@ -45,9 +45,7 @@ export default function VideoHighlightsSection({ videos = [], onSelectVideo }) {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() =>
-                  setSlideIndex((prev) => (prev - 1 + totalSlides) % totalSlides)
-                }
+                onClick={() => setSlideIndex((prev) => (prev - 1 + totalSlides) % totalSlides)}
                 aria-label="Previous video highlights"
                 className="w-9 h-9 rounded-full bg-surface-dark-elevated border border-outline-dark text-temple-gold hover:border-temple-gold hover:bg-temple-gold hover:text-on-temple-gold flex items-center justify-center transition-colors"
               >

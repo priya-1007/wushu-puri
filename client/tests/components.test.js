@@ -178,9 +178,7 @@ test('All 10 visitor routes, 404 fallback, Brochure rule, and global Navbar/Foot
   assert.ok(faqsText.includes('Submit Question'));
 
   // 10. Contact Us ('/contact-us')
-  const contactText = visibleText(
-    await renderRoute('/src/pages/ContactUsPage.jsx', '/contact-us'),
-  );
+  const contactText = visibleText(await renderRoute('/src/pages/ContactUsPage.jsx', '/contact-us'));
   assert.ok(contactText.includes('Connect With Puri Wushu'));
   assert.ok(contactText.includes('Association Contact Details'));
   assert.ok(contactText.includes('Enquiry Form'));

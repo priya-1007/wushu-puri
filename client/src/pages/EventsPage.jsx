@@ -72,10 +72,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <WorkshopsSection
-        events={upcomingEvents}
-        onSelectEvent={(id) => setSelectedEventId(id)}
-      />
+      <WorkshopsSection events={upcomingEvents} onSelectEvent={(id) => setSelectedEventId(id)} />
 
       <PastEventsSection
         slides={pastSlides}
@@ -83,10 +80,7 @@ export default function EventsPage() {
         onSelectEvent={(id) => setSelectedEventId(id)}
       />
 
-      <EventDetailModal
-        event={activeEventDetails}
-        onClose={handleCloseEventModal}
-      />
+      <EventDetailModal event={activeEventDetails} onClose={handleCloseEventModal} />
 
       <EventGalleryModal
         isOpen={galleryOpen}

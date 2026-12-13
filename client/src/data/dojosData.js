@@ -3,14 +3,13 @@
  * Unverified centre names, addresses, and contacts remain marked placeholders.
  */
 export const DOJOS_PAGE_CONFIG = {
-  heroImage:
-    'dojos/hero-training-hall-mats.webp',
+  heroImage: 'dojos/hero-training-hall-mats.webp',
   heroImageAlt: 'Flagship Puri District Wushu Association training hall with competition mats',
   mapSectionHeading: 'Find a Dojo Near You',
   showDistrictMap: true,
-  trainingStandardsImage:
-    'dojos/training-standards-lei-tai.webp',
-  trainingStandardsAlt: 'Elevated Sanda lei tai platform and weaponry wall inside Puri Wushu training facility',
+  trainingStandardsImage: 'dojos/training-standards-lei-tai.webp',
+  trainingStandardsAlt:
+    'Elevated Sanda lei tai platform and weaponry wall inside Puri Wushu training facility',
 };
 
 export const DOJO_RECORDS = [
@@ -26,8 +25,7 @@ export const DOJO_RECORDS = [
     fullAddress: '[Indoor Hall / Landmark, Puri Sadar, Puri District, Odisha]',
     locationLocality: 'Puri Sadar',
     searchKeywords: 'Puri Sadar HQ Taolu Sanda Indoor Hall Flagship',
-    cardPhotograph:
-      'dojos/dojo-puri-sadar-hall.webp',
+    cardPhotograph: 'dojos/dojo-puri-sadar-hall.webp',
     cardAlt: 'Evening Taolu and Sanda class at Puri Sadar Wushu Dojo',
     contactPhone: '+91-XXXXXXXXXX',
     contactEmail: 'centre@example.org',
@@ -66,8 +64,7 @@ export const DOJO_RECORDS = [
     fullAddress: '[Training Centre Address, Konark, Puri District, Odisha]',
     locationLocality: 'Konark',
     searchKeywords: 'Konark Coastal Taolu Basics Weapons Taiji Beginner',
-    cardPhotograph:
-      'dojos/dojo-konark-coastal.webp',
+    cardPhotograph: 'dojos/dojo-konark-coastal.webp',
     cardAlt: 'Sunlit coastal Wushu training hall in Konark',
     contactPhone: '+91-XXXXXXXXXX',
     contactEmail: 'centre@example.org',
@@ -106,8 +103,7 @@ export const DOJO_RECORDS = [
     fullAddress: '[Academy Hall, Pipili, Puri District, Odisha]',
     locationLocality: 'Pipili',
     searchKeywords: 'Pipili Youth School Sub-Junior Taolu Flexibility',
-    cardPhotograph:
-      'dojos/dojo-pipili-youth.webp',
+    cardPhotograph: 'dojos/dojo-pipili-youth.webp',
     cardAlt: 'Youth Wushu stretching and basics session in Pipili',
     contactPhone: '+91-XXXXXXXXXX',
     contactEmail: 'centre@example.org',
@@ -146,8 +142,7 @@ export const DOJO_RECORDS = [
     fullAddress: '[Combat Hall Address, Nimapada, Puri District, Odisha]',
     locationLocality: 'Nimapada',
     searchKeywords: 'Nimapada Sanda Combat Kickboxing Sparring Fitness',
-    cardPhotograph:
-      'dojos/dojo-nimapada-sanda.webp',
+    cardPhotograph: 'dojos/dojo-nimapada-sanda.webp',
     cardAlt: 'Sanda heavy-bag and padwork conditioning area in Nimapada',
     contactPhone: '+91-XXXXXXXXXX',
     contactEmail: 'centre@example.org',

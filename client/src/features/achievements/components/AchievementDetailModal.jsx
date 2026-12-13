@@ -7,11 +7,7 @@ import SiteImage from '../../../components/common/SiteImage';
  * Achievement detail modal displaying athlete, competition, supporting media,
  * and cross-links to related News Articles and Events.
  */
-export default function AchievementDetailModal({
-  achievementId,
-  onClose,
-  onInspectRecognitions,
-}) {
+export default function AchievementDetailModal({ achievementId, onClose, onInspectRecognitions }) {
   const record = achievementId ? getAchievementWithRelations(achievementId) : null;
 
   return (
@@ -19,9 +15,7 @@ export default function AchievementDetailModal({
       isOpen={Boolean(record)}
       onClose={onClose}
       title={record?.achievementTitle || ''}
-      eyebrow={
-        record ? `${record.achievementCategory} • ${record.medalType} Medal` : undefined
-      }
+      eyebrow={record ? `${record.achievementCategory} • ${record.medalType} Medal` : undefined}
       icon="emoji_events"
       closeLabel="Close achievement details modal"
       maxWidthClass="max-w-2xl"

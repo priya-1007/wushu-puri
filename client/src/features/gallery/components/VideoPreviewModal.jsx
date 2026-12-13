@@ -6,12 +6,7 @@ import SiteImage from '../../../components/common/SiteImage';
  * Interactive video highlight preview modal supporting play/pause simulation,
  * external URL links when supplied, and prev/next reel navigation.
  */
-export default function VideoPreviewModal({
-  videos = [],
-  activeIndex,
-  onSelectIndex,
-  onClose,
-}) {
+export default function VideoPreviewModal({ videos = [], activeIndex, onSelectIndex, onClose }) {
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(25);
   const activeVideo =

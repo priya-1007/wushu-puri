@@ -7,8 +7,7 @@ export const NEWS_HERO_CONFIG = {
   headingAccent: 'Every Victory Shared.',
   subtitle:
     'Official bulletins, championship notices, and training camp updates from Puri District Wushu Association.',
-  heroImage:
-    'news/hero-state-trials-warmup.webp',
+  heroImage: 'news/hero-state-trials-warmup.webp',
   heroImageAlt: 'Puri Wushu athletes warming up for state selection trials',
 };
 
@@ -28,8 +27,7 @@ export const NEWS_ARTICLES = [
       'Affiliated Centres: Puri Sadar, Konark, Pipili & Nimapada',
       'Reporting: WAO athlete ID cards and medical clearance required',
     ],
-    mainPhotograph:
-      'news/article-state-championship-awards.webp',
+    mainPhotograph: 'news/article-state-championship-awards.webp',
     mainPhotoAlt: 'Puri Wushu team at State Championship awards',
     additionalPhotographs: [
       {
@@ -48,8 +46,7 @@ export const NEWS_ARTICLES = [
     relevantLink: '/events',
     videoLink: '/gallery#video-highlights',
     videoLabel: 'Squad Orientation & Final Sparring Highlights (01:45)',
-    videoPoster:
-      'gallery/video-district-championship-finals.webp',
+    videoPoster: 'gallery/video-district-championship-finals.webp',
     authorSourceCredit: 'Puri District Wushu Secretariat • Official Release',
     featuredArticle: true,
     publishArticle: true,
@@ -60,8 +57,7 @@ export const NEWS_ARTICLES = [
   {
     id: 'sanda-camp',
     headline: 'High-Intensity Sanda Conditioning Camp Concludes at Puri Central Hall',
-    summary:
-      'Two-week intensive sparring and footwork camp hosted at Puri central training hall.',
+    summary: 'Two-week intensive sparring and footwork camp hosted at Puri central training hall.',
     fullArticleContent: [
       'The Puri District Wushu Association successfully hosted a two-week intensive Sanda conditioning and sparring camp at the Puri central training hall.',
       'Led by accredited district and state Sanda coaches, sessions focused on ring footwork, combination striking, takedown defense, and bout pacing under official WAI and IWUF rules.',
@@ -72,8 +68,7 @@ export const NEWS_ARTICLES = [
       'Officiating: Live scoring drills with accredited WAO referees',
       'Participants: Junior and senior Sanda squads across Puri',
     ],
-    mainPhotograph:
-      'news/article-sanda-sparring-camp.webp',
+    mainPhotograph: 'news/article-sanda-sparring-camp.webp',
     mainPhotoAlt: 'Sanda sparring camp',
     additionalPhotographs: [
       {
@@ -92,8 +87,7 @@ export const NEWS_ARTICLES = [
     relevantLink: '/events',
     videoLink: '/gallery#video-highlights',
     videoLabel: 'Lei Tai Footwork & Takedown Camp Reel (02:15)',
-    videoPoster:
-      'about/sanda-sparring-session.webp',
+    videoPoster: 'about/sanda-sparring-session.webp',
     authorSourceCredit: 'Technical & Sanda Coaching Desk',
     featuredArticle: false,
     publishArticle: true,
@@ -116,8 +110,7 @@ export const NEWS_ARTICLES = [
       'Disciplines: Taolu bare-hand/weapon forms & Sanda weight classes',
       'Next Step: State squad reporting circular issued via WAO',
     ],
-    mainPhotograph:
-      'news/article-national-camp-selected.webp',
+    mainPhotograph: 'news/article-national-camp-selected.webp',
     mainPhotoAlt: 'Selected Odisha Wushu athletes at national camp',
     additionalPhotographs: [
       {
@@ -136,8 +129,7 @@ export const NEWS_ARTICLES = [
     relevantLink: '/achievements',
     videoLink: '/gallery#video-highlights',
     videoLabel: 'National Camp Qualifiers Spotlight (01:30)',
-    videoPoster:
-      'gallery/video-state-podium-moments.webp',
+    videoPoster: 'gallery/video-state-podium-moments.webp',
     authorSourceCredit: 'Wushu Association of Odisha / Puri Media Desk',
     featuredArticle: false,
     publishArticle: true,
@@ -158,8 +150,7 @@ export const ANNOUNCEMENTS_NOTICES = [
     noticeDate: '2026-12-12',
     displayDate: '[12 December 2026]',
     noticeCategory: 'Important Notice',
-    attachmentPoster:
-      'gallery/video-district-championship-finals.webp',
+    attachmentPoster: 'gallery/video-district-championship-finals.webp',
     relatedDocumentLink: '[Approved Notice PDF URL]',
     expiryDisplayUntilDate: '2027-03-31',
     pinToTop: true,

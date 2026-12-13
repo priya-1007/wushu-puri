@@ -65,8 +65,7 @@ export function getDiscoverPuriWushuData() {
 
 export function getNewsEventsPreview() {
   const featuredNews = getPublishedNews().find((a) => a.showOnHomepage) || getPublishedNews()[0];
-  const featuredEvent =
-    getUpcomingEvents().find((e) => e.showOnHomepage) || getUpcomingEvents()[0];
+  const featuredEvent = getUpcomingEvents().find((e) => e.showOnHomepage) || getUpcomingEvents()[0];
   return {
     ...NEWS_EVENTS_PREVIEW_CONFIG,
     cards: [
@@ -115,7 +114,7 @@ export function getGalleryPreview() {
 
 export function getHomeTestimonialsSlides() {
   const visible = HOME_TESTIMONIALS.filter((item) => item.showTestimonialOnHomepage).sort(
-    (a, b) => a.displayOrder - b.displayOrder
+    (a, b) => a.displayOrder - b.displayOrder,
   );
   const groups = [];
   for (let i = 0; i < visible.length; i += 3) {

@@ -44,8 +44,15 @@ export default function FeaturedActionSlider({ slides = [], onOpenAlbum }) {
           style={{ transform: `translateX(-${safeIdx * 100}%)` }}
         >
           {slides.map((slide) => (
-            <div key={slide.title} className="cine-frame cine-sweep cine-sweep-auto w-full h-full shrink-0 relative">
-              <SiteImage imagePath={slide.src} alt={slide.alt} className="w-full h-full object-cover" />
+            <div
+              key={slide.title}
+              className="cine-frame cine-sweep cine-sweep-auto w-full h-full shrink-0 relative"
+            >
+              <SiteImage
+                imagePath={slide.src}
+                alt={slide.alt}
+                className="w-full h-full object-cover"
+              />
             </div>
           ))}
         </div>
@@ -77,7 +84,11 @@ export default function FeaturedActionSlider({ slides = [], onOpenAlbum }) {
           <span className="font-mono text-mono-sm text-temple-gold uppercase">{current.tag}</span>
           <p className="font-headline text-title-lg">{current.title}</p>
         </div>
-        <div className="flex items-center gap-1.5 pb-1" role="tablist" aria-label="Featured photo slides">
+        <div
+          className="flex items-center gap-1.5 pb-1"
+          role="tablist"
+          aria-label="Featured photo slides"
+        >
           {slides.map((s, idx) => (
             <button
               key={s.title}

@@ -14,8 +14,7 @@ export const DOJO_COACHES = [
     coachingExperienceYears: 12,
     shortProfile:
       'Leads district Taolu bare-hand and weapon form preparation for state and national podium contenders.',
-    coachPhotograph:
-      'about/coach-head-taolu.webp',
+    coachPhotograph: 'about/coach-head-taolu.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -33,8 +32,7 @@ export const DOJO_COACHES = [
     coachingExperienceYears: 9,
     shortProfile:
       'Specializes in lei tai ring strategy, takedown defense, and weight-division conditioning.',
-    coachPhotograph:
-      'about/coach-head-sanda.webp',
+    coachPhotograph: 'about/coach-head-sanda.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -52,8 +50,7 @@ export const DOJO_COACHES = [
     coachingExperienceYears: 8,
     shortProfile:
       'Guides coastal athletes from foundational stances to district-level Changquan and Taijiquan forms.',
-    coachPhotograph:
-      'about/coach-head-taolu.webp',
+    coachPhotograph: 'about/coach-head-taolu.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -71,8 +68,7 @@ export const DOJO_COACHES = [
     coachingExperienceYears: 5,
     shortProfile:
       'Focuses on youth flexibility, basic kicks, and school-level beginner onboarding.',
-    coachPhotograph:
-      'about/advisor-sports-welfare.webp',
+    coachPhotograph: 'about/advisor-sports-welfare.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -90,8 +86,7 @@ export const DOJO_COACHES = [
     coachingExperienceYears: 7,
     shortProfile:
       'Mentors Sub-Junior and Junior Taolu athletes on jumping kicks, balance, and competition form execution.',
-    coachPhotograph:
-      'about/advisor-sports-welfare.webp',
+    coachPhotograph: 'about/advisor-sports-welfare.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -109,8 +104,7 @@ export const DOJO_COACHES = [
     coachingExperienceYears: 6,
     shortProfile:
       'Oversees competition scoring rules, form deductions, and weekend technical clinics.',
-    coachPhotograph:
-      'about/official-technical-referee.webp',
+    coachPhotograph: 'about/official-technical-referee.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -128,8 +122,7 @@ export const DOJO_COACHES = [
     coachingExperienceYears: 10,
     shortProfile:
       'Directs full-contact Sanda sparring, clinch throws, and tactical bout preparation for state squads.',
-    coachPhotograph:
-      'about/coach-head-sanda.webp',
+    coachPhotograph: 'about/coach-head-sanda.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -147,8 +140,7 @@ export const DOJO_COACHES = [
     coachingExperienceYears: 6,
     shortProfile:
       'Runs heavy-bag padwork, agility ladders, and weight-class endurance programming.',
-    coachPhotograph:
-      'about/advisor-sports-welfare.webp',
+    coachPhotograph: 'about/advisor-sports-welfare.webp',
     contactPhone: '[Private]',
     contactEmail: 'private@example.org',
     showContactPhonePublicly: false,
@@ -179,8 +171,7 @@ export const DOJO_GALLERY_ITEMS = [
     id: 'dg-puri-3',
     dojoId: 'puri-sadar',
     galleryItemTitle: 'Traditional Wushu Weaponry Wall',
-    mediaThumbnail:
-      'about/traditional-weapon-rack.webp',
+    mediaThumbnail: 'about/traditional-weapon-rack.webp',
     mediaType: 'Photograph',
     displayOrder: 3,
   },
@@ -196,8 +187,7 @@ export const DOJO_GALLERY_ITEMS = [
     id: 'dg-konark-2',
     dojoId: 'konark',
     galleryItemTitle: 'Traditional Staff & Weaponry Practice',
-    mediaThumbnail:
-      'gallery/dojo-weapon-form-practice.webp',
+    mediaThumbnail: 'gallery/dojo-weapon-form-practice.webp',
     mediaType: 'Photograph',
     displayOrder: 2,
   },
@@ -213,8 +203,7 @@ export const DOJO_GALLERY_ITEMS = [
     id: 'dg-pipili-2',
     dojoId: 'pipili',
     galleryItemTitle: 'Sub-Junior Salutation & Discipline',
-    mediaThumbnail:
-      'about/youth-athletes-bowing.webp',
+    mediaThumbnail: 'about/youth-athletes-bowing.webp',
     mediaType: 'Photograph',
     displayOrder: 2,
   },
@@ -230,8 +219,7 @@ export const DOJO_GALLERY_ITEMS = [
     id: 'dg-nimapada-2',
     dojoId: 'nimapada',
     galleryItemTitle: 'Sanda Protective Gear Sparring',
-    mediaThumbnail:
-      'about/sanda-sparring-session.webp',
+    mediaThumbnail: 'about/sanda-sparring-session.webp',
     mediaType: 'Photograph',
     displayOrder: 2,
   },

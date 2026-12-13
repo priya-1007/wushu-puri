@@ -21,9 +21,7 @@ export default function EventCalendarWidget({
   onSelectEvent,
 }) {
   const [cursor, setCursor] = useState({ year: 2026, month: 11 });
-  const [viewMode, setViewMode] = useState(
-    calendarConfig.showCalendarView ? 'calendar' : 'list'
-  );
+  const [viewMode, setViewMode] = useState(calendarConfig.showCalendarView ? 'calendar' : 'list');
   const [selectedDateStr, setSelectedDateStr] = useState(null);
 
   const monthData = getCalendarMonthData(cursor.year, cursor.month, timeframe);
@@ -130,9 +128,7 @@ export default function EventCalendarWidget({
                     key={cell.key}
                     type="button"
                     onClick={() =>
-                      setSelectedDateStr((prev) =>
-                        prev === cell.dateStr ? null : cell.dateStr
-                      )
+                      setSelectedDateStr((prev) => (prev === cell.dateStr ? null : cell.dateStr))
                     }
                     aria-label={`${cell.dateStr}${hasEvents ? `, ${cell.events.length} event(s)` : ''}`}
                     className={`py-2 rounded transition-all ${
@@ -159,7 +155,9 @@ export default function EventCalendarWidget({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 font-mono text-mono-sm text-ocean-teal dark:text-temple-gold">
-                      <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${ev.calendarDotClass}`} />
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${ev.calendarDotClass}`}
+                      />
                       {ev.displayDate || ev.startDate}
                     </span>
                     <span className="font-mono text-mono-sm text-heritage-red dark:text-temple-gold uppercase">
@@ -191,11 +189,7 @@ export default function EventCalendarWidget({
           {selectedDateStr ? (
             <div className="flex items-center justify-between text-mono-sm font-mono text-ocean-teal dark:text-temple-gold mb-1">
               <span>Events on {selectedDateStr}</span>
-              <button
-                type="button"
-                onClick={() => setSelectedDateStr(null)}
-                className="underline"
-              >
+              <button type="button" onClick={() => setSelectedDateStr(null)} className="underline">
                 Show Month
               </button>
             </div>

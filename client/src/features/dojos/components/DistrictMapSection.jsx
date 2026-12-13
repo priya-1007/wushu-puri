@@ -30,7 +30,8 @@ export default function DistrictMapSection({
             {mapConfig.mapSectionHeading}
           </h3>
           <p className="font-body text-body-sm text-on-dark-muted mt-1">
-            Tap a zone below or click a map pin to focus on that training centre across Puri district.
+            Tap a zone below or click a map pin to focus on that training centre across Puri
+            district.
           </p>
 
           <div
@@ -100,9 +101,7 @@ export default function DistrictMapSection({
         </div>
 
         <div className="pt-gutter-sm border-t border-outline-dark flex items-center justify-between gap-gutter-sm">
-          <span className="font-mono text-mono-sm text-temple-gold truncate">
-            {activeMapLabel}
-          </span>
+          <span className="font-mono text-mono-sm text-temple-gold truncate">{activeMapLabel}</span>
           <a
             href={activeMapUrl}
             target="_blank"
@@ -242,8 +241,7 @@ export default function DistrictMapSection({
                 selectedLocality === 'all'
                   ? primaryDojo.id === 'puri-sadar'
                   : selectedLocality === locality;
-              const pinLabel =
-                count > 1 ? `${locality} (${count})` : primaryDojo.mapMarkerLabel;
+              const pinLabel = count > 1 ? `${locality} (${count})` : primaryDojo.mapMarkerLabel;
 
               return (
                 <g

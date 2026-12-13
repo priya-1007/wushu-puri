@@ -61,9 +61,7 @@ export default function DiscoverPuriWushuSection() {
                     {pillar.title}
                   </h4>
                 </div>
-                <p className="font-body text-body-sm text-on-dark-muted">
-                  {pillar.description}
-                </p>
+                <p className="font-body text-body-sm text-on-dark-muted">{pillar.description}</p>
               </div>
             ))}
           </div>

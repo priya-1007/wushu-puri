@@ -37,7 +37,7 @@ export default function HeroSection() {
             imagePath={hero.heroBackgroundVisual}
             alt={hero.heroBackgroundAlt}
             className="w-full h-full object-cover object-center hero-ken-burns"
-          priority
+            priority
           />
           <div
             aria-hidden="true"
@@ -56,7 +56,9 @@ export default function HeroSection() {
         <div className={`${alignClass} flex flex-col gap-gutter-md`}>
           <h1 className="hero-enter hero-title-depth font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
             {hero.heroHeadingPrimary}{' '}
-            <span className="text-temple-gold hero-gold-gleam block mt-1">{hero.heroHeadingAccent}</span>
+            <span className="text-temple-gold hero-gold-gleam block mt-1">
+              {hero.heroHeadingAccent}
+            </span>
           </h1>
 
           <div className="hero-bar-draw w-28 h-1 rounded-full bg-gradient-to-r from-temple-gold to-heritage-red" />

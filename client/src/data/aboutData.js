@@ -9,8 +9,7 @@ export const ABOUT_ASSOCIATION_DATA = {
   pageHeadingAccent: 'Honoring Tradition.',
   heroSubtitle:
     'The official district governing body dedicated to nurturing Taolu and Sanda martial artists across Puri, Odisha.',
-  heroImage:
-    'about/hero-squad-formation.webp',
+  heroImage: 'about/hero-squad-formation.webp',
   heroImageAlt: 'Puri District Wushu Association squad in disciplined formation',
   officialAssociationName: 'Puri District Wushu Association',
   associationLogo: emblemLogo,
@@ -26,11 +25,9 @@ export const ABOUT_ASSOCIATION_DATA = {
     { value: '[XXX+]', label: 'Athletes', accent: 'text-deep-dark-teal dark:text-temple-gold' },
   ],
   profileImages: {
-    primary:
-      'about/taolu-sword-training.webp',
+    primary: 'about/taolu-sword-training.webp',
     primaryAlt: 'Wushu Taolu straight sword form training inside Puri dojo',
-    secondary:
-      'about/sanda-padwork-coaching.webp',
+    secondary: 'about/sanda-padwork-coaching.webp',
     secondaryAlt: 'Wushu Sanda padwork coaching session',
   },
   mission: {
@@ -43,8 +40,7 @@ export const ABOUT_ASSOCIATION_DATA = {
       'Structured Taolu forms and Sanda lei tai coaching',
       'Ethical sportsmanship, character, and youth fitness',
     ],
-    image:
-      'about/youth-athletes-bowing.webp',
+    image: 'about/youth-athletes-bowing.webp',
     imageAlt: 'Young Wushu athletes bowing in discipline at Puri dojo',
     imageCaption: 'Grassroots Dojo Network • Puri District',
   },
@@ -56,10 +52,12 @@ export const ABOUT_ASSOCIATION_DATA = {
     points: [
       { icon: 'emoji_events', text: 'Consistent state, national & international medal pipeline' },
       { icon: 'verified', text: 'WAO & WAI accredited referee and coaching cadre' },
-      { icon: 'workspace_premium', text: 'A proud, lifelong martial arts culture across Puri district' },
+      {
+        icon: 'workspace_premium',
+        text: 'A proud, lifelong martial arts culture across Puri district',
+      },
     ],
-    image:
-      'about/coastal-sunset-training.webp',
+    image: 'about/coastal-sunset-training.webp',
     imageAlt: 'Puri Wushu athletes training along the Puri coast at sunset',
     imageCaption: 'State, National & International Podiums',
   },
@@ -108,7 +106,8 @@ export const ABOUT_ASSOCIATION_DATA = {
     },
     {
       coreValueTitle: 'Excellence',
-      coreValueExplanation: 'Pursuing technical precision, peak conditioning, and competitive mastery.',
+      coreValueExplanation:
+        'Pursuing technical precision, peak conditioning, and competitive mastery.',
       icon: 'emoji_events',
       iconColor: 'text-temple-gold',
     },
@@ -144,8 +143,7 @@ export const ABOUT_WUSHU_DATA = {
     'Choreographed bare-hand routines—including Changquan, Nanquan, and Taijiquan—alongside traditional weaponry (Jian, Dao, Gun, Qiang) scored on stance precision, power, and speed.',
   sandaDescription:
     'Full-contact lei tai sparring integrating crisp boxing punches, dynamic kicks, and wrestling takedowns under strict protective gear and weight-division rules.',
-  wushuFeatureImage:
-    'about/taolu-sword-training.webp',
+  wushuFeatureImage: 'about/taolu-sword-training.webp',
   wushuFeatureAlt: 'Wushu athlete performing Taolu sword routine',
   additionalWushuPhotographs: [
     {
@@ -169,8 +167,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Executive Head • Puri District',
     shortProfile:
       'Leads strategic governance, official representation with the Wushu Association of Odisha (WAO), and district-wide championship oversight across all Puri blocks.',
-    memberPhotograph:
-      'about/member-president.webp',
+    memberPhotograph: 'about/member-president.webp',
     zone: 'Puri District (All Blocks)',
     tenure: '[2024–2028]',
     credentials: 'WAO Executive Council Member',
@@ -187,8 +184,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Administration & Outreach',
     shortProfile:
       'Oversees inter-school Wushu outreach, dojo affiliation reviews, and community sports partnerships across coastal and rural blocks of Puri.',
-    memberPhotograph:
-      'about/member-vice-president.webp',
+    memberPhotograph: 'about/member-vice-president.webp',
     zone: 'Puri Sadar & Konark',
     tenure: '[2024–2028]',
     credentials: 'Senior District Sports Administrator',
@@ -205,8 +201,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'State Liaison & Operations',
     shortProfile:
       'Manages athlete registration, official WAO/WAI correspondence, district championship schedules, and tournament sanctioning.',
-    memberPhotograph:
-      'about/member-general-secretary.webp',
+    memberPhotograph: 'about/member-general-secretary.webp',
     zone: 'Puri District Headquarters',
     tenure: '[2024–2028]',
     credentials: 'WAO Certified District Secretary',
@@ -222,8 +217,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Finance & Grants',
     shortProfile:
       'Handles association financial governance, championship travel grants for state/national medalists, and equipment procurement for grassroots dojos.',
-    memberPhotograph:
-      'about/member-treasurer.webp',
+    memberPhotograph: 'about/member-treasurer.webp',
     zone: 'Puri District',
     tenure: '[2024–2028]',
     credentials: 'Certified Sports Finance Officer',
@@ -240,8 +234,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Forms, Weaponry & Technical Curriculum',
     shortProfile:
       'Directs Changquan, Nanquan, Taijiquan, and traditional weaponry training programs, preparing junior and senior squads for state and national championships.',
-    memberPhotograph:
-      'about/coach-head-taolu.webp',
+    memberPhotograph: 'about/coach-head-taolu.webp',
     zone: 'Puri Sadar & Pipili',
     tenure: '[2024–2028]',
     credentials: 'WAI NIS Certified Taolu Coach',
@@ -258,8 +251,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Lei Tai Combat & Conditioning',
     shortProfile:
       'Leads full-contact Sanda sparring camps, weight-division conditioning, and protective-gear safety protocols for district and state combat athletes.',
-    memberPhotograph:
-      'about/coach-head-sanda.webp',
+    memberPhotograph: 'about/coach-head-sanda.webp',
     zone: 'Puri Sadar & Nimapada',
     tenure: '[2024–2028]',
     credentials: 'WAI National Sanda Coach & Judge',
@@ -276,8 +268,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Referee Panel & Rules Compliance',
     shortProfile:
       'Coordinates certified referee briefings, scoring table standards, and IWUF/WAI rulebook compliance across all Puri District Wushu tournaments.',
-    memberPhotograph:
-      'about/official-technical-referee.webp',
+    memberPhotograph: 'about/official-technical-referee.webp',
     zone: 'Puri District',
     tenure: '[2024–2028]',
     credentials: 'National Grade-A Wushu Referee',
@@ -294,8 +285,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Athlete Welfare & Grassroots Development',
     shortProfile:
       'Supports women’s wing initiatives, junior talent scouting, and block-level dojo coordination across Konark, Pipili, and Nimapada.',
-    memberPhotograph:
-      'about/member-womens-coordinator.webp',
+    memberPhotograph: 'about/member-womens-coordinator.webp',
     zone: 'Konark & Nimapada',
     tenure: '[2024–2028]',
     credentials: 'WAO Accredited Coordinator',
@@ -312,8 +302,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Tournament Coordination & Records',
     shortProfile:
       'Coordinates district event entries, athlete eligibility verification, and official tournament documentation across Puri dojos.',
-    memberPhotograph:
-      'about/member-general-secretary.webp',
+    memberPhotograph: 'about/member-general-secretary.webp',
     zone: 'Puri District',
     tenure: '[2024–2028]',
     credentials: 'WAO District Records Officer',
@@ -329,8 +318,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'School & Youth Outreach Committee',
     shortProfile:
       'Supports school-level Wushu demonstrations, sub-junior festival coordination, and parent-athlete orientation.',
-    memberPhotograph:
-      'about/member-executive-events.webp',
+    memberPhotograph: 'about/member-executive-events.webp',
     zone: 'Puri Sadar & Pipili',
     tenure: '[2024–2028]',
     credentials: 'Executive Council Member',
@@ -346,8 +334,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Dojo Infrastructure & Equipment',
     shortProfile:
       'Assists with mat safety audits, protective gear distribution, and district training camp logistics.',
-    memberPhotograph:
-      'about/member-executive-logistics.webp',
+    memberPhotograph: 'about/member-executive-logistics.webp',
     zone: 'Konark & Nimapada',
     tenure: '[2024–2028]',
     credentials: 'Executive Council Member',
@@ -364,8 +351,7 @@ export const ASSOCIATION_MEMBERS = [
     subtitle: 'Senior Technical & Governance Advisor',
     shortProfile:
       'Provides advisory guidance on athlete welfare, medical support at championships, and long-term district sports development.',
-    memberPhotograph:
-      'about/advisor-sports-welfare.webp',
+    memberPhotograph: 'about/advisor-sports-welfare.webp',
     zone: 'Puri District',
     tenure: '[2024–2028]',
     credentials: 'Honorary District Sports Advisor',
@@ -378,8 +364,7 @@ export const ASSOCIATION_MEMBERS = [
 
 export const ASSOCIATION_BROCHURE_DATA = {
   brochureTitle: 'Puri District Wushu Association – Brochure',
-  brochureCover:
-    'about/association-brochure-cover.webp',
+  brochureCover: 'about/association-brochure-cover.webp',
   brochureFileLink: '[Approved PDF File URL]',
   shortDescription:
     'Complete overview of Puri District Wushu Association’s governance, WAO & WAI affiliation, Taolu and Sanda training curriculum, district dojo network, and athlete registration pathway.',

@@ -21,9 +21,7 @@ export default function EmptyState({
       >
         {icon}
       </span>
-      <h3 className="font-headline text-title-lg text-on-surface dark:text-on-dark">
-        {title}
-      </h3>
+      <h3 className="font-headline text-title-lg text-on-surface dark:text-on-dark">{title}</h3>
       <p className="font-body text-body-md text-on-surface-variant dark:text-on-dark-muted max-w-md">
         {message}
       </p>

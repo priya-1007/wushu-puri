@@ -53,13 +53,15 @@ export function getHierarchyTree() {
 
   const coreRoles = new Set(['Vice President', 'Secretary', 'Treasurer']);
   const levelTwo = visible.filter(
-    (m) => m.reportsTo && rootIds.has(m.reportsTo) && coreRoles.has(m.designation) && m.displayOrder <= 4
+    (m) =>
+      m.reportsTo &&
+      rootIds.has(m.reportsTo) &&
+      coreRoles.has(m.designation) &&
+      m.displayOrder <= 4,
   );
   const levelTwoIds = new Set(levelTwo.map((m) => m.id));
 
-  const levelThree = visible.filter(
-    (m) => !rootIds.has(m.id) && !levelTwoIds.has(m.id)
-  );
+  const levelThree = visible.filter((m) => !rootIds.has(m.id) && !levelTwoIds.has(m.id));
 
   return {
     roots,

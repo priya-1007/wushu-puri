@@ -8,8 +8,7 @@ export const ACHIEVEMENTS_HERO_CONFIG = {
   headingAccent: 'Distinction',
   subtitle:
     'Celebrating Puri Wushu athletes who have represented Odisha and India on state, national, and international stages.',
-  heroImage:
-    'achievements/hero-podium-celebration.webp',
+  heroImage: 'achievements/hero-podium-celebration.webp',
   heroImageAlt: 'Puri Wushu athletes celebrating on championship podium',
 };
 
@@ -42,11 +41,8 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Senior Taolu Changquan & Jianshu',
     competitionDate: '2026-03-18',
     competitionLocation: '[Host Country]',
-    achievementPhotograph:
-      'achievements/intl-taolu-champion-2026.webp',
-    supportingPhotographs: [
-      'achievements/championship-medals-showcase.webp',
-    ],
+    achievementPhotograph: 'achievements/intl-taolu-champion-2026.webp',
+    supportingPhotographs: ['achievements/championship-medals-showcase.webp'],
     certificateResultLink: '#recognitions',
     shortAchievementSummary:
       'Represented the country and Puri District in Senior Changquan & Jianshu.',
@@ -72,8 +68,7 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Senior Men 60 kg Division',
     competitionDate: '2025-11-22',
     competitionLocation: '[Host Country]',
-    achievementPhotograph:
-      'achievements/intl-sanda-silver-2025.webp',
+    achievementPhotograph: 'achievements/intl-sanda-silver-2025.webp',
     supportingPhotographs: [],
     certificateResultLink: '#recognitions',
     shortAchievementSummary: 'Silver medalist in Senior Men 60 kg Sanda lei tai bouts.',
@@ -99,8 +94,7 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Junior Taolu Squad',
     competitionDate: '2025-10-14',
     competitionLocation: '[Host City]',
-    achievementPhotograph:
-      'achievements/championship-medals-showcase.webp',
+    achievementPhotograph: 'achievements/championship-medals-showcase.webp',
     supportingPhotographs: [],
     certificateResultLink: '#recognitions',
     shortAchievementSummary:
@@ -128,8 +122,7 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Sub-Junior Changquan & Gunshu',
     competitionDate: '2025-08-19',
     competitionLocation: '[Host City]',
-    achievementPhotograph:
-      'about/youth-athletes-bowing.webp',
+    achievementPhotograph: 'about/youth-athletes-bowing.webp',
     supportingPhotographs: [],
     certificateResultLink: '#recognitions',
     shortAchievementSummary: 'Gold medal finish in Sub-Junior Changquan & Gunshu.',
@@ -155,8 +148,7 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Senior Nanquan & Nandao',
     competitionDate: '2025-07-28',
     competitionLocation: '[Host City]',
-    achievementPhotograph:
-      'achievements/national-nanquan-gold-2025.webp',
+    achievementPhotograph: 'achievements/national-nanquan-gold-2025.webp',
     supportingPhotographs: [],
     certificateResultLink: '#recognitions',
     shortAchievementSummary: 'Gold medal in Senior Nanquan & Nandao forms.',
@@ -182,8 +174,7 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Junior Girls 52 kg Sanda',
     competitionDate: '2025-06-15',
     competitionLocation: '[Host City]',
-    achievementPhotograph:
-      'achievements/national-junior-sanda-bronze-2025.webp',
+    achievementPhotograph: 'achievements/national-junior-sanda-bronze-2025.webp',
     supportingPhotographs: [],
     certificateResultLink: '#recognitions',
     shortAchievementSummary: 'National Bronze medalist in Junior Girls 52 kg Sanda.',
@@ -209,8 +200,7 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Sub-Junior / Super Junior Boys 36 kg',
     competitionDate: '2025-05-10',
     competitionLocation: 'Bhubaneswar, Odisha',
-    achievementPhotograph:
-      'achievements/state-taolu-gold-2025.webp',
+    achievementPhotograph: 'achievements/state-taolu-gold-2025.webp',
     supportingPhotographs: [],
     certificateResultLink: '#recognitions',
     shortAchievementSummary: 'State Gold medalist representing Puri district.',
@@ -236,8 +226,7 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Senior Men 65 kg Sanda Division',
     competitionDate: '2024-11-15',
     competitionLocation: 'Bhubaneswar, Odisha',
-    achievementPhotograph:
-      'achievements/state-senior-sanda-silver-2024.webp',
+    achievementPhotograph: 'achievements/state-senior-sanda-silver-2024.webp',
     supportingPhotographs: [],
     certificateResultLink: '#recognitions',
     shortAchievementSummary: 'State Silver medalist in Senior Men 65 kg Sanda.',
@@ -263,8 +252,7 @@ export const ACHIEVEMENT_RECORDS = [
     disciplineEvent: 'Sub-Junior Girls Elementary Nanquan',
     competitionDate: '2025-04-06',
     competitionLocation: 'Puri, Odisha',
-    achievementPhotograph:
-      'achievements/district-subjunior-trophy-2025.webp',
+    achievementPhotograph: 'achievements/district-subjunior-trophy-2025.webp',
     supportingPhotographs: [],
     certificateResultLink: '#recognitions',
     shortAchievementSummary: 'Under-12 & Under-14 Boys & Girls — Puri Indoor Stadium.',

@@ -38,7 +38,9 @@ export default function DojosHeroSection({ config }) {
           <div className="hero-bar-draw w-28 h-1 rounded-full bg-gradient-to-r from-temple-gold to-heritage-red" />
 
           <p className="hero-enter-delay-1 font-body text-body-lg text-on-dark-muted max-w-prose text-pretty">
-            Discover Wushu Association of Odisha-affiliated training centres across Puri Sadar, Konark, Pipili, and Nimapada—built for disciplined Taolu forms and Sanda combat conditioning.
+            Discover Wushu Association of Odisha-affiliated training centres across Puri Sadar,
+            Konark, Pipili, and Nimapada—built for disciplined Taolu forms and Sanda combat
+            conditioning.
           </p>
 
           <div className="hero-enter-delay-2 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">

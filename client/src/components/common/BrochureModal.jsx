@@ -9,8 +9,7 @@ export default function BrochureModal({ isOpen, onClose, brochure }) {
 
   const hasValidLink =
     brochure.brochureFileLink &&
-    (brochure.brochureFileLink.startsWith('http') ||
-      brochure.brochureFileLink.endsWith('.pdf'));
+    (brochure.brochureFileLink.startsWith('http') || brochure.brochureFileLink.endsWith('.pdf'));
 
   return (
     <ModalShell

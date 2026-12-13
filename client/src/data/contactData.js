@@ -11,8 +11,7 @@ export const ASSOCIATION_CONTACT_INFO = {
     'Reach out for training admissions, competition entries, association membership, or featuring your affiliated dojo.',
   officeAssociationDisplayName: 'Puri District Wushu Association Secretariat',
   officeHours: 'Mon – Sat: 9:30 AM – 6:30 PM',
-  heroBackgroundImage:
-    'contact/hero-sunlit-dojo-hall.webp',
+  heroBackgroundImage: 'contact/hero-sunlit-dojo-hall.webp',
   heroBackgroundAlt: 'Sunlit Wushu training hall in Puri, Odisha',
 };
 

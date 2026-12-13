@@ -74,9 +74,7 @@ export default function DojoFacilityGallerySlider({ items = [] }) {
         ) : null}
 
         <div className="z-10 absolute inset-x-0 bottom-0 px-gutter-md py-2 bg-gradient-to-t from-deep-dark-teal/95 to-transparent text-on-deep-dark-teal">
-          <p className="font-body text-body-sm text-on-deep-dark-teal">
-            {active.galleryItemTitle}
-          </p>
+          <p className="font-body text-body-sm text-on-deep-dark-teal">{active.galleryItemTitle}</p>
         </div>
       </div>
 

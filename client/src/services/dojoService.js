@@ -19,10 +19,13 @@ export function getLocalityOptions() {
     new Set(
       DOJO_RECORDS.filter((d) => d.publishListing)
         .sort((a, b) => a.displayOrder - b.displayOrder)
-        .map((d) => d.locationLocality)
-    )
+        .map((d) => d.locationLocality),
+    ),
   );
-  return [{ value: 'all', label: 'All Centres' }, ...localities.map((l) => ({ value: l, label: l }))];
+  return [
+    { value: 'all', label: 'All Centres' },
+    ...localities.map((l) => ({ value: l, label: l })),
+  ];
 }
 
 export function getPublishedDojos({ locality = 'all', query = '' } = {}) {
@@ -61,7 +64,7 @@ export function getPublishedDojos({ locality = 'all', query = '' } = {}) {
 export function getDojoDetailsByIdOrSlug(idOrSlug) {
   if (!idOrSlug) return null;
   const dojo = DOJO_RECORDS.find(
-    (item) => item.publishListing && (item.id === idOrSlug || item.slug === idOrSlug)
+    (item) => item.publishListing && (item.id === idOrSlug || item.slug === idOrSlug),
   );
   if (!dojo) return null;
 
@@ -71,11 +74,11 @@ export function getDojoDetailsByIdOrSlug(idOrSlug) {
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const gallery = DOJO_GALLERY_ITEMS.filter((g) => g.dojoId === dojo.id).sort(
-    (a, b) => a.displayOrder - b.displayOrder
+    (a, b) => a.displayOrder - b.displayOrder,
   );
 
   const testimonials = DOJO_TESTIMONIALS.filter(
-    (t) => t.approvedForPublication && t.dojoId === dojo.id
+    (t) => t.approvedForPublication && t.dojoId === dojo.id,
   );
 
   return {
@@ -94,7 +97,7 @@ export function getDojoDetailsByIdOrSlug(idOrSlug) {
 
 export function getDistrictMapConfig() {
   const mappableDojos = DOJO_RECORDS.filter(
-    (dojo) => dojo.publishListing && dojo.showOnDistrictMap
+    (dojo) => dojo.publishListing && dojo.showOnDistrictMap,
   ).sort((a, b) => a.displayOrder - b.displayOrder);
 
   return {
@@ -109,7 +112,7 @@ export function getDojoTestimonials(locality = 'all') {
   if (locality === 'all') return approved;
 
   const matchingDojoIds = new Set(
-    DOJO_RECORDS.filter((d) => d.locationLocality === locality).map((d) => d.id)
+    DOJO_RECORDS.filter((d) => d.locationLocality === locality).map((d) => d.id),
   );
   return approved.filter((t) => matchingDojoIds.has(t.dojoId));
 }

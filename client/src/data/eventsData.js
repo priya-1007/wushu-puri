@@ -7,8 +7,7 @@ export const EVENTS_HERO_CONFIG = {
   headingAccent: '& Camps',
   subtitle:
     'Official district championships, coaching camps, and certified seminars across Puri, Odisha.',
-  heroImage:
-    'events/hero-championship-arena.webp',
+  heroImage: 'events/hero-championship-arena.webp',
   heroImageAlt: 'Indoor Wushu championship arena in India',
 };
 
@@ -43,8 +42,7 @@ export const EVENT_RECORDS = [
     registrationInformation:
       'Submit dojo-endorsed entry forms and DOB/Aadhaar verification 7 days prior to weigh-in.',
     registrationLink: '/contact-us',
-    poster:
-      'events/poster-district-championship.webp',
+    poster: 'events/poster-district-championship.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Open for Entries',
@@ -80,8 +78,7 @@ export const EVENT_RECORDS = [
     registrationInformation:
       'Open to affiliated Puri district dojo students. Register through your dojo head coach.',
     registrationLink: '/contact-us',
-    poster:
-      'events/poster-taolu-training-camp.webp',
+    poster: 'events/poster-taolu-training-camp.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Scheduled',
@@ -117,8 +114,7 @@ export const EVENT_RECORDS = [
     registrationInformation:
       'Application open for certified coaches and existing district technical officials.',
     registrationLink: '/contact-us',
-    poster:
-      'events/poster-referee-seminar.webp',
+    poster: 'events/poster-referee-seminar.webp',
     relatedPhotographs: [],
     eventStatus: 'Cancelled',
     statusBadge: 'Rescheduled / Cancelled Notice',
@@ -152,8 +148,7 @@ export const EVENT_RECORDS = [
     eventType: 'Championship',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'events/poster-state-championship-2025.webp',
+    poster: 'events/poster-state-championship-2025.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -184,8 +179,7 @@ export const EVENT_RECORDS = [
     eventType: 'Championship',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'events/poster-sanda-sparring-camp.webp',
+    poster: 'events/poster-sanda-sparring-camp.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -196,7 +190,8 @@ export const EVENT_RECORDS = [
   {
     id: 'past-sunrise-demo',
     eventName: 'Sunrise Wushu Demonstration',
-    shortSummary: 'Public exhibition of traditional forms celebrating martial arts fitness in Puri.',
+    shortSummary:
+      'Public exhibition of traditional forms celebrating martial arts fitness in Puri.',
     fullEventDescription:
       'Community morning showcase of Taijiquan, Changquan, and traditional weaponry along the Puri beachfront.',
     startDate: '2025-08-08',
@@ -211,8 +206,7 @@ export const EVENT_RECORDS = [
     eventType: 'Demonstration',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'events/poster-beachfront-sunrise-demo.webp',
+    poster: 'events/poster-beachfront-sunrise-demo.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -238,8 +232,7 @@ export const EVENT_RECORDS = [
     eventType: 'Championship',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'events/poster-school-awareness-camp.webp',
+    poster: 'events/poster-school-awareness-camp.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -264,8 +257,7 @@ export const EVENT_RECORDS = [
     eventType: 'Training Camp',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'events/poster-taolu-training-camp.webp',
+    poster: 'events/poster-taolu-training-camp.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
@@ -276,7 +268,8 @@ export const EVENT_RECORDS = [
   {
     id: 'past-referee-seminar',
     eventName: 'District Referee Seminar',
-    shortSummary: 'Rules accreditation and lei tai scoring calibration for Puri technical officials.',
+    shortSummary:
+      'Rules accreditation and lei tai scoring calibration for Puri technical officials.',
     fullEventDescription: 'District officiating calibration workshop for referees and judges.',
     startDate: '2025-03-15',
     endDate: '2025-03-15',
@@ -290,8 +283,7 @@ export const EVENT_RECORDS = [
     eventType: 'Seminar',
     registrationInformation: 'Event concluded.',
     registrationLink: null,
-    poster:
-      'events/poster-referee-seminar.webp',
+    poster: 'events/poster-referee-seminar.webp',
     relatedPhotographs: [],
     eventStatus: 'Published',
     statusBadge: 'Completed',
