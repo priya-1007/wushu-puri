@@ -11,7 +11,10 @@ import { sanitizePublicCoachRecord } from './publicRecordPrivacyFilter.js';
  * privacy-safe coach profiles, dojo gallery items, and approved testimonials.
  */
 export function getDojosPageConfig() {
-  return { ...DOJOS_PAGE_CONFIG };
+  return {
+    ...DOJOS_PAGE_CONFIG,
+    trainingStandards: [...(DOJOS_PAGE_CONFIG.trainingStandards || [])],
+  };
 }
 
 export function getLocalityOptions() {

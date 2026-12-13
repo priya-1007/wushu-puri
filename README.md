@@ -100,13 +100,16 @@ Run these commands inside `client/`:
 # Run Oxlint static analysis
 npm run lint
 
-# Run formatting, 400-line limit, security & scope hygiene checks
+# Run Prettier formatting check
 npm run format:check
+
+# Run 400-line limit, security & scope hygiene checks
+npm run hygiene:check
 
 # Run automated service, validation, privacy & SSR component tests
 npm test
 
-# Single CI command (runs lint + format/hygiene + tests + production build)
+# Single CI command (runs lint + format:check + hygiene:check + tests + production build)
 npm run ci
 ```
 
@@ -115,7 +118,7 @@ npm run ci
 ## 6. Coding, Security & Agent Workflow Standards
 
 - Read [`AGENTS.md`](AGENTS.md) at the start of every session.
-- Maintain **single responsibility** per file, descriptive filenames, and **strictly `< 400` lines** per `.js`/`.jsx` file.
+- Maintain **single responsibility** per file, descriptive filenames, and **strictly `< 400` lines** per `.js`/`.jsx`/`.css` file.
 - Association Brochure renders **only** on `/about-us`, **never** on `/`.
 - All public athlete/coach records pass through [`client/src/services/publicRecordPrivacyFilter.js`](client/src/services/publicRecordPrivacyFilter.js) (Section K privacy rules).
 - Feature code interacts with external storage/APIs strictly through capability-named adapters in [`client/src/services/apiClient.js`](client/src/services/apiClient.js).

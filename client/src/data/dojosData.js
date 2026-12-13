@@ -10,6 +10,14 @@ export const DOJOS_PAGE_CONFIG = {
   trainingStandardsImage: 'dojos/training-standards-lei-tai.webp',
   trainingStandardsAlt:
     'Elevated Sanda lei tai platform and weaponry wall inside Puri Wushu training facility',
+  trainingStandardsHeading: 'Built for Championship Readiness',
+  trainingStandardsDescription:
+    'Every affiliated Puri Wushu dojo maintains standardized safety flooring, regulated sparring gear, and WAO-certified coaching.',
+  trainingStandards: [
+    'Competition-grade Taolu mats & Sanda lei tai safety gear',
+    'Traditional weaponry racks for staff, broadsword & spear',
+    'Structured pathway to District & Odisha State selections',
+  ],
 };
 
 export const DOJO_RECORDS = [
