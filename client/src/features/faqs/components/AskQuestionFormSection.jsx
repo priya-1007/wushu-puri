@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { DEMO_SUBMISSION_NOTICE, IS_LOCAL_DEMO_MODE } from '../../../services/apiClient';
-import { submitVisitorQuestion } from '../../../services/faqService';
+import { getFormModeNotice, submitVisitorQuestion } from '../../../services/faqService';
 
 /**
  * Config-driven Ask a Question form with field validation and accessible status feedback.
@@ -16,7 +15,7 @@ export default function AskQuestionFormSection({ config }) {
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const isLocalMode = IS_LOCAL_DEMO_MODE;
+  const demoNotice = getFormModeNotice();
 
   if (!config.formEnabled) {
     return (
@@ -199,9 +198,9 @@ export default function AskQuestionFormSection({ config }) {
               </div>
             )}
 
-            {isLocalMode && !statusMessage && (
+            {demoNotice && !statusMessage && (
               <p className="font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted">
-                {DEMO_SUBMISSION_NOTICE}
+                {demoNotice}
               </p>
             )}
 

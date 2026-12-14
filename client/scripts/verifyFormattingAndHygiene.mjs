@@ -61,6 +61,18 @@ for (const filePath of sourceFiles) {
       errors.push(`${rel}: target="_blank" link must include both noopener and noreferrer in rel`);
     }
   }
+
+  const normalizedRel = rel.split(path.sep).join('/');
+  if (normalizedRel.startsWith('src/data/')) {
+    if (
+      /googleusercontent/i.test(content) ||
+      /https?:\/\/[^\s'"]+\.(?:jpe?g|png|webp|gif|avif|svg)(?:[?#][^\s'"]*)?/i.test(content)
+    ) {
+      errors.push(
+        `${normalizedRel}: outside image URL or googleusercontent link disallowed in data files (store WebP in client/public/images/)`,
+      );
+    }
+  }
 }
 
 const homePagePath = path.join(SRC_DIR, 'pages', 'HomePage.jsx');

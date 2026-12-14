@@ -15,12 +15,7 @@ import {
   getPublishedRecognitions,
   getPublishedSpotlights,
 } from '../src/services/achievementService.js';
-import { readLocalCollection } from '../src/services/apiClient.js';
-import {
-  ENQUIRIES_STORAGE_KEY,
-  getContactPageData,
-  submitEnquiry,
-} from '../src/services/contactService.js';
+import { getContactPageData, submitEnquiry } from '../src/services/contactService.js';
 import {
   getDojoDetailsByIdOrSlug,
   getDojoTestimonials,
@@ -33,11 +28,7 @@ import {
   getUpcomingEvents,
   getVisibleEvents,
 } from '../src/services/eventService.js';
-import {
-  FAQ_QUESTIONS_STORAGE_KEY,
-  getPublishedFaqs,
-  submitVisitorQuestion,
-} from '../src/services/faqService.js';
+import { getPublishedFaqs, submitVisitorQuestion } from '../src/services/faqService.js';
 import {
   getAlbumWithMedia,
   getFeaturedActionSlides,
@@ -412,7 +403,6 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
     assert.equal(validEnquiry.ok, true);
     assert.equal(validEnquiry.mode, 'local');
     assert.match(validEnquiry.message, /Demo mode: this message is not sent anywhere yet/i);
-    assert.deepEqual(readLocalCollection(ENQUIRIES_STORAGE_KEY), []);
     assert.equal(store.size, 0);
 
     const validFaq = await submitVisitorQuestion({
@@ -425,7 +415,6 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
     assert.equal(validFaq.ok, true);
     assert.equal(validFaq.mode, 'local');
     assert.match(validFaq.message, /Demo mode: this message is not sent anywhere yet/i);
-    assert.deepEqual(readLocalCollection(FAQ_QUESTIONS_STORAGE_KEY), []);
     assert.equal(store.size, 0);
   });
 });

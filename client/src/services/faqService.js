@@ -4,10 +4,14 @@ import {
   FAQ_ITEMS,
   FAQS_HERO_CONFIG,
 } from '../data/faqsData.js';
-import { DEMO_SUBMISSION_NOTICE, submitVisitorRecord } from './apiClient.js';
+import { getSubmissionModeNotice, submitVisitorRecord } from './apiClient.js';
 import { isValidEmailAddress } from './visitorInputValidation.js';
 
 export const FAQ_QUESTIONS_STORAGE_KEY = 'pwa_submitted_questions';
+
+export function getFormModeNotice() {
+  return getSubmissionModeNotice();
+}
 
 /**
  * Visitor-facing FAQs and Question Submission service.
@@ -94,7 +98,7 @@ export async function submitVisitorQuestion(payload) {
       ok: true,
       mode: isDemo ? 'local' : 'api',
       record,
-      message: isDemo ? DEMO_SUBMISSION_NOTICE : config.confirmationMessage,
+      message: isDemo ? getFormModeNotice() : config.confirmationMessage,
     };
   } catch {
     return {
