@@ -30,8 +30,8 @@ Mandatory project rules for every AI coding agent and contributor working in thi
 - **No Unverified Claims / Official Facts:** Never invent phone numbers, addresses, emails, official registrations, or personal names. Keep unverified fields clearly marked placeholders (e.g., `[President Name]`, `+91-XXXXXXXXXX`, `contact@example.org`).
 
 ## 4. External Service, Media & Architecture Rules
-- Feature components must **never** call third-party provider SDKs or raw `fetch` URLs directly. Call domain services (`services/*.js`), which delegate network/storage/media calls through `client/src/services/apiClient.js`.
-- **Media Storage & URLs:** Never link images from outside sites. Store images in `client/public/images/`, as WebP under 200 KB, and get URLs only through `getImageUrl()`.
+- **Service Boundary:** Feature components must **never** call third-party provider SDKs or raw `fetch` URLs directly, and must **never** import `apiClient.js`. Feature components use domain services (`services/*.js`) only; services delegate network/storage/media calls through `client/src/services/apiClient.js`.
+- **Media Storage & URLs:** Never link images from outside sites, and `data/` files must never contain outside image links (the hygiene check enforces this). Store images in `client/public/images/` as WebP under `200 KB`: hero and full-width images `1600 px` wide, card images about `800 px` wide, and portraits and thumbnails `512 px` wide. Get image URLs only through `getImageUrl()`.
 - **Form Submissions:** All form submissions go through `submitVisitorRecord()`. Never call `appendLocalSubmission()` from a service.
 - Name adapter functions by capability (`uploadFile`, `sendNotification`, `fetchPublicCollection`, `submitVisitorRecord`), not by vendor.
 - Keep provider URLs and configuration keys in `.env` variables documented in `.env.example`.
@@ -44,12 +44,12 @@ Mandatory project rules for every AI coding agent and contributor working in thi
 - All external links with `target="_blank"` must include `rel="noopener noreferrer"`.
 
 ## 6. Linting, Formatting, Testing, Git & CI
-- Always preserve working configs in `client/.oxlintrc.json`, `server/.oxlintrc.json`, `.editorconfig`, and `client/.prettierrc.json`.
-- **Git & Pull Request Workflow:** One branch and one pull request per milestone. Commit after every task, and run `npm run ci` (in both `client/` and `server/`) before every pull request.
+- Always preserve working configs in `client/.oxlintrc.json`, `server/.oxlintrc.json`, `.editorconfig`, `client/.prettierrc.json`, and `server/.prettierrc.json`.
+- **Git & Pull Request Workflow:** One branch and one pull request per milestone. Make one change per commit (even when fixes come from one review), commit after every task, run `npm run ci` in both `client/` and `server/` before every pull request, and never merge a pull request until its CI checks are green.
 - Before finishing any milestone or task, run the CI command in both `client/` and `server/`:
   ```powershell
   npm run ci
   ```
   - `client/`: `npm run lint && npm run format:check && npm run hygiene:check && npm test && npm run build`
-  - `server/`: `npm run lint && npm test`
+  - `server/`: `npm run lint && npm run format:check && npm test`
 - Never mark any milestone or task complete in `docs/PROGRESS_TRACKER.md` or `docs/MILESTONES_INDEX.md` until all CI checks pass and all task requirements are verified.
