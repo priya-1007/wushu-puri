@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { DEMO_SUBMISSION_NOTICE, IS_LOCAL_DEMO_MODE } from '../../../services/apiClient';
-import { submitEnquiry } from '../../../services/contactService';
+import { getFormModeNotice, submitEnquiry } from '../../../services/contactService';
 
 /**
  * Config-driven visitor enquiry form with validation, privacy consent, and status banner.
@@ -23,7 +22,7 @@ export default function EnquiryFormCard({ config, initialTopic }) {
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const isLocalMode = IS_LOCAL_DEMO_MODE;
+  const demoNotice = getFormModeNotice();
 
   if (!config.formEnabled) {
     return (
@@ -245,9 +244,9 @@ export default function EnquiryFormCard({ config, initialTopic }) {
           </div>
         )}
 
-        {isLocalMode && !statusMessage && (
+        {demoNotice && !statusMessage && (
           <p className="font-body text-body-sm text-on-surface-variant dark:text-on-dark-muted">
-            {DEMO_SUBMISSION_NOTICE}
+            {demoNotice}
           </p>
         )}
 

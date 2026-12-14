@@ -1,6 +1,6 @@
 /**
  * Data source & external capability boundary adapter for visitor-facing reads,
- * local submission persistence, and future backend/storage APIs.
+ * local demo fallbacks, and future backend/storage APIs.
  * Keeps UI and domain services decoupled from provider URLs and transport details.
  */
 
@@ -30,58 +30,13 @@ export const isLocalDemoMode = () => {
 };
 
 export const DATA_SOURCE_MODE = getApiConfig().dataSourceMode;
-export const IS_LOCAL_DEMO_MODE = isLocalDemoMode();
 export const DEMO_SUBMISSION_NOTICE = 'Demo mode: this message is not sent anywhere yet.';
 
-const getStorage = () => {
-  try {
-    if (typeof window === 'undefined' || !window.localStorage) return null;
-    const storage = window.localStorage;
-    return typeof storage.getItem === 'function' && typeof storage.setItem === 'function'
-      ? storage
-      : null;
-  } catch {
-    return null;
-  }
-};
-
 /**
- * Reads a persisted JSON array from localStorage safely.
+ * Returns the local demo notice when forms are not wired to a backend API, or ''.
  */
-export function readLocalCollection(storageKey) {
-  const storage = getStorage();
-  if (!storage) return [];
-  try {
-    const raw = storage.getItem(storageKey);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-/**
- * Appends a visitor submission record to localStorage with an immutable timestamp and ID.
- */
-export function appendLocalSubmission(storageKey, payload) {
-  const existing = readLocalCollection(storageKey);
-  const safePayload = payload && typeof payload === 'object' ? payload : {};
-  const record = {
-    ...safePayload,
-    id: `${storageKey}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    submittedAt: new Date().toISOString(),
-  };
-
-  const storage = getStorage();
-  if (storage) {
-    try {
-      storage.setItem(storageKey, JSON.stringify([...existing, record]));
-    } catch {
-      // Ignore storage quota errors in restricted browsing modes
-    }
-  }
-
-  return record;
+export function getSubmissionModeNotice() {
+  return isLocalDemoMode() ? DEMO_SUBMISSION_NOTICE : '';
 }
 
 /**

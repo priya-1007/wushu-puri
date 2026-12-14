@@ -5,10 +5,14 @@ import {
   PHONE_AND_EMAIL_LIST,
   SOCIAL_MEDIA_LINKS,
 } from '../data/contactData.js';
-import { DEMO_SUBMISSION_NOTICE, submitVisitorRecord } from './apiClient.js';
+import { getSubmissionModeNotice, submitVisitorRecord } from './apiClient.js';
 import { isValidEmailAddress } from './visitorInputValidation.js';
 
 export const ENQUIRIES_STORAGE_KEY = 'pwa_enquiries';
+
+export function getFormModeNotice() {
+  return getSubmissionModeNotice();
+}
 
 /**
  * Visitor-facing Contact Details & Enquiry Form Submission service.
@@ -101,7 +105,7 @@ export async function submitEnquiry(payload) {
       ok: true,
       mode: isDemo ? 'local' : 'api',
       record,
-      message: isDemo ? DEMO_SUBMISSION_NOTICE : config.confirmationMessage,
+      message: isDemo ? getFormModeNotice() : config.confirmationMessage,
     };
   } catch {
     return {
