@@ -21,7 +21,7 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 | m15 | Custom Roles & Users Management (RBAC Core) | 3 | Phase 2 | Completed | [m15-dynamic-roles-and-users-rbac](m15-dynamic-roles-and-users-rbac/) |
 | m16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 | Phase 2 | Completed | [m16-cms-home-about-and-dojos](m16-cms-home-about-and-dojos/) |
 | m17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 3 | Phase 2 | Completed | [m17-cms-news-events-achievements-gallery-inbox](m17-cms-news-events-achievements-gallery-inbox/) |
-| m18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 3 | Phase 2 | Pending | [m18-navbar-logo-footer-settings-and-qa](m18-navbar-logo-footer-settings-and-qa/) |
+| m18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 3 | Phase 2 | Completed | [m18-navbar-logo-footer-settings-and-qa](m18-navbar-logo-footer-settings-and-qa/) |
 
 ---
 
@@ -126,6 +126,6 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 3. [Task 03: Contact, FAQs Config & Read-Only Visitor Inboxes](m17-cms-news-events-achievements-gallery-inbox/task-03-contact-faqs-and-readonly-visitor-inboxes.md) — `Completed`
 
 #### m18: Navbar, Shared Logo, Footer, Platform Settings & QA
-1. [Task 01: Navbar Labels, Shared Association Logo & Footer CMS](m18-navbar-logo-footer-settings-and-qa/task-01-navbar-shared-logo-and-footer-cms.md) — `Pending`
-2. [Task 02: Platform Admin Website Settings & Optional Audit Log](m18-navbar-logo-footer-settings-and-qa/task-02-platform-admin-settings-and-optional-audit-log.md) — `Pending`
-3. [Task 03: Full-Stack RBAC Security Penetration & End-to-End Browser QA](m18-navbar-logo-footer-settings-and-qa/task-03-fullstack-rbac-security-and-e2e-verification.md) — `Pending`
+1. [Task 01: Navbar Labels, Shared Association Logo & Footer CMS](m18-navbar-logo-footer-settings-and-qa/task-01-navbar-shared-logo-and-footer-cms.md) — `Completed`
+2. [Task 02: Platform Admin Website Settings & Optional Audit Log](m18-navbar-logo-footer-settings-and-qa/task-02-platform-admin-settings-and-optional-audit-log.md) — `Completed`
+3. [Task 03: Full-Stack RBAC Security Penetration & End-to-End Browser QA](m18-navbar-logo-footer-settings-and-qa/task-03-fullstack-rbac-security-and-e2e-verification.md) — `Completed`

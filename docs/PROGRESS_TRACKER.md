@@ -26,7 +26,7 @@
 | m15 | Custom Roles & Users Management (RBAC Core) | 3 / 3 | Completed | 2026-12-15 |
 | m16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 / 3 | Completed | 2026-12-15 |
 | m17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 3 / 3 | Completed | 2026-12-15 |
-| m18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 0 / 3 | Pending | — |
+| m18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 3 / 3 | Completed | 2026-12-15 |
 
 ## Core Setup & Invariants
 - Every source file (`.js`, `.jsx`, `.css`) stays under 400 lines with clear, self-explanatory names.

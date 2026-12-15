@@ -1,7 +1,7 @@
 # m18 — Task 01: Navbar Labels, Shared Association Logo & Footer CMS
 
 **Milestone:** m18 — Navbar, Shared Logo, Footer, Platform Settings & QA  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement the remaining 3 Part A screens:
