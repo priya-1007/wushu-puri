@@ -40,6 +40,7 @@ const FaqsPage = lazy(() => import('./pages/FaqsPage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const NewsPage = lazy(() => import('./pages/NewsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const AdminRoutesApp = lazy(() => import('./features/admin/AdminRoutesApp'));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -59,14 +60,21 @@ function ScrollToTop() {
   return null;
 }
 
-/**
- * Root application layout and 9-page public router with route-level code splitting.
- */
-export default function App() {
+function AppShell() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/admin')) {
+    return (
+      <Suspense fallback={<PageLoading />}>
+        <Routes>
+          <Route path="/admin/*" element={<AdminRoutesApp />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
   return (
-    <BrowserRouter>
+    <>
       <PublicApiSync />
-      <ScrollToTop />
       <ScrollEffectsManager />
       <div className="bg-surface dark:bg-surface-dark text-on-surface dark:text-on-dark font-body min-h-screen flex flex-col antialiased transition-colors duration-state-change">
         <Navbar />
@@ -89,6 +97,18 @@ export default function App() {
         </main>
         <Footer />
       </div>
+    </>
+  );
+}
+
+/**
+ * Root application layout and public + admin routers with route-level code splitting.
+ */
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <AppShell />
     </BrowserRouter>
   );
 }

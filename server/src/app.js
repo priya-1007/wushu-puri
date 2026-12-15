@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import { parseEnvConfig } from './config/env.js';
+import { createLoginIpThrottle } from './middleware/loginThrottle.js';
 import { createRequireAuthSession } from './middleware/requireAuthSession.js';
 import { createAuthRouter } from './routes/auth.js';
 import healthRouter from './routes/health.js';
@@ -47,7 +48,11 @@ export function createApp({
   app.use('/api/public', createPublicRouter(publicContentService));
   app.use(
     '/api/auth',
-    createAuthRouter({ authSessionService: authService, requireAuthSession, loginLimiter }),
+    createAuthRouter({
+      authSessionService: authService,
+      requireAuthSession,
+      loginLimiter: loginLimiter || createLoginIpThrottle(),
+    }),
   );
   const forms = visitorFormsRouters || createVisitorFormsRouters();
   app.use('/api/enquiries', forms.enquiriesRouter);

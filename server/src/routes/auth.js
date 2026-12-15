@@ -9,6 +9,9 @@ export function createAuthRouter({ authSessionService, requireAuthSession, login
     try {
       const result = await authSessionService.login(res, req.body || {});
       if (!result.ok) {
+        if (loginLimiter?.recordFailure && result.status === 401) {
+          loginLimiter.recordFailure(req);
+        }
         return res.status(result.status).json({ error: result.error });
       }
       if (loginLimiter?.resetForIp) {
@@ -33,6 +36,22 @@ export function createAuthRouter({ authSessionService, requireAuthSession, login
 
   router.get('/me', requireAuthSession, (req, res) => {
     return res.json({ user: req.adminUser });
+  });
+
+  router.post('/change-password', requireAuthSession, async (req, res, next) => {
+    try {
+      const result = await authSessionService.changeOwnPassword(
+        res,
+        req.adminUser.id,
+        req.body || {},
+      );
+      if (!result.ok) {
+        return res.status(result.status).json({ error: result.error });
+      }
+      return res.json({ ok: true });
+    } catch (err) {
+      return next(err);
+    }
   });
 
   return router;

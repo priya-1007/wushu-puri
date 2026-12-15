@@ -7,6 +7,17 @@ import { RoleModel } from '../models/RoleModel.js';
 export const GENERIC_LOGIN_ERROR = 'Invalid email or password.';
 export const BCRYPT_ROUNDS = 12;
 
+export const validateStrongPassword = (password) => {
+  if (typeof password !== 'string' || password.length < 12) {
+    return 'Password must be at least 12 characters long.';
+  }
+  if (!/[a-z]/.test(password)) return 'Password must include a lowercase letter.';
+  if (!/[A-Z]/.test(password)) return 'Password must include an uppercase letter.';
+  if (!/[0-9]/.test(password)) return 'Password must include a number.';
+  if (!/[^A-Za-z0-9]/.test(password)) return 'Password must include a symbol.';
+  return null;
+};
+
 export const parseCookies = (cookieHeader = '') => {
   const result = {};
   for (const part of String(cookieHeader).split(';')) {
@@ -106,6 +117,7 @@ export function createAuthSessionService({
     })
       .select('+passwordHash')
       .lean(),
+  findUserByIdWithHash = (userId) => AdminUserModel.findById(userId).select('+passwordHash').lean(),
   loadLiveUserById = defaultLoadLiveAdminUser,
   bumpUserTokenVersion = (userId) =>
     AdminUserModel.updateOne({ _id: userId }, { $inc: { tokenVersion: 1 } }),
@@ -132,6 +144,9 @@ export function createAuthSessionService({
       },
       tokenSecret,
     );
+    if (typeof res.removeHeader === 'function') {
+      res.removeHeader('Set-Cookie');
+    }
     res.cookie(cookieName, token, buildCookieOptions({ nodeEnv, maxAgeMs: maxMs }));
     return token;
   };
@@ -216,6 +231,43 @@ export function createAuthSessionService({
 
       refreshSlidingCookie(res, decoded, liveUser);
       return sanitizeSessionUser(liveUser);
+    },
+
+    async changeOwnPassword(res, userId, { currentPassword, newPassword } = {}) {
+      if (typeof currentPassword !== 'string' || !currentPassword) {
+        return { ok: false, status: 400, error: 'Current password is required.' };
+      }
+      const strengthError = validateStrongPassword(newPassword);
+      if (strengthError) {
+        return { ok: false, status: 400, error: strengthError };
+      }
+
+      const user = await findUserByIdWithHash(userId);
+      if (!user || !user.passwordHash) {
+        return { ok: false, status: 404, error: 'Account not found.' };
+      }
+
+      const matchesCurrent = await bcrypt.compare(currentPassword, user.passwordHash);
+      if (!matchesCurrent) {
+        return { ok: false, status: 400, error: 'Current password is incorrect.' };
+      }
+      const isSamePassword = await bcrypt.compare(newPassword, user.passwordHash);
+      if (isSamePassword) {
+        return {
+          ok: false,
+          status: 400,
+          error: 'New password cannot match your current password.',
+        };
+      }
+
+      const passwordHash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
+      await updateUserPasswordHash(user._id || user.id, passwordHash);
+      const updatedUser = await loadLiveUserById(user._id || user.id);
+      issueCookie(
+        res,
+        updatedUser || { _id: user._id || user.id, tokenVersion: (user.tokenVersion || 0) + 1 },
+      );
+      return { ok: true, status: 200 };
     },
 
     updateUserPasswordHash,
