@@ -1,8 +1,12 @@
 import cors from 'cors';
 import express from 'express';
+import { parseEnvConfig } from './config/env.js';
+import { createRequireAuthSession } from './middleware/requireAuthSession.js';
+import { createAuthRouter } from './routes/auth.js';
 import healthRouter from './routes/health.js';
 import { createPublicRouter } from './routes/public.js';
 import { createVisitorFormsRouters } from './routes/visitorForms.js';
+import { createAuthSessionService } from './services/authSessionService.js';
 
 /**
  * Builds the Express application with CORS, JSON body limits, and API routes.
@@ -11,8 +15,21 @@ export function createApp({
   clientUrl = process.env.CLIENT_URL,
   publicContentService,
   visitorFormsRouters,
+  authSessionService,
+  loginLimiter,
 } = {}) {
   const app = express();
+  const envConfig = parseEnvConfig();
+  const authService =
+    authSessionService ||
+    createAuthSessionService({
+      tokenSecret: envConfig.authTokenSecret,
+      cookieName: envConfig.authCookieName,
+      nodeEnv: envConfig.nodeEnv,
+      idleMinutes: envConfig.sessionIdleMinutes,
+      maxHours: envConfig.sessionMaxHours,
+    });
+  const requireAuthSession = createRequireAuthSession(authService);
 
   app.use(
     cors({
@@ -28,6 +45,10 @@ export function createApp({
   app.use(express.json({ limit: '100kb' }));
   app.use('/api/health', healthRouter);
   app.use('/api/public', createPublicRouter(publicContentService));
+  app.use(
+    '/api/auth',
+    createAuthRouter({ authSessionService: authService, requireAuthSession, loginLimiter }),
+  );
   const forms = visitorFormsRouters || createVisitorFormsRouters();
   app.use('/api/enquiries', forms.enquiriesRouter);
   app.use('/api/faq-questions', forms.faqQuestionsRouter);
