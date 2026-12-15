@@ -1,7 +1,7 @@
 # m12 — Task 02: CLI Platform Admin Bootstrap & Website Content Seed
 
 **Milestone:** m12 — Backend Data Layer, Seeder & Media Upload Adapter  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Create idempotent CLI scripts in `server/src/scripts/` to bootstrap the sole protected Platform Admin account and seed initial website content/settings from clean verified datasets (`client/src/data/`).

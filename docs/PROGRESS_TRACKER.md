@@ -20,7 +20,7 @@
 
 | Milestone | Title | Tasks Completed | Status | Last Verified |
 | --- | --- | --- | --- | --- |
-| m12 | Backend Data Layer, Seeder & Media Upload Adapter | 0 / 3 | Pending | — |
+| m12 | Backend Data Layer, Seeder & Media Upload Adapter | 3 / 3 | Completed | 2026-12-15 |
 | m13 | Database-Backed Public Website & Visitor Forms | 0 / 3 | Pending | — |
 | m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 0 / 3 | Pending | — |
 | m15 | Custom Roles & Users Management (RBAC Core) | 0 / 3 | Pending | — |

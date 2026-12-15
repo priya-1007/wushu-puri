@@ -156,7 +156,7 @@ const eventSchema = new mongoose.Schema(
       enum: ['Upcoming', 'Ongoing', 'Completed', 'Cancelled'],
       default: 'Upcoming',
     },
-    details: { type: [String], default: [] },
+    details: { type: [mongoose.Schema.Types.Mixed], default: [] },
   },
   baseSchemaOptions,
 );
@@ -292,7 +292,7 @@ const recognitionSchema = new mongoose.Schema(
     evidenceCertificateImage: { type: String, trim: true, maxlength: 500, default: '' },
     evidenceCertificateAlt: { type: String, trim: true, maxlength: 180, default: '' },
     officialReferenceLink: { type: String, trim: true, maxlength: 300, default: '' },
-    certificateItems: { type: [String], default: [] },
+    certificateItems: { type: [mongoose.Schema.Types.Mixed], default: [] },
     icon: { type: String, trim: true, maxlength: 40, default: 'verified' },
     iconColor: { type: String, trim: true, maxlength: 40, default: 'text-primary' },
     darkCard: { type: Boolean, default: false },

@@ -15,7 +15,7 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 | M9 | FAQs Page | 3 | Phase 1 | Completed | [m9-faqs-page](m9-faqs-page/) |
 | M10 | Contact Us Page | 3 | Phase 1 | Completed | [m10-contact-us-page](m10-contact-us-page/) |
 | M11 | Cross-Page Integration & End-to-End QA | 3 | Phase 1 | In Progress | [m11-qa-and-verification](m11-qa-and-verification/) |
-| m12 | Backend Data Layer, Seeder & Media Upload Adapter | 3 | Phase 2 | Pending | [m12-backend-models-and-seed](m12-backend-models-and-seed/) |
+| m12 | Backend Data Layer, Seeder & Media Upload Adapter | 3 | Phase 2 | Completed | [m12-backend-models-and-seed](m12-backend-models-and-seed/) |
 | m13 | Database-Backed Public Website & Visitor Forms | 3 | Phase 2 | Pending | [m13-live-public-api-and-forms](m13-live-public-api-and-forms/) |
 | m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 3 | Phase 2 | Pending | [m14-admin-auth-sessions-and-account](m14-admin-auth-sessions-and-account/) |
 | m15 | Custom Roles & Users Management (RBAC Core) | 3 | Phase 2 | Pending | [m15-dynamic-roles-and-users-rbac](m15-dynamic-roles-and-users-rbac/) |
@@ -96,9 +96,9 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 ### Phase 2 — Backend API & Admin CMS Panel (`m12`–`m18`)
 
 #### m12: Backend Data Layer, Seeder & Media Upload Adapter
-1. [Task 01: Mongoose Models & Environment Configuration](m12-backend-models-and-seed/task-01-mongoose-models-and-env-config.md) — `Pending`
-2. [Task 02: CLI Platform Admin Bootstrap & Website Content Seed](m12-backend-models-and-seed/task-02-cli-platform-admin-and-content-seed.md) — `Pending`
-3. [Task 03: Cloudinary Media Upload Adapter & Public GET APIs](m12-backend-models-and-seed/task-03-cloudinary-upload-and-public-get-apis.md) — `Pending`
+1. [Task 01: Mongoose Models & Environment Configuration](m12-backend-models-and-seed/task-01-mongoose-models-and-env-config.md) — `Completed`
+2. [Task 02: CLI Platform Admin Bootstrap & Website Content Seed](m12-backend-models-and-seed/task-02-cli-platform-admin-and-content-seed.md) — `Completed`
+3. [Task 03: Cloudinary Media Upload Adapter & Public GET APIs](m12-backend-models-and-seed/task-03-cloudinary-upload-and-public-get-apis.md) — `Completed`
 
 #### m13: Database-Backed Public Website & Visitor Forms
 1. [Task 01: Migrate Public Domain Services to API Mode](m13-live-public-api-and-forms/task-01-migrate-public-services-to-api-mode.md) — `Pending`

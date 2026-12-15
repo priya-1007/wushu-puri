@@ -1,7 +1,7 @@
 # m12 — Task 01: Mongoose Models & Environment Configuration
 
 **Milestone:** m12 — Backend Data Layer, Seeder & Media Upload Adapter  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Define validated Mongoose schemas inside `server/src/models/` for users, dynamic roles, all Part A/B content records, visitor submissions, and Platform Admin website settings, plus strict environment startup validation in `server/src/config/env.js`.

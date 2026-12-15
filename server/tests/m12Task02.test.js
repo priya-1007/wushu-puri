@@ -136,3 +136,50 @@ test('seedWebsiteContent is strictly idempotent when run twice', async () => {
   );
   assert.ok(memberWithParent?.reportsTo);
 });
+
+test('every built seed record passes strict Mongoose schema validation offline', async () => {
+  const { defaultSeedModels } = await import('../src/services/seedService.js');
+  const mongoose = (await import('mongoose')).default;
+  const dataset = buildSeedDatasets();
+  const fakeId = new mongoose.Types.ObjectId();
+
+  const validations = [
+    [defaultSeedModels.WebsiteSettingsModel, [dataset.settings]],
+    [defaultSeedModels.SiteContentOneModel, dataset.oneSections],
+    [defaultSeedModels.LiveUpdateModel, dataset.liveUpdates],
+    [defaultSeedModels.TestimonialModel, dataset.testimonials],
+    [defaultSeedModels.PartnerModel, dataset.partners],
+    [defaultSeedModels.AssociationMemberModel, dataset.members],
+    [defaultSeedModels.DojoModel, dataset.dojos],
+    [
+      defaultSeedModels.DojoGalleryItemModel,
+      dataset.dojoGalleryItems.map((x) => ({ ...x, dojoId: fakeId })),
+    ],
+    [
+      defaultSeedModels.DojoTestimonialModel,
+      dataset.dojoTestimonials.map((x) => ({ ...x, dojoId: fakeId })),
+    ],
+    [defaultSeedModels.EventModel, dataset.events],
+    [
+      defaultSeedModels.SubEventModel,
+      dataset.subEvents.map((x) => ({ ...x, parentEventId: fakeId })),
+    ],
+    [defaultSeedModels.AchievementModel, dataset.achievements],
+    [defaultSeedModels.RecognitionModel, dataset.recognitions],
+    [defaultSeedModels.SpotlightModel, dataset.spotlights],
+    [defaultSeedModels.NewsArticleModel, dataset.news],
+    [defaultSeedModels.AnnouncementModel, dataset.announcements],
+    [defaultSeedModels.GalleryAlbumModel, dataset.albums],
+    [
+      defaultSeedModels.GalleryPhotoModel,
+      dataset.galleryPhotos.map((x) => ({ ...x, parentAlbumId: fakeId })),
+    ],
+    [defaultSeedModels.FaqItemModel, dataset.faqs],
+  ];
+
+  for (const [Model, rows] of validations) {
+    for (const row of rows) {
+      await new Model(row).validate();
+    }
+  }
+});
