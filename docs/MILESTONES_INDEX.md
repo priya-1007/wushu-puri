@@ -1,6 +1,6 @@
 # Puri District Wushu Association — Milestones & Tasks Index
 
-Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and **Phase 2 (Backend & Admin CMS with Dynamic Roles: M12–M18)**.
+Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and **Phase 2 (Backend & Admin CMS with Dynamic Roles: m12–m18)**.
 
 | Milestone | Title | Tasks | Phase | Status | Folder |
 | --- | --- | --- | --- | --- | --- |
@@ -15,13 +15,13 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 | M9 | FAQs Page | 3 | Phase 1 | Completed | [m9-faqs-page](m9-faqs-page/) |
 | M10 | Contact Us Page | 3 | Phase 1 | Completed | [m10-contact-us-page](m10-contact-us-page/) |
 | M11 | Cross-Page Integration & End-to-End QA | 3 | Phase 1 | In Progress | [m11-qa-and-verification](m11-qa-and-verification/) |
-| M12 | Backend Data Layer, Seeder & Media Upload Adapter | 3 | Phase 2 | Pending | [m12-backend-models-and-seed](m12-backend-models-and-seed/) |
-| M13 | Database-Backed Public Website & Visitor Forms | 3 | Phase 2 | Pending | [m13-live-public-api-and-forms](m13-live-public-api-and-forms/) |
-| M14 | Admin Auth, Session Security, My Account & 5-Door Protection | 3 | Phase 2 | Pending | [m14-admin-auth-sessions-and-account](m14-admin-auth-sessions-and-account/) |
-| M15 | Custom Roles & Users Management (RBAC Core) | 3 | Phase 2 | Pending | [m15-dynamic-roles-and-users-rbac](m15-dynamic-roles-and-users-rbac/) |
-| M16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 | Phase 2 | Pending | [m16-cms-home-about-and-dojos](m16-cms-home-about-and-dojos/) |
-| M17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 3 | Phase 2 | Pending | [m17-cms-news-events-achievements-gallery-inbox](m17-cms-news-events-achievements-gallery-inbox/) |
-| M18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 3 | Phase 2 | Pending | [m18-navbar-logo-footer-settings-and-qa](m18-navbar-logo-footer-settings-and-qa/) |
+| m12 | Backend Data Layer, Seeder & Media Upload Adapter | 3 | Phase 2 | Pending | [m12-backend-models-and-seed](m12-backend-models-and-seed/) |
+| m13 | Database-Backed Public Website & Visitor Forms | 3 | Phase 2 | Pending | [m13-live-public-api-and-forms](m13-live-public-api-and-forms/) |
+| m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 3 | Phase 2 | Pending | [m14-admin-auth-sessions-and-account](m14-admin-auth-sessions-and-account/) |
+| m15 | Custom Roles & Users Management (RBAC Core) | 3 | Phase 2 | Pending | [m15-dynamic-roles-and-users-rbac](m15-dynamic-roles-and-users-rbac/) |
+| m16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 | Phase 2 | Pending | [m16-cms-home-about-and-dojos](m16-cms-home-about-and-dojos/) |
+| m17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 3 | Phase 2 | Pending | [m17-cms-news-events-achievements-gallery-inbox](m17-cms-news-events-achievements-gallery-inbox/) |
+| m18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 3 | Phase 2 | Pending | [m18-navbar-logo-footer-settings-and-qa](m18-navbar-logo-footer-settings-and-qa/) |
 
 ---
 
@@ -93,39 +93,39 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 
 ---
 
-### Phase 2 — Backend API & Admin CMS Panel (`M12`–`M18`)
+### Phase 2 — Backend API & Admin CMS Panel (`m12`–`m18`)
 
-#### M12: Backend Data Layer, Seeder & Media Upload Adapter
+#### m12: Backend Data Layer, Seeder & Media Upload Adapter
 1. [Task 01: Mongoose Models & Environment Configuration](m12-backend-models-and-seed/task-01-mongoose-models-and-env-config.md) — `Pending`
 2. [Task 02: CLI Platform Admin Bootstrap & Website Content Seed](m12-backend-models-and-seed/task-02-cli-platform-admin-and-content-seed.md) — `Pending`
 3. [Task 03: Cloudinary Media Upload Adapter & Public GET APIs](m12-backend-models-and-seed/task-03-cloudinary-upload-and-public-get-apis.md) — `Pending`
 
-#### M13: Database-Backed Public Website & Visitor Forms
+#### m13: Database-Backed Public Website & Visitor Forms
 1. [Task 01: Migrate Public Domain Services to API Mode](m13-live-public-api-and-forms/task-01-migrate-public-services-to-api-mode.md) — `Pending`
 2. [Task 02: End-to-End Auto-Calculations & Privacy Parity Check](m13-live-public-api-and-forms/task-02-public-auto-calculations-and-privacy-filter.md) — `Pending`
 3. [Task 03: Live Visitor Forms Persistence, Rate Limiting & Honeypot](m13-live-public-api-and-forms/task-03-visitor-forms-api-and-rate-limit.md) — `Pending`
 
-#### M14: Admin Auth, Session Security, My Account & 5-Door Protection
+#### m14: Admin Auth, Session Security, My Account & 5-Door Protection
 1. [Task 01: Auth Session Cookies, Proxy & Live DB Middleware](m14-admin-auth-sessions-and-account/task-01-auth-session-cookies-and-same-origin-proxy.md) — `Pending`
 2. [Task 02: Admin Login UI, IP Progressive Backoff & My Account Page](m14-admin-auth-sessions-and-account/task-02-admin-login-throttle-and-my-account.md) — `Pending`
 3. [Task 03: 5-Door Platform Admin Protection & CLI Password Recovery](m14-admin-auth-sessions-and-account/task-03-platform-admin-5-door-guards-and-cli-recovery.md) — `Pending`
 
-#### M15: Custom Roles & Users Management (RBAC Core)
+#### m15: Custom Roles & Users Management (RBAC Core)
 1. [Task 01: Live DB Permission Middleware & Zero-Escalation Subset Guard](m15-dynamic-roles-and-users-rbac/task-01-live-permission-middleware-and-subset-guard.md) — `Pending`
 2. [Task 02: Dynamic Roles List & Screen × Action Matrix Editor](m15-dynamic-roles-and-users-rbac/task-02-roles-list-and-matrix-editor.md) — `Pending`
 3. [Task 03: Users List, Multi-Role Assignment & Direct-URL UI Guard](m15-dynamic-roles-and-users-rbac/task-03-users-list-editor-and-instant-revocation.md) — `Pending`
 
-#### M16: CMS Content Editors: Home, About Us, Dojos & Members
+#### m16: CMS Content Editors: Home, About Us, Dojos & Members
 1. [Task 01: Reusable One/Many Editors & Cloudinary Upload Component](m16-cms-home-about-and-dojos/task-01-reusable-cms-editors-and-cloudinary-uploader.md) — `Pending`
 2. [Task 02: Home & About Us Content Screens](m16-cms-home-about-and-dojos/task-02-home-and-about-cms-screens.md) — `Pending`
 3. [Task 03: Members Hierarchy & Explore Dojos CMS Screens](m16-cms-home-about-and-dojos/task-03-members-hierarchy-and-dojos-cms-screens.md) — `Pending`
 
-#### M17: Dynamic CMS Editors & Read-Only Visitor Inboxes
+#### m17: Dynamic CMS Editors & Read-Only Visitor Inboxes
 1. [Task 01: News, Announcements, Events, Sub-Events & Calendar CMS](m17-cms-news-events-achievements-gallery-inbox/task-01-news-announcements-events-and-calendar-cms.md) — `Pending`
 2. [Task 02: Achievements, Recognitions, Spotlights & Gallery CMS](m17-cms-news-events-achievements-gallery-inbox/task-02-achievements-recognitions-spotlights-and-gallery-cms.md) — `Pending`
 3. [Task 03: Contact, FAQs Config & Read-Only Visitor Inboxes](m17-cms-news-events-achievements-gallery-inbox/task-03-contact-faqs-and-readonly-visitor-inboxes.md) — `Pending`
 
-#### M18: Navbar, Shared Logo, Footer, Platform Settings & QA
+#### m18: Navbar, Shared Logo, Footer, Platform Settings & QA
 1. [Task 01: Navbar Labels, Shared Association Logo & Footer CMS](m18-navbar-logo-footer-settings-and-qa/task-01-navbar-shared-logo-and-footer-cms.md) — `Pending`
 2. [Task 02: Platform Admin Website Settings & Optional Audit Log](m18-navbar-logo-footer-settings-and-qa/task-02-platform-admin-settings-and-optional-audit-log.md) — `Pending`
 3. [Task 03: Full-Stack RBAC Security Penetration & End-to-End Browser QA](m18-navbar-logo-footer-settings-and-qa/task-03-fullstack-rbac-security-and-e2e-verification.md) — `Pending`

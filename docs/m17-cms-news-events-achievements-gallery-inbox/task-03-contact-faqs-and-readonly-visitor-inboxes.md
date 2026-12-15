@@ -1,6 +1,6 @@
-# M17 — Task 03: Contact, FAQs Config & Read-Only Visitor Inboxes
+# m17 — Task 03: Contact, FAQs Config & Read-Only Visitor Inboxes
 
-**Milestone:** M17 — Dynamic CMS Editors & Read-Only Visitor Inboxes  
+**Milestone:** m17 — Dynamic CMS Editors & Read-Only Visitor Inboxes  
 **Status:** Pending
 
 ## What Needs to Be Built

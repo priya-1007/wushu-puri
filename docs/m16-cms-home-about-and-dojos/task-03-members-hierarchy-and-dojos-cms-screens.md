@@ -1,6 +1,6 @@
-# M16 — Task 03: Members Hierarchy & Explore Dojos CMS Screens
+# m16 — Task 03: Members Hierarchy & Explore Dojos CMS Screens
 
-**Milestone:** M16 — CMS Content Editors: Home, About & Dojos  
+**Milestone:** m16 — CMS Content Editors: Home, About & Dojos  
 **Status:** Pending
 
 ## What Needs to Be Built

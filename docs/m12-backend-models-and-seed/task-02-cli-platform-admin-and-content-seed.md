@@ -1,6 +1,6 @@
-# M12 — Task 02: CLI Platform Admin Bootstrap & Website Content Seed
+# m12 — Task 02: CLI Platform Admin Bootstrap & Website Content Seed
 
-**Milestone:** M12 — Backend Data Layer, Seeder & Media Upload Adapter  
+**Milestone:** m12 — Backend Data Layer, Seeder & Media Upload Adapter  
 **Status:** Pending
 
 ## What Needs to Be Built

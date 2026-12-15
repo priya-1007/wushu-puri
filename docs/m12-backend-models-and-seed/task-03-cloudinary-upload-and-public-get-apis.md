@@ -1,6 +1,6 @@
-# M12 — Task 03: Cloudinary Media Upload Adapter & Public GET APIs
+# m12 — Task 03: Cloudinary Media Upload Adapter & Public GET APIs
 
-**Milestone:** M12 — Backend Data Layer, Seeder & Media Upload Adapter  
+**Milestone:** m12 — Backend Data Layer, Seeder & Media Upload Adapter  
 **Status:** Pending
 
 ## What Needs to Be Built

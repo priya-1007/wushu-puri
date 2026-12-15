@@ -1,6 +1,6 @@
-# M16 — Task 02: Home & About Content Screens (`home`, `live_updates`, `testimonials`, `partners`, `members`, `brochure`)
+# m16 — Task 02: Home & About Content Screens (`home`, `live_updates`, `testimonials`, `partners`, `members`, `brochure`)
 
-**Milestone:** M16 — CMS Content Editors: Home, About & Dojos  
+**Milestone:** m16 — CMS Content Editors: Home, About & Dojos  
 **Status:** Pending
 
 ## What Needs to Be Built

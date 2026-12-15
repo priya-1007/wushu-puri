@@ -1,6 +1,6 @@
-# M12 — Task 01: Mongoose Models & Environment Configuration
+# m12 — Task 01: Mongoose Models & Environment Configuration
 
-**Milestone:** M12 — Backend Data Layer, Seeder & Media Upload Adapter  
+**Milestone:** m12 — Backend Data Layer, Seeder & Media Upload Adapter  
 **Status:** Pending
 
 ## What Needs to Be Built

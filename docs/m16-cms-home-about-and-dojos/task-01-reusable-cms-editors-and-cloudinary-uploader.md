@@ -1,6 +1,6 @@
-# M16 — Task 01: Reusable One/Many Editors & Cloudinary Upload Component
+# m16 — Task 01: Reusable One/Many Editors & Cloudinary Upload Component
 
-**Milestone:** M16 — CMS Content Editors: Home, About Us, Dojos & Members  
+**Milestone:** m16 — CMS Content Editors: Home, About Us, Dojos & Members  
 **Status:** Pending
 
 ## What Needs to Be Built

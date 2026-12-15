@@ -9,7 +9,7 @@ This document defines the overall technical architecture, Phase 2 stack trade-of
 The repository connects a decoupled React frontend (`client/`), Express + MongoDB REST API (`server/`), and milestone specifications (`docs/`):
 
 - **Phase 1 (`M1`–`M11` — Completed):** Delivers all 10 public routes plus `NotFoundPage` using local fallback datasets (`client/src/data/`), domain services (`client/src/services/`), and `apiClient.js`. Form components sanitize and validate inputs cleanly without storing personal data in browser `localStorage`.
-- **Phase 2 (`M12`–`M18` — Planned & Configured):**
+- **Phase 2 (`m12`–`m18` — Planned & Configured):**
   1. Migrates public collections and visitor form persistence (`POST /api/enquiries`, `POST /api/faq-questions`) to Express 5 + MongoDB via `apiClient.js` (`VITE_DATA_SOURCE_MODE=api`).
   2. Adds `/admin/*` UI modules (`client/src/features/admin/`) and protected REST endpoints (`server/src/routes/`) implementing ONLY the approved permissions from `docs/requirements/PERMISSIONS_PURI.docx` (+ `users.*`, `roles.*`, Platform Admin `settings`), `2` read-only Part C visitor inboxes, and My Account. Video features remain deferred until decided.
   3. Routes `/api/*` requests through the same host/origin (Vite dev proxy locally; rewrite/reverse proxy in production) so `HttpOnly`, `Secure`, `SameSite=Lax` admin session cookies work reliably across desktop and mobile Safari/iOS browsers.

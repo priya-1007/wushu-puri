@@ -6,7 +6,7 @@ Mandatory project rules for every AI coding agent and contributor working in thi
 - **Project:** Official website and custom CMS Admin Panel for **Puri District Wushu Association (Odisha, India)**.
 - **Current Milestone Phase:**
   - **Phase 1 (`M1`–`M11` — Completed):** Visitor-facing public website (`/` routes in `client/`).
-  - **Phase 2 (`M12`–`M18` — Active Plan):** Express + MongoDB backend (`server/`), API-backed public pages & visitor form persistence, and Admin CMS Panel with dynamic custom Roles & Permissions (`CMS_Requirements_Puri_v0.1.pdf`).
+  - **Phase 2 (`m12`–`m18` — Active Plan):** Express + MongoDB backend (`server/`), API-backed public pages & visitor form persistence, and Admin CMS Panel with dynamic custom Roles & Permissions (`CMS_Requirements_Puri_v0.1.pdf`).
 - **Brochure Rule:** Association Brochure (`BrochureSection` + `BrochureModal`) renders **exclusively** on `/about-us`, **never** on `/`.
 - **Same-Origin Cookie Rule:** Serve backend API routes under `/api` (or via Vite/host reverse proxy) sharing one origin with the frontend so `HttpOnly`, `SameSite=Lax` admin session cookies work reliably on desktop and mobile Safari.
 

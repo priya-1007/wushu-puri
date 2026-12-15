@@ -16,17 +16,17 @@
 | M10 | Contact Us Page | 3 / 3 | Completed | 2026-12-13 |
 | M11 | Cross-Page Integration & End-to-End QA | 2 / 3 | In Progress | 2026-12-13 |
 
-## Phase 2 — Backend API & Admin CMS Panel (`M12`–`M18`)
+## Phase 2 — Backend API & Admin CMS Panel (`m12`–`m18`)
 
 | Milestone | Title | Tasks Completed | Status | Last Verified |
 | --- | --- | --- | --- | --- |
-| M12 | Backend Data Layer, Seeder & Media Upload Adapter | 0 / 3 | Pending | — |
-| M13 | Database-Backed Public Website & Visitor Forms | 0 / 3 | Pending | — |
-| M14 | Admin Auth, Session Security, My Account & 5-Door Protection | 0 / 3 | Pending | — |
-| M15 | Custom Roles & Users Management (RBAC Core) | 0 / 3 | Pending | — |
-| M16 | CMS Content Editors: Home, About Us, Dojos & Members | 0 / 3 | Pending | — |
-| M17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 0 / 3 | Pending | — |
-| M18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 0 / 3 | Pending | — |
+| m12 | Backend Data Layer, Seeder & Media Upload Adapter | 0 / 3 | Pending | — |
+| m13 | Database-Backed Public Website & Visitor Forms | 0 / 3 | Pending | — |
+| m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 0 / 3 | Pending | — |
+| m15 | Custom Roles & Users Management (RBAC Core) | 0 / 3 | Pending | — |
+| m16 | CMS Content Editors: Home, About Us, Dojos & Members | 0 / 3 | Pending | — |
+| m17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 0 / 3 | Pending | — |
+| m18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 0 / 3 | Pending | — |
 
 ## Core Setup & Invariants
 - Every source file (`.js`, `.jsx`, `.css`) stays under 400 lines with clear, self-explanatory names.

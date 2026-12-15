@@ -1,6 +1,6 @@
-# M14 — Task 01: Auth Session Cookies, Proxy & Live DB Middleware
+# m14 — Task 01: Auth Session Cookies, Proxy & Live DB Middleware
 
-**Milestone:** M14 — Admin Auth, Session Security, My Account & 5-Door Protection  
+**Milestone:** m14 — Admin Auth, Session Security, My Account & 5-Door Protection  
 **Status:** Pending
 
 ## What Needs to Be Built

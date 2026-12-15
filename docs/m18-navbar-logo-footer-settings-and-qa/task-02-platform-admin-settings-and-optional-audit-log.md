@@ -1,6 +1,6 @@
-# M18 — Task 02: Platform Admin Website Settings
+# m18 — Task 02: Platform Admin Website Settings
 
-**Milestone:** M18 — Navbar, Shared Logo, Footer, Platform Settings & QA  
+**Milestone:** m18 — Navbar, Shared Logo, Footer, Platform Settings & QA  
 **Status:** Pending
 
 ## What Needs to Be Built

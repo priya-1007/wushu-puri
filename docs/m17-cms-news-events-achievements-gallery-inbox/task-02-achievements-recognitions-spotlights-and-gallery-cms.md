@@ -1,6 +1,6 @@
-# M17 — Task 02: Achievements, Recognitions, Spotlights & Gallery CMS
+# m17 — Task 02: Achievements, Recognitions, Spotlights & Gallery CMS
 
-**Milestone:** M17 — Dynamic CMS Editors & Read-Only Visitor Inboxes  
+**Milestone:** m17 — Dynamic CMS Editors & Read-Only Visitor Inboxes  
 **Status:** Pending
 
 ## What Needs to Be Built

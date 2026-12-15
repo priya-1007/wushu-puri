@@ -1,6 +1,6 @@
-# M18 — Task 03: Full-Stack RBAC Security Penetration & End-to-End Browser QA
+# m18 — Task 03: Full-Stack RBAC Security Penetration & End-to-End Browser QA
 
-**Milestone:** M18 — Navbar, Shared Logo, Footer, Platform Settings & QA  
+**Milestone:** m18 — Navbar, Shared Logo, Footer, Platform Settings & QA  
 **Status:** Pending
 
 ## What Needs to Be Built
@@ -11,4 +11,4 @@ Complete end-to-end QA across public visitor pages (`api` mode) and every `/admi
 - Verify responsive desktop & mobile layouts on public + admin screens, Cloudinary WebP output `< 200 KB`, zero console/network errors, and green `npm run ci` in BOTH `client/` and `server/`.
 
 ## Acceptance Criteria
-- Every milestone M12–M18 marked Completed only after real browser QA and green CI in `client/` and `server/`.
+- Every milestone m12–m18 marked Completed only after real browser QA and green CI in `client/` and `server/`.
