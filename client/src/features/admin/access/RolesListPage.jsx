@@ -30,7 +30,20 @@ export default function RolesListPage({ currentUser }) {
   };
 
   useEffect(() => {
-    loadRoles();
+    let active = true;
+    fetchAdminRoles()
+      .then((data) => {
+        if (active) setRoles(data.roles || []);
+      })
+      .catch((err) => {
+        if (active) setError(err.message || 'Unable to load roles.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const canCreate = hasAdminPermission(currentUser, 'roles.create');
