@@ -68,4 +68,3 @@ export const updatePlatformSettings = (payload) =>
     method: 'PUT',
     body: JSON.stringify(payload),
   });
-export const fetchAuditLogs = () => adminApiFetch('/settings/audit-logs');

@@ -1,7 +1,7 @@
 # m18 — Task 02: Platform Admin Website Settings
 
 **Milestone:** m18 — Navbar, Shared Logo, Footer, Platform Settings & QA  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement Platform-Admin-only `Website Settings` (`settings`, visible & accessible ONLY when `isPlatformAdmin === true` -> HTTP `403` for all other accounts):

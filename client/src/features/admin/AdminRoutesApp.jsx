@@ -9,6 +9,7 @@ import UsersListPage from './access/UsersListPage';
 import AdminLoginPage from './auth/AdminLoginPage';
 import MyAccountPage from './auth/MyAccountPage';
 import GenericManyManager from './content/GenericManyManager';
+import NavbarRouteLabelsEditor from './content/NavbarRouteLabelsEditor';
 import OneScreenEditorPage from './content/OneScreenEditorPage';
 import {
   ACHIEVEMENT_MEDAL_STATS_ONE_SCHEMA,
@@ -37,6 +38,11 @@ import {
   TESTIMONIALS_SCHEMA,
 } from './content/schemasHomeAndAbout';
 import {
+  FOOTER_ONE_SCHEMA,
+  NAVBAR_LOGO_ONE_SCHEMA,
+  NAVBAR_ONE_SCHEMA,
+} from './content/schemasNavbarAndFooter';
+import {
   ANNOUNCEMENTS_SCHEMA,
   EVENT_CALENDAR_ONE_SCHEMA,
   EVENTS_SCHEMA,
@@ -47,6 +53,7 @@ import VisitorInboxPage from './inbox/VisitorInboxPage';
 import AdminLayoutShell from './layout/AdminLayoutShell';
 import { buildAdminNavGroups } from './layout/adminNavigationConfig';
 import DirectUrlPermissionGuard from './layout/DirectUrlPermissionGuard';
+import PlatformSettingsPage from './settings/PlatformSettingsPage';
 
 const ONE_SCREENS = [
   { label: 'Home Page', to: '/admin/cms/home', perm: 'home.view', schema: HOME_ONE_SCHEMA },
@@ -91,6 +98,30 @@ const ONE_SCREENS = [
     to: '/admin/cms/question_form',
     perm: 'question_form.view',
     schema: QUESTION_FORM_ONE_SCHEMA,
+  },
+];
+
+const CHROME_SCREENS = [
+  {
+    label: 'Navbar Labels',
+    to: '/admin/cms/navbar',
+    perm: 'navbar.view',
+    schema: {
+      ...NAVBAR_ONE_SCHEMA,
+      renderExtraSection: (props) => <NavbarRouteLabelsEditor {...props} />,
+    },
+  },
+  {
+    label: 'Shared Association Logo',
+    to: '/admin/cms/navbar_logo',
+    perm: 'navbar_logo.view',
+    schema: NAVBAR_LOGO_ONE_SCHEMA,
+  },
+  {
+    label: 'Footer Content',
+    to: '/admin/cms/footer',
+    perm: 'footer.view',
+    schema: FOOTER_ONE_SCHEMA,
   },
 ];
 
@@ -222,6 +253,7 @@ export default function AdminRoutesApp() {
   const navGroups = buildAdminNavGroups(currentUser, {
     cmsItems: [...ONE_SCREENS, ...MANY_SCREENS],
     inboxItems: INBOX_SCREENS,
+    chromeItems: CHROME_SCREENS,
   });
 
   return (
@@ -240,7 +272,7 @@ export default function AdminRoutesApp() {
               onLogout={handleLogout}
             >
               <Routes>
-                {ONE_SCREENS.map(({ schema }) => (
+                {[...ONE_SCREENS, ...CHROME_SCREENS].map(({ schema }) => (
                   <Route
                     key={schema.word}
                     path={`cms/${schema.word}`}
@@ -317,6 +349,14 @@ export default function AdminRoutesApp() {
                   element={
                     <DirectUrlPermissionGuard currentUser={currentUser} permission="users.view">
                       <UsersListPage currentUser={currentUser} />
+                    </DirectUrlPermissionGuard>
+                  }
+                />
+                <Route
+                  path="settings"
+                  element={
+                    <DirectUrlPermissionGuard currentUser={currentUser} requirePlatformAdmin>
+                      <PlatformSettingsPage />
                     </DirectUrlPermissionGuard>
                   }
                 />
