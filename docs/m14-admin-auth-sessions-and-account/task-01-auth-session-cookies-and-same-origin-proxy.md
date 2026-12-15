@@ -1,7 +1,7 @@
 # m14 — Task 01: Auth Session Cookies, Proxy & Live DB Middleware
 
 **Milestone:** m14 — Admin Auth, Session Security, My Account & 5-Door Protection  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement cookie-based authentication (`POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`) in `server/` and session middleware checking live MongoDB user state (`isActive`) + inactivity timeout (`30 min`) + max lifetime (`8 hours`).

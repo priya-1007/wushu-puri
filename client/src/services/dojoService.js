@@ -1,26 +1,20 @@
-import {
-  DOJO_COACHES,
-  DOJO_GALLERY_ITEMS,
-  DOJO_TESTIMONIALS,
-} from '../data/dojoCoachesAndMediaData.js';
-import { DOJOS_PAGE_CONFIG, DOJO_RECORDS } from '../data/dojosData.js';
+import { getPublicStore } from './publicApiStore.js';
 import { sanitizePublicCoachRecord } from './publicRecordPrivacyFilter.js';
 
-/**
- * Explore Dojos service managing directory search, locality filters, map pins,
- * privacy-safe coach profiles, dojo gallery items, and approved testimonials.
- */
 export function getDojosPageConfig() {
+  const { dojosPageConfig } = getPublicStore();
   return {
-    ...DOJOS_PAGE_CONFIG,
-    trainingStandards: [...(DOJOS_PAGE_CONFIG.trainingStandards || [])],
+    ...dojosPageConfig,
+    trainingStandards: [...(dojosPageConfig.trainingStandards || [])],
   };
 }
 
 export function getLocalityOptions() {
+  const { dojos } = getPublicStore();
   const localities = Array.from(
     new Set(
-      DOJO_RECORDS.filter((d) => d.publishListing)
+      (dojos || [])
+        .filter((d) => d.publishListing !== false)
         .sort((a, b) => a.displayOrder - b.displayOrder)
         .map((d) => d.locationLocality),
     ),
@@ -32,9 +26,11 @@ export function getLocalityOptions() {
 }
 
 export function getPublishedDojos({ locality = 'all', query = '' } = {}) {
+  const { dojos, dojoCoaches } = getPublicStore();
   const normalizedQuery = query.trim().toLowerCase();
 
-  return DOJO_RECORDS.filter((dojo) => dojo.publishListing)
+  return (dojos || [])
+    .filter((dojo) => dojo.publishListing !== false)
     .filter((dojo) => (locality === 'all' ? true : dojo.locationLocality === locality))
     .filter((dojo) => {
       if (!normalizedQuery) return true;
@@ -52,7 +48,8 @@ export function getPublishedDojos({ locality = 'all', query = '' } = {}) {
     })
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .map((dojo) => {
-      const leadCoach = DOJO_COACHES.filter((c) => c.trainingCentreId === dojo.id)
+      const leadCoach = (dojoCoaches || [])
+        .filter((c) => c.trainingCentreId === dojo.id)
         .map(sanitizePublicCoachRecord)
         .filter(Boolean)
         .sort((a, b) => a.displayOrder - b.displayOrder)[0];
@@ -66,62 +63,77 @@ export function getPublishedDojos({ locality = 'all', query = '' } = {}) {
 
 export function getDojoDetailsByIdOrSlug(idOrSlug) {
   if (!idOrSlug) return null;
-  const dojo = DOJO_RECORDS.find(
-    (item) => item.publishListing && (item.id === idOrSlug || item.slug === idOrSlug),
+  const { dojos, dojoCoaches, dojoGalleryItems, dojoTestimonials } = getPublicStore();
+  const dojo = (dojos || []).find(
+    (item) => item.publishListing !== false && (item.id === idOrSlug || item.slug === idOrSlug),
   );
   if (!dojo) return null;
 
-  const coaches = DOJO_COACHES.filter((c) => c.trainingCentreId === dojo.id)
+  const coaches = (dojoCoaches || [])
+    .filter((c) => c.trainingCentreId === dojo.id)
     .map(sanitizePublicCoachRecord)
     .filter(Boolean)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
-  const gallery = DOJO_GALLERY_ITEMS.filter((g) => g.dojoId === dojo.id).sort(
-    (a, b) => a.displayOrder - b.displayOrder,
+  const gallery = (dojoGalleryItems || [])
+    .filter((g) => g.dojoId === dojo.id)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const testimonials = (dojoTestimonials || []).filter(
+    (t) => t.approvedForPublication !== false && t.dojoId === dojo.id,
   );
 
-  const testimonials = DOJO_TESTIMONIALS.filter(
-    (t) => t.approvedForPublication && t.dojoId === dojo.id,
-  );
+  const facilitiesList = Array.isArray(dojo.facilities)
+    ? dojo.facilities
+    : dojo.facilities
+      ? String(dojo.facilities)
+          .split(';')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : [];
 
   return {
     ...dojo,
     coaches,
     gallery,
     testimonials,
-    facilitiesList: dojo.facilities
-      ? dojo.facilities
-          .split(';')
-          .map((s) => s.trim())
-          .filter(Boolean)
-      : [],
+    facilitiesList,
   };
 }
 
 export function getDistrictMapConfig() {
-  const mappableDojos = DOJO_RECORDS.filter(
-    (dojo) => dojo.publishListing && dojo.showOnDistrictMap,
-  ).sort((a, b) => a.displayOrder - b.displayOrder);
+  const { dojos, dojosPageConfig } = getPublicStore();
+  const mappableDojos = (dojos || [])
+    .filter((dojo) => dojo.publishListing !== false && dojo.showOnDistrictMap)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
   return {
-    mapSectionHeading: DOJOS_PAGE_CONFIG.mapSectionHeading,
-    showDistrictMap: DOJOS_PAGE_CONFIG.showDistrictMap,
+    mapSectionHeading: dojosPageConfig.mapSectionHeading,
+    showDistrictMap: dojosPageConfig.showDistrictMap,
     dojos: mappableDojos,
   };
 }
 
 export function getDojoTestimonials(locality = 'all') {
-  const approved = DOJO_TESTIMONIALS.filter((t) => t.approvedForPublication);
+  const { dojos, dojoTestimonials } = getPublicStore();
+  const visibleDojoIds = new Set(
+    (dojos || []).filter((d) => d.publishListing !== false).map((d) => d.id),
+  );
+  const approved = (dojoTestimonials || []).filter(
+    (t) => t.approvedForPublication !== false && visibleDojoIds.has(t.dojoId),
+  );
   if (locality === 'all') return approved;
 
   const matchingDojoIds = new Set(
-    DOJO_RECORDS.filter((d) => d.locationLocality === locality).map((d) => d.id),
+    (dojos || []).filter((d) => d.locationLocality === locality).map((d) => d.id),
   );
   return approved.filter((t) => matchingDojoIds.has(t.dojoId));
 }
 
 export function getFeaturedDojosPreview(limit = 3) {
-  return DOJO_RECORDS.filter((d) => d.publishListing && (d.showOnHomepage || d.featuredOnDirectory))
+  const { dojos } = getPublicStore();
+  return (dojos || [])
+    .filter((d) => d.publishListing !== false && (d.showOnHomepage || d.featuredOnDirectory))
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .slice(0, limit);
 }

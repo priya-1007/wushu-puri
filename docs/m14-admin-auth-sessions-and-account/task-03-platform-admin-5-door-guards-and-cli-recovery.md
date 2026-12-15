@@ -1,7 +1,7 @@
 # m14 — Task 03: 5-Door Platform Admin Protection & CLI Password Recovery
 
 **Milestone:** m14 — Admin Auth, Session Security, My Account & 5-Door Protection  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Enforce backend 5-door guards for the sole Platform Admin account and build `server/src/scripts/resetPlatformAdminPassword.js` for direct server CLI recovery.

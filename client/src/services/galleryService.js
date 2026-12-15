@@ -1,26 +1,24 @@
-import {
-  ALBUM_MEDIA_ITEMS,
-  GALLERY_ALBUMS,
-  GALLERY_FILTER_OPTIONS,
-  GALLERY_HERO_CONFIG,
-} from '../data/galleryData.js';
+import { GALLERY_FILTER_OPTIONS } from '../data/galleryData.js';
 import { FEATURED_GALLERY_SLIDES, GALLERY_MASONRY_TILES } from '../data/galleryHighlightsData.js';
 import { getEventDetailsById } from './eventService.js';
+import { getPublicStore } from './publicApiStore.js';
 
 const resolveHighlightMedia = (mediaItemId) => {
-  const mediaItem = ALBUM_MEDIA_ITEMS.find(
+  const { albums, albumMediaItems } = getPublicStore();
+  const mediaItem = (albumMediaItems || []).find(
     (item) => item.id === mediaItemId && item.mediaType === 'Photograph',
   );
   if (!mediaItem) return null;
 
-  const album = GALLERY_ALBUMS.find(
-    (item) => item.id === mediaItem.parentAlbumId && item.publishAlbum,
+  const album = (albums || []).find(
+    (item) =>
+      item.id === mediaItem.parentAlbumId && item.publishAlbum !== false && item.isHidden !== true,
   );
   if (!album) return null;
 
-  const albumPhotos = ALBUM_MEDIA_ITEMS.filter(
-    (item) => item.parentAlbumId === album.id && item.mediaType === 'Photograph',
-  ).sort((a, b) => a.displayOrder - b.displayOrder);
+  const albumPhotos = (albumMediaItems || [])
+    .filter((item) => item.parentAlbumId === album.id && item.mediaType === 'Photograph')
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const photoIndex = albumPhotos.findIndex((item) => item.id === mediaItem.id);
   return {
@@ -32,11 +30,8 @@ const resolveHighlightMedia = (mediaItemId) => {
   };
 };
 
-/**
- * Visitor-facing Gallery Albums & Media Items service.
- */
 export function getGalleryHeroConfig() {
-  return { ...GALLERY_HERO_CONFIG };
+  return { ...getPublicStore().galleryHeroConfig };
 }
 
 export function getGalleryCategoryOptions() {
@@ -44,32 +39,38 @@ export function getGalleryCategoryOptions() {
 }
 
 export function getPublishedAlbums(filterKey = 'all') {
-  return GALLERY_ALBUMS.filter((album) => {
-    if (!album.publishAlbum) return false;
-    if (filterKey && filterKey !== 'all') {
-      return album.filterKey === filterKey || album.albumCategory === filterKey;
-    }
-    return true;
-  }).sort((a, b) => a.displayOrder - b.displayOrder);
+  const { albums } = getPublicStore();
+  return (albums || [])
+    .filter((album) => {
+      if (album.publishAlbum === false || album.isHidden === true) return false;
+      if (filterKey && filterKey !== 'all') {
+        return album.filterKey === filterKey || album.albumCategory === filterKey;
+      }
+      return true;
+    })
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export function getFeaturedAlbumsPreview(limit = 4) {
   return getPublishedAlbums()
-    .filter((album) => album.showOnHomepage)
+    .filter((album) => album.showOnHomepage !== false)
     .slice(0, limit);
 }
 
 export function getAlbumWithMedia(albumId) {
-  const album = GALLERY_ALBUMS.find((item) => item.id === albumId && item.publishAlbum);
+  const { albums, albumMediaItems } = getPublicStore();
+  const album = (albums || []).find(
+    (item) => item.id === albumId && item.publishAlbum !== false && item.isHidden !== true,
+  );
   if (!album) return null;
 
-  const photos = ALBUM_MEDIA_ITEMS.filter(
-    (media) => media.parentAlbumId === album.id && media.mediaType === 'Photograph',
-  ).sort((a, b) => a.displayOrder - b.displayOrder);
+  const photos = (albumMediaItems || [])
+    .filter((media) => media.parentAlbumId === album.id && media.mediaType === 'Photograph')
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
-  const videos = ALBUM_MEDIA_ITEMS.filter(
-    (media) => media.parentAlbumId === album.id && media.mediaType === 'Video',
-  ).sort((a, b) => a.displayOrder - b.displayOrder);
+  const videos = (albumMediaItems || [])
+    .filter((media) => media.parentAlbumId === album.id && media.mediaType === 'Video')
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const relatedEvent = album.relatedEventId ? getEventDetailsById(album.relatedEventId) : null;
 
@@ -82,10 +83,11 @@ export function getAlbumWithMedia(albumId) {
 }
 
 export function getVideoHighlights() {
+  const { albumMediaItems } = getPublicStore();
   const publishedAlbumIds = new Set(getPublishedAlbums().map((a) => a.id));
-  return ALBUM_MEDIA_ITEMS.filter(
-    (media) => media.mediaType === 'Video' && publishedAlbumIds.has(media.parentAlbumId),
-  ).sort((a, b) => a.displayOrder - b.displayOrder);
+  return (albumMediaItems || [])
+    .filter((media) => media.mediaType === 'Video' && publishedAlbumIds.has(media.parentAlbumId))
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export function getFeaturedActionSlides() {

@@ -1,17 +1,11 @@
+import { ROLL_OF_HONOR_CONFIG } from '../data/achievementsData.js';
 import {
-  ACHIEVEMENT_RECORDS,
-  ACHIEVEMENTS_HERO_CONFIG,
-  MEDAL_STATISTICS_CONFIG,
-  ROLL_OF_HONOR_CONFIG,
-} from '../data/achievementsData.js';
-import {
-  ASSOCIATION_RECOGNITIONS,
-  ATHLETE_SPOTLIGHTS,
   RECOGNITIONS_SECTION_CONFIG,
   SPOTLIGHTS_SECTION_CONFIG,
 } from '../data/recognitionsAndSpotlightsData.js';
 import { getEventDetailsById } from './eventService.js';
 import { getNewsArticleById } from './newsService.js';
+import { getPublicStore } from './publicApiStore.js';
 import { isPubliclyApproved, sanitizePublicAthleteRecord } from './publicRecordPrivacyFilter.js';
 
 const deriveYear = (dateStr) => {
@@ -20,12 +14,8 @@ const deriveYear = (dateStr) => {
   return Number.isNaN(d.getTime()) ? '' : String(d.getFullYear());
 };
 
-/**
- * Achievements service providing automatic competitionYear derivation,
- * live Medal Statistics aggregation, filtering, privacy guards, and News/Event cross-links.
- */
 export function getAchievementsHeroConfig() {
-  return { ...ACHIEVEMENTS_HERO_CONFIG };
+  return { ...getPublicStore().achievementsHeroConfig };
 }
 
 export function getRollOfHonorConfig() {
@@ -46,12 +36,17 @@ export function getPublishedAchievements(filters = {}) {
     query = '',
   } = filters;
 
+  const { achievements } = getPublicStore();
   const normalizedQuery = query.trim().toLowerCase();
 
-  return ACHIEVEMENT_RECORDS.filter((rec) => rec.publishRecord && isPubliclyApproved(rec))
+  return (achievements || [])
+    .filter(
+      (rec) => rec.publishRecord !== false && rec.isHidden !== true && isPubliclyApproved(rec),
+    )
     .map((rec) =>
       sanitizePublicAthleteRecord({
         ...rec,
+        tournamentKey: rec.tournamentKey || rec.relatedEventId || rec.competitionName,
         competitionYear: deriveYear(rec.competitionDate),
       }),
     )
@@ -79,9 +74,6 @@ export function getPublishedAchievements(filters = {}) {
     .sort((a, b) => new Date(b.competitionDate) - new Date(a.competitionDate));
 }
 
-/**
- * Automatically calculates medal statistics from all published achievement records.
- */
 export function calculateMedalStatistics() {
   const records = getPublishedAchievements();
   const byMedalType = { Gold: 0, Silver: 0, Bronze: 0 };
@@ -104,7 +96,7 @@ export function calculateMedalStatistics() {
   }
 
   return {
-    config: MEDAL_STATISTICS_CONFIG,
+    config: getPublicStore().medalStatsConfig,
     totalMedals: records.length,
     byMedalType,
     byLevel,
@@ -151,19 +143,22 @@ export function getAchievementWithRelations(id) {
 }
 
 export function getPublishedSpotlights() {
+  const { spotlights } = getPublicStore();
   return {
     config: SPOTLIGHTS_SECTION_CONFIG,
-    items: ATHLETE_SPOTLIGHTS.filter((s) => s.publishSpotlight && isPubliclyApproved(s))
+    items: (spotlights || [])
+      .filter((s) => s.publishSpotlight !== false && s.isHidden !== true && isPubliclyApproved(s))
       .map(sanitizePublicAthleteRecord)
       .sort((a, b) => a.displayOrder - b.displayOrder),
   };
 }
 
 export function getPublishedRecognitions() {
+  const { recognitions } = getPublicStore();
   return {
     config: RECOGNITIONS_SECTION_CONFIG,
-    items: ASSOCIATION_RECOGNITIONS.filter((r) => r.publishRecognition).sort(
-      (a, b) => a.displayOrder - b.displayOrder,
-    ),
+    items: (recognitions || [])
+      .filter((r) => r.publishRecognition !== false && r.isHidden !== true)
+      .sort((a, b) => a.displayOrder - b.displayOrder),
   };
 }

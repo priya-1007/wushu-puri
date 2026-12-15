@@ -1,29 +1,46 @@
-import {
-  ABOUT_ASSOCIATION_DATA,
-  ABOUT_WUSHU_DATA,
-  ASSOCIATION_BROCHURE_DATA,
-} from '../data/aboutData.js';
-import { ASSOCIATION_MEMBERS } from '../data/associationMembersData.js';
+import { getPublishedDojos } from './dojoService.js';
+import { getPublicStore } from './publicApiStore.js';
 
 /**
  * About Us page data & organisational hierarchy service.
+ * Live Dojos and Coaches counts automatically compute from visible directory records.
  */
 export function getAssociationProfile() {
-  return { ...ABOUT_ASSOCIATION_DATA };
+  const { aboutAssociation, dojoCoaches, siteStats } = getPublicStore();
+  const visibleDojos = getPublishedDojos();
+  const visibleDojoIds = new Set(visibleDojos.map((d) => d.id));
+  const dojosCount = siteStats?.affiliatedDojosCount ?? visibleDojos.length;
+  const coachesCount =
+    siteStats?.certifiedCoachesCount ??
+    (dojoCoaches || []).filter(
+      (c) => c.showCoachProfile !== false && visibleDojoIds.has(c.trainingCentreId),
+    ).length;
+
+  const profileStats = (aboutAssociation.profileStats || []).map((stat) => {
+    if (stat.label === 'Dojos') {
+      return { ...stat, value: String(dojosCount) };
+    }
+    if (stat.label === 'Coaches') {
+      return { ...stat, value: String(coachesCount) };
+    }
+    return stat;
+  });
+
+  return {
+    ...aboutAssociation,
+    profileStats,
+  };
 }
 
 export function getAboutWushu() {
-  return { ...ABOUT_WUSHU_DATA };
+  return { ...getPublicStore().aboutWushu };
 }
 
 export function getBrochureData() {
-  return { ...ASSOCIATION_BROCHURE_DATA };
+  return { ...getPublicStore().brochure };
 }
 
-/**
- * Resolves a human-readable reporting line for any member record.
- */
-export function getSupervisorLabel(member, allMembers = ASSOCIATION_MEMBERS) {
+export function getSupervisorLabel(member, allMembers = getPublicStore().members) {
   if (!member) return '';
   if (!member.reportsTo) {
     return member.externalReportingNote || 'Top-Level Executive Role';
@@ -33,19 +50,14 @@ export function getSupervisorLabel(member, allMembers = ASSOCIATION_MEMBERS) {
   return parent.roleTitle || parent.designation;
 }
 
-/**
- * Builds multi-tier organisational hierarchy from reportsTo relationships.
- * Level 1: Top-level nodes (reportsTo === null)
- * Level 2: Core direct reports to Level 1 (Vice President, Secretary, Treasurer)
- * Level 3: Technical, coaching, and executive council members
- */
 export function getHierarchyTree() {
-  const visible = [...ASSOCIATION_MEMBERS]
-    .filter((member) => member.showMemberProfile)
+  const allMembers = getPublicStore().members || [];
+  const visible = [...allMembers]
+    .filter((member) => member.showMemberProfile !== false)
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .map((member) => ({
       ...member,
-      reportsToLabel: getSupervisorLabel(member, ASSOCIATION_MEMBERS),
+      reportsToLabel: getSupervisorLabel(member, allMembers),
     }));
 
   const roots = visible.filter((m) => !m.reportsTo);

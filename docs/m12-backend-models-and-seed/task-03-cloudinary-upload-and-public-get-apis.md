@@ -1,7 +1,7 @@
 # m12 — Task 03: Cloudinary Media Upload Adapter & Public GET APIs
 
 **Milestone:** m12 — Backend Data Layer, Seeder & Media Upload Adapter  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement the provider-neutral Cloudinary image upload adapter (`server/src/services/mediaStorageService.js`) and public read-only endpoints (`GET /api/public/:domain`) serving non-hidden records with calculated counts and privacy filtering.

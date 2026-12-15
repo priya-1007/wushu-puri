@@ -1,7 +1,7 @@
 # m14 — Task 02: Admin Login UI, IP Progressive Backoff & My Account Page
 
 **Milestone:** m14 — Admin Auth, Session Security, My Account & 5-Door Protection  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Create `/admin/login` (email + password only — no self-signup) and `/admin/my-account` accessible to every logged-in user automatically without tickable role permissions.

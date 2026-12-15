@@ -49,7 +49,17 @@ for (const filePath of sourceFiles) {
     errors.push(`${rel}: potential secret/token pattern detected`);
   }
 
-  if (/AdminLogin|AdminDashboard|\/admin\/|roleManagement|adminCMS/.test(content)) {
+  const normalizedRel = rel.split(path.sep).join('/');
+  const isAdminAwareModule =
+    normalizedRel.startsWith('src/features/admin/') ||
+    normalizedRel.startsWith('src/pages/admin/') ||
+    normalizedRel === 'src/App.jsx' ||
+    normalizedRel === 'src/services/adminAuthService.js';
+
+  if (
+    !isAdminAwareModule &&
+    /AdminLogin|AdminDashboard|\/admin\/|roleManagement|adminCMS/.test(content)
+  ) {
     errors.push(`${rel}: admin feature reference disallowed in visitor-facing scope`);
   }
 
@@ -62,7 +72,6 @@ for (const filePath of sourceFiles) {
     }
   }
 
-  const normalizedRel = rel.split(path.sep).join('/');
   if (normalizedRel.startsWith('src/data/')) {
     if (
       /googleusercontent/i.test(content) ||

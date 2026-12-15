@@ -1,7 +1,7 @@
 # m13 — Task 03: Live Visitor Forms Persistence, Rate Limiting & Honeypot
 
 **Milestone:** m13 — Database-Backed Public Website & Visitor Forms  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement public `POST /api/enquiries` and `POST /api/faq-questions` endpoints in `server/` and wire `EnquiryFormCard` and `AskQuestionFormSection` in `api` mode.
