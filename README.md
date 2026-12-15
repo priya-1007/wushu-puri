@@ -1,18 +1,19 @@
-# Puri District Wushu Association — Official Website
+# Puri District Wushu Association — Official Website & Admin CMS
 
-Visitor-facing web portal for the **Puri District Wushu Association (Odisha, India)** — showcasing Wushu disciplines (Taolu & Sanda), affiliated district dojos, association leadership, achievements & medal archives, news & announcements, events calendar, photo/video gallery, FAQs, and visitor enquiries.
+Full-stack web portal and custom CMS platform for the **Puri District Wushu Association (Odisha, India)**.
 
-> **Current Phase Scope:** Visitor-facing public website only. Admin dashboard, authentication, CMS editors, and RBAC permission interfaces are intentionally excluded from this phase and documented for the future Admin phase inside [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+- **Phase 1 (`M1`–`M11` — Completed):** Visitor-facing public website (`/` routes in `client/`).
+- **Phase 2 (`M12`–`M18` — Planned & Configured):** Express + MongoDB backend (`server/`), API-backed public data & visitor forms, Cloudinary media uploads, and Admin CMS Panel (`/admin/*`) with custom dynamic Roles & `<word>.<action>` Permissions ([`CMS_Requirements_Puri_v0.1.pdf`](CMS_Requirements_Puri_v0.1.pdf)).
 
 ---
 
 ## 1. Technology Stack
 
-- **Frontend:** React 19, React Router DOM 7, Vite 8, Tailwind CSS 3 (`@tailwindcss/forms`)
-- **Code Quality & Testing:** Oxlint, `.editorconfig` + `.prettierrc.json` formatting rules, Node.js native test runner (`node --test`) + Vite SSR component render verification
-- **Future Backend Scaffold (`server/`):** Node.js, Express 5, Mongoose 9 (not required for running the visitor website in `local` mode)
+- **Frontend (`client/`):** React 19, React Router DOM 7, Vite 8, Tailwind CSS 3 (`@tailwindcss/forms`)
+- **Backend (`server/`):** Node.js 20+, Express 5, Mongoose 9, `bcryptjs`, CORS, cookie/JWT session auth, Cloudinary SDK (`M12+`)
+- **Code Quality & Testing:** Oxlint, `.editorconfig` + `.prettierrc.json`, Node native test runner (`node --test`), CI workflow (`.github/workflows/ci.yml`)
 
-Full stack trade-offs and architectural design are documented in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Stack rationale and Phase 2 trade-offs are documented in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/ADMIN_IMPLEMENTATION_PLAN.md`](docs/ADMIN_IMPLEMENTATION_PLAN.md).
 
 ---
 
@@ -20,113 +21,116 @@ Full stack trade-offs and architectural design are documented in [`docs/ARCHITEC
 
 ```text
 wushu-puri/
-├── AGENTS.md                        # Mandatory AI agent & contributor rules
-├── README.md                        # Repository setup, workflow & CI guide
-├── docs/                            # Project architecture, milestones (M1–M11) & task docs
-│   ├── ARCHITECTURE.md
-│   ├── IMPLEMENTATION_PLAN.md
-│   ├── MILESTONES_INDEX.md
-│   ├── PROGRESS_TRACKER.md
-│   ├── requirements/
-│   │   ├── DATAFIELD_PURI.docx      # Content & data schema reference
-│   │   └── PERMISSIONS_PURI.docx    # Future Admin RBAC reference (out of current scope)
-│   └── m1-* ... m11-*               # Individual task specification files
-├── server/                          # Express + MongoDB backend scaffold (.env.example)
-└── client/                          # Public visitor React + Vite application
-    ├── .env.example                 # Frontend environment variable template
-    ├── .oxlintrc.json                # Oxlint rules
-    ├── .prettierrc.json             # Code formatting rules
-    ├── scripts/                     # Formatting & hygiene verification scripts
-    ├── tests/                       # Service, security, and SSR component tests
+├── AGENTS.md                         # Mandatory AI agent & contributor rules
+├── README.md                         # Setup, run commands & CI guide
+├── CMS_Requirements_Puri_v0.1.pdf    # Approved CMS requirements specification
+├── .github/workflows/ci.yml          # Automated CI running client & server checks
+├── docs/
+│   ├── ARCHITECTURE.md               # System architecture & stack trade-offs
+│   ├── IMPLEMENTATION_PLAN.md        # Phase 1 visitor website plan (M1–M11)
+│   ├── ADMIN_IMPLEMENTATION_PLAN.md  # Phase 2 Backend & Admin CMS plan (M12–M18)
+│   ├── MILESTONES_INDEX.md           # Full M1–M18 milestone & task index
+│   ├── PROGRESS_TRACKER.md           # Live milestone verification status
+│   └── m1-* ... m18-*                # Milestone task specification folders
+├── client/                           # React + Vite frontend (`client/.env.example`)
+│   ├── public/images/                # Optimized local WebP images
+│   ├── scripts/                      # Hygiene & file-limit verification
+│   ├── tests/                        # Service, privacy & SSR render tests
+│   └── src/
+│       ├── components/common/        # Shared UI primitives & Navbar/Footer
+│       ├── data/                     # Local fallback datasets
+│       ├── services/                 # Domain rules, privacy filters & apiClient
+│       ├── features/<domain>/        # Public feature modules (+ future admin modules)
+│       └── pages/                    # Route-level page orchestrators
+└── server/                           # Express + MongoDB backend (`server/.env.example`)
+    ├── tests/                        # API, RBAC & security tests
     └── src/
-        ├── App.jsx                  # Public routes (10 page routes + 404 fallback)
-        ├── components/common/       # Shared Navbar, Footer, ModalShell, FilterPills, SearchInput, EmptyState
-        ├── data/                    # Domain datasets aligned with docs/requirements/DATAFIELD_PURI.docx
-        ├── services/                # Business rules, auto-calculations, privacy filters & apiClient adapter
-        ├── features/<domain>/       # Feature-scoped components per page/domain
-        └── pages/                   # Thin page orchestrators
+        ├── app.js                    # Express app configuration & routes
+        ├── index.js                  # HTTP server entry point
+        ├── config/                   # DB & service configuration
+        ├── models/                   # Planned M12 Mongoose models
+        ├── middleware/               # Planned M14/M15 auth & permission guards
+        ├── services/                 # Planned business & security rules
+        └── routes/                   # REST endpoints
 ```
 
 ---
 
-## 3. Installation & Environment Setup
+## 3. Prerequisites & Local Environment Setup
 
 ### Prerequisites
 - **Node.js 20+** (verified with Node v26) and **npm**
+- **MongoDB** (local MongoDB Community Server or MongoDB Atlas URI — needed starting `M12`)
 
-### Install Frontend Dependencies
+### 1. Configure Environment Templates
+```powershell
+# Frontend (optional overrides; runs in local mode by default)
+copy client\.env.example client\.env
+
+# Backend (fill MONGODB_URI and secrets when working on server/M12+)
+copy server\.env.example server\.env
+```
+> Never commit `.env` or `.env.local` files, and never put private keys into `client/` (`VITE_*`).
+
+### 2. Install Dependencies
 ```powershell
 cd client
 npm install
+
+cd ..\server
+npm install
 ```
-
-### Environment Configuration
-1. Copy the frontend template if customizing mode or API endpoints:
-   ```powershell
-   copy .env.example .env
-   ```
-2. Default frontend configuration runs cleanly in `VITE_DATA_SOURCE_MODE=local` without external credentials or API secrets.
-3. Never commit `.env` files or place private tokens inside `VITE_*` variables.
-
-*(For the future backend scaffold in `server/`, see `server/.env.example`.)*
 
 ---
 
-## 4. Development Server & Build Commands
+## 4. Running Locally
 
-Run all commands inside `client/`:
-
+### Frontend (Visitor Website)
 ```powershell
-# Start local development server (http://localhost:5173/)
+cd client
 npm run dev
+# Opens at http://localhost:5173/
+```
 
-# Start dev server exposed on Wi-Fi network for mobile preview
-npx vite --host
-
-# Build production bundle into client/dist/
-npm run build
-
-# Preview production bundle locally
-npm run preview
+### Backend API Server
+```powershell
+cd server
+npm run dev
+# Starts API on http://localhost:4000 (health check: GET /api/health)
 ```
 
 ---
 
 ## 5. Linting, Formatting, Testing & Single CI Command
 
-Run these commands inside `client/`:
+Run `npm run ci` inside **both** `client/` and `server/` before every commit/PR:
 
+### Client CI (`client/`)
 ```powershell
-# Run Oxlint static analysis
-npm run lint
-
-# Run Prettier formatting check
-npm run format:check
-
-# Run 400-line limit, security & scope hygiene checks
-npm run hygiene:check
-
-# Run automated service, validation, privacy & SSR component tests
-npm test
-
-# Single CI command (runs lint + format:check + hygiene:check + tests + production build)
+cd client
 npm run ci
 ```
+Runs sequentially:
+1. `npm run lint` — Oxlint static analysis
+2. `npm run format:check` — Prettier formatting check
+3. `npm run hygiene:check` — `< 400` line limit, 2-space indent, outside-image ban, privacy/security pattern checks
+4. `npm test` — Node test suite (`client/tests/*.test.js`)
+5. `npm run build` — Production Vite bundle build
 
-Run these commands inside `server/` before every pull request:
-
+### Server CI (`server/`)
 ```powershell
-# Run Oxlint static analysis and Node tests
+cd server
 npm run ci
 ```
+Runs sequentially:
+1. `npm run lint` — Oxlint static analysis
+2. `npm run format:check` — Prettier formatting check
+3. `npm test` — Node backend test suite (`server/tests/*.test.js`)
 
 ---
 
-## 6. Coding, Security & Agent Workflow Standards
+## 6. Roadmap & Documentation
 
-- Read [`AGENTS.md`](AGENTS.md) at the start of every session.
-- Maintain **single responsibility** per file, descriptive filenames, and **strictly `< 400` lines** per `.js`/`.jsx`/`.css` file.
-- Association Brochure renders **only** on `/about-us`, **never** on `/`.
-- All public athlete/coach records pass through [`client/src/services/publicRecordPrivacyFilter.js`](client/src/services/publicRecordPrivacyFilter.js) (Section K privacy rules).
-- Feature code interacts with external storage/APIs strictly through capability-named adapters in [`client/src/services/apiClient.js`](client/src/services/apiClient.js).
-- Track milestone and task statuses inside [`docs/MILESTONES_INDEX.md`](docs/MILESTONES_INDEX.md) and [`docs/PROGRESS_TRACKER.md`](docs/PROGRESS_TRACKER.md).
+- Master index of all milestones (`M1`–`M18`): [`docs/MILESTONES_INDEX.md`](docs/MILESTONES_INDEX.md)
+- Phase 2 Backend & Admin CMS architecture plan (`M12`–`M18`): [`docs/ADMIN_IMPLEMENTATION_PLAN.md`](docs/ADMIN_IMPLEMENTATION_PLAN.md)
+- Progress tracker: [`docs/PROGRESS_TRACKER.md`](docs/PROGRESS_TRACKER.md)
