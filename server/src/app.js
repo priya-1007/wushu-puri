@@ -8,6 +8,7 @@ import { createCmsRouter } from './routes/cmsContent.js';
 import healthRouter from './routes/health.js';
 import { createPublicRouter } from './routes/public.js';
 import { createRolesRouter } from './routes/roles.js';
+import { createSettingsRouter } from './routes/settings.js';
 import { createUploadsRouter } from './routes/uploads.js';
 import { createUsersRouter } from './routes/users.js';
 import { createVisitorFormsRouters } from './routes/visitorForms.js';
@@ -26,6 +27,7 @@ export function createApp({
   usersRouter,
   uploadsRouter,
   cmsRouter,
+  settingsRouter,
 } = {}) {
   const app = express();
   const envConfig = parseEnvConfig();
@@ -66,6 +68,7 @@ export function createApp({
   app.use('/api/users', usersRouter || createUsersRouter({ requireAuthSession }));
   app.use('/api/uploads', uploadsRouter || createUploadsRouter({ requireAuthSession }));
   app.use('/api/cms', cmsRouter || createCmsRouter({ requireAuthSession }));
+  app.use('/api/settings', settingsRouter || createSettingsRouter({ requireAuthSession }));
   const forms = visitorFormsRouters || createVisitorFormsRouters();
   app.use('/api/enquiries', forms.enquiriesRouter);
   app.use('/api/faq-questions', forms.faqQuestionsRouter);
