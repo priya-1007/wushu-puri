@@ -24,7 +24,7 @@
 | m13 | Database-Backed Public Website & Visitor Forms | 3 / 3 | Completed | 2026-12-15 |
 | m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 3 / 3 | Completed | 2026-12-15 |
 | m15 | Custom Roles & Users Management (RBAC Core) | 3 / 3 | Completed | 2026-12-15 |
-| m16 | CMS Content Editors: Home, About Us, Dojos & Members | 0 / 3 | Pending | — |
+| m16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 / 3 | Completed | 2026-12-15 |
 | m17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 0 / 3 | Pending | — |
 | m18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 0 / 3 | Pending | — |
 

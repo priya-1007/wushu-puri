@@ -1,7 +1,7 @@
 # m16 — Task 02: Home & About Content Screens (`home`, `live_updates`, `testimonials`, `partners`, `members`, `brochure`)
 
 **Milestone:** m16 — CMS Content Editors: Home, About & Dojos  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement backend controllers/validation and Admin screens using ONLY approved `PERMISSIONS_PURI.docx` words:

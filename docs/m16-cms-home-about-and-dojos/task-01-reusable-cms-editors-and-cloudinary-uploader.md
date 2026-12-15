@@ -1,7 +1,7 @@
 # m16 — Task 01: Reusable One/Many Editors & Cloudinary Upload Component
 
 **Milestone:** m16 — CMS Content Editors: Home, About Us, Dojos & Members  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Build clean reusable admin UI building blocks in `client/src/features/admin/content/`: `OneScreenFormLayout`, `ManyListScreen`, `HideShowActionButton`, `DeleteConfirmModal` (displaying exact cascading consequences), and `CloudinaryImageInput` (`<= 5 MB` upload from device -> WebP `< 200 KB` preview + mandatory alt-text input).

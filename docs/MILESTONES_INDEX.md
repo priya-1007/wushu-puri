@@ -19,7 +19,7 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 | m13 | Database-Backed Public Website & Visitor Forms | 3 | Phase 2 | Completed | [m13-live-public-api-and-forms](m13-live-public-api-and-forms/) |
 | m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 3 | Phase 2 | Completed | [m14-admin-auth-sessions-and-account](m14-admin-auth-sessions-and-account/) |
 | m15 | Custom Roles & Users Management (RBAC Core) | 3 | Phase 2 | Completed | [m15-dynamic-roles-and-users-rbac](m15-dynamic-roles-and-users-rbac/) |
-| m16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 | Phase 2 | Pending | [m16-cms-home-about-and-dojos](m16-cms-home-about-and-dojos/) |
+| m16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 | Phase 2 | Completed | [m16-cms-home-about-and-dojos](m16-cms-home-about-and-dojos/) |
 | m17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 3 | Phase 2 | Pending | [m17-cms-news-events-achievements-gallery-inbox](m17-cms-news-events-achievements-gallery-inbox/) |
 | m18 | Navbar, Shared Logo, Footer, Platform Settings & QA | 3 | Phase 2 | Pending | [m18-navbar-logo-footer-settings-and-qa](m18-navbar-logo-footer-settings-and-qa/) |
 
@@ -116,9 +116,9 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 3. [Task 03: Users List, Multi-Role Assignment & Direct-URL UI Guard](m15-dynamic-roles-and-users-rbac/task-03-users-list-editor-and-instant-revocation.md) — `Completed`
 
 #### m16: CMS Content Editors: Home, About Us, Dojos & Members
-1. [Task 01: Reusable One/Many Editors & Cloudinary Upload Component](m16-cms-home-about-and-dojos/task-01-reusable-cms-editors-and-cloudinary-uploader.md) — `Pending`
-2. [Task 02: Home & About Us Content Screens](m16-cms-home-about-and-dojos/task-02-home-and-about-cms-screens.md) — `Pending`
-3. [Task 03: Members Hierarchy & Explore Dojos CMS Screens](m16-cms-home-about-and-dojos/task-03-members-hierarchy-and-dojos-cms-screens.md) — `Pending`
+1. [Task 01: Reusable One/Many Editors & Cloudinary Upload Component](m16-cms-home-about-and-dojos/task-01-reusable-cms-editors-and-cloudinary-uploader.md) — `Completed`
+2. [Task 02: Home & About Us Content Screens](m16-cms-home-about-and-dojos/task-02-home-and-about-cms-screens.md) — `Completed`
+3. [Task 03: Members Hierarchy & Explore Dojos CMS Screens](m16-cms-home-about-and-dojos/task-03-members-hierarchy-and-dojos-cms-screens.md) — `Completed`
 
 #### m17: Dynamic CMS Editors & Read-Only Visitor Inboxes
 1. [Task 01: News, Announcements, Events, Sub-Events & Calendar CMS](m17-cms-news-events-achievements-gallery-inbox/task-01-news-announcements-events-and-calendar-cms.md) — `Pending`
