@@ -9,7 +9,7 @@ Define validated Mongoose schemas inside `server/src/models/` for users, dynamic
 ## Key Schema & Business Rules
 - No `Show`, `Publish`, or `Approval` fields: every `Many` content model uses a boolean `isHidden` (starting `true` or `false` per sheet specification) toggled solely via `<word>.hide`.
 - One real ISO `Date` per dated item (`publicationDate`, `noticeDate`, `startDate`, `endDate`, `subEventDate`, `competitionDate`) — no duplicate manual display-date fields.
-- Shared sources stored once: single `navbar_logo` record, single `association_address` / `contact_channels` / `social_links` records, and `RoleModel` storing arbitrary `name`, `description`, and lowercase `permissions: string[]`.
+- Shared sources stored once: single `navbar_logo` record, single `association_address` (with office contacts & social links) and `location` records, and `RoleModel` storing arbitrary `name`, `description`, and lowercase `permissions: string[]` matching `PERMISSIONS_PURI.docx`.
 - Keep every schema file under 400 lines.
 
 ## Acceptance Criteria
