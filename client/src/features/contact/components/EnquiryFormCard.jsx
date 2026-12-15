@@ -18,6 +18,7 @@ export default function EnquiryFormCard({ config, initialTopic }) {
     preferredContactMethod: config.preferredContactMethodOptions?.[0] || 'Phone Call',
     message: '',
     privacyConsentProvided: false,
+    website: '',
   });
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
@@ -64,6 +65,7 @@ export default function EnquiryFormCard({ config, initialTopic }) {
         preferredContactMethod: config.preferredContactMethodOptions?.[0] || 'Phone Call',
         message: '',
         privacyConsentProvided: false,
+        website: '',
       });
     } finally {
       setIsSubmitting(false);
@@ -85,6 +87,19 @@ export default function EnquiryFormCard({ config, initialTopic }) {
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-md">
+        <div className="hidden" aria-hidden="true">
+          <label>
+            Website
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={values.website}
+              onChange={(e) => updateField('website', e.target.value)}
+            />
+          </label>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
           <label className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-md text-on-surface dark:text-on-dark">Name</span>

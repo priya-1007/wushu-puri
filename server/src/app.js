@@ -2,11 +2,16 @@ import cors from 'cors';
 import express from 'express';
 import healthRouter from './routes/health.js';
 import { createPublicRouter } from './routes/public.js';
+import { createVisitorFormsRouters } from './routes/visitorForms.js';
 
 /**
  * Builds the Express application with CORS, JSON body limits, and API routes.
  */
-export function createApp({ clientUrl = process.env.CLIENT_URL, publicContentService } = {}) {
+export function createApp({
+  clientUrl = process.env.CLIENT_URL,
+  publicContentService,
+  visitorFormsRouters,
+} = {}) {
   const app = express();
 
   app.use(
@@ -23,6 +28,9 @@ export function createApp({ clientUrl = process.env.CLIENT_URL, publicContentSer
   app.use(express.json({ limit: '100kb' }));
   app.use('/api/health', healthRouter);
   app.use('/api/public', createPublicRouter(publicContentService));
+  const forms = visitorFormsRouters || createVisitorFormsRouters();
+  app.use('/api/enquiries', forms.enquiriesRouter);
+  app.use('/api/faq-questions', forms.faqQuestionsRouter);
 
   app.use((err, _req, res, _next) => {
     const status = Number.isInteger(err?.statusCode) ? err.statusCode : 500;

@@ -11,6 +11,7 @@ export default function AskQuestionFormSection({ config }) {
     questionTopic: config.questionCategoryOptions?.[0] || 'Admissions & Training',
     questionText: '',
     consentAccepted: false,
+    website: '',
   });
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
@@ -60,6 +61,7 @@ export default function AskQuestionFormSection({ config }) {
         questionTopic: config.questionCategoryOptions?.[0] || 'Admissions & Training',
         questionText: '',
         consentAccepted: false,
+        website: '',
       });
     } finally {
       setIsSubmitting(false);
@@ -83,6 +85,19 @@ export default function AskQuestionFormSection({ config }) {
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-md">
+            <div className="hidden" aria-hidden="true">
+              <label>
+                Website
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formValues.website}
+                  onChange={(e) => updateField('website', e.target.value)}
+                />
+              </label>
+            </div>
             {(config.nameFieldEnabled || config.emailFieldEnabled) && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
                 {config.nameFieldEnabled && (
