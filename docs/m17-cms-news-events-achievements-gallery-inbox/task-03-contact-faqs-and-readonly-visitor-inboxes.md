@@ -1,7 +1,7 @@
 # m17 — Task 03: Contact, FAQs Config & Read-Only Visitor Inboxes
 
 **Milestone:** m17 — Dynamic CMS Editors & Read-Only Visitor Inboxes  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement Admin screens using ONLY approved `PERMISSIONS_PURI.docx` words plus the strictly read-only Visitor Inboxes:

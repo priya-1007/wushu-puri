@@ -11,6 +11,21 @@ import MyAccountPage from './auth/MyAccountPage';
 import GenericManyManager from './content/GenericManyManager';
 import OneScreenEditorPage from './content/OneScreenEditorPage';
 import {
+  ACHIEVEMENT_MEDAL_STATS_ONE_SCHEMA,
+  ACHIEVEMENTS_SCHEMA,
+  ALBUMS_SCHEMA,
+  GALLERY_PHOTOS_SCHEMA,
+  RECOGNITIONS_SCHEMA,
+  SPOTLIGHTS_SCHEMA,
+} from './content/schemasAchievementsAndGallery';
+import {
+  ASSOCIATION_ADDRESS_ONE_SCHEMA,
+  FAQS_SCHEMA,
+  LOCATION_ONE_SCHEMA,
+  QUESTION_FORM_ONE_SCHEMA,
+  SEND_ENQUIRY_ONE_SCHEMA,
+} from './content/schemasContactAndFaqs';
+import {
   BROCHURE_ONE_SCHEMA,
   DOJO_GALLERY_SCHEMA,
   DOJO_TESTIMONIALS_SCHEMA,
@@ -21,11 +36,19 @@ import {
   PARTNERS_SCHEMA,
   TESTIMONIALS_SCHEMA,
 } from './content/schemasHomeAndAbout';
+import {
+  ANNOUNCEMENTS_SCHEMA,
+  EVENT_CALENDAR_ONE_SCHEMA,
+  EVENTS_SCHEMA,
+  NEWS_SCHEMA,
+  SUBEVENTS_SCHEMA,
+} from './content/schemasNewsAndEvents';
+import VisitorInboxPage from './inbox/VisitorInboxPage';
 import AdminLayoutShell from './layout/AdminLayoutShell';
 import { buildAdminNavGroups } from './layout/adminNavigationConfig';
 import DirectUrlPermissionGuard from './layout/DirectUrlPermissionGuard';
 
-const M16_ONE_SCREENS = [
+const ONE_SCREENS = [
   { label: 'Home Page', to: '/admin/cms/home', perm: 'home.view', schema: HOME_ONE_SCHEMA },
   {
     label: 'Brochure',
@@ -33,9 +56,45 @@ const M16_ONE_SCREENS = [
     perm: 'brochure.view',
     schema: BROCHURE_ONE_SCHEMA,
   },
+  {
+    label: 'Medal Stats Config',
+    to: '/admin/cms/achievement_medal_stats',
+    perm: 'achievement_medal_stats.view',
+    schema: ACHIEVEMENT_MEDAL_STATS_ONE_SCHEMA,
+  },
+  {
+    label: 'Event Calendar',
+    to: '/admin/cms/event_calendar',
+    perm: 'event_calendar.view',
+    schema: EVENT_CALENDAR_ONE_SCHEMA,
+  },
+  {
+    label: 'Contact Address',
+    to: '/admin/cms/association_address',
+    perm: 'association_address.view',
+    schema: ASSOCIATION_ADDRESS_ONE_SCHEMA,
+  },
+  {
+    label: 'Map Location',
+    to: '/admin/cms/location',
+    perm: 'location.view',
+    schema: LOCATION_ONE_SCHEMA,
+  },
+  {
+    label: 'Enquiry Form Config',
+    to: '/admin/cms/send_enquiry',
+    perm: 'send_enquiry.view',
+    schema: SEND_ENQUIRY_ONE_SCHEMA,
+  },
+  {
+    label: 'FAQ Question Form',
+    to: '/admin/cms/question_form',
+    perm: 'question_form.view',
+    schema: QUESTION_FORM_ONE_SCHEMA,
+  },
 ];
 
-const M16_MANY_SCREENS = [
+const MANY_SCREENS = [
   {
     label: 'Live Updates',
     to: '/admin/cms/live_updates',
@@ -62,6 +121,63 @@ const M16_MANY_SCREENS = [
     to: '/admin/cms/dojo_testimonials',
     perm: 'dojo_testimonials.view',
     schema: DOJO_TESTIMONIALS_SCHEMA,
+  },
+  { label: 'News Articles', to: '/admin/cms/news', perm: 'news.view', schema: NEWS_SCHEMA },
+  {
+    label: 'Announcements',
+    to: '/admin/cms/announcements',
+    perm: 'announcements.view',
+    schema: ANNOUNCEMENTS_SCHEMA,
+  },
+  { label: 'Events', to: '/admin/cms/events', perm: 'events.view', schema: EVENTS_SCHEMA },
+  {
+    label: 'Sub-Events',
+    to: '/admin/cms/subevents',
+    perm: 'subevents.view',
+    schema: SUBEVENTS_SCHEMA,
+  },
+  {
+    label: 'Achievements',
+    to: '/admin/cms/achievements',
+    perm: 'achievements.view',
+    schema: ACHIEVEMENTS_SCHEMA,
+  },
+  {
+    label: 'Recognitions',
+    to: '/admin/cms/recognitions',
+    perm: 'recognitions.view',
+    schema: RECOGNITIONS_SCHEMA,
+  },
+  {
+    label: 'Spotlights',
+    to: '/admin/cms/spotlights',
+    perm: 'spotlights.view',
+    schema: SPOTLIGHTS_SCHEMA,
+  },
+  { label: 'Gallery Albums', to: '/admin/cms/albums', perm: 'albums.view', schema: ALBUMS_SCHEMA },
+  {
+    label: 'Gallery Photos',
+    to: '/admin/cms/gallery_photos',
+    perm: 'gallery_photos.view',
+    schema: GALLERY_PHOTOS_SCHEMA,
+  },
+  { label: 'FAQs', to: '/admin/cms/faqs', perm: 'faqs.view', schema: FAQS_SCHEMA },
+];
+
+const INBOX_SCREENS = [
+  {
+    word: 'enquiries',
+    label: 'Enquiries Inbox',
+    to: '/admin/inboxes/enquiries',
+    perm: 'enquiries.view',
+    subtitle: 'Original messages submitted through the Contact Us page.',
+  },
+  {
+    word: 'questions',
+    label: 'FAQ Questions Inbox',
+    to: '/admin/inboxes/questions',
+    perm: 'questions.view',
+    subtitle: 'Original questions submitted from the FAQs Ask-a-Question form.',
   },
 ];
 
@@ -104,7 +220,8 @@ export default function AdminRoutesApp() {
   }
 
   const navGroups = buildAdminNavGroups(currentUser, {
-    cmsItems: [...M16_ONE_SCREENS, ...M16_MANY_SCREENS],
+    cmsItems: [...ONE_SCREENS, ...MANY_SCREENS],
+    inboxItems: INBOX_SCREENS,
   });
 
   return (
@@ -123,7 +240,7 @@ export default function AdminRoutesApp() {
               onLogout={handleLogout}
             >
               <Routes>
-                {M16_ONE_SCREENS.map(({ schema }) => (
+                {ONE_SCREENS.map(({ schema }) => (
                   <Route
                     key={schema.word}
                     path={`cms/${schema.word}`}
@@ -137,7 +254,7 @@ export default function AdminRoutesApp() {
                     }
                   />
                 ))}
-                {M16_MANY_SCREENS.map(({ schema }) => (
+                {MANY_SCREENS.map(({ schema }) => (
                   <Route
                     key={schema.word}
                     path={`cms/${schema.word}`}
@@ -150,6 +267,22 @@ export default function AdminRoutesApp() {
                           config={schema}
                           currentUser={currentUser}
                           cmsService={adminCmsService}
+                        />
+                      </DirectUrlPermissionGuard>
+                    }
+                  />
+                ))}
+                {INBOX_SCREENS.map((inbox) => (
+                  <Route
+                    key={inbox.word}
+                    path={`inboxes/${inbox.word}`}
+                    element={
+                      <DirectUrlPermissionGuard currentUser={currentUser} permission={inbox.perm}>
+                        <VisitorInboxPage
+                          word={inbox.word}
+                          title={inbox.label}
+                          subtitle={inbox.subtitle}
+                          currentUser={currentUser}
                         />
                       </DirectUrlPermissionGuard>
                     }
