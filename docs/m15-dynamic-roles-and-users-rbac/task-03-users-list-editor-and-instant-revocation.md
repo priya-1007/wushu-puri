@@ -1,7 +1,7 @@
 # m15 — Task 03: Users List, Multi-Role Assignment & Direct-URL UI Guard
 
 **Milestone:** m15 — Custom Roles & Users Management (RBAC Core)  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Build the Admin Layout Shell (`AdminSidebar` rendering ONLY links with `<word>.view` plus `My Account`), the Direct-URL route guard rendering **`"You don't have permission to view this page."`**, and `/admin/users` (`users.view`, `users.create`, `users.edit`, `users.hide`, `users.delete`).

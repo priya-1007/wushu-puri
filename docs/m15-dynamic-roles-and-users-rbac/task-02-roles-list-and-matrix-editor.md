@@ -1,7 +1,7 @@
 # m15 — Task 02: Dynamic Roles List & Screen × Action Matrix Editor
 
 **Milestone:** m15 — Custom Roles & Users Management (RBAC Core)  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Build `/admin/roles` (`roles.view`), `/admin/roles/new` (`roles.create`), and `/admin/roles/:id` (`roles.edit`, `roles.delete`) allowing admins to create custom roles with any name and tick checkboxes in the Screen × Action Permission Matrix.
