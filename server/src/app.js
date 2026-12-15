@@ -7,6 +7,7 @@ import { createAuthRouter } from './routes/auth.js';
 import healthRouter from './routes/health.js';
 import { createPublicRouter } from './routes/public.js';
 import { createRolesRouter } from './routes/roles.js';
+import { createUploadsRouter } from './routes/uploads.js';
 import { createUsersRouter } from './routes/users.js';
 import { createVisitorFormsRouters } from './routes/visitorForms.js';
 import { createAuthSessionService } from './services/authSessionService.js';
@@ -22,6 +23,7 @@ export function createApp({
   loginLimiter,
   rolesRouter,
   usersRouter,
+  uploadsRouter,
 } = {}) {
   const app = express();
   const envConfig = parseEnvConfig();
@@ -60,6 +62,7 @@ export function createApp({
   );
   app.use('/api/roles', rolesRouter || createRolesRouter({ requireAuthSession }));
   app.use('/api/users', usersRouter || createUsersRouter({ requireAuthSession }));
+  app.use('/api/uploads', uploadsRouter || createUploadsRouter({ requireAuthSession }));
   const forms = visitorFormsRouters || createVisitorFormsRouters();
   app.use('/api/enquiries', forms.enquiriesRouter);
   app.use('/api/faq-questions', forms.faqQuestionsRouter);
