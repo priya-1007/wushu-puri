@@ -96,7 +96,11 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
       footerLogo: footer.footerLogo || logo.imageUrl || next.footerConfig.footerLogo,
       footerLogoAlt: footer.footerLogoAlt || logo.imageAlt || next.footerConfig.footerLogoAlt,
       brandTitle: footer.brandTitle || logo.organizationName || next.footerConfig.brandTitle,
-      quickLinks: footer.quickLinks?.length ? footer.quickLinks : next.footerConfig.quickLinks,
+      quickLinks: footer.quickLinks?.length
+        ? footer.quickLinks
+        : nav.navigationItems?.length
+          ? nav.navigationItems
+          : next.footerConfig.quickLinks,
       footerAddressLine: footer.formattedAddress || next.footerConfig.footerAddressLine,
     };
     if (Array.isArray(payload.liveUpdates)) {
@@ -236,7 +240,7 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
         id: toRecordId(a),
         competitionDate: toIsoDay(a.competitionDate),
         publishRecord: a.isHidden !== true,
-        publicVisibility: true,
+        publicVisibility: 'Public',
         consentStatus: a.guardianConsentConfirmed === false ? 'Pending' : 'Approved',
       }));
     }
@@ -252,7 +256,7 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
         ...s,
         id: toRecordId(s),
         publishSpotlight: s.isHidden !== true,
-        publicVisibility: true,
+        publicVisibility: 'Public',
         consentStatus: s.guardianConsentConfirmed === false ? 'Pending' : 'Approved',
       }));
     }
