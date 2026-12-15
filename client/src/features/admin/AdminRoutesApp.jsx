@@ -2,19 +2,17 @@ import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import PageLoading from '../../components/common/PageLoading';
 import { fetchCurrentAdminUser, logoutAdminUser } from '../../services/adminAuthService';
+import RoleEditorPage from './access/RoleEditorPage';
+import RolesListPage from './access/RolesListPage';
+import UsersListPage from './access/UsersListPage';
 import AdminLoginPage from './auth/AdminLoginPage';
 import MyAccountPage from './auth/MyAccountPage';
 import AdminLayoutShell from './layout/AdminLayoutShell';
-
-const buildNavGroups = () => [
-  {
-    heading: 'Account',
-    items: [{ label: 'My Account', to: '/admin/my-account', end: true }],
-  },
-];
+import { buildAdminNavGroups } from './layout/adminNavigationConfig';
+import DirectUrlPermissionGuard from './layout/DirectUrlPermissionGuard';
 
 /**
- * Root router for /admin/* screens, checking live cookie auth state on mount.
+ * Root router for /admin/* screens enforcing live cookie auth and Direct-URL permissions.
  */
 export default function AdminRoutesApp() {
   const navigate = useNavigate();
@@ -63,10 +61,42 @@ export default function AdminRoutesApp() {
           currentUser ? (
             <AdminLayoutShell
               currentUser={currentUser}
-              navGroups={buildNavGroups()}
+              navGroups={buildAdminNavGroups(currentUser)}
               onLogout={handleLogout}
             >
               <Routes>
+                <Route
+                  path="roles"
+                  element={
+                    <DirectUrlPermissionGuard currentUser={currentUser} permission="roles.view">
+                      <RolesListPage currentUser={currentUser} />
+                    </DirectUrlPermissionGuard>
+                  }
+                />
+                <Route
+                  path="roles/new"
+                  element={
+                    <DirectUrlPermissionGuard currentUser={currentUser} permission="roles.create">
+                      <RoleEditorPage currentUser={currentUser} />
+                    </DirectUrlPermissionGuard>
+                  }
+                />
+                <Route
+                  path="roles/:id"
+                  element={
+                    <DirectUrlPermissionGuard currentUser={currentUser} permission="roles.edit">
+                      <RoleEditorPage currentUser={currentUser} />
+                    </DirectUrlPermissionGuard>
+                  }
+                />
+                <Route
+                  path="users"
+                  element={
+                    <DirectUrlPermissionGuard currentUser={currentUser} permission="users.view">
+                      <UsersListPage currentUser={currentUser} />
+                    </DirectUrlPermissionGuard>
+                  }
+                />
                 <Route
                   path="my-account"
                   element={<MyAccountPage currentUser={currentUser} onLogout={handleLogout} />}

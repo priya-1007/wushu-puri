@@ -1,7 +1,7 @@
 # m15 — Task 01: Live DB Permission Middleware & Zero-Escalation Subset Guard
 
 **Milestone:** m15 — Custom Roles & Users Management (RBAC Core)  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Create `server/src/middleware/requirePermission.js` and `server/src/services/permissionService.js` enforcing `<word>.<action>` permissions on every protected `/api/admin/*` route and preventing any user from granting permissions they do not hold.

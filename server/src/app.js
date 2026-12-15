@@ -6,6 +6,7 @@ import { createRequireAuthSession } from './middleware/requireAuthSession.js';
 import { createAuthRouter } from './routes/auth.js';
 import healthRouter from './routes/health.js';
 import { createPublicRouter } from './routes/public.js';
+import { createRolesRouter } from './routes/roles.js';
 import { createUsersRouter } from './routes/users.js';
 import { createVisitorFormsRouters } from './routes/visitorForms.js';
 import { createAuthSessionService } from './services/authSessionService.js';
@@ -19,6 +20,7 @@ export function createApp({
   visitorFormsRouters,
   authSessionService,
   loginLimiter,
+  rolesRouter,
   usersRouter,
 } = {}) {
   const app = express();
@@ -56,6 +58,7 @@ export function createApp({
       loginLimiter: loginLimiter || createLoginIpThrottle(),
     }),
   );
+  app.use('/api/roles', rolesRouter || createRolesRouter({ requireAuthSession }));
   app.use('/api/users', usersRouter || createUsersRouter({ requireAuthSession }));
   const forms = visitorFormsRouters || createVisitorFormsRouters();
   app.use('/api/enquiries', forms.enquiriesRouter);
