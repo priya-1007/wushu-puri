@@ -4,6 +4,7 @@ import { parseEnvConfig } from './config/env.js';
 import { createLoginIpThrottle } from './middleware/loginThrottle.js';
 import { createRequireAuthSession } from './middleware/requireAuthSession.js';
 import { createAuthRouter } from './routes/auth.js';
+import { createCmsRouter } from './routes/cmsContent.js';
 import healthRouter from './routes/health.js';
 import { createPublicRouter } from './routes/public.js';
 import { createRolesRouter } from './routes/roles.js';
@@ -24,6 +25,7 @@ export function createApp({
   rolesRouter,
   usersRouter,
   uploadsRouter,
+  cmsRouter,
 } = {}) {
   const app = express();
   const envConfig = parseEnvConfig();
@@ -63,6 +65,7 @@ export function createApp({
   app.use('/api/roles', rolesRouter || createRolesRouter({ requireAuthSession }));
   app.use('/api/users', usersRouter || createUsersRouter({ requireAuthSession }));
   app.use('/api/uploads', uploadsRouter || createUploadsRouter({ requireAuthSession }));
+  app.use('/api/cms', cmsRouter || createCmsRouter({ requireAuthSession }));
   const forms = visitorFormsRouters || createVisitorFormsRouters();
   app.use('/api/enquiries', forms.enquiriesRouter);
   app.use('/api/faq-questions', forms.faqQuestionsRouter);
