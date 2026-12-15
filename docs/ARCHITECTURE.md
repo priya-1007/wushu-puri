@@ -11,7 +11,7 @@ The repository connects a decoupled React frontend (`client/`), Express + MongoD
 - **Phase 1 (`M1`–`M11` — Completed):** Delivers all 10 public routes plus `NotFoundPage` using local fallback datasets (`client/src/data/`), domain services (`client/src/services/`), and `apiClient.js`. Form components sanitize and validate inputs cleanly without storing personal data in browser `localStorage`.
 - **Phase 2 (`M12`–`M18` — Planned & Configured):**
   1. Migrates public collections and visitor form persistence (`POST /api/enquiries`, `POST /api/faq-questions`) to Express 5 + MongoDB via `apiClient.js` (`VITE_DATA_SOURCE_MODE=api`).
-  2. Adds `/admin/*` UI modules (`client/src/features/admin/`) and protected REST endpoints (`server/src/routes/`) implementing all `44` Part A screens, `38` Part B content sheets, `2` read-only Part C visitor inboxes, Platform Admin Settings (Part D), custom Role & User RBAC (Part E), and My Account (Part F).
+  2. Adds `/admin/*` UI modules (`client/src/features/admin/`) and protected REST endpoints (`server/src/routes/`) implementing ONLY the approved permissions from `docs/requirements/PERMISSIONS_PURI.docx` (+ `users.*`, `roles.*`, Platform Admin `settings`), `2` read-only Part C visitor inboxes, and My Account. Video features remain deferred until decided.
   3. Routes `/api/*` requests through the same host/origin (Vite dev proxy locally; rewrite/reverse proxy in production) so `HttpOnly`, `Secure`, `SameSite=Lax` admin session cookies work reliably across desktop and mobile Safari/iOS browsers.
 
 ---
@@ -32,7 +32,7 @@ The repository connects a decoupled React frontend (`client/`), Express + MongoD
 ## 3. External Services & Adapter Rules
 
 - **`client/src/services/apiClient.js`:** Only frontend module permitted to call `fetch` (`${VITE_API_BASE_URL || '/api'}/...`). Public feature components consume domain services (`homeService`, `newsService`, etc.); admin UI components consume `adminAuthService`, `adminRolesService`, `adminUsersService`, and module-specific admin services.
-- **`server/src/services/mediaStorageService.js`:** Provider-neutral adapter for image transforms and deletion; handles Cloudinary `5 MB` phone uploads (`2 MB` for shared emblem) outputting WebP `< 200 KB` (`< 30 KB` for emblem). Video upload/link storage (`?1`) and brochure PDF storage (`?2`) isolate cleanly inside the same capability boundary.
+- **`server/src/services/mediaStorageService.js`:** Provider-neutral adapter for image transforms and deletion; handles Cloudinary `5 MB` phone image uploads (`2 MB` for shared emblem) outputting WebP `< 200 KB` (`< 30 KB` for emblem). Video storage/uploads are excluded from Phase 2 until decided; Brochure PDF URL/storage (`?2`) isolates cleanly behind the same boundary.
 - **`server/src/services/notificationService.js`:** Capability-named notification boundary (`sendUserInvite`, `sendPasswordReset`, `sendEnquiryAlert`) wrapping optional Resend integration (`?14`).
 
 ---
@@ -40,7 +40,7 @@ The repository connects a decoupled React frontend (`client/`), Express + MongoD
 ## 4. Permission-Based Access Control (RBAC) & Security Design
 
 1. **Zero Role-Name Checks:** Both frontend UI (`PermissionGate` / `useAuthPermissions`) and backend middleware (`requirePermission('<word>.<action>')`) evaluate **lowercase permission strings only**. Role names (`'Media Volunteer'`, `'News Editor'`, etc.) are editable user data and never appear in `if` statements.
-2. **Custom Dynamic Roles:** `Roles` stored in MongoDB (`{ name, description, permissions: string[] }`) let authorized admins (`roles.create`, `roles.edit`) create any role and toggle checkboxes from the Part A matrix (`view`, `create`, `edit`, `hide`, `delete` per supported screen; excluding `settings` and `My Account`).
+2. **Custom Dynamic Roles:** `Roles` stored in MongoDB (`{ name, description, permissions: string[] }`) let authorized admins (`roles.create`, `roles.edit`) create any role and toggle checkboxes from the strict `PERMISSIONS_PURI.docx` permission catalog (`+ users.*`, `roles.*`; excluding `settings` and `My Account`; zero extra unapproved words).
 3. **Privilege-Escalation Guard (Subset Rule):** Before saving a Role OR saving a User's `roleIds`, the server computes `actorPermissions` from the authenticated caller and verifies `requestedPermissions ⊆ actorPermissions` (bypassed only by the sole server-seeded `Platform Admin` flag).
 4. **Live DB Re-Check & Immediate Revocation:** Every protected `/api/admin/*` route verifies session cookie validity AND loads current `User.isActive` and live `Role.permissions` from MongoDB — so disabling an account (`users.hide`), modifying a role, or deleting a role changes access on the very next HTTP click.
 5. **5-Door Platform Admin Protection:** Backend guards reject with HTTP `403` any attempt via UI/API to: (a) edit the Platform Admin's name/email, (b) reset its password from the panel, (c) disable (`users.hide`) or delete (`users.delete`) it, (d) alter its roles, or (e) grant `settings.*` or Platform Admin status to any other account. Bootstrap & password recovery for the sole Platform Admin happen strictly via `server/src/scripts/seedPlatformAdmin.js` and `resetPlatformAdminPassword.js`.

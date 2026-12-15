@@ -1,12 +1,12 @@
-# M16 — Task 02: Home & About Us Content Screens (`home`, `about`, `partners`, `brochure`)
+# M16 — Task 02: Home & About Content Screens (`home`, `live_updates`, `testimonials`, `partners`, `members`, `brochure`)
 
-**Milestone:** M16 — CMS Content Editors: Home, About Us, Dojos & Members  
+**Milestone:** M16 — CMS Content Editors: Home, About & Dojos  
 **Status:** Pending
 
 ## What Needs to Be Built
-Implement backend controllers/validation and Admin screens for all Home and About narrative sheets:
-- Home: `home` (One), `home_cards` (Many), `live_updates` (Many), `about_preview` (One + 4 slides), `testimonials` (Many), `partners` (Many + combined-strip migration handling per `?13`).
-- About: `about` (One — Hero, Profile, Mission/Vision, History milestones, Core values, Closing CTA banner), `about_wushu` (One — synced with Discover Wushu pillars), `brochure` (One — exclusive to `/about-us`).
+Implement backend controllers/validation and Admin screens using ONLY approved `PERMISSIONS_PURI.docx` words:
+- Home: `home` (One), `live_updates` (Many), `testimonials` (Many), `partners` (Many + combined-strip migration handling per `?13`).
+- About: `brochure` (One — exclusive to `/about-us`).
 
 ## Acceptance Criteria
-- Editing any section in Admin reflects immediately on `/` and `/about-us`, and Testimonials start Hidden until consent is verified.
+- Editing any screen in Admin reflects immediately on `/` and `/about-us`; Testimonials start Hidden until consent is verified; zero extra permission words added.

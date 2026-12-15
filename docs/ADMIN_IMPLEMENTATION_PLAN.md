@@ -5,7 +5,7 @@
 This plan covers **Phase 2 (`M12`–`M18`)**: building the MongoDB + Express API backend (`server/`), migrating public pages & visitor forms to the live database, and implementing the full **Admin CMS Panel (`/admin/*`)** specified in [`CMS_Requirements_Puri_v0.1.pdf`](../CMS_Requirements_Puri_v0.1.pdf).
 
 ### Phase 2 Must Requirements Covered
-- Every visitor-visible section has its screen (`44` screens in Part A; `38` content/navbar sheets in Part B) with **zero** duplicate storage and **zero** `Show` / `Publish` / `Approval` fields (`<word>.hide` controls visibility).
+- Strict permission boundary: implement **ONLY** the exact permission words approved in [`docs/requirements/PERMISSIONS_PURI.docx`](requirements/PERMISSIONS_PURI.docx) (`home`, `live_updates`, `testimonials`, `partners`, `members`, `brochure`, `dojos`, `dojo_gallery`, `dojo_testimonials`, `achievements`, `achievement_medal_stats`, `recognitions`, `spotlights`, `news`, `announcements`, `events`, `subevents`, `event_calendar`, `albums`, `gallery_photos`, `association_address`, `location`, `send_enquiry`, `enquiries`, `faqs`, `question_form`, `questions`, `navbar`, `navbar_logo`, `footer` + `users`, `roles` + Platform Admin `settings`) — **no extra permission words** and **no video CMS uploads/features** until decided.
 - **Dynamic Role & Permission System (`M15`):** Admins with `roles.create` / `roles.edit` can create custom roles with **any name** and assign any `<word>.<action>` permissions they hold; permissions (never role names) are enforced independently in both UI and live-DB backend middleware.
 - **5-Door Platform Admin Protection (`M14`/`M15`):** Sole server-seeded Platform Admin blocked from all 5 panel modification doors (`403`) with CLI bootstrap & password recovery scripts.
 - **My Account & Session Security (`M14`):** `HttpOnly` cookie sessions via same-origin `/api`, generic login errors, progressive per-IP throttling, 30-min inactivity + 8-hour max lifetime, instant revocation on disable/role edit.
@@ -26,10 +26,9 @@ server/src/
 ├── models/
 │   ├── AdminUserModel.js             # User account (isPlatformAdmin, isActive, roleIds, passwordHash)
 │   ├── RoleModel.js                  # Dynamic role ({ name, description, permissions[] })
-│   ├── AuditLogModel.js              # Optional append-only log model (?18)
-│   ├── SiteContentOneModels.js       # One-record schemas (home, about, about_wushu, footer, settings, etc.)
+│   ├── SiteContentOneModels.js       # One-record schemas (home, brochure, footer, association_address, location, etc.)
 │   ├── ContentManyModels.js          # News, announcements, events, subevents, achievements, recognitions, spotlights, etc.
-│   ├── DirectoryAndGalleryModels.js  # Dojos, coaches, dojo gallery/testimonials, albums, gallery_photos, members, partners
+│   ├── DirectoryAndGalleryModels.js  # Dojos, dojo gallery/testimonials, albums, gallery_photos (photos only), members, partners
 │   └── VisitorSubmissionModels.js    # Enquiries and VisitorQuestions (read-only to admins)
 ├── middleware/
 │   ├── requireAuthSession.js         # Verifies signed HttpOnly session cookie + live User.isActive + idle/max expiry
@@ -62,10 +61,9 @@ client/src/features/admin/
 ## 3. Working Agreement & Decision Ownership
 
 - **Product Decisions (Ask Priya First):** Open items marked `?1`–`?18` in `CMS_Requirements_Puri_v0.1.pdf` — especially:
-  1. Video upload/link storage (`?1`) and Brochure PDF storage (`?2`)
-  2. Email notifications provider (`Resend` vs manual admin password resets in v1, `?14`)
-  3. Exact Partners upgrade timing (single strip vs `Many` cards, `?13`) and Gallery slider source (`?8`)
-  4. Whether `AuditLog` UI (`audit.view`) ships in `M18` or defers (`?18`)
+  1. Brochure PDF storage (`?2`) and contact/sponsor layout refinements (`?13`)
+  2. Email notifications provider (`Resend` vs manual `users.edit` resets in v1, `?14`)
+  3. Gallery hero/masonry curation (`?8`) — *(Video uploads/streaming are intentionally deferred until decided)*
 - **Technical Details (Agent Handles Autonomously):** Mongoose indexing, Express router/controller splits (< 400 lines per file), JWT/cookie cryptographic signing headers, Vite `/api` proxy setup, Cloudinary transformation presets, Oxlint/Prettier compliance, and automated integration tests.
 
 ---
@@ -78,6 +76,6 @@ client/src/features/admin/
 | **M13** | **Database-Backed Public Site & Visitor Forms:** Update `apiClient.js` & domain services to load live DB data (`VITE_DATA_SOURCE_MODE=api`), wire `EnquiryFormCard` & `AskQuestionFormSection` to `POST /api/enquiries` and `POST /api/faq-questions` (`5/15m per IP`, honeypot, topic allowlist). *Demo: Public pages load from MongoDB and form submissions persist in DB.* | Must |
 | **M14** | **Admin Auth, Session Security, My Account & 5-Door Protection:** Relax Phase 1 `/admin/` hygiene block carefully while preserving all public checks; build `/admin/login` (same-origin `/api` cookie, per-IP progressive backoff, 30-min idle / 8-hr expiry), `My Account` password change, CLI Platform Admin recovery, and 5-door backend guards (`403`). *Demo: Sign in, change password, test throttling & idle logout.* | Must |
 | **M15** | **Custom Roles & Users Management (RBAC Core):** Build `Roles` (list + create/edit Permission Checklist Matrix excluding `My Account` & `Settings`), `Users` (list + multi-role assign + reset via `users.edit` + enable/disable + delete), live DB `requirePermission` middleware, subset guard on Role & User save, role-delete warning & strip, instant next-click revocation, and direct-URL guard UI (`"You don't have permission to view this page."`). *Demo: Admin creates custom roles (e.g. "Media Volunteer"), ticks checkboxes, assigns to a user, verifies sidebar/URL/403 API enforcement.* | Must |
-| **M16** | **CMS Content Screens — Home, About Us, Explore Dojos, Members & Brochure:** Build `One` & `Many` screens + Cloudinary `5 MB -> WebP < 200 KB` uploader for `home`, `home_cards`, `live_updates`, `about_preview`, `testimonials`, `partners`, `about`, `about_wushu`, `members` (cycle check), `brochure`, `dojos_page`, `dojos` (map pin & batches list), `coaches`, `dojo_gallery`, `dojo_testimonials`. *Demo: Edit Home/About/Dojos, upload phone photos, hide/show items, verify live updates on visitor pages.* | Must |
-| **M17** | **CMS Content Screens — News, Events, Achievements, Gallery, Contact/FAQs & Visitor Inboxes:** Build screens for `news_header`, `news`, `announcements`, `event_calendar` (Month + List only), `events` (past Open badge guard), `subevents` (date bounds), `achievement_medal_stats`, `achievements`, `recognitions`, `spotlights`, `gallery_header`, `albums`, `gallery_photos`, `association_address`, `location`, `contact_channels`, `social_links`, `send_enquiry`, `faqs`, `question_form`, PLUS read-only **`enquiries`** & **`questions`** inboxes (view + delete only). *Demo: Manage News/Events/Albums/Medals, inspect & delete visitor submissions.* | Must |
+| **M16** | **CMS Content Screens — Home, About & Dojos:** Build `One` & `Many` screens + Cloudinary `5 MB -> WebP < 200 KB` photo uploader using ONLY approved `PERMISSIONS_PURI.docx` words: `home`, `live_updates`, `testimonials`, `partners`, `members` (cycle check), `brochure`, `dojos` (map pin & batches list), `dojo_gallery` (photos only), `dojo_testimonials`. *Demo: Edit Home/Members/Dojos, upload phone photos, hide/show items, verify live updates on visitor pages.* | Must |
+| **M17** | **CMS Content Screens — News, Events, Achievements, Gallery, Contact/FAQs & Visitor Inboxes:** Build screens using ONLY approved words: `news`, `announcements`, `event_calendar` (Month + List only), `events`, `subevents`, `achievement_medal_stats` (4 modes, auto totals), `achievements` (Taolu/Sanda + Related event), `recognitions`, `spotlights`, `albums` (4 categories), `gallery_photos` (photos only — no video), `association_address`, `location`, `send_enquiry`, `faqs`, `question_form`, PLUS read-only **`enquiries`** & **`questions`** inboxes (view + delete only). *Demo: Manage News/Events/Albums/Medals, inspect & delete visitor submissions.* | Must |
 | **M18** | **Navbar, Shared Association Logo, Footer, Platform Settings & Full E2E QA:** Build `navbar`, shared `navbar_logo` (updating Navbar & Footer together), `footer` (reusing Navbar links & Contact details), Platform-Admin-only `settings` (theme colours, fonts, favicon, section visibility/counts, optional form switches), plus full browser & API RBAC security QA + green CI across `client/` and `server/`. *Demo: Full production-ready showcase.* | Must |
