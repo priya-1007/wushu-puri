@@ -1,7 +1,7 @@
 # m17 — Task 02: Achievements, Recognitions, Spotlights & Gallery CMS
 
 **Milestone:** m17 — Dynamic CMS Editors & Read-Only Visitor Inboxes  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement Admin screens & server validation using ONLY approved `PERMISSIONS_PURI.docx` words:

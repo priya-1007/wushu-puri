@@ -1,7 +1,7 @@
 # m17 — Task 01: News, Announcements, Events, Sub-Events & Calendar CMS
 
 **Milestone:** m17 — Dynamic CMS Editors & Read-Only Visitor Inboxes  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement Admin screens & server validation using ONLY approved `PERMISSIONS_PURI.docx` words:
