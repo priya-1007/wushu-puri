@@ -7,6 +7,7 @@
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "seed:admin": "node src/scripts/seedPlatformAdmin.js",
+    "reset:admin-password": "node src/scripts/resetPlatformAdminPassword.js",
     "seed:content": "node src/scripts/seedInitialWebsiteContent.js",
     "lint": "oxlint",
     "format": "prettier --write .",
