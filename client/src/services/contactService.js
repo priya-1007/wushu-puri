@@ -1,11 +1,5 @@
-import {
-  ADDRESS_AND_MAP,
-  ASSOCIATION_CONTACT_INFO,
-  CONTACT_FORM_CONFIG,
-  PHONE_AND_EMAIL_LIST,
-  SOCIAL_MEDIA_LINKS,
-} from '../data/contactData.js';
 import { getSubmissionModeNotice, submitVisitorRecord } from './apiClient.js';
+import { getPublicStore } from './publicApiStore.js';
 import { isValidEmailAddress } from './visitorInputValidation.js';
 
 export const ENQUIRIES_STORAGE_KEY = 'pwa_enquiries';
@@ -14,29 +8,29 @@ export function getFormModeNotice() {
   return getSubmissionModeNotice();
 }
 
-/**
- * Visitor-facing Contact Details & Enquiry Form Submission service.
- */
 export function getContactPageData() {
-  const visibleContacts = PHONE_AND_EMAIL_LIST.filter((c) => c.showContact).sort(
-    (a, b) => a.displayOrder - b.displayOrder,
-  );
-  const visibleSocials = SOCIAL_MEDIA_LINKS.filter((s) => s.showLink).sort(
-    (a, b) => a.displayOrder - b.displayOrder,
-  );
+  const { contactInfo, addressAndMap, phoneAndEmailList, socialMediaLinks, contactFormConfig } =
+    getPublicStore();
+
+  const visibleContacts = (phoneAndEmailList || [])
+    .filter((c) => c.showContact !== false)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+  const visibleSocials = (socialMediaLinks || [])
+    .filter((s) => s.showLink !== false)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
   return {
-    info: { ...ASSOCIATION_CONTACT_INFO },
-    addressAndMap: { ...ADDRESS_AND_MAP },
+    info: { ...contactInfo },
+    addressAndMap: { ...addressAndMap },
     contacts: visibleContacts,
     socials: visibleSocials,
-    formConfig: { ...CONTACT_FORM_CONFIG },
+    formConfig: { ...contactFormConfig },
   };
 }
 
 export { isValidEmailAddress };
 
-export function validateEnquiryPayload(payload, config = CONTACT_FORM_CONFIG) {
+export function validateEnquiryPayload(payload, config = getPublicStore().contactFormConfig) {
   const errors = {};
 
   if (!payload.visitorName || !payload.visitorName.trim()) {
@@ -73,7 +67,7 @@ export function validateEnquiryPayload(payload, config = CONTACT_FORM_CONFIG) {
 }
 
 export async function submitEnquiry(payload) {
-  const config = { ...CONTACT_FORM_CONFIG };
+  const config = { ...getPublicStore().contactFormConfig };
   if (!config.formEnabled) {
     return {
       ok: false,
@@ -97,7 +91,7 @@ export async function submitEnquiry(payload) {
         : 'Email',
       message: payload.message.trim(),
       privacyConsentProvided: Boolean(payload.privacyConsentProvided),
-      recipientRouting: config.enquiryEmailRecipient,
+      website: payload.website || '',
     });
 
     const isDemo = record?.mode !== 'api';
@@ -107,10 +101,12 @@ export async function submitEnquiry(payload) {
       record,
       message: isDemo ? getFormModeNotice() : config.confirmationMessage,
     };
-  } catch {
+  } catch (err) {
     return {
       ok: false,
-      errors: { form: "We couldn't send your message. Please try again or call us." },
+      errors: err?.fieldErrors || {
+        form: err?.message || "We couldn't send your message. Please try again or call us.",
+      },
     };
   }
 }

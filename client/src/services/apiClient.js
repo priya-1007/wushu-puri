@@ -24,10 +24,7 @@ export function getApiConfig() {
   };
 }
 
-export const isLocalDemoMode = () => {
-  const { dataSourceMode, apiBaseUrl } = getApiConfig();
-  return dataSourceMode !== 'api' || !apiBaseUrl;
-};
+export const isLocalDemoMode = () => getApiConfig().dataSourceMode !== 'api';
 
 export const DATA_SOURCE_MODE = getApiConfig().dataSourceMode;
 export const DEMO_SUBMISSION_NOTICE = 'Demo mode: this message is not sent anywhere yet.';
@@ -44,11 +41,12 @@ export function getSubmissionModeNotice() {
  */
 export async function fetchPublicCollection(resourceKey, localFallback = []) {
   const { dataSourceMode, apiBaseUrl } = getApiConfig();
-  if (dataSourceMode !== 'api' || !apiBaseUrl) {
+  if (dataSourceMode !== 'api') {
     return localFallback;
   }
 
-  const response = await fetch(`${apiBaseUrl}/api/${resourceKey}`);
+  const base = apiBaseUrl ? `${apiBaseUrl}/api` : '/api';
+  const response = await fetch(`${base}/${resourceKey}`);
   if (!response.ok) {
     throw new Error(`Failed to fetch public resource: ${resourceKey}`);
   }
@@ -62,15 +60,19 @@ export async function fetchPublicCollection(resourceKey, localFallback = []) {
 export async function submitVisitorRecord(storageKey, endpointPath, payload) {
   const { apiBaseUrl } = getApiConfig();
   if (!isLocalDemoMode()) {
-    const response = await fetch(`${apiBaseUrl}/api/${endpointPath}`, {
+    const base = apiBaseUrl ? `${apiBaseUrl}/api` : '/api';
+    const response = await fetch(`${base}/${endpointPath}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(`Failed to submit record to ${endpointPath}`);
+      const error = new Error(data.error || `Failed to submit record to ${endpointPath}`);
+      error.statusCode = response.status;
+      error.fieldErrors = data.errors || null;
+      throw error;
     }
-    const data = await response.json();
     return { mode: 'api', data };
   }
 

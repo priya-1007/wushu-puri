@@ -1,7 +1,7 @@
-import { ANNOUNCEMENTS_NOTICES, NEWS_ARTICLES, NEWS_HERO_CONFIG } from '../data/newsData.js';
+import { getPublicStore } from './publicApiStore.js';
 
 const isNoticeActive = (notice, now = new Date()) => {
-  if (!notice.publishNotice) return false;
+  if (notice.publishNotice === false) return false;
   if (notice.expiryDisplayUntilDate) {
     const expiry = new Date(notice.expiryDisplayUntilDate);
     expiry.setHours(23, 59, 59, 999);
@@ -10,11 +10,8 @@ const isNoticeActive = (notice, now = new Date()) => {
   return true;
 };
 
-/**
- * News Articles & Announcements/Notices service.
- */
 export function getNewsHeroConfig() {
-  return { ...NEWS_HERO_CONFIG };
+  return { ...getPublicStore().newsHeroConfig };
 }
 
 export function getNewsFilterOptions() {
@@ -28,9 +25,11 @@ export function getNewsFilterOptions() {
 }
 
 export function getPublishedNews({ category = 'all', query = '' } = {}) {
+  const { news } = getPublicStore();
   const normalizedQuery = query.trim().toLowerCase();
 
-  return NEWS_ARTICLES.filter((article) => article.publishArticle)
+  return (news || [])
+    .filter((article) => article.publishArticle !== false)
     .filter((article) => {
       if (category === 'all') return true;
       if (category === 'announcements') return article.filterGroup === 'announcements';
@@ -58,10 +57,12 @@ export function getPublishedNews({ category = 'all', query = '' } = {}) {
 }
 
 export function getActiveNotices({ category = 'all', query = '' } = {}) {
+  const { announcements } = getPublicStore();
   const normalizedQuery = query.trim().toLowerCase();
   const now = new Date();
 
-  return ANNOUNCEMENTS_NOTICES.filter((notice) => isNoticeActive(notice, now))
+  return (announcements || [])
+    .filter((notice) => isNoticeActive(notice, now))
     .filter((notice) => {
       if (category === 'all' || category === 'announcements') return true;
       return notice.noticeCategory === category;
@@ -88,14 +89,15 @@ export function getActiveNotices({ category = 'all', query = '' } = {}) {
 
 export function getNewsArticleById(id) {
   if (!id) return null;
-  const article = NEWS_ARTICLES.find((a) => a.publishArticle && a.id === id);
+  const { news, announcements } = getPublicStore();
+  const article = (news || []).find((a) => a.publishArticle !== false && a.id === id);
   if (!article) return null;
 
-  const relatedNotices = ANNOUNCEMENTS_NOTICES.filter(
+  const relatedNotices = (announcements || []).filter(
     (n) => isNoticeActive(n) && (article.relatedNoticeIds || []).includes(n.id),
   );
-  const relatedArticles = NEWS_ARTICLES.filter(
-    (a) => a.publishArticle && (article.relatedArticleIds || []).includes(a.id),
+  const relatedArticles = (news || []).filter(
+    (a) => a.publishArticle !== false && (article.relatedArticleIds || []).includes(a.id),
   );
 
   return {

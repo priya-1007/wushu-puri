@@ -1,10 +1,6 @@
-import {
-  ASK_QUESTION_FORM_CONFIG,
-  FAQ_CATEGORIES,
-  FAQ_ITEMS,
-  FAQS_HERO_CONFIG,
-} from '../data/faqsData.js';
+import { FAQ_CATEGORIES } from '../data/faqsData.js';
 import { getSubmissionModeNotice, submitVisitorRecord } from './apiClient.js';
+import { getPublicStore } from './publicApiStore.js';
 import { isValidEmailAddress } from './visitorInputValidation.js';
 
 export const FAQ_QUESTIONS_STORAGE_KEY = 'pwa_submitted_questions';
@@ -13,11 +9,8 @@ export function getFormModeNotice() {
   return getSubmissionModeNotice();
 }
 
-/**
- * Visitor-facing FAQs and Question Submission service.
- */
 export function getFaqsHeroConfig() {
-  return { ...FAQS_HERO_CONFIG };
+  return { ...getPublicStore().faqHeroConfig };
 }
 
 export function getFaqCategoryOptions() {
@@ -25,26 +18,29 @@ export function getFaqCategoryOptions() {
 }
 
 export function getPublishedFaqs({ category = 'all', query = '' } = {}) {
+  const { faqs } = getPublicStore();
   const normalizedQuery = query.trim().toLowerCase();
 
-  return FAQ_ITEMS.filter((item) => {
-    if (!item.publishAnswer) return false;
-    if (category && category !== 'all' && item.faqCategory !== category) {
-      return false;
-    }
-    if (normalizedQuery) {
-      const hay = `${item.question} ${item.answer} ${item.faqCategory}`.toLowerCase();
-      return hay.includes(normalizedQuery);
-    }
-    return true;
-  }).sort((a, b) => a.displayOrder - b.displayOrder);
+  return (faqs || [])
+    .filter((item) => {
+      if (item.publishAnswer === false || item.isHidden === true) return false;
+      if (category && category !== 'all' && item.faqCategory !== category) {
+        return false;
+      }
+      if (normalizedQuery) {
+        const hay = `${item.question} ${item.answer} ${item.faqCategory}`.toLowerCase();
+        return hay.includes(normalizedQuery);
+      }
+      return true;
+    })
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export function getQuestionFormConfig() {
-  return { ...ASK_QUESTION_FORM_CONFIG };
+  return { ...getPublicStore().askQuestionFormConfig };
 }
 
-export function validateVisitorQuestion(payload, config = ASK_QUESTION_FORM_CONFIG) {
+export function validateVisitorQuestion(payload, config = getQuestionFormConfig()) {
   const errors = {};
 
   if (config.nameFieldEnabled && (!payload.visitorName || !payload.visitorName.trim())) {
@@ -91,6 +87,7 @@ export async function submitVisitorQuestion(payload) {
       questionTopic: payload.questionTopic || config.questionCategoryOptions[0],
       questionText: payload.questionText.trim(),
       consentAccepted: Boolean(payload.consentAccepted),
+      website: payload.website || '',
     });
 
     const isDemo = record?.mode !== 'api';
@@ -100,10 +97,12 @@ export async function submitVisitorQuestion(payload) {
       record,
       message: isDemo ? getFormModeNotice() : config.confirmationMessage,
     };
-  } catch {
+  } catch (err) {
     return {
       ok: false,
-      errors: { form: "We couldn't send your message. Please try again or call us." },
+      errors: err?.fieldErrors || {
+        form: err?.message || "We couldn't send your message. Please try again or call us.",
+      },
     };
   }
 }

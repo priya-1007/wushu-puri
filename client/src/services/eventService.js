@@ -1,19 +1,17 @@
-import { EVENT_CALENDAR_CONFIG, EVENT_RECORDS, EVENTS_HERO_CONFIG } from '../data/eventsData.js';
-import { SUB_EVENTS } from '../data/subEventsData.js';
+import { getPublicStore } from './publicApiStore.js';
 
-/**
- * Events, Event Details, Sub-Events, and Calendar service.
- */
 export function getEventsHeroConfig() {
-  return { ...EVENTS_HERO_CONFIG };
+  return { ...getPublicStore().eventsHeroConfig };
 }
 
 export function getCalendarConfig() {
-  return { ...EVENT_CALENDAR_CONFIG };
+  return { ...getPublicStore().eventCalendarConfig };
 }
 
 export function getVisibleEvents({ timeframe = 'All', eventType = 'All' } = {}) {
-  return EVENT_RECORDS.filter((ev) => ev.eventStatus !== 'Draft')
+  const { events } = getPublicStore();
+  return (events || [])
+    .filter((ev) => ev.eventStatus !== 'Draft' && ev.isHidden !== true)
     .filter((ev) => {
       if (timeframe === 'All') return true;
       return ev.timeframe === timeframe.toLowerCase();
@@ -42,14 +40,19 @@ export function getPastEventsSlides() {
 
 export function getEventDetailsById(eventId) {
   if (!eventId) return null;
-  const event = EVENT_RECORDS.find((ev) => ev.eventStatus !== 'Draft' && ev.id === eventId);
+  const { events, subEvents: allSubEvents } = getPublicStore();
+  const event = (events || []).find(
+    (ev) => ev.eventStatus !== 'Draft' && ev.isHidden !== true && ev.id === eventId,
+  );
   if (!event) return null;
 
-  const subEvents = SUB_EVENTS.filter((sub) => sub.parentEventId === event.id).sort((a, b) => {
-    const dateDiff = new Date(a.subEventDate) - new Date(b.subEventDate);
-    if (dateDiff !== 0) return dateDiff;
-    return (a.displayOrder ?? 99) - (b.displayOrder ?? 99);
-  });
+  const subEvents = (allSubEvents || [])
+    .filter((sub) => sub.parentEventId === event.id && sub.isHidden !== true)
+    .sort((a, b) => {
+      const dateDiff = new Date(a.subEventDate) - new Date(b.subEventDate);
+      if (dateDiff !== 0) return dateDiff;
+      return (a.displayOrder ?? 99) - (b.displayOrder ?? 99);
+    });
 
   return {
     ...event,
@@ -57,9 +60,6 @@ export function getEventDetailsById(eventId) {
   };
 }
 
-/**
- * Builds calendar grid metadata for a given year/month (0-indexed month) reusing EventRecords.
- */
 export function getCalendarMonthData(year, month, timeframe = 'All') {
   const events = getVisibleEvents({ timeframe });
   const firstDay = new Date(year, month, 1);

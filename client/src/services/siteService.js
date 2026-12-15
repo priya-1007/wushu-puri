@@ -1,7 +1,5 @@
-import { ADDRESS_AND_MAP, PHONE_AND_EMAIL_LIST, SOCIAL_MEDIA_LINKS } from '../data/contactData.js';
-import { LIVE_UPDATES_CONFIG } from '../data/homeData.js';
-import { FOOTER_CONFIG, NAVBAR_CONFIG } from '../data/siteConfigData.js';
 import { getActiveNotices, getPublishedNews } from './newsService.js';
+import { getPublicStore } from './publicApiStore.js';
 
 const isWithinDisplayWindow = (item, now = new Date()) => {
   if (item.startDisplayDate && new Date(item.startDisplayDate) > now) return false;
@@ -11,56 +9,54 @@ const isWithinDisplayWindow = (item, now = new Date()) => {
 
 /**
  * Global website elements service (Navbar, Header Announcement, Live Updates Ticker, Footer).
- * Structured so backend CMS data can replace static data without UI changes.
+ * Reads from publicApiStore so live API hydration updates UI seamlessly.
  */
 export function getNavbarData() {
-  const visibleItems = [...NAVBAR_CONFIG.navigationItems]
-    .filter((item) => item.showNavigationItem)
+  const { navbarConfig } = getPublicStore();
+  const visibleItems = [...(navbarConfig.navigationItems || [])]
+    .filter((item) => item.showNavigationItem !== false)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const primaryLinks = visibleItems.filter((item) => !item.parentNavigationItem);
   const moreLinks = visibleItems.filter((item) => item.parentNavigationItem === 'More');
 
   return {
-    associationLogo: NAVBAR_CONFIG.associationLogo,
-    associationLogoAlt: NAVBAR_CONFIG.associationLogoAlt,
-    associationNameInNavbar: NAVBAR_CONFIG.associationNameInNavbar,
-    associationLocationSubtext: NAVBAR_CONFIG.associationLocationSubtext,
+    associationLogo: navbarConfig.associationLogo,
+    associationLogoAlt: navbarConfig.associationLogoAlt,
+    associationNameInNavbar: navbarConfig.associationNameInNavbar,
+    associationLocationSubtext: navbarConfig.associationLocationSubtext,
     primaryLinks,
     moreLinks,
     announcement: {
-      label: NAVBAR_CONFIG.navbarAnnouncementLabel,
-      message: NAVBAR_CONFIG.headerMessage,
-      showHeaderMessage: Boolean(NAVBAR_CONFIG.showHeaderMessage && NAVBAR_CONFIG.headerMessage),
-      alsoShowInLiveUpdates: Boolean(NAVBAR_CONFIG.alsoShowHeaderMessageInLiveUpdates),
+      label: navbarConfig.navbarAnnouncementLabel,
+      message: navbarConfig.headerMessage,
+      showHeaderMessage: Boolean(navbarConfig.showHeaderMessage && navbarConfig.headerMessage),
+      alsoShowInLiveUpdates: Boolean(navbarConfig.alsoShowHeaderMessageInLiveUpdates),
     },
     joinUs: {
-      label: NAVBAR_CONFIG.joinUsButtonLabel,
-      destination: NAVBAR_CONFIG.joinUsButtonDestination,
-      show: Boolean(NAVBAR_CONFIG.showJoinUsButton),
+      label: navbarConfig.joinUsButtonLabel,
+      destination: navbarConfig.joinUsButtonDestination,
+      show: Boolean(navbarConfig.showJoinUsButton),
     },
   };
 }
 
-/**
- * Resolves Live Updates ticker items respecting Automatic/Manual mode, display dates, priority,
- * and optional header message mirroring.
- */
 export function getLiveUpdates({
   publishedNews = getPublishedNews(),
   activeNotices = getActiveNotices(),
 } = {}) {
+  const { navbarConfig, liveUpdatesConfig } = getPublicStore();
   const now = new Date();
   const items = [];
 
   if (
-    NAVBAR_CONFIG.showHeaderMessage &&
-    NAVBAR_CONFIG.headerMessage &&
-    NAVBAR_CONFIG.alsoShowHeaderMessageInLiveUpdates
+    navbarConfig.showHeaderMessage &&
+    navbarConfig.headerMessage &&
+    navbarConfig.alsoShowHeaderMessageInLiveUpdates
   ) {
     items.push({
       id: 'header-msg-ticker',
-      text: NAVBAR_CONFIG.headerMessage,
+      text: navbarConfig.headerMessage,
       to: '/news',
       category: 'Notice',
       priority: 0,
@@ -68,8 +64,8 @@ export function getLiveUpdates({
   }
 
   if (
-    LIVE_UPDATES_CONFIG.updateSource === 'Automatic' &&
-    LIVE_UPDATES_CONFIG.automaticallyIncludeNewPublishedUpdates
+    liveUpdatesConfig.updateSource === 'Automatic' &&
+    liveUpdatesConfig.automaticallyIncludeNewPublishedUpdates
   ) {
     publishedNews.slice(0, 3).forEach((article, idx) => {
       items.push({
@@ -92,8 +88,8 @@ export function getLiveUpdates({
     });
   }
 
-  const configuredItems = LIVE_UPDATES_CONFIG.manualItems
-    .filter((item) => item.showInTicker && isWithinDisplayWindow(item, now))
+  const configuredItems = (liveUpdatesConfig.manualItems || [])
+    .filter((item) => item.showInTicker !== false && isWithinDisplayWindow(item, now))
     .map((item) => ({
       id: item.id,
       text: item.tickerMessage,
@@ -115,16 +111,17 @@ export function getLiveUpdates({
     });
 }
 
-/**
- * Returns global footer content, quick links, contact lines, and social channels.
- */
 export function getFooterData() {
-  const contactLines = PHONE_AND_EMAIL_LIST.filter((c) => c.showContact)
+  const { footerConfig, addressAndMap, phoneAndEmailList, socialMediaLinks } = getPublicStore();
+
+  const contactLines = (phoneAndEmailList || [])
+    .filter((c) => c.showContact !== false)
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .map((c) => c.phoneNumber || c.emailAddress)
     .filter(Boolean);
 
-  const socials = SOCIAL_MEDIA_LINKS.filter((s) => s.showLink)
+  const socials = (socialMediaLinks || [])
+    .filter((s) => s.showLink !== false)
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .map((s) => ({
       platform: s.platform,
@@ -133,9 +130,9 @@ export function getFooterData() {
     }));
 
   return {
-    ...FOOTER_CONFIG,
-    footerAddressLine: ADDRESS_AND_MAP.formattedAddress || FOOTER_CONFIG.footerAddressLine,
-    footerContactLines: contactLines.length > 0 ? contactLines : FOOTER_CONFIG.footerContactLines,
-    socialLinks: socials.length > 0 ? socials : FOOTER_CONFIG.socialLinks,
+    ...footerConfig,
+    footerAddressLine: addressAndMap.formattedAddress || footerConfig.footerAddressLine,
+    footerContactLines: contactLines.length > 0 ? contactLines : footerConfig.footerContactLines,
+    socialLinks: socials.length > 0 ? socials : footerConfig.socialLinks,
   };
 }

@@ -5,6 +5,31 @@ import Navbar from './components/common/Navbar';
 import PageLoading from './components/common/PageLoading';
 import ScrollEffectsManager from './components/common/ScrollEffectsManager';
 import HomePage from './pages/HomePage';
+import { usePublicDomainSync } from './services/publicApiStore';
+
+const ROUTE_DOMAIN_MAP = {
+  '/': 'home',
+  '/about-us': 'about',
+  '/explore-dojos': 'dojos',
+  '/news': 'news',
+  '/events': 'events',
+  '/achievements': 'achievements',
+  '/gallery': 'gallery',
+  '/faqs': 'faqs',
+  '/contact-us': 'contact',
+};
+
+const resolveDomainFromPath = (pathname) => {
+  if (pathname.startsWith('/dojos/')) return 'dojos';
+  return ROUTE_DOMAIN_MAP[pathname] || 'home';
+};
+
+function PublicApiSync() {
+  const { pathname } = useLocation();
+  usePublicDomainSync('site-chrome');
+  usePublicDomainSync(resolveDomainFromPath(pathname));
+  return null;
+}
 
 const AboutUsPage = lazy(() => import('./pages/AboutUsPage'));
 const AchievementsPage = lazy(() => import('./pages/AchievementsPage'));
@@ -40,6 +65,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <BrowserRouter>
+      <PublicApiSync />
       <ScrollToTop />
       <ScrollEffectsManager />
       <div className="bg-surface dark:bg-surface-dark text-on-surface dark:text-on-dark font-body min-h-screen flex flex-col antialiased transition-colors duration-state-change">
