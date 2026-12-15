@@ -1,7 +1,7 @@
 # m13 — Task 02: End-to-End Auto-Calculations & Privacy Parity Check
 
 **Milestone:** m13 — Database-Backed Public Website & Visitor Forms  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Verify that switching a Dojo, Coach, Achievement, News article, Event, or Sub-event in MongoDB updates Home previews, About Us stat counts (`Dojos`, `Coaches`), Medal Archive totals, Live Updates ticker, Calendar dots, and Search filters automatically.

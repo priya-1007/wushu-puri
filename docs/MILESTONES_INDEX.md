@@ -16,7 +16,7 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 | M10 | Contact Us Page | 3 | Phase 1 | Completed | [m10-contact-us-page](m10-contact-us-page/) |
 | M11 | Cross-Page Integration & End-to-End QA | 3 | Phase 1 | In Progress | [m11-qa-and-verification](m11-qa-and-verification/) |
 | m12 | Backend Data Layer, Seeder & Media Upload Adapter | 3 | Phase 2 | Completed | [m12-backend-models-and-seed](m12-backend-models-and-seed/) |
-| m13 | Database-Backed Public Website & Visitor Forms | 3 | Phase 2 | Pending | [m13-live-public-api-and-forms](m13-live-public-api-and-forms/) |
+| m13 | Database-Backed Public Website & Visitor Forms | 3 | Phase 2 | Completed | [m13-live-public-api-and-forms](m13-live-public-api-and-forms/) |
 | m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 3 | Phase 2 | Pending | [m14-admin-auth-sessions-and-account](m14-admin-auth-sessions-and-account/) |
 | m15 | Custom Roles & Users Management (RBAC Core) | 3 | Phase 2 | Pending | [m15-dynamic-roles-and-users-rbac](m15-dynamic-roles-and-users-rbac/) |
 | m16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 | Phase 2 | Pending | [m16-cms-home-about-and-dojos](m16-cms-home-about-and-dojos/) |
@@ -101,9 +101,9 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 3. [Task 03: Cloudinary Media Upload Adapter & Public GET APIs](m12-backend-models-and-seed/task-03-cloudinary-upload-and-public-get-apis.md) — `Completed`
 
 #### m13: Database-Backed Public Website & Visitor Forms
-1. [Task 01: Migrate Public Domain Services to API Mode](m13-live-public-api-and-forms/task-01-migrate-public-services-to-api-mode.md) — `Pending`
-2. [Task 02: End-to-End Auto-Calculations & Privacy Parity Check](m13-live-public-api-and-forms/task-02-public-auto-calculations-and-privacy-filter.md) — `Pending`
-3. [Task 03: Live Visitor Forms Persistence, Rate Limiting & Honeypot](m13-live-public-api-and-forms/task-03-visitor-forms-api-and-rate-limit.md) — `Pending`
+1. [Task 01: Migrate Public Domain Services to API Mode](m13-live-public-api-and-forms/task-01-migrate-public-services-to-api-mode.md) — `Completed`
+2. [Task 02: End-to-End Auto-Calculations & Privacy Parity Check](m13-live-public-api-and-forms/task-02-public-auto-calculations-and-privacy-filter.md) — `Completed`
+3. [Task 03: Live Visitor Forms Persistence, Rate Limiting & Honeypot](m13-live-public-api-and-forms/task-03-visitor-forms-api-and-rate-limit.md) — `Completed`
 
 #### m14: Admin Auth, Session Security, My Account & 5-Door Protection
 1. [Task 01: Auth Session Cookies, Proxy & Live DB Middleware](m14-admin-auth-sessions-and-account/task-01-auth-session-cookies-and-same-origin-proxy.md) — `Pending`

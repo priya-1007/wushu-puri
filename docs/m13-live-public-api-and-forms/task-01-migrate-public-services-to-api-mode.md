@@ -1,7 +1,7 @@
 # m13 — Task 01: Migrate Public Domain Services to API Mode
 
 **Milestone:** m13 — Database-Backed Public Website & Visitor Forms  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Wire `client/src/services/apiClient.js` and domain services (`siteService`, `homeService`, `aboutService`, `dojoService`, `newsService`, `eventService`, `achievementService`, `galleryService`, `faqService`, `contactService`) to load live records from `/api/public/*` when `VITE_DATA_SOURCE_MODE=api`, while preserving clean `local` demo mode fallback.
