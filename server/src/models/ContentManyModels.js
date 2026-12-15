@@ -151,7 +151,11 @@ const eventSchema = new mongoose.Schema(
     poster: { type: String, trim: true, maxlength: 500, default: '' },
     posterAlt: { type: String, trim: true, maxlength: 180, default: '' },
     relatedPhotographs: { type: [mediaPhotoSubSchema], default: [] },
-    eventStatus: { type: String, enum: ['Upcoming', 'Ongoing', 'Completed'], default: 'Upcoming' },
+    eventStatus: {
+      type: String,
+      enum: ['Upcoming', 'Ongoing', 'Completed', 'Cancelled'],
+      default: 'Upcoming',
+    },
     details: { type: [String], default: [] },
   },
   baseSchemaOptions,
