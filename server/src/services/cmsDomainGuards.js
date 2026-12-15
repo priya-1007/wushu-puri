@@ -83,6 +83,7 @@ export const MANY_CMS_REGISTRY = Object.freeze({
     model: SpotlightModel,
     searchFields: ['spotlightDisplayName', 'disciplineEvent', 'dojoSquadLocality'],
     defaultSort: { displayOrder: 1, createdAt: -1 },
+    defaultHiddenOnCreate: true,
   },
   news: {
     model: NewsArticleModel,
