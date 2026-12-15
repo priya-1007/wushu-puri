@@ -1,7 +1,7 @@
 # m16 — Task 03: Members Hierarchy & Explore Dojos CMS Screens
 
 **Milestone:** m16 — CMS Content Editors: Home, About & Dojos  
-**Status:** Pending
+**Status:** Completed
 
 ## What Needs to Be Built
 Implement backend validation & Admin screens using ONLY approved `PERMISSIONS_PURI.docx` words:
