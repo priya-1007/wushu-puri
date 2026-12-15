@@ -17,7 +17,7 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 | M11 | Cross-Page Integration & End-to-End QA | 3 | Phase 1 | In Progress | [m11-qa-and-verification](m11-qa-and-verification/) |
 | m12 | Backend Data Layer, Seeder & Media Upload Adapter | 3 | Phase 2 | Completed | [m12-backend-models-and-seed](m12-backend-models-and-seed/) |
 | m13 | Database-Backed Public Website & Visitor Forms | 3 | Phase 2 | Completed | [m13-live-public-api-and-forms](m13-live-public-api-and-forms/) |
-| m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 3 | Phase 2 | Pending | [m14-admin-auth-sessions-and-account](m14-admin-auth-sessions-and-account/) |
+| m14 | Admin Auth, Session Security, My Account & 5-Door Protection | 3 | Phase 2 | Completed | [m14-admin-auth-sessions-and-account](m14-admin-auth-sessions-and-account/) |
 | m15 | Custom Roles & Users Management (RBAC Core) | 3 | Phase 2 | Pending | [m15-dynamic-roles-and-users-rbac](m15-dynamic-roles-and-users-rbac/) |
 | m16 | CMS Content Editors: Home, About Us, Dojos & Members | 3 | Phase 2 | Pending | [m16-cms-home-about-and-dojos](m16-cms-home-about-and-dojos/) |
 | m17 | Dynamic CMS Editors & Read-Only Visitor Inboxes | 3 | Phase 2 | Pending | [m17-cms-news-events-achievements-gallery-inbox](m17-cms-news-events-achievements-gallery-inbox/) |
@@ -106,9 +106,9 @@ Master tracking index across **Phase 1 (Public Visitor Website: M1–M11)** and 
 3. [Task 03: Live Visitor Forms Persistence, Rate Limiting & Honeypot](m13-live-public-api-and-forms/task-03-visitor-forms-api-and-rate-limit.md) — `Completed`
 
 #### m14: Admin Auth, Session Security, My Account & 5-Door Protection
-1. [Task 01: Auth Session Cookies, Proxy & Live DB Middleware](m14-admin-auth-sessions-and-account/task-01-auth-session-cookies-and-same-origin-proxy.md) — `Pending`
-2. [Task 02: Admin Login UI, IP Progressive Backoff & My Account Page](m14-admin-auth-sessions-and-account/task-02-admin-login-throttle-and-my-account.md) — `Pending`
-3. [Task 03: 5-Door Platform Admin Protection & CLI Password Recovery](m14-admin-auth-sessions-and-account/task-03-platform-admin-5-door-guards-and-cli-recovery.md) — `Pending`
+1. [Task 01: Auth Session Cookies, Proxy & Live DB Middleware](m14-admin-auth-sessions-and-account/task-01-auth-session-cookies-and-same-origin-proxy.md) — `Completed`
+2. [Task 02: Admin Login UI, IP Progressive Backoff & My Account Page](m14-admin-auth-sessions-and-account/task-02-admin-login-throttle-and-my-account.md) — `Completed`
+3. [Task 03: 5-Door Platform Admin Protection & CLI Password Recovery](m14-admin-auth-sessions-and-account/task-03-platform-admin-5-door-guards-and-cli-recovery.md) — `Completed`
 
 #### m15: Custom Roles & Users Management (RBAC Core)
 1. [Task 01: Live DB Permission Middleware & Zero-Escalation Subset Guard](m15-dynamic-roles-and-users-rbac/task-01-live-permission-middleware-and-subset-guard.md) — `Pending`
