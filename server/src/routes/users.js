@@ -4,6 +4,7 @@ import { requirePermission } from '../middleware/requirePermission.js';
 import { AdminUserModel } from '../models/AdminUserModel.js';
 import { RoleModel } from '../models/RoleModel.js';
 import { BCRYPT_ROUNDS, validateStrongPassword } from '../services/authSessionService.js';
+import { createOtpService } from '../services/otpService.js';
 import {
   assertFiveDoorProtection,
   assertSubsetPermissions,
@@ -49,13 +50,20 @@ const defaultUsersRepo = {
   deleteUser: (id) => AdminUserModel.deleteOne({ _id: id }),
 };
 
-export function createUsersRouter({ requireAuthSession, usersRepo = defaultUsersRepo }) {
+export function createUsersRouter({
+  requireAuthSession,
+  usersRepo = defaultUsersRepo,
+  otpService = createOtpService(),
+}) {
   const router = Router();
   router.use(requireAuthSession);
 
-  router.get('/', requirePermission('users.view'), async (_req, res, next) => {
+  router.get('/', requirePermission('users.view'), async (req, res, next) => {
     try {
-      const users = await usersRepo.listUsers();
+      const allUsers = await usersRepo.listUsers();
+      const users = req.adminUser?.isPlatformAdmin
+        ? allUsers
+        : allUsers.filter((u) => !u.isPlatformAdmin);
       return res.json({ users });
     } catch (err) {
       return next(err);
@@ -102,6 +110,7 @@ export function createUsersRouter({ requireAuthSession, usersRepo = defaultUsers
         displayName,
         passwordHash,
         isPlatformAdmin: false,
+        mustChangePassword: true,
         isActive: body.isActive !== false,
         roleIds,
       });
@@ -133,8 +142,14 @@ export function createUsersRouter({ requireAuthSession, usersRepo = defaultUsers
       if (typeof body.displayName === 'string' && body.displayName.trim()) {
         setFields.displayName = body.displayName.trim();
       }
-      if (typeof body.email === 'string' && body.email.trim()) {
-        setFields.email = body.email.trim().toLowerCase();
+      if (
+        typeof body.email === 'string' &&
+        body.email.trim() &&
+        body.email.trim().toLowerCase() !== String(targetUser.email || '').toLowerCase()
+      ) {
+        return res.status(403).json({
+          error: 'Only the Platform Admin can change email addresses via OTP verification.',
+        });
       }
       if (Array.isArray(body.roleIds)) {
         setFields.roleIds = roleIds;
@@ -166,7 +181,7 @@ export function createUsersRouter({ requireAuthSession, usersRepo = defaultUsers
 
       const passwordHash = await bcrypt.hash(req.body.newPassword, BCRYPT_ROUNDS);
       await usersRepo.updateUser(req.params.id, {
-        $set: { passwordHash },
+        $set: { passwordHash, mustChangePassword: true },
         $inc: { tokenVersion: 1 },
       });
       return res.json({ ok: true });
@@ -214,6 +229,112 @@ export function createUsersRouter({ requireAuthSession, usersRepo = defaultUsers
 
       await usersRepo.deleteUser(req.params.id);
       return res.json({ ok: true });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  router.post('/:id/email-change/request', async (req, res, next) => {
+    try {
+      if (!req.adminUser?.isPlatformAdmin) {
+        return res
+          .status(403)
+          .json({ error: 'Only the Platform Admin can change a user email address.' });
+      }
+      const targetUser = await usersRepo.findById(req.params.id);
+      if (!targetUser) {
+        return res.status(404).json({ error: 'User not found.' });
+      }
+      const newEmail = String(req.body?.newEmail || '')
+        .trim()
+        .toLowerCase();
+      assertFiveDoorProtection({
+        targetUser,
+        operation: 'edit_profile',
+        payload: { email: newEmail },
+      });
+
+      if (!newEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+        return res.status(400).json({ error: 'Enter a valid new email address.' });
+      }
+      if (newEmail === String(targetUser.email || '').toLowerCase()) {
+        return res.status(400).json({ error: 'New email must differ from the current email.' });
+      }
+
+      const existing = await usersRepo.findByEmail(newEmail);
+      if (existing && String(existing._id || existing.id) !== String(req.params.id)) {
+        return res
+          .status(409)
+          .json({ error: 'This email address is already registered to another account.' });
+      }
+
+      const issued = await otpService.issueOtp({
+        email: newEmail,
+        purpose: 'email_change',
+        targetUserId: req.params.id,
+        newEmail,
+      });
+      if (!issued.ok) {
+        return res
+          .status(issued.status)
+          .json({ error: issued.error, retryAfterSeconds: issued.retryAfterSeconds });
+      }
+      return res.json({
+        ok: true,
+        message: `Verification code sent to ${newEmail}.`,
+        resendAfterSeconds: issued.resendAfterSeconds,
+      });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  router.post('/:id/email-change/verify', async (req, res, next) => {
+    try {
+      if (!req.adminUser?.isPlatformAdmin) {
+        return res
+          .status(403)
+          .json({ error: 'Only the Platform Admin can verify and apply email changes.' });
+      }
+      const targetUser = await usersRepo.findById(req.params.id);
+      if (!targetUser) {
+        return res.status(404).json({ error: 'User not found.' });
+      }
+      const newEmail = String(req.body?.newEmail || '')
+        .trim()
+        .toLowerCase();
+      assertFiveDoorProtection({
+        targetUser,
+        operation: 'edit_profile',
+        payload: { email: newEmail },
+      });
+
+      if (!newEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+        return res.status(400).json({ error: 'Enter a valid new email address.' });
+      }
+      const existing = await usersRepo.findByEmail(newEmail);
+      if (existing && String(existing._id || existing.id) !== String(req.params.id)) {
+        return res
+          .status(409)
+          .json({ error: 'This email address is already registered to another account.' });
+      }
+
+      const verified = await otpService.verifyOtp({
+        email: newEmail,
+        purpose: 'email_change',
+        code: req.body?.otp,
+        targetUserId: req.params.id,
+        consume: true,
+      });
+      if (!verified.ok) {
+        return res.status(verified.status).json({ error: verified.error });
+      }
+
+      await usersRepo.updateUser(req.params.id, {
+        $set: { email: newEmail },
+        $inc: { tokenVersion: 1 },
+      });
+      return res.json({ ok: true, email: newEmail, message: 'Email verified and updated.' });
     } catch (err) {
       return next(err);
     }

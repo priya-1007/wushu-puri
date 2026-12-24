@@ -36,7 +36,20 @@ export function assertSubsetPermissions(actorUser, requestedPermissions = []) {
  * Enforces all 5 backend doors protecting the sole Platform Admin account (HTTP 403).
  */
 export function assertFiveDoorProtection({ targetUser = null, operation, payload = {} }) {
-  // Door 5: never grant Platform Admin status or settings permissions via panel routes.
+  // Door 5: never grant Platform Admin status, reserved role names, or settings permissions via panel routes.
+  const normalizedRoleName = String(payload?.name || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]+/g, ' ');
+  if (
+    (operation === 'create_role' || operation === 'edit_role') &&
+    (normalizedRoleName === 'platform admin' || normalizedRoleName === 'platformadmin')
+  ) {
+    throw new AuthorizationError(
+      'Platform Admin is a protected system role and cannot be created or modified.',
+      403,
+    );
+  }
   if (payload?.isPlatformAdmin === true) {
     throw new AuthorizationError(
       'Cannot grant Platform Admin powers through admin panel routes.',

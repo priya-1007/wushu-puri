@@ -37,4 +37,14 @@ export const toggleAdminUserActive = (id, isActive) =>
     method: 'PATCH',
     body: JSON.stringify({ isActive }),
   });
+export const requestUserEmailChangeOtp = (id, newEmail) =>
+  adminApiFetch(`/users/${id}/email-change/request`, {
+    method: 'POST',
+    body: JSON.stringify({ newEmail }),
+  });
+export const verifyUserEmailChangeOtp = (id, { newEmail, otp }) =>
+  adminApiFetch(`/users/${id}/email-change/verify`, {
+    method: 'POST',
+    body: JSON.stringify({ newEmail, otp }),
+  });
 export const deleteAdminUser = (id) => adminApiFetch(`/users/${id}`, { method: 'DELETE' });
