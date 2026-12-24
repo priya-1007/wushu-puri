@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { fetchPlatformSettings, updatePlatformSettings } from '../../../services/adminCmsService';
+import { invalidatePublicDomains } from '../../../services/publicApiStore';
 
 /**
  * Platform-Admin-only Website Settings (theme, fonts, layout, section toggles, optional form switches).
  */
-export default function PlatformSettingsPage() {
+export default function PlatformSettingsPage({ onNotify }) {
   const [settings, setSettings] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -42,9 +43,12 @@ export default function PlatformSettingsPage() {
   };
 
   const toggleHomepageSection = (index, key, value) => {
-    const sections = [...(settings?.homepageSections || [])];
-    sections[index] = { ...sections[index], [key]: value };
-    setSettings((prev) => ({ ...prev, homepageSections: sections }));
+    setSettings((prev) => {
+      const sections = [...(prev?.homepageSections || [])];
+      if (!sections[index]) return prev;
+      sections[index] = { ...sections[index], [key]: value };
+      return { ...prev, homepageSections: sections };
+    });
   };
 
   const handleSave = async (event) => {
@@ -55,9 +59,13 @@ export default function PlatformSettingsPage() {
     try {
       const res = await updatePlatformSettings(settings);
       setSettings(res.settings || settings);
+      invalidatePublicDomains(['home', 'site-chrome']);
       setStatusMessage('Platform website settings saved.');
+      onNotify?.('success', 'Website settings updated successfully.');
     } catch (err) {
-      setError(err.message || 'Could not save website settings.');
+      const msg = err.message || 'Could not save website settings.';
+      setError(msg);
+      onNotify?.('error', msg);
     } finally {
       setSaving(false);
     }

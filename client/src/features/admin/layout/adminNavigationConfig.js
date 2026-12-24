@@ -6,13 +6,18 @@ const filterItems = (user, items) =>
   );
 
 /**
- * Builds permission-filtered sidebar groups; My Account is always present for authenticated users.
+ * Builds permission-filtered sidebar groups; Dashboard & My Account are always available when signed in.
  */
 export function buildAdminNavGroups(
   user,
   { cmsItems = [], inboxItems = [], chromeItems = [] } = {},
 ) {
-  const groups = [];
+  const groups = [
+    {
+      heading: 'Overview',
+      items: [{ label: 'Dashboard', to: '/admin', end: true }],
+    },
+  ];
 
   const visibleCms = filterItems(user, cmsItems);
   if (visibleCms.length > 0) {

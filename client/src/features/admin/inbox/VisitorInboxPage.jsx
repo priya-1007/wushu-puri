@@ -7,7 +7,7 @@ import DeleteConfirmModal from '../content/DeleteConfirmModal';
  * Strictly read-only Visitor Inbox supporting search, 20/page pagination, view modal, and delete.
  * Administrators can never edit visitor messages.
  */
-export default function VisitorInboxPage({ word, title, subtitle, currentUser }) {
+export default function VisitorInboxPage({ word, title, subtitle, currentUser, onNotify }) {
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -56,9 +56,12 @@ export default function VisitorInboxPage({ word, title, subtitle, currentUser })
       await deleteVisitorInboxItem(word, deleteTarget._id);
       setDeleteTarget(null);
       if (selectedItem?._id === deleteTarget._id) setSelectedItem(null);
+      onNotify?.('success', 'Submission deleted successfully.');
       await reload();
     } catch (err) {
-      setError(err.message || 'Could not delete submission.');
+      const msg = err.message || 'Could not delete submission.';
+      setError(msg);
+      onNotify?.('error', msg);
     } finally {
       setDeleting(false);
     }
