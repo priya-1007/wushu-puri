@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchCmsOneSection, updateCmsOneSection } from '../../../services/adminCmsService';
+import { invalidateAllPublicDomains } from '../../../services/publicApiStore';
 import CloudinaryImageInput from './CloudinaryImageInput';
 import OneScreenFormLayout from './OneScreenFormLayout';
 
@@ -24,7 +25,7 @@ const setNestedValue = (obj, path, value) => {
 /**
  * Reusable One-screen form page supporting flat or dot-path fields, array options, and Cloudinary images.
  */
-export default function OneScreenEditorPage({ config, currentUser }) {
+export default function OneScreenEditorPage({ config, currentUser, onNotify }) {
   const [content, setContent] = useState({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -56,10 +57,14 @@ export default function OneScreenEditorPage({ config, currentUser }) {
     try {
       const nextPayload = config.beforeSave ? config.beforeSave(content) : content;
       const saved = await updateCmsOneSection(config.word, nextPayload);
+      invalidateAllPublicDomains();
       setContent(saved.content || nextPayload);
       setStatusMessage('Saved changes to live database cleanly.');
+      onNotify?.('success', `${config.title || 'Section'} updated successfully.`);
     } catch (err) {
-      setError(err.message || 'Could not save section.');
+      const msg = err.message || 'Could not save section.';
+      setError(msg);
+      onNotify?.('error', msg);
     } finally {
       setSaving(false);
     }

@@ -78,7 +78,7 @@ export function calculateMedalStatistics() {
   const records = getPublishedAchievements();
   const byMedalType = { Gold: 0, Silver: 0, Bronze: 0 };
   const byLevel = { International: 0, National: 0, State: 0, District: 0 };
-  const byAgeCategory = { 'Super Junior': 0, 'Sub-Junior': 0, Junior: 0, Senior: 0 };
+  const byAgeCategory = { 'Sub-Junior': 0, Junior: 0, Senior: 0 };
   const distinctCompetitionsByLevel = {
     International: new Set(),
     National: new Set(),

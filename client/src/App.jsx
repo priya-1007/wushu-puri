@@ -5,7 +5,7 @@ import Navbar from './components/common/Navbar';
 import PageLoading from './components/common/PageLoading';
 import ScrollEffectsManager from './components/common/ScrollEffectsManager';
 import HomePage from './pages/HomePage';
-import { usePublicDomainSync } from './services/publicApiStore';
+import { usePublicDomainSync, usePublicStoreVersion } from './services/publicApiStore';
 
 const ROUTE_DOMAIN_MAP = {
   '/': 'home',
@@ -62,6 +62,7 @@ function ScrollToTop() {
 
 function AppShell() {
   const { pathname } = useLocation();
+  usePublicStoreVersion();
   if (pathname.startsWith('/admin')) {
     return (
       <Suspense fallback={<PageLoading />}>

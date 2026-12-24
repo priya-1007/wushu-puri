@@ -17,7 +17,12 @@ const resolveHighlightMedia = (mediaItemId) => {
   if (!album) return null;
 
   const albumPhotos = (albumMediaItems || [])
-    .filter((item) => item.parentAlbumId === album.id && item.mediaType === 'Photograph')
+    .filter(
+      (item) =>
+        item.parentAlbumId === album.id &&
+        item.mediaType === 'Photograph' &&
+        item.isHidden !== true,
+    )
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const photoIndex = albumPhotos.findIndex((item) => item.id === mediaItem.id);
@@ -65,11 +70,19 @@ export function getAlbumWithMedia(albumId) {
   if (!album) return null;
 
   const photos = (albumMediaItems || [])
-    .filter((media) => media.parentAlbumId === album.id && media.mediaType === 'Photograph')
+    .filter(
+      (media) =>
+        media.parentAlbumId === album.id &&
+        media.mediaType === 'Photograph' &&
+        media.isHidden !== true,
+    )
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const videos = (albumMediaItems || [])
-    .filter((media) => media.parentAlbumId === album.id && media.mediaType === 'Video')
+    .filter(
+      (media) =>
+        media.parentAlbumId === album.id && media.mediaType === 'Video' && media.isHidden !== true,
+    )
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const relatedEvent = album.relatedEventId ? getEventDetailsById(album.relatedEventId) : null;

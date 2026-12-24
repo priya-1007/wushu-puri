@@ -76,7 +76,7 @@ export function getDojoDetailsByIdOrSlug(idOrSlug) {
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const gallery = (dojoGalleryItems || [])
-    .filter((g) => g.dojoId === dojo.id)
+    .filter((g) => g.dojoId === dojo.id && g.isHidden !== true)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const testimonials = (dojoTestimonials || []).filter(

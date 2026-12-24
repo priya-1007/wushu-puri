@@ -8,7 +8,7 @@ const defaultSettingsRepo = {
     WebsiteSettingsModel.findOneAndUpdate(
       { settingsKey: 'default' },
       { $set: { ...updates, settingsKey: 'default' } },
-      { upsert: true, new: true, runValidators: true },
+      { upsert: true, returnDocument: 'after', runValidators: true },
     ).lean(),
 };
 
