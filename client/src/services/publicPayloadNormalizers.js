@@ -25,15 +25,17 @@ const normalizeDojoDocs = (rawDojos = []) => {
   const coaches = [];
   const dojos = rawDojos.map((doc) => {
     const id = toRecordId(doc);
-    (doc.coaches || []).forEach((coach, index) => {
-      coaches.push({
-        ...coach,
-        id: `${id}-coach-${index + 1}`,
-        trainingCentreId: id,
-        showCoachProfile: true,
-        displayOrder: index + 1,
+    if (doc.isHidden !== true) {
+      (doc.coaches || []).forEach((coach, index) => {
+        coaches.push({
+          ...coach,
+          id: `${id}-coach-${index + 1}`,
+          trainingCentreId: id,
+          showCoachProfile: true,
+          displayOrder: index + 1,
+        });
       });
-    });
+    }
     return {
       ...doc,
       id,
@@ -74,8 +76,31 @@ const normalizeAlbumDocs = (items = []) =>
     showOnHomepage: a.isHidden !== true,
   }));
 
+const extractHomepageSections = (payload = {}) => {
+  const candidates = [payload.homepageSections, payload.settings?.homepageSections];
+  for (const candidate of candidates) {
+    if (!Array.isArray(candidate) || candidate.length === 0) continue;
+    const normalized = candidate
+      .filter((entry) => entry && typeof entry.sectionKey === 'string' && entry.sectionKey)
+      .map((entry) => {
+        const limit = Number(entry.previewLimit);
+        return {
+          sectionKey: entry.sectionKey,
+          label: entry.label || entry.sectionKey,
+          isVisible: entry.isVisible !== false,
+          order: Number(entry.order) || 0,
+          previewLimit: Number.isFinite(limit) && limit >= 1 ? Math.min(12, Math.floor(limit)) : 3,
+        };
+      });
+    if (normalized.length > 0) return normalized;
+  }
+  return null;
+};
+
 export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
   const next = { ...prev };
+  const homepageSections = extractHomepageSections(payload);
+  if (homepageSections) next.homepageSections = homepageSections;
 
   if (domain === 'site-chrome') {
     const logo = payload.navbarLogo || {};
@@ -120,7 +145,10 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
     const home = payload.home || {};
     if (home.hero) next.heroConfig = { ...next.heroConfig, ...home.hero };
     if (Array.isArray(home.quickNavCards)) {
-      next.quickNavCards = home.quickNavCards.map((c) => ({ ...c, showCard: true }));
+      next.quickNavCards = home.quickNavCards.map((c) => ({
+        ...c,
+        showCard: c.showCard !== false && c.isHidden !== true,
+      }));
     }
     if (home.aboutPreview) next.aboutPreview = { ...next.aboutPreview, ...home.aboutPreview };
     if (Array.isArray(home.aboutSlides)) next.aboutSlides = home.aboutSlides;
@@ -140,6 +168,8 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
       next.partnersAndSponsors = {
         ...next.partnersAndSponsors,
         sectionHeading: home.partnersHeading || next.partnersAndSponsors.sectionHeading,
+        stripImage: home.partnersStripImage || next.partnersAndSponsors.stripImage,
+        stripAlt: home.partnersStripAlt || next.partnersAndSponsors.stripAlt,
         items: payload.partners.map((p) => ({
           ...p,
           id: toRecordId(p),
@@ -184,12 +214,17 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
       Object.assign(next, normalizeDojoDocs(payload.dojos));
       const dojoSeedByObjId = new Map(payload.dojos.map((d) => [String(d._id), toRecordId(d)]));
       if (Array.isArray(payload.dojoGalleryItems)) {
-        next.dojoGalleryItems = payload.dojoGalleryItems.map((g) => ({
-          ...g,
-          id: toRecordId(g),
-          dojoId: dojoSeedByObjId.get(String(g.dojoId)) || String(g.dojoId),
-          mediaType: 'Photograph',
-        }));
+        const visibleDojoIds = new Set(
+          payload.dojos.filter((d) => d.isHidden !== true).map((d) => String(d._id)),
+        );
+        next.dojoGalleryItems = payload.dojoGalleryItems
+          .filter((g) => g.isHidden !== true && visibleDojoIds.has(String(g.dojoId)))
+          .map((g) => ({
+            ...g,
+            id: toRecordId(g),
+            dojoId: dojoSeedByObjId.get(String(g.dojoId)) || String(g.dojoId),
+            mediaType: 'Photograph',
+          }));
       }
       if (Array.isArray(payload.dojoTestimonials)) {
         next.dojoTestimonials = payload.dojoTestimonials.map((t) => ({
@@ -220,14 +255,19 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
       const eventKeyByObjId = new Map(payload.events.map((e) => [String(e._id), toRecordId(e)]));
       next.events = normalizeEventDocs(payload.events);
       if (Array.isArray(payload.subEvents)) {
-        next.subEvents = payload.subEvents.map((sub) => ({
-          ...sub,
-          id: toRecordId(sub),
-          parentEventId:
-            eventKeyByObjId.get(String(sub.parentEventId)) || String(sub.parentEventId),
-          subEventDate: toIsoDay(sub.subEventDate),
-          displayDate: formatDisplayDate(sub.subEventDate),
-        }));
+        const visibleEventIds = new Set(
+          payload.events.filter((e) => e.isHidden !== true).map((e) => String(e._id)),
+        );
+        next.subEvents = payload.subEvents
+          .filter((sub) => sub.isHidden !== true && visibleEventIds.has(String(sub.parentEventId)))
+          .map((sub) => ({
+            ...sub,
+            id: toRecordId(sub),
+            parentEventId:
+              eventKeyByObjId.get(String(sub.parentEventId)) || String(sub.parentEventId),
+            subEventDate: toIsoDay(sub.subEventDate),
+            displayDate: formatDisplayDate(sub.subEventDate),
+          }));
       }
     }
   } else if (domain === 'achievements') {
@@ -265,12 +305,17 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
       const albumIdByObjId = new Map(payload.albums.map((a) => [String(a._id), toRecordId(a)]));
       next.albums = normalizeAlbumDocs(payload.albums);
       if (Array.isArray(payload.photos)) {
-        next.albumMediaItems = payload.photos.map((p) => ({
-          ...p,
-          id: toRecordId(p),
-          parentAlbumId: albumIdByObjId.get(String(p.parentAlbumId)) || String(p.parentAlbumId),
-          mediaType: 'Photograph',
-        }));
+        const visibleAlbumIds = new Set(
+          payload.albums.filter((a) => a.isHidden !== true).map((a) => String(a._id)),
+        );
+        next.albumMediaItems = payload.photos
+          .filter((p) => p.isHidden !== true && visibleAlbumIds.has(String(p.parentAlbumId)))
+          .map((p) => ({
+            ...p,
+            id: toRecordId(p),
+            parentAlbumId: albumIdByObjId.get(String(p.parentAlbumId)) || String(p.parentAlbumId),
+            mediaType: 'Photograph',
+          }));
       }
     }
   } else if (domain === 'contact') {

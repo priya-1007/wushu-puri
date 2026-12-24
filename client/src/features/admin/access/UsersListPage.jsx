@@ -9,12 +9,13 @@ import {
   toggleAdminUserActive,
   updateAdminUser,
 } from '../../../services/adminAccessService';
+import DeleteConfirmModal from '../content/DeleteConfirmModal';
 import UserEditorModal from './UserEditorModal';
 
 /**
- * Staff accounts directory enforcing multi-role assignment, instant disable, and Platform Admin lock badges.
+ * Staff accounts directory enforcing multi-role assignment, instant disable/reactivate, and confirmation before delete.
  */
-export default function UsersListPage({ currentUser }) {
+export default function UsersListPage({ currentUser, onNotify }) {
   const [users, setUsers] = useState([]);
   const [roles, setRoles] = useState([]);
   const [query, setQuery] = useState('');
@@ -22,6 +23,8 @@ export default function UsersListPage({ currentUser }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [modalState, setModalState] = useState(null);
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   const refreshData = async () => {
     try {
@@ -69,18 +72,22 @@ export default function UsersListPage({ currentUser }) {
   const canHide = hasAdminPermission(currentUser, 'users.hide');
   const canDelete = hasAdminPermission(currentUser, 'users.delete');
 
+  const existingEmails = users.map((u) => String(u.email || '').toLowerCase()).filter(Boolean);
+
   const handleSaveModal = async (payload) => {
     if (!modalState) return;
     if (modalState.mode === 'create') {
       await createAdminUser(payload);
+      onNotify?.('success', 'User created successfully.');
     } else if (modalState.mode === 'edit') {
       await updateAdminUser(modalState.user.id, {
         displayName: payload.displayName,
-        email: payload.email,
         roleIds: payload.roleIds,
       });
+      onNotify?.('success', 'User updated successfully.');
     } else if (modalState.mode === 'reset-password') {
       await resetAdminUserPassword(modalState.user.id, payload.password);
+      onNotify?.('success', 'Temporary password updated successfully.');
     }
     setModalState(null);
     await refreshData();
@@ -90,23 +97,39 @@ export default function UsersListPage({ currentUser }) {
     setError('');
     try {
       await toggleAdminUserActive(target.id, !target.isActive);
+      onNotify?.(
+        'success',
+        target.isActive ? 'User deactivated successfully.' : 'User reactivated successfully.',
+      );
       await refreshData();
     } catch (err) {
-      setError(err.message || 'Could not update account status.');
+      const msg = err.message || 'Could not update account status.';
+      setError(msg);
+      onNotify?.('error', msg);
     }
   };
 
-  const handleDelete = async (target) => {
+  const handleConfirmDelete = async () => {
+    if (!pendingDelete || deleting) return;
     setError('');
+    setDeleting(true);
     try {
-      await deleteAdminUser(target.id);
+      await deleteAdminUser(pendingDelete.id);
+      setPendingDelete(null);
+      onNotify?.('success', 'User deleted successfully.');
       await refreshData();
     } catch (err) {
-      setError(err.message || 'Could not delete account.');
+      const msg = err.message || 'Unable to delete user.';
+      setError(msg);
+      onNotify?.('error', msg);
+      setPendingDelete(null);
+    } finally {
+      setDeleting(false);
     }
   };
 
   const filtered = users.filter((u) => {
+    if (!currentUser?.isPlatformAdmin && u.isPlatformAdmin) return false;
     if (statusFilter === 'active' && !u.isActive) return false;
     if (statusFilter === 'disabled' && u.isActive) return false;
     const q = query.trim().toLowerCase();
@@ -120,8 +143,8 @@ export default function UsersListPage({ currentUser }) {
         <div>
           <h1 className="font-headline text-2xl font-bold">Users</h1>
           <p className="text-sm text-on-surface-variant dark:text-on-dark-muted">
-            Create staff accounts, assign one or more custom roles, or deactivate access
-            immediately.
+            Create staff accounts, assign one or more custom roles, or deactivate and reactivate
+            access immediately.
           </p>
         </div>
         {canCreate && (
@@ -141,16 +164,16 @@ export default function UsersListPage({ currentUser }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search name or email..."
-          className="w-full max-w-xs rounded-lg border border-outline dark:border-outline-dark bg-surface dark:bg-surface-dark-elevated px-3.5 py-2 text-sm"
+          className="w-full max-w-xs rounded-lg border border-outline dark:border-outline-dark bg-surface dark:bg-surface-dark-elevated px-3.5 py-2 text-sm text-on-surface dark:text-on-dark"
         />
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-outline dark:border-outline-dark bg-surface dark:bg-surface-dark-elevated px-3 py-2 text-sm"
+          className="rounded-lg border border-outline dark:border-outline-dark bg-surface dark:bg-surface-dark-elevated px-3 py-2 text-sm text-on-surface dark:text-on-dark"
         >
           <option value="all">All Statuses</option>
           <option value="active">Active Only</option>
-          <option value="disabled">Disabled Only</option>
+          <option value="disabled">Deactivated Only</option>
         </select>
       </div>
 
@@ -201,10 +224,10 @@ export default function UsersListPage({ currentUser }) {
                             : 'bg-heritage-red/15 text-heritage-red'
                         }`}
                       >
-                        {user.isActive ? 'Active' : 'Disabled'}
+                        {user.isActive ? 'Active' : 'Deactivated'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right space-x-2 text-xs">
+                    <td className="px-4 py-3 text-right space-x-2 text-xs whitespace-nowrap">
                       {lockedPlatformAdmin ? (
                         <span className="text-on-surface-variant dark:text-on-dark-muted font-mono">
                           CLI Managed Only
@@ -235,13 +258,13 @@ export default function UsersListPage({ currentUser }) {
                               onClick={() => handleToggleActive(user)}
                               className="hover:underline font-medium"
                             >
-                              {user.isActive ? 'Disable' : 'Enable'}
+                              {user.isActive ? 'Deactivate' : 'Reactivate'}
                             </button>
                           )}
                           {canDelete && !isSelf && (
                             <button
                               type="button"
-                              onClick={() => handleDelete(user)}
+                              onClick={() => setPendingDelete(user)}
                               className="text-heritage-red hover:underline font-medium"
                             >
                               Delete
@@ -263,9 +286,25 @@ export default function UsersListPage({ currentUser }) {
           mode={modalState.mode}
           initialUser={modalState.user}
           roles={roles}
+          existingEmails={existingEmails}
           currentUser={currentUser}
           onSave={handleSaveModal}
+          onNotify={onNotify}
+          onEmailUpdated={async () => {
+            await refreshData();
+          }}
           onClose={() => setModalState(null)}
+        />
+      )}
+
+      {pendingDelete && (
+        <DeleteConfirmModal
+          title="Delete Staff Account"
+          itemName={`${pendingDelete.displayName} (${pendingDelete.email})`}
+          cascadeWarning="Active sessions for this account will stop working immediately."
+          deleting={deleting}
+          onConfirm={handleConfirmDelete}
+          onCancel={() => setPendingDelete(null)}
         />
       )}
     </div>

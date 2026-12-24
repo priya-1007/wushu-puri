@@ -45,7 +45,7 @@ const defaultRolesRepo = {
     const updated = await RoleModel.findByIdAndUpdate(
       id,
       { $set: updates },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true },
     ).lean();
     return updated
       ? {
@@ -80,7 +80,14 @@ export function createRolesRouter({ requireAuthSession, rolesRepo = defaultRoles
 
   router.get('/', requirePermission('roles.view'), async (_req, res, next) => {
     try {
-      const roles = await rolesRepo.listRoles();
+      const allRoles = await rolesRepo.listRoles();
+      const roles = allRoles.filter(
+        (r) =>
+          String(r.name || '')
+            .trim()
+            .toLowerCase()
+            .replace(/[\s_-]+/g, ' ') !== 'platform admin',
+      );
       return res.json({ roles });
     } catch (err) {
       return next(err);

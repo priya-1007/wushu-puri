@@ -9,7 +9,7 @@ import {
 /**
  * Dynamic Roles directory listing custom database roles, user counts, and safe delete prompt.
  */
-export default function RolesListPage({ currentUser }) {
+export default function RolesListPage({ currentUser, onNotify }) {
   const [roles, setRoles] = useState([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -69,14 +69,22 @@ export default function RolesListPage({ currentUser }) {
     try {
       await deleteAdminRole(pendingDelete.role.id, { confirm: true });
       setPendingDelete(null);
+      onNotify?.('success', 'Role deleted successfully.');
       await loadRoles();
     } catch (err) {
-      setError(err.message || 'Could not delete role.');
+      const msg = err.message || 'Could not delete role.';
+      setError(msg);
+      onNotify?.('error', msg);
       setPendingDelete(null);
     }
   };
 
   const filtered = roles.filter((r) => {
+    const normalizedName = String(r.name || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[\s_-]+/g, ' ');
+    if (normalizedName === 'platform admin') return false;
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return `${r.name} ${r.description}`.toLowerCase().includes(q);

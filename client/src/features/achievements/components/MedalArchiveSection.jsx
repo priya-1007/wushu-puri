@@ -99,7 +99,6 @@ export default function MedalArchiveSection({ statsConfig, filterOptions, onSele
               className="px-3 py-2 rounded-lg bg-surface dark:bg-surface-dark border border-outline dark:border-outline-dark font-label text-label-md text-on-surface dark:text-on-dark focus:border-deep-dark-teal dark:focus:border-temple-gold focus:ring-0"
             >
               <option value="all">All Age Groups</option>
-              <option value="Super Junior">Super Junior</option>
               <option value="Sub-Junior">Sub-Junior</option>
               <option value="Junior">Junior</option>
               <option value="Senior">Senior</option>

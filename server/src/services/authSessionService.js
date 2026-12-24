@@ -108,6 +108,7 @@ export function createAuthSessionService({
   nodeEnv = process.env.NODE_ENV || 'development',
   idleMinutes = 30,
   maxHours = 8,
+  rememberDays = 7,
   nowFn = () => Date.now(),
   findUserForLogin = (email) =>
     AdminUserModel.findOne({
@@ -126,39 +127,46 @@ export function createAuthSessionService({
   updateUserPasswordHash = (userId, passwordHash) =>
     AdminUserModel.updateOne(
       { _id: userId },
-      { $set: { passwordHash }, $inc: { tokenVersion: 1 } },
+      { $set: { passwordHash, mustChangePassword: false }, $inc: { tokenVersion: 1 } },
     ),
 } = {}) {
   const idleMs = idleMinutes * 60 * 1000;
   const maxMs = maxHours * 60 * 60 * 1000;
+  const rememberMaxMs = rememberDays * 24 * 60 * 60 * 1000;
+  const rememberIdleMs = Math.min(24 * 60 * 60 * 1000, rememberMaxMs);
 
-  const issueCookie = (res, userDoc) => {
+  const issueCookie = (res, userDoc, { rememberMe = false } = {}) => {
     const now = nowFn();
+    const activeIdleMs = rememberMe ? rememberIdleMs : idleMs;
+    const activeMaxMs = rememberMe ? rememberMaxMs : maxMs;
     const token = signSessionToken(
       {
         uid: String(userDoc._id || userDoc.id),
         tv: Number(userDoc.tokenVersion || 0),
+        rm: Boolean(rememberMe),
         iat: now,
-        idleUntil: now + idleMs,
-        exp: now + maxMs,
+        idleUntil: now + activeIdleMs,
+        exp: now + activeMaxMs,
       },
       tokenSecret,
     );
     if (typeof res.removeHeader === 'function') {
       res.removeHeader('Set-Cookie');
     }
-    res.cookie(cookieName, token, buildCookieOptions({ nodeEnv, maxAgeMs: maxMs }));
+    res.cookie(cookieName, token, buildCookieOptions({ nodeEnv, maxAgeMs: activeMaxMs }));
     return token;
   };
 
   const refreshSlidingCookie = (res, decoded, liveUser) => {
     const now = nowFn();
+    const activeIdleMs = decoded.rm ? rememberIdleMs : idleMs;
     const token = signSessionToken(
       {
         uid: liveUser.id,
         tv: Number(liveUser.tokenVersion || 0),
+        rm: Boolean(decoded.rm),
         iat: decoded.iat,
-        idleUntil: Math.min(now + idleMs, decoded.exp),
+        idleUntil: Math.min(now + activeIdleMs, decoded.exp),
         exp: decoded.exp,
       },
       tokenSecret,
@@ -180,7 +188,7 @@ export function createAuthSessionService({
     cookieName,
     clearCookie,
     issueCookie,
-    async login(res, { email, password }) {
+    async login(res, { email, password, rememberMe = false }) {
       const normalizedEmail = String(email || '')
         .trim()
         .toLowerCase();
@@ -199,7 +207,7 @@ export function createAuthSessionService({
       }
 
       await touchLastLogin(user._id || user.id, new Date(nowFn()));
-      issueCookie(res, user);
+      issueCookie(res, user, { rememberMe: Boolean(rememberMe) });
       const liveUser = await loadLiveUserById(user._id || user.id);
       return { ok: true, status: 200, user: sanitizeSessionUser(liveUser) };
     },
@@ -267,7 +275,7 @@ export function createAuthSessionService({
         res,
         updatedUser || { _id: user._id || user.id, tokenVersion: (user.tokenVersion || 0) + 1 },
       );
-      return { ok: true, status: 200 };
+      return { ok: true, status: 200, user: sanitizeSessionUser(updatedUser) };
     },
 
     updateUserPasswordHash,
@@ -282,6 +290,7 @@ export const sanitizeSessionUser = (user) => {
     displayName: user.displayName,
     isPlatformAdmin: Boolean(user.isPlatformAdmin),
     isActive: Boolean(user.isActive),
+    mustChangePassword: Boolean(user.mustChangePassword),
     roles: user.roles || [],
     permissions: user.permissions || [],
   };

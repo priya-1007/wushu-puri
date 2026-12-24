@@ -133,6 +133,7 @@ export const PARTNERS_SCHEMA = {
     },
     { key: 'logoImage', altKey: 'logoAlt', label: 'Partner Logo', type: 'image', preset: 'card' },
     { key: 'websiteUrl', label: 'Website Link', maxLength: 300 },
+    { key: 'shortNote', label: 'Short Note (Optional)', maxLength: 220 },
     { key: 'displayOrder', label: 'Display Order', type: 'number' },
   ],
 };

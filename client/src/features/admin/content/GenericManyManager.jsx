@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchCmsManyList } from '../../../services/adminCmsService';
+import { invalidateAllPublicDomains } from '../../../services/publicApiStore';
 import CloudinaryImageInput from './CloudinaryImageInput';
 import ManyListScreen from './ManyListScreen';
 
@@ -41,7 +42,7 @@ const toPayloadValue = (field, raw) => {
 /**
  * Schema-driven Many-type CRUD manager wired directly to /api/cms/many/:word.
  */
-export default function GenericManyManager({ config, currentUser, cmsService }) {
+export default function GenericManyManager({ config, currentUser, cmsService, onNotify }) {
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -143,13 +144,18 @@ export default function GenericManyManager({ config, currentUser, cmsService }) 
 
       if (editingItem?._isNew) {
         await cmsService.createCmsManyItem(config.word, payload);
+        onNotify?.('success', `${config.singularLabel || 'Record'} created successfully.`);
       } else {
         await cmsService.updateCmsManyItem(config.word, editingItem._id, payload);
+        onNotify?.('success', `${config.singularLabel || 'Record'} updated successfully.`);
       }
+      invalidateAllPublicDomains();
       setEditingItem(null);
       await reload();
     } catch (err) {
-      setSaveError(err.message || 'Could not save record.');
+      const msg = err.message || 'Could not save record.';
+      setSaveError(msg);
+      onNotify?.('error', msg);
     } finally {
       setSaving(false);
     }
@@ -206,12 +212,24 @@ export default function GenericManyManager({ config, currentUser, cmsService }) 
         onCreateNew={() => openEditor(null)}
         onEditItem={(item) => openEditor(item)}
         onToggleVisibility={async (item) => {
-          await cmsService.toggleCmsManyVisibility(config.word, item._id, !item.isHidden);
-          await reload();
+          try {
+            await cmsService.toggleCmsManyVisibility(config.word, item._id, !item.isHidden);
+            invalidateAllPublicDomains();
+            onNotify?.('success', !item.isHidden ? 'Record hidden.' : 'Record made visible.');
+            await reload();
+          } catch (err) {
+            onNotify?.('error', err.message || 'Could not update visibility.');
+          }
         }}
         onDeleteItem={async (item) => {
-          await cmsService.deleteCmsManyItem(config.word, item._id);
-          await reload();
+          try {
+            await cmsService.deleteCmsManyItem(config.word, item._id);
+            invalidateAllPublicDomains();
+            onNotify?.('success', `${config.singularLabel || 'Record'} deleted successfully.`);
+            await reload();
+          } catch (err) {
+            onNotify?.('error', err.message || 'Could not delete record.');
+          }
         }}
       />
 

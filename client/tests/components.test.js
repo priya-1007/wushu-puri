@@ -76,14 +76,18 @@ test('All 10 visitor routes, 404 fallback, Brochure rule, and global Navbar/Foot
   });
 
   // Global Navbar & Footer shell
-  const navbarText = visibleText(await renderRoute('/src/components/common/Navbar.jsx', '/'));
+  const navbarHtml = await renderRoute('/src/components/common/Navbar.jsx', '/');
+  const navbarText = visibleText(navbarHtml);
   assert.ok(navbarText.includes('Puri District Wushu Association'));
   assert.ok(navbarText.includes('Explore Dojos'));
   assert.ok(navbarText.includes('Join Us'));
+  assert.ok(navbarHtml.includes('"/admin"') && navbarText.includes('Admin Login'));
 
-  const footerText = visibleText(await renderRoute('/src/components/common/Footer.jsx', '/'));
+  const footerHtml = await renderRoute('/src/components/common/Footer.jsx', '/');
+  const footerText = visibleText(footerHtml);
   assert.ok(footerText.includes('Puri Wushu'));
   assert.ok(footerText.includes('Quick Links'));
+  assert.ok(footerHtml.includes('"/admin"') && footerText.includes('Admin Login'));
 
   // 1. Home ('/') — must include key preview sections and NEVER Brochure
   const homeText = visibleText(await renderRoute('/src/pages/HomePage.jsx', '/'));

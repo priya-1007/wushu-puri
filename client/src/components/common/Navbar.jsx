@@ -127,6 +127,16 @@ export default function Navbar() {
                       {sub.label}
                     </NavLink>
                   ))}
+                  <div className="my-1 border-t border-outline-dark" />
+                  <Link
+                    to="/admin"
+                    className="px-4 py-2 font-label text-label-md text-on-dark-muted hover:text-temple-gold hover:bg-surface-dark-elevated/60 inline-flex items-center gap-2 transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                      admin_panel_settings
+                    </span>
+                    <span>Admin Login</span>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -209,6 +219,16 @@ export default function Navbar() {
               {navData.joinUs.label}
             </Link>
           ) : null}
+          <Link
+            to="/admin"
+            onClick={() => setMobileOpen(false)}
+            className="mt-1 px-3 py-2 rounded border border-outline-dark text-on-dark-muted hover:text-temple-gold font-label text-label-md inline-flex items-center justify-center gap-2"
+          >
+            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+              admin_panel_settings
+            </span>
+            <span>Admin Login</span>
+          </Link>
         </nav>
       ) : null}
     </header>

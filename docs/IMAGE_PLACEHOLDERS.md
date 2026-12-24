@@ -83,3 +83,10 @@ All 76 WebP images under `client/public/images/` were exported from the Google S
 | `news/article-state-championship-awards.webp` | 800x447 | 800 px | 57.2 | Article Full View (News) |
 | `news/hero-state-trials-warmup.webp` | 1600x894 | 1600 px | 128.7 | Hero (News) |
 | `site/emblem-logo.webp` | 192x192 | 192 px (2x 96 px max) | 4.3 | Emblem Logo (Navbar, Footer, About) |
+| `sponsors/odisha-sports.webp` | 620x499 | 800 px | 29.3 | Partner Logo (Odisha Sports Council) |
+| `sponsors/dsys-odisha.webp` | 800x715 | 800 px | 134.3 | Partner Logo (Sports & Youth Services Dept., Govt. of Odisha) |
+| `sponsors/wushu-association-of-india.webp` | 730x398 | 800 px | 15.2 | Partner Logo (Wushu Association of India) |
+| `sponsors/ministry-youth-affairs-sports.webp` | 571x425 | 800 px | 16.9 | Partner Logo (Ministry of Youth Affairs & Sports) |
+| `sponsors/sports-authority-of-india.webp` | 622x352 | 800 px | 12.3 | Partner Logo (Sports Authority of India) |
+| `sponsors/international-olympic-committee.webp` | 590x440 | 800 px | 23.3 | Partner Logo (International Olympic Committee) |
+| `sponsors/indian-olympic-association.webp` | 543x460 | 800 px | 19.1 | Partner Logo (Indian Olympic Association) |

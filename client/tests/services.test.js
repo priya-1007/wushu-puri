@@ -196,8 +196,7 @@ test('Achievements service auto-calculates medal totals, categories, competition
     District: 1,
   });
   assert.deepEqual(stats.byAgeCategory, {
-    'Super Junior': 1,
-    'Sub-Junior': 2,
+    'Sub-Junior': 3,
     Junior: 2,
     Senior: 4,
   });
@@ -222,7 +221,6 @@ test('Achievements service auto-calculates medal totals, categories, competition
     assert.deepEqual(emptyStats.byMedalType, { Gold: 0, Silver: 0, Bronze: 0 });
     assert.deepEqual(emptyStats.byLevel, { International: 0, National: 0, State: 0, District: 0 });
     assert.deepEqual(emptyStats.byAgeCategory, {
-      'Super Junior': 0,
       'Sub-Junior': 0,
       Junior: 0,
       Senior: 0,

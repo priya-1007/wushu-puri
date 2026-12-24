@@ -2,6 +2,21 @@ html {
   scroll-behavior: smooth;
 }
 
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #f4f7f8;
+}
+
+html.dark select option {
+  background-color: #141d22;
+  color: #f4f7f8;
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,

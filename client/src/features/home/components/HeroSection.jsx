@@ -25,18 +25,18 @@ export default function HeroSection() {
     >
       <div className="absolute inset-0 pointer-events-none overflow-hidden flex justify-end hero-photo-parallax">
         <div
-          className="relative w-full lg:w-[68%] h-full"
+          className="relative w-full lg:w-[64%] h-full pb-10 md:pb-14"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, black 38%, black 100%)',
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 28%, black 100%)',
             maskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, black 38%, black 100%)',
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 28%, black 100%)',
           }}
         >
           <SiteImage
             imagePath={hero.heroBackgroundVisual}
             alt={hero.heroBackgroundAlt}
-            className="w-full h-full object-cover object-center hero-ken-burns"
+            className="w-full h-full object-cover object-center lg:object-contain lg:object-right hero-ken-burns"
             priority
           />
           <div

@@ -320,27 +320,4 @@ export const TESTIMONIALS_SECTION_CONFIG = {
     'Stories of discipline, confidence, and championship growth across Puri district dojos.',
 };
 
-export const PARTNERS_AND_SPONSORS = {
-  sectionHeading: 'Our Sponsors & Partners',
-  stripImage: 'home/sponsors-strip.webp',
-  stripAlt:
-    'Our Sponsors and Partners: Odisha Sports, Sports and Youth Services Department, WAI, Ministry of Youth Affairs and Sports, SAI, International Olympic Committee, Indian Olympic Association',
-  items: [
-    {
-      id: 'partner-wao',
-      partnerSponsorName: 'Wushu Association of Odisha',
-      partnerType: 'Institutional',
-      websiteLink: null,
-      displayOrder: 1,
-      showLogo: true,
-    },
-    {
-      id: 'partner-wai',
-      partnerSponsorName: 'Wushu Association of India',
-      partnerType: 'Institutional',
-      websiteLink: null,
-      displayOrder: 2,
-      showLogo: true,
-    },
-  ],
-};
+export { PARTNERS_AND_SPONSORS } from './sponsorsData.js';

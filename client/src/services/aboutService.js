@@ -52,13 +52,13 @@ export function getSupervisorLabel(member, allMembers = getPublicStore().members
 
 export function getHierarchyTree() {
   const allMembers = getPublicStore().members || [];
-  const visible = [...allMembers]
+  const sortedVisible = allMembers
     .filter((member) => member.showMemberProfile !== false)
-    .sort((a, b) => a.displayOrder - b.displayOrder)
-    .map((member) => ({
-      ...member,
-      reportsToLabel: getSupervisorLabel(member, allMembers),
-    }));
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+  const visible = sortedVisible.map((member) => ({
+    ...member,
+    reportsToLabel: getSupervisorLabel(member, sortedVisible),
+  }));
 
   const roots = visible.filter((m) => !m.reportsTo);
   const rootIds = new Set(roots.map((r) => r.id));

@@ -47,7 +47,7 @@ export function createCmsRouter({ requireAuthSession }) {
       const doc = await SiteContentOneModel.findOneAndUpdate(
         { sectionKey: word },
         { $set: { sectionKey: word, content: payload } },
-        { upsert: true, new: true, runValidators: true },
+        { upsert: true, returnDocument: 'after', runValidators: true },
       ).lean();
       return res.json({ sectionKey: doc.sectionKey, content: doc.content });
     } catch (err) {
@@ -183,7 +183,7 @@ export function createCmsRouter({ requireAuthSession }) {
       const payload = stripDisallowedCmsFields(req.body || {});
       await validateDomainSpecificSave({ word, recordId: id, payload });
       const updated = await spec.model
-        .findByIdAndUpdate(id, { $set: payload }, { new: true, runValidators: true })
+        .findByIdAndUpdate(id, { $set: payload }, { returnDocument: 'after', runValidators: true })
         .lean();
       if (!updated) return res.status(404).json({ error: 'Record not found.' });
       return res.json({ item: updated });
@@ -205,7 +205,7 @@ export function createCmsRouter({ requireAuthSession }) {
       }
       const nextHidden = Boolean(req.body?.isHidden);
       const updated = await spec.model
-        .findByIdAndUpdate(id, { $set: { isHidden: nextHidden } }, { new: true })
+        .findByIdAndUpdate(id, { $set: { isHidden: nextHidden } }, { returnDocument: 'after' })
         .lean();
       if (!updated) return res.status(404).json({ error: 'Record not found.' });
       return res.json({ item: updated });

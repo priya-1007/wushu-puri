@@ -22,6 +22,7 @@ export function createApp({
   publicContentService,
   visitorFormsRouters,
   authSessionService,
+  forgotPasswordService,
   loginLimiter,
   rolesRouter,
   usersRouter,
@@ -41,6 +42,9 @@ export function createApp({
       maxHours: envConfig.sessionMaxHours,
     });
   const requireAuthSession = createRequireAuthSession(authService);
+  const requireAuthAllowPendingPassword = createRequireAuthSession(authService, {
+    allowPendingPasswordChange: true,
+  });
 
   app.use(
     cors({
@@ -60,8 +64,9 @@ export function createApp({
     '/api/auth',
     createAuthRouter({
       authSessionService: authService,
-      requireAuthSession,
+      requireAuthSession: requireAuthAllowPendingPassword,
       loginLimiter: loginLimiter || createLoginIpThrottle(),
+      ...(forgotPasswordService ? { forgotPasswordService } : {}),
     }),
   );
   app.use('/api/roles', rolesRouter || createRolesRouter({ requireAuthSession }));

@@ -38,6 +38,13 @@ const toOneMap = (oneDocs = []) => {
   return map;
 };
 
+const previewLimitFor = (settings, sectionKey, fallback) => {
+  const section = (settings?.homepageSections || []).find((s) => s.sectionKey === sectionKey);
+  const limit = Number(section?.previewLimit);
+  if (section && Number.isFinite(limit) && limit >= 1) return Math.floor(limit);
+  return fallback;
+};
+
 const composeFooterPayload = (oneMap) => {
   const logo = oneMap.get('navbar_logo') || {};
   const navbar = oneMap.get('navbar') || {};
@@ -186,18 +193,25 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
     },
     async getHome() {
       const data = await buildAll();
+      const settings = data.settings || {};
       return {
         home: data.oneMap.get('home') || {},
         brochure: data.oneMap.get('brochure') || {},
         liveUpdates: data.liveUpdates,
-        news: data.news.slice(0, 3),
-        events: data.events.slice(0, 3),
-        dojos: data.dojos.slice(0, 4),
-        achievements: data.achievements.slice(0, 4),
-        albums: data.albums.slice(0, 3),
-        testimonials: data.testimonials,
-        partners: data.partners,
-        faqs: data.faqs.slice(0, 4),
+        news: data.news.slice(0, previewLimitFor(settings, 'news_events', 3)),
+        events: data.events.slice(0, previewLimitFor(settings, 'news_events', 3)),
+        dojos: data.dojos.slice(0, previewLimitFor(settings, 'dojos', 4)),
+        achievements: data.achievements.slice(0, previewLimitFor(settings, 'achievements', 4)),
+        albums: data.albums.slice(0, previewLimitFor(settings, 'gallery', 3)),
+        testimonials: data.testimonials.slice(
+          0,
+          previewLimitFor(settings, 'testimonials', data.testimonials.length),
+        ),
+        partners: data.partners.slice(
+          0,
+          previewLimitFor(settings, 'partners', data.partners.length),
+        ),
+        faqs: data.faqs.slice(0, previewLimitFor(settings, 'faqs', 4)),
         stats: {
           ...data.medalStatistics,
           ...data.dojoDirectoryStats,
