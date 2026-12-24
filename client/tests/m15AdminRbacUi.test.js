@@ -28,12 +28,13 @@ test('sidebar groups and permission checks filter strictly by permission codes a
   });
 
   const allLabels = navGroups.flatMap((g) => g.items.map((i) => i.label));
-  assert.deepEqual(allLabels, ['Albums', 'My Account']);
+  assert.deepEqual(allLabels, ['Dashboard', 'Albums', 'My Account']);
   assert.equal(hasAdminPermission(volunteer, 'settings.edit'), false);
 
   const platformAdmin = { id: 'pa', isPlatformAdmin: true, isActive: true, permissions: [] };
   const paGroups = buildAdminNavGroups(platformAdmin);
   const paLabels = paGroups.flatMap((g) => g.items.map((i) => i.label));
+  assert.ok(paLabels.includes('Dashboard'));
   assert.ok(paLabels.includes('Website Settings'));
   assert.ok(paLabels.includes('Roles'));
   assert.ok(paLabels.includes('Users'));
