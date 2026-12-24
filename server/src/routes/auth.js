@@ -1,6 +1,12 @@
 import { Router } from 'express';
+import { createForgotPasswordService } from '../services/forgotPasswordService.js';
 
-export function createAuthRouter({ authSessionService, requireAuthSession, loginLimiter }) {
+export function createAuthRouter({
+  authSessionService,
+  requireAuthSession,
+  loginLimiter,
+  forgotPasswordService = createForgotPasswordService(),
+}) {
   const router = Router();
 
   const loginHandlers = [];
@@ -48,7 +54,49 @@ export function createAuthRouter({ authSessionService, requireAuthSession, login
       if (!result.ok) {
         return res.status(result.status).json({ error: result.error });
       }
-      return res.json({ ok: true });
+      return res.json({ ok: true, user: result.user });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  const forgotRequestHandlers = [];
+  if (loginLimiter) forgotRequestHandlers.push(loginLimiter);
+  forgotRequestHandlers.push(async (req, res, next) => {
+    try {
+      const result = await forgotPasswordService.requestResetOtp(req.body || {});
+      if (!result.ok) {
+        return res
+          .status(result.status)
+          .json({ error: result.error, retryAfterSeconds: result.retryAfterSeconds });
+      }
+      return res.json(result);
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  router.post('/forgot-password/request', ...forgotRequestHandlers);
+
+  router.post('/forgot-password/verify', async (req, res, next) => {
+    try {
+      const result = await forgotPasswordService.verifyResetOtp(req.body || {});
+      if (!result.ok) {
+        return res.status(result.status).json({ error: result.error });
+      }
+      return res.json(result);
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  router.post('/forgot-password/reset', async (req, res, next) => {
+    try {
+      const result = await forgotPasswordService.completeReset(req.body || {});
+      if (!result.ok) {
+        return res.status(result.status).json({ error: result.error });
+      }
+      return res.json(result);
     } catch (err) {
       return next(err);
     }

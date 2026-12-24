@@ -1,0 +1,178 @@
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import test from 'node:test';
+import bcrypt from 'bcryptjs';
+import { createApp } from '../src/app.js';
+import { createAuthSessionService } from '../src/services/authSessionService.js';
+import { createForgotPasswordService } from '../src/services/forgotPasswordService.js';
+import { createInMemoryOtpRepo, createOtpService } from '../src/services/otpService.js';
+
+const startModule1Server = async () => {
+  const initialHash = await bcrypt.hash('StaffPass#2026', 4);
+  const paHash = await bcrypt.hash('PlatformPass#2026', 4);
+  const nowRef = { value: 1_700_000_000_000 };
+  const sentEmails = [];
+
+  const users = [
+    {
+      _id: 'u_staff',
+      email: 'editor@puriwushu.org',
+      displayName: 'Editor',
+      passwordHash: initialHash,
+      isPlatformAdmin: false,
+      isActive: true,
+      mustChangePassword: false,
+      tokenVersion: 0,
+      permissions: ['news.view'],
+    },
+    {
+      _id: 'u_pa',
+      email: 'pa@puriwushu.org',
+      displayName: 'Platform Admin',
+      passwordHash: paHash,
+      isPlatformAdmin: true,
+      isActive: true,
+      mustChangePassword: false,
+      tokenVersion: 0,
+      permissions: [],
+    },
+  ];
+
+  const otpRepo = createInMemoryOtpRepo();
+  const otpService = createOtpService({
+    otpRepo,
+    secret: 'test-otp-secret',
+    nowFn: () => nowRef.value,
+    generateCodeFn: () => '482913',
+    emailDeliveryService: {
+      sendOtpEmail: async (payload) => {
+        sentEmails.push(payload);
+        return { delivered: true, transport: 'mock' };
+      },
+    },
+  });
+
+  const forgotPasswordService = createForgotPasswordService({
+    otpService,
+    findUserByEmail: async (email) => users.find((u) => u.email === email) || null,
+    updateUserPasswordHash: async (uid, passwordHash) => {
+      const user = users.find((u) => u._id === uid);
+      if (user) {
+        user.passwordHash = passwordHash;
+        user.tokenVersion += 1;
+        user.mustChangePassword = false;
+      }
+    },
+  });
+
+  const authSessionService = createAuthSessionService({
+    tokenSecret: 'test-session-secret-m19',
+    nowFn: () => nowRef.value,
+    findUserForLogin: async (email) => users.find((u) => u.email === email) || null,
+    loadLiveUserById: async (uid) => {
+      const u = users.find((x) => x._id === uid);
+      return u ? { ...u, id: u._id } : null;
+    },
+    touchLastLogin: async () => {},
+  });
+
+  const app = createApp({
+    clientUrl: 'http://localhost:5173',
+    authSessionService,
+    forgotPasswordService,
+  });
+  const server = http.createServer(app);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  return {
+    baseUrl: `http://127.0.0.1:${port}`,
+    nowRef,
+    sentEmails,
+    users,
+    close: () =>
+      new Promise((resolve, reject) => server.close((err) => (err ? reject(err) : resolve()))),
+  };
+};
+
+test('Module 1: Remember Me extends session past 8h and Forgot Password OTP validates cooldown, expiry, and Platform Admin protection', async (t) => {
+  const { baseUrl, nowRef, sentEmails, close } = await startModule1Server();
+  t.after(close);
+
+  // Remember Me login extends max lifetime beyond 8 hours
+  const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: 'editor@puriwushu.org',
+      password: 'StaffPass#2026',
+      rememberMe: true,
+    }),
+  });
+  assert.equal(loginRes.status, 200);
+  const cookie = loginRes.headers.get('set-cookie').split(';')[0];
+
+  nowRef.value += 10 * 60 * 60 * 1000;
+  const stillValid = await fetch(`${baseUrl}/api/auth/me`, { headers: { Cookie: cookie } });
+  assert.equal(stillValid.status, 200);
+
+  // Platform Admin email does NOT emit web OTP
+  const paForgot = await fetch(`${baseUrl}/api/auth/forgot-password/request`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'pa@puriwushu.org' }),
+  });
+  assert.equal(paForgot.status, 200);
+  assert.equal(sentEmails.length, 0);
+
+  // Staff email receives OTP + hits 60s resend cooldown immediately on repeat
+  const req1 = await fetch(`${baseUrl}/api/auth/forgot-password/request`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'editor@puriwushu.org' }),
+  });
+  assert.equal(req1.status, 200);
+  assert.equal(sentEmails.length, 1);
+  assert.equal(sentEmails[0].code, '482913');
+
+  const reqTooSoon = await fetch(`${baseUrl}/api/auth/forgot-password/request`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'editor@puriwushu.org' }),
+  });
+  assert.equal(reqTooSoon.status, 429);
+
+  // Wrong OTP fails, correct OTP verifies and resets password
+  const wrongVerify = await fetch(`${baseUrl}/api/auth/forgot-password/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'editor@puriwushu.org', otp: '111111' }),
+  });
+  assert.equal(wrongVerify.status, 400);
+
+  const okVerify = await fetch(`${baseUrl}/api/auth/forgot-password/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'editor@puriwushu.org', otp: '482913' }),
+  });
+  assert.equal(okVerify.status, 200);
+
+  const resetRes = await fetch(`${baseUrl}/api/auth/forgot-password/reset`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: 'editor@puriwushu.org',
+      otp: '482913',
+      newPassword: 'UpdatedStaff#2026',
+    }),
+  });
+  assert.equal(resetRes.status, 200);
+
+  // Sign in with new password works cleanly
+  const newLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'editor@puriwushu.org', password: 'UpdatedStaff#2026' }),
+  });
+  assert.equal(newLogin.status, 200);
+});

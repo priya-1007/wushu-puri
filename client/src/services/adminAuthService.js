@@ -26,10 +26,10 @@ export async function adminApiFetch(path, options = {}) {
   return payload;
 }
 
-export const loginAdminUser = ({ email, password }) =>
+export const loginAdminUser = ({ email, password, rememberMe = false }) =>
   adminApiFetch('/auth/login', {
     method: 'POST',
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, password, rememberMe }),
   });
 
 export const logoutAdminUser = () =>
@@ -43,6 +43,24 @@ export const changeOwnAdminPassword = ({ currentPassword, newPassword }) =>
   adminApiFetch('/auth/change-password', {
     method: 'POST',
     body: JSON.stringify({ currentPassword, newPassword }),
+  });
+
+export const requestPasswordResetOtp = ({ email }) =>
+  adminApiFetch('/auth/forgot-password/request', {
+    method: 'POST',
+    body: JSON.stringify({ email }),
+  });
+
+export const verifyPasswordResetOtp = ({ email, otp }) =>
+  adminApiFetch('/auth/forgot-password/verify', {
+    method: 'POST',
+    body: JSON.stringify({ email, otp }),
+  });
+
+export const completePasswordResetWithOtp = ({ email, otp, newPassword }) =>
+  adminApiFetch('/auth/forgot-password/reset', {
+    method: 'POST',
+    body: JSON.stringify({ email, otp, newPassword }),
   });
 
 export const validateStrongAdminPassword = (password) => {

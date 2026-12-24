@@ -39,6 +39,10 @@ const adminUserSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
     lastLoginAt: {
       type: Date,
       default: null,
