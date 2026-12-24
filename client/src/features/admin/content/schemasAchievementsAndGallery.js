@@ -67,7 +67,7 @@ export const ACHIEVEMENTS_SCHEMA = {
       label: 'Age Category',
       type: 'select',
       required: true,
-      options: ['Super Junior', 'Sub-Junior', 'Junior', 'Senior'],
+      options: ['Sub-Junior', 'Junior', 'Senior'],
     },
     {
       key: 'medalType',

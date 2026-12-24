@@ -88,7 +88,18 @@ export default function Footer() {
       <div className="border-t border-outline-dark">
         <div className="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-on-dark-muted">
           <span>{footer.copyrightLegalWording}</span>
-          <span>{footer.affiliationNote}</span>
+          <div className="flex flex-wrap items-center justify-center gap-gutter-md">
+            <span>{footer.affiliationNote}</span>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1 text-on-dark-muted hover:text-temple-gold transition-colors font-label"
+            >
+              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                admin_panel_settings
+              </span>
+              <span>Admin Login</span>
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
