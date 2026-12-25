@@ -131,6 +131,12 @@ export function createUsersRouter({
 
       assertFiveDoorProtection({ targetUser, operation: 'edit_profile', payload: body });
 
+      if (req.adminUser.id === String(targetUser._id || targetUser.id)) {
+        return res.status(400).json({
+          error: 'Use My Account to manage your own profile and access instead of the Users route.',
+        });
+      }
+
       const roleIds = Array.isArray(body.roleIds) ? body.roleIds : targetUser.roleIds || [];
       const resolvedPermissions = await usersRepo.resolvePermissionsForRoles(roleIds);
       if (resolvedPermissions === null) {
@@ -173,6 +179,12 @@ export function createUsersRouter({
       }
 
       assertFiveDoorProtection({ targetUser, operation: 'reset_password', payload: req.body });
+
+      if (req.adminUser.id === String(targetUser._id || targetUser.id)) {
+        return res.status(400).json({
+          error: 'Use My Account to change your own password.',
+        });
+      }
 
       const passwordErr = validateStrongPassword(req.body?.newPassword);
       if (passwordErr) {
