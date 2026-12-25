@@ -1,25 +1,25 @@
-import { ACHIEVEMENT_RECORDS } from '../../../client/src/data/achievementsData.js';
-import { ASSOCIATION_MEMBERS } from '../../../client/src/data/associationMembersData.js';
+import { ACHIEVEMENT_RECORDS } from '../seed/data/achievementsData.js';
+import { ASSOCIATION_MEMBERS } from '../seed/data/associationMembersData.js';
 import {
   DOJO_COACHES,
   DOJO_GALLERY_ITEMS,
   DOJO_TESTIMONIALS,
-} from '../../../client/src/data/dojoCoachesAndMediaData.js';
-import { DOJO_RECORDS } from '../../../client/src/data/dojosData.js';
-import { EVENT_RECORDS } from '../../../client/src/data/eventsData.js';
-import { FAQ_ITEMS } from '../../../client/src/data/faqsData.js';
-import { ALBUM_MEDIA_ITEMS, GALLERY_ALBUMS } from '../../../client/src/data/galleryData.js';
+} from '../seed/data/dojoCoachesAndMediaData.js';
+import { DOJO_RECORDS } from '../seed/data/dojosData.js';
+import { EVENT_RECORDS } from '../seed/data/eventsData.js';
+import { FAQ_ITEMS } from '../seed/data/faqsData.js';
+import { ALBUM_MEDIA_ITEMS, GALLERY_ALBUMS } from '../seed/data/galleryData.js';
 import {
   HOME_TESTIMONIALS,
   LIVE_UPDATES_CONFIG,
   PARTNERS_AND_SPONSORS,
-} from '../../../client/src/data/homeData.js';
-import { ANNOUNCEMENTS_NOTICES, NEWS_ARTICLES } from '../../../client/src/data/newsData.js';
+} from '../seed/data/homeData.js';
+import { ANNOUNCEMENTS_NOTICES, NEWS_ARTICLES } from '../seed/data/newsData.js';
 import {
   ASSOCIATION_RECOGNITIONS,
   ATHLETE_SPOTLIGHTS,
-} from '../../../client/src/data/recognitionsAndSpotlightsData.js';
-import { SUB_EVENTS } from '../../../client/src/data/subEventsData.js';
+} from '../seed/data/recognitionsAndSpotlightsData.js';
+import { SUB_EVENTS } from '../seed/data/subEventsData.js';
 
 const toIsoDate = (raw, fallback = '2026-01-15T00:00:00Z') => {
   if (!raw) return new Date(fallback);

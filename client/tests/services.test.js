@@ -1,13 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ACHIEVEMENT_RECORDS } from '../src/data/achievementsData.js';
-import { CONTACT_FORM_CONFIG } from '../src/data/contactData.js';
-import { DOJO_COACHES, DOJO_TESTIMONIALS } from '../src/data/dojoCoachesAndMediaData.js';
-import { EVENT_RECORDS } from '../src/data/eventsData.js';
-import { ASK_QUESTION_FORM_CONFIG } from '../src/data/faqsData.js';
-import { GALLERY_ALBUMS } from '../src/data/galleryData.js';
-import { ANNOUNCEMENTS_NOTICES, NEWS_ARTICLES } from '../src/data/newsData.js';
-import { ATHLETE_SPOTLIGHTS } from '../src/data/recognitionsAndSpotlightsData.js';
+import { getPublicStore, resetPublicStoreForTests } from '../src/services/publicApiStore.js';
+
+// Unit tests in services.test.js validate pure client service filtering against local demo fixtures.
+resetPublicStoreForTests({ useBundledDemo: true });
+const DEMO_STORE = getPublicStore();
+const ACHIEVEMENT_RECORDS = DEMO_STORE.achievements;
+const CONTACT_FORM_CONFIG = DEMO_STORE.contactFormConfig;
+const DOJO_COACHES = DEMO_STORE.dojoCoaches;
+const DOJO_TESTIMONIALS = DEMO_STORE.dojoTestimonials;
+const EVENT_RECORDS = DEMO_STORE.events;
+const ASK_QUESTION_FORM_CONFIG = DEMO_STORE.askQuestionFormConfig;
+const GALLERY_ALBUMS = DEMO_STORE.albums;
+const ANNOUNCEMENTS_NOTICES = DEMO_STORE.announcements;
+const NEWS_ARTICLES = DEMO_STORE.news;
+const ATHLETE_SPOTLIGHTS = DEMO_STORE.spotlights;
+import { setDataSourceModeForTests } from '../src/services/apiClient.js';
 import {
   calculateMedalStatistics,
   getAchievementWithRelations,
@@ -15,12 +23,7 @@ import {
   getPublishedRecognitions,
   getPublishedSpotlights,
 } from '../src/services/achievementService.js';
-import { setDataSourceModeForTests } from '../src/services/apiClient.js';
 import { getContactPageData, submitEnquiry } from '../src/services/contactService.js';
-import { resetPublicStoreForTests } from '../src/services/publicApiStore.js';
-
-// Unit tests in services.test.js validate pure client service filtering against bundled fixtures.
-resetPublicStoreForTests({ useBundledDemo: true });
 import {
   getDojoDetailsByIdOrSlug,
   getDojoTestimonials,

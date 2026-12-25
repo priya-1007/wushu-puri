@@ -1,0 +1,2888 @@
+{
+  "homepageSections": [
+    {
+      "sectionKey": "hero",
+      "label": "Hero Banner",
+      "isVisible": true,
+      "order": 1,
+      "previewLimit": 1
+    },
+    {
+      "sectionKey": "quick_nav",
+      "label": "Quick Navigation",
+      "isVisible": true,
+      "order": 2,
+      "previewLimit": 3
+    },
+    {
+      "sectionKey": "live_updates",
+      "label": "Live Updates",
+      "isVisible": true,
+      "order": 3,
+      "previewLimit": 5
+    },
+    {
+      "sectionKey": "about_preview",
+      "label": "About Preview",
+      "isVisible": true,
+      "order": 4,
+      "previewLimit": 1
+    },
+    {
+      "sectionKey": "about_wushu",
+      "label": "About Wushu",
+      "isVisible": true,
+      "order": 5,
+      "previewLimit": 2
+    },
+    {
+      "sectionKey": "news_events",
+      "label": "News & Events",
+      "isVisible": true,
+      "order": 6,
+      "previewLimit": 3
+    },
+    {
+      "sectionKey": "dojos",
+      "label": "Featured Dojos",
+      "isVisible": true,
+      "order": 7,
+      "previewLimit": 4
+    },
+    {
+      "sectionKey": "achievements",
+      "label": "Achievements",
+      "isVisible": true,
+      "order": 8,
+      "previewLimit": 4
+    },
+    {
+      "sectionKey": "brochure",
+      "label": "Association Brochure",
+      "isVisible": true,
+      "order": 9,
+      "previewLimit": 1
+    },
+    {
+      "sectionKey": "gallery",
+      "label": "Gallery Preview",
+      "isVisible": true,
+      "order": 10,
+      "previewLimit": 3
+    },
+    {
+      "sectionKey": "testimonials",
+      "label": "Testimonials",
+      "isVisible": true,
+      "order": 11,
+      "previewLimit": 6
+    },
+    {
+      "sectionKey": "partners",
+      "label": "Partners & Sponsors",
+      "isVisible": true,
+      "order": 12,
+      "previewLimit": 8
+    },
+    {
+      "sectionKey": "faqs",
+      "label": "FAQs Preview",
+      "isVisible": true,
+      "order": 13,
+      "previewLimit": 4
+    }
+  ],
+  "navbarConfig": {
+    "associationLogo": "site/emblem-logo.webp",
+    "associationLogoAlt": "Puri District Wushu Association official emblem",
+    "associationNameInNavbar": "Puri District Wushu Association",
+    "associationLocationSubtext": "Odisha, India",
+    "navbarAnnouncementLabel": "Latest Updates",
+    "headerMessage": "",
+    "showHeaderMessage": false,
+    "alsoShowHeaderMessageInLiveUpdates": false,
+    "joinUsButtonLabel": "Join Us",
+    "joinUsButtonDestination": "/contact-us",
+    "showJoinUsButton": true,
+    "navigationItems": [
+      {
+        "id": "nav-home",
+        "label": "Home",
+        "destination": "/",
+        "displayOrder": 1,
+        "showNavigationItem": true,
+        "parentNavigationItem": null
+      },
+      {
+        "id": "nav-about",
+        "label": "About Us",
+        "destination": "/about-us",
+        "displayOrder": 2,
+        "showNavigationItem": true,
+        "parentNavigationItem": null
+      },
+      {
+        "id": "nav-news",
+        "label": "News",
+        "destination": "/news",
+        "displayOrder": 3,
+        "showNavigationItem": true,
+        "parentNavigationItem": null
+      },
+      {
+        "id": "nav-events",
+        "label": "Events",
+        "destination": "/events",
+        "displayOrder": 4,
+        "showNavigationItem": true,
+        "parentNavigationItem": null
+      },
+      {
+        "id": "nav-achievements",
+        "label": "Achievements",
+        "destination": "/achievements",
+        "displayOrder": 5,
+        "showNavigationItem": true,
+        "parentNavigationItem": null
+      },
+      {
+        "id": "nav-gallery",
+        "label": "Gallery",
+        "destination": "/gallery",
+        "displayOrder": 6,
+        "showNavigationItem": true,
+        "parentNavigationItem": null
+      },
+      {
+        "id": "nav-contact",
+        "label": "Contact Us",
+        "destination": "/contact-us",
+        "displayOrder": 7,
+        "showNavigationItem": true,
+        "parentNavigationItem": null
+      },
+      {
+        "id": "nav-dojos",
+        "label": "Explore Dojos",
+        "destination": "/explore-dojos",
+        "displayOrder": 8,
+        "showNavigationItem": true,
+        "parentNavigationItem": "More"
+      },
+      {
+        "id": "nav-faqs",
+        "label": "FAQs",
+        "destination": "/faqs",
+        "displayOrder": 9,
+        "showNavigationItem": true,
+        "parentNavigationItem": "More"
+      }
+    ]
+  },
+  "footerConfig": {
+    "brandTitle": "Puri Wushu",
+    "footerLogo": "site/emblem-logo.webp",
+    "footerLogoAlt": "Puri Wushu emblem",
+    "footerAssociationSummary": "Official District Wushu Association for Puri, Odisha. Affiliated with Wushu Association of Odisha.",
+    "footerLinkGroupHeading": "Quick Links",
+    "quickLinks": [
+      {
+        "label": "Home",
+        "to": "/"
+      },
+      {
+        "label": "About Us",
+        "to": "/about-us"
+      },
+      {
+        "label": "News & Updates",
+        "to": "/news"
+      },
+      {
+        "label": "Events & Camps",
+        "to": "/events"
+      },
+      {
+        "label": "Achievements",
+        "to": "/achievements"
+      },
+      {
+        "label": "Photo Gallery",
+        "to": "/gallery"
+      },
+      {
+        "label": "Explore Dojos",
+        "to": "/explore-dojos"
+      },
+      {
+        "label": "FAQs",
+        "to": "/faqs"
+      }
+    ],
+    "footerAddressLine": "[Verified office address], Puri, Odisha",
+    "footerContactLines": ["+91 XXXXX XXXXX (placeholder)", "contact@example.org (placeholder)"],
+    "socialLinks": [
+      {
+        "platform": "Instagram",
+        "label": "Follow us on Instagram",
+        "url": "https://www.instagram.com/puriwushu"
+      },
+      {
+        "platform": "Facebook",
+        "label": "Follow us on Facebook",
+        "url": "https://www.facebook.com/puriwushu"
+      },
+      {
+        "platform": "YouTube",
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/@puriwushu"
+      }
+    ],
+    "copyrightLegalWording": "© 2026 Puri District Wushu Association, Odisha. All Rights Reserved.",
+    "affiliationNote": "Affiliated with Wushu Association of Odisha"
+  },
+  "addressAndMap": {
+    "addressLine": "[Verified office address]",
+    "locality": "Stadium Road Area",
+    "district": "Puri",
+    "state": "Odisha",
+    "postalCode": "752001",
+    "formattedAddress": "[Verified office address], Puri, Odisha 752001",
+    "coordinatesLabel": "[19.8135° N, 85.8312° E] • Puri District Headquarters",
+    "description": "Located in central Puri, Odisha, accessible from Puri Railway Station and Grand Road.",
+    "mapEmbedLink": "https://maps.google.com/?q=Puri,Odisha+752001",
+    "mapDisplayEnabled": true
+  },
+  "contactInfo": {
+    "headingPrimary": "Connect With",
+    "headingAccent": "Puri Wushu",
+    "contactSectionHeading": "Association Contact Details",
+    "subtitle": "Reach out for training admissions, competition entries, association membership, or featuring your affiliated dojo.",
+    "officeAssociationDisplayName": "Puri District Wushu Association Secretariat",
+    "officeHours": "Mon – Sat: 9:30 AM – 6:30 PM",
+    "heroImage": "contact/hero-sunlit-dojo-hall.webp",
+    "heroImageAlt": "Sunlit Wushu training hall in Puri, Odisha"
+  },
+  "contactFormConfig": {
+    "eyebrow": "Send a Message",
+    "formHeading": "Enquiry Form",
+    "introductoryInstruction": "Share your training interest, competition enquiry, or dojo affiliation request below.",
+    "enquiryTopicOptions": [
+      "General Enquiry",
+      "Training Information",
+      "Competition Information",
+      "Association Membership",
+      "Get Your Dojo Featured",
+      "Other"
+    ],
+    "phoneFieldEnabled": true,
+    "enquiryEmailRecipient": "contact@example.org",
+    "confirmationMessage": "Thank you — your enquiry has been recorded.",
+    "privacyConsentWording": "I consent to Puri District Wushu Association using these details solely to respond to my enquiry in accordance with association privacy guidelines.",
+    "formEnabled": true,
+    "preferredContactMethodOptions": ["Phone Call", "Email", "WhatsApp"],
+    "showPreferredContactMethodField": true
+  },
+  "phoneAndEmailList": [
+    {
+      "id": "contact-phone",
+      "contactLabel": "Phone Number",
+      "phoneNumber": "+91-XXXXXXXXXX",
+      "emailAddress": null,
+      "preferredContactMethod": "Phone Call",
+      "displayOrder": 1,
+      "showContact": true
+    },
+    {
+      "id": "contact-email",
+      "contactLabel": "Email",
+      "phoneNumber": null,
+      "emailAddress": "contact@example.org",
+      "preferredContactMethod": "Email",
+      "displayOrder": 2,
+      "showContact": true
+    }
+  ],
+  "socialMediaLinks": [
+    {
+      "id": "soc-instagram",
+      "platform": "Instagram",
+      "profileDisplayLabel": "Follow us on Instagram",
+      "profileUrl": "https://www.instagram.com/puriwushu",
+      "displayOrder": 1,
+      "showLink": true
+    },
+    {
+      "id": "soc-facebook",
+      "platform": "Facebook",
+      "profileDisplayLabel": "Follow us on Facebook",
+      "profileUrl": "https://www.facebook.com/puriwushu",
+      "displayOrder": 2,
+      "showLink": true
+    },
+    {
+      "id": "soc-youtube",
+      "platform": "YouTube",
+      "profileDisplayLabel": "Subscribe on YouTube",
+      "profileUrl": "https://www.youtube.com/@puriwushu",
+      "displayOrder": 3,
+      "showLink": true
+    }
+  ],
+  "faqHeroConfig": {
+    "eyebrow": "Help & Guidance",
+    "headingPrimary": "Frequently Asked",
+    "headingAccent": "Questions",
+    "subtitle": "Clear answers on admissions, Taolu and Sanda training, district selection trials, affiliated dojos, and association governance.",
+    "heroImage": "about/coastal-sunset-training.webp",
+    "heroImageAlt": "Puri Wushu athletes training along the Puri coast at sunset"
+  },
+  "askQuestionFormConfig": {
+    "eyebrow": "Still Have a Question?",
+    "formHeading": "Ask a Question",
+    "formInstruction": "Send your question to the Puri District Wushu Association secretariat and our team will respond promptly.",
+    "questionCategoryOptions": [
+      "Admissions & Training",
+      "Competitions & Trials",
+      "Dojos & Timings",
+      "Governance & Affiliation"
+    ],
+    "nameFieldEnabled": true,
+    "emailFieldEnabled": true,
+    "confirmationMessage": "Thank you — your question has been submitted.",
+    "formEnabled": true
+  },
+  "faqs": [
+    {
+      "id": "faq-01",
+      "faqCategory": "Admissions & Training",
+      "question": "How can I join Wushu training in Puri district?",
+      "answer": "Visit the Explore Dojos page to select a training centre near Puri Sadar, Konark, Pipili, or Nimapada. You can register for a trial class directly from a dojo card or submit an enquiry on our Contact Us page.",
+      "displayOrder": 1,
+      "publishAnswer": true
+    },
+    {
+      "id": "faq-02",
+      "faqCategory": "Admissions & Training",
+      "question": "What age groups and disciplines are offered?",
+      "answer": "Affiliated dojos train Sub-Junior (U-12 & U-14), Junior (U-18), and Senior athletes across both Taolu (bare-hand forms & traditional weapons) and Sanda (full-contact lei tai sparring).",
+      "displayOrder": 2,
+      "publishAnswer": true
+    },
+    {
+      "id": "faq-03",
+      "faqCategory": "Dojos & Timings",
+      "question": "What are the training days and batch timings at Puri dojos?",
+      "answer": "Most Puri district centres run morning and evening sessions 5 to 6 days a week, with weekend technical clinics. Check each dojo’s Coach & Info view on the Explore Dojos page for exact batch hours and training days.",
+      "displayOrder": 3,
+      "publishAnswer": true
+    },
+    {
+      "id": "faq-04",
+      "faqCategory": "Competitions & Trials",
+      "question": "How are athletes selected for Odisha State and National Championships?",
+      "answer": "Athletes qualify through the annual Puri District Wushu Championship and official District Selection Trials conducted by WAO-accredited judges. Selected athletes receive WAO athlete ID cards and attend pre-state coaching camps.",
+      "displayOrder": 4,
+      "publishAnswer": true
+    },
+    {
+      "id": "faq-05",
+      "faqCategory": "Governance & Affiliation",
+      "question": "Is Puri District Wushu Association officially recognized?",
+      "answer": "Yes. Puri District Wushu Association is the recognized district governing body affiliated with the Wushu Association of Odisha (WAO) and aligned with the Wushu Association of India (WAI) and IWUF rules.",
+      "displayOrder": 5,
+      "publishAnswer": true
+    },
+    {
+      "id": "faq-06",
+      "faqCategory": "Governance & Affiliation",
+      "question": "How can a Wushu club or school apply for district affiliation?",
+      "answer": "Coaches or school administrators can submit an affiliation request via the Contact Us form under \"Get Your Dojo Featured\" or write directly to the General Secretary at [secretary@example.org].",
+      "displayOrder": 6,
+      "publishAnswer": true
+    }
+  ],
+  "heroConfig": {
+    "heroHeadingPrimary": "THE SPIRIT OF WUSHU.",
+    "heroHeadingAccent": "THE PRIDE OF PURI.",
+    "supportingStatement": "Official district governing body nurturing disciplined Taolu and Sanda martial artists across Puri, affiliated with the Wushu Association of Odisha.",
+    "heroBackgroundVisual": "home/hero-golden-duel-motion.webp",
+    "heroBackgroundAlt": "Two Wushu martial artists in golden duel in motion",
+    "primaryButtonLabel": "Explore Association",
+    "primaryButtonDestination": "/about-us",
+    "secondaryButtonLabel": "Upcoming Events",
+    "secondaryButtonDestination": "/events",
+    "heroTextAlignment": "Left",
+    "showSecondaryButton": true
+  },
+  "quickNavCards": [
+    {
+      "id": "quick-members",
+      "cardTitle": "Association Members",
+      "cardDescription": "Meet the people who lead and support Puri Wushu Association.",
+      "ctaLabel": "Meet Members",
+      "cardDestination": "/about-us#hierarchy",
+      "cardImage": "home/card-association-leadership.webp",
+      "alt": "Puri Wushu Association leadership and members",
+      "displayOrder": 1,
+      "showCard": true
+    },
+    {
+      "id": "quick-dojos",
+      "cardTitle": "Explore Dojos",
+      "cardDescription": "Find Wushu training centres across Puri district.",
+      "ctaLabel": "Explore Dojos",
+      "cardDestination": "/explore-dojos",
+      "cardImage": "home/group-training-dojos.webp",
+      "alt": "Wushu training centres across Puri district",
+      "displayOrder": 2,
+      "showCard": true
+    },
+    {
+      "id": "quick-recognitions",
+      "cardTitle": "Recognitions",
+      "cardDescription": "Discover the official recognitions and affiliations of our association.",
+      "ctaLabel": "View Recognitions",
+      "cardDestination": "/achievements#recognitions",
+      "cardImage": "home/card-official-recognitions.webp",
+      "alt": "Official recognitions and affiliations",
+      "displayOrder": 3,
+      "showCard": true
+    }
+  ],
+  "aboutPreview": {
+    "sectionHeading": "About Puri Wushu Association",
+    "previewText": "The Puri Wushu Association (or Puri District Wushu Association) is the district-level governing body responsible for promoting, training, and organizing Wushu athletes across the Puri district of Odisha. It operates as an affiliated district unit under the Wushu Association of Odisha (WAO).",
+    "previewImage": "about/sanda-sparring-session.webp",
+    "buttonLabel": "Explore More",
+    "buttonDestination": "/about-us"
+  },
+  "aboutSlides": [
+    {
+      "src": "about/sanda-sparring-session.webp",
+      "alt": "Wushu Sanda athletes competing on lei tai platform"
+    },
+    {
+      "src": "about/taolu-sword-training.webp",
+      "alt": "Wushu Taolu straight sword form training inside Puri dojo"
+    },
+    {
+      "src": "about/hero-squad-formation.webp",
+      "alt": "Puri District Wushu Association squad in disciplined formation"
+    },
+    {
+      "src": "home/group-training-dojos.webp",
+      "alt": "Puri Wushu athletes during group training session"
+    }
+  ],
+  "aboutWushuPreview": {
+    "sectionHeading": "Discover Puri Wushu",
+    "sectionSubtitle": "Understand the martial art of Wushu and explore our association, training centres, and official recognitions.",
+    "eyebrow": "About Wushu • The Martial Art",
+    "cardHeading": "Speed, Precision, and Full-Contact Discipline",
+    "introductoryText": "Wushu is the internationally recognized Chinese martial art blending athletic acrobatics, fluid forms, and real-time combat strategy. Practiced across two competitive pillars—Taolu and Sanda—it builds agility, balance, focus, and self-defense for youth and senior athletes alike.",
+    "wushuImage": null,
+    "buttonLabel": "Read Full Wushu & Association Profile",
+    "buttonDestination": "/about-us#about-wushu"
+  },
+  "achievementSlides": [
+    {
+      "src": "home/achievement-trophy-celebration.webp",
+      "alt": "Puri Wushu athletes celebrating with championship trophy"
+    },
+    {
+      "src": "achievements/hero-podium-celebration.webp",
+      "alt": "Puri Wushu athletes celebrating on championship podium"
+    },
+    {
+      "src": "achievements/championship-medals-showcase.webp",
+      "alt": "Championship gold, silver, and bronze medals showcase"
+    },
+    {
+      "src": "achievements/district-subjunior-trophy-2025.webp",
+      "alt": "Odisha State Championship team trophy celebration"
+    }
+  ],
+  "achievementsPreview": {
+    "sectionHeading": "Pride of Puri – Our Achievements",
+    "subtitle": "Honoring Puri district medalists across state, national, and international Wushu championships.",
+    "viewAllButtonLabel": "Achievements",
+    "viewAllDestination": "/achievements",
+    "numberOfItemsToShow": 3
+  },
+  "galleryPreview": {
+    "eyebrow": "Visual Highlights",
+    "sectionHeading": "Featured Gallery Albums",
+    "subtitle": "Moments from district championships, Taolu form sessions, and Sanda sparring camps across Puri.",
+    "viewAllButtonLabel": "View Gallery",
+    "viewAllDestination": "/gallery",
+    "numberOfItemsToShow": 3
+  },
+  "newsEventsPreview": {
+    "sectionHeading": "Latest News & Events",
+    "latestNewsLabel": "Latest News",
+    "latestNewsDestination": "/news",
+    "latestNewsImage": "home/preview-latest-news.webp",
+    "latestNewsAlt": "Latest News from Puri Wushu Association",
+    "upcomingEventsLabel": "Upcoming Events",
+    "upcomingEventsDestination": "/events",
+    "upcomingEventsImage": "home/preview-upcoming-events.webp",
+    "upcomingEventsAlt": "Upcoming Wushu Events and Championships",
+    "numberOfItemsToShow": 3
+  },
+  "testimonialsSection": {
+    "eyebrow": "Community Voices",
+    "title": "What Our Athletes & Parents Say",
+    "subtitle": "Stories of discipline, confidence, and championship growth across Puri district dojos."
+  },
+  "wushuPillars": [
+    {
+      "icon": "self_improvement",
+      "title": "Taolu (Forms)",
+      "description": "Choreographed bare-hand routines (Changquan, Nanquan, Taijiquan) and traditional weaponry judged on stance, power, and precision."
+    },
+    {
+      "icon": "sports_mma",
+      "title": "Sanda (Combat)",
+      "description": "Full-contact lei tai sparring combining crisp punches, dynamic kicks, and wrestling takedowns with protective gear."
+    }
+  ],
+  "homeTestimonials": [
+    {
+      "id": "test-1",
+      "personDisplayName": "[Athlete Name]",
+      "roleLabel": "Athlete",
+      "contextLine": "Senior Taolu Medalist • Puri Sadar",
+      "tag": "Taolu • National Squad",
+      "tagVariant": "teal",
+      "testimonialText": "“Training at Puri Sadar Central Dojo gave me the technical foundation and mental focus to represent Odisha at the National Wushu Championship.”",
+      "profilePhotograph": "achievements/spotlight-taolu-champion.webp",
+      "displayOrder": 1,
+      "showTestimonialOnHomepage": true,
+      "darkCard": false
+    },
+    {
+      "id": "test-2",
+      "personDisplayName": "[Parent Name]",
+      "roleLabel": "Parent",
+      "contextLine": "Sub-Junior Athlete Parent • Konark",
+      "tag": "Parent Review",
+      "tagVariant": "red",
+      "testimonialText": "“The coaches prioritize safety, respect, and steady fitness. My son’s posture, focus in school, and confidence have transformed since joining.”",
+      "profilePhotograph": "about/advisor-sports-welfare.webp",
+      "displayOrder": 2,
+      "showTestimonialOnHomepage": true,
+      "darkCard": false
+    },
+    {
+      "id": "test-3",
+      "personDisplayName": "[Athlete Name]",
+      "roleLabel": "Athlete",
+      "contextLine": "Junior Sanda Champion • Nimapada",
+      "tag": "Sanda • Combat",
+      "tagVariant": "gold",
+      "testimonialText": "“Structured lei tai sparring camps and accredited referee guidance helped me step into state-level Sanda competition completely prepared.”",
+      "profilePhotograph": "achievements/spotlight-sanda-champion.webp",
+      "displayOrder": 3,
+      "showTestimonialOnHomepage": true,
+      "darkCard": true
+    },
+    {
+      "id": "test-4",
+      "personDisplayName": "[Athlete Name]",
+      "roleLabel": "Athlete",
+      "contextLine": "Sub-Junior State Finalist • Pipili",
+      "tag": "Youth • Pipili",
+      "tagVariant": "teal",
+      "testimonialText": "“Starting Wushu in Pipili taught me flexibility, patience, and how to perform Changquan routines with confidence in front of state judges.”",
+      "profilePhotograph": "about/coach-head-taolu.webp",
+      "displayOrder": 4,
+      "showTestimonialOnHomepage": true,
+      "darkCard": false
+    },
+    {
+      "id": "test-5",
+      "personDisplayName": "[Parent Name]",
+      "roleLabel": "Parent",
+      "contextLine": "Junior Squad Parent • Puri Sadar",
+      "tag": "Parent Review",
+      "tagVariant": "red",
+      "testimonialText": "“Having WAO-affiliated coaching right in Puri district gives our children a clear, safe pathway from school sports to state championships.”",
+      "profilePhotograph": "about/member-vice-president.webp",
+      "displayOrder": 5,
+      "showTestimonialOnHomepage": true,
+      "darkCard": false
+    },
+    {
+      "id": "test-6",
+      "personDisplayName": "[Coach Name]",
+      "roleLabel": "Coach",
+      "contextLine": "District Technical Coach • Konark",
+      "tag": "Coaching • Konark",
+      "tagVariant": "gold",
+      "testimonialText": "“Our district workshops keep every dojo aligned with WAI and IWUF rules so athletes transition seamlessly onto national mats.”",
+      "profilePhotograph": "about/coach-head-sanda.webp",
+      "displayOrder": 6,
+      "showTestimonialOnHomepage": true,
+      "darkCard": true
+    }
+  ],
+  "partnersAndSponsors": {
+    "sectionHeading": "Our Sponsors & Partners",
+    "items": [
+      {
+        "id": "partner-odisha-sports",
+        "partnerName": "Odisha Sports Council",
+        "partnerType": "Institutional",
+        "logoImage": "sponsors/odisha-sports.webp",
+        "logoAlt": "Odisha Sports Council crest emblem",
+        "websiteUrl": "",
+        "shortNote": "State Sports Council supporting athlete development across Odisha.",
+        "displayOrder": 1,
+        "isHidden": false
+      },
+      {
+        "id": "partner-dsys-odisha",
+        "partnerName": "Sports & Youth Services Dept., Govt. of Odisha",
+        "partnerType": "Institutional",
+        "logoImage": "sponsors/dsys-odisha.webp",
+        "logoAlt": "Sports and Youth Services Department, Government of Odisha seal",
+        "websiteUrl": "",
+        "shortNote": "Department of Sports and Youth Services, Government of Odisha.",
+        "displayOrder": 2,
+        "isHidden": false
+      },
+      {
+        "id": "partner-wai",
+        "partnerName": "Wushu Association of India",
+        "partnerType": "Institutional",
+        "logoImage": "sponsors/wushu-association-of-india.webp",
+        "logoAlt": "Wushu Association of India official emblem",
+        "websiteUrl": "",
+        "shortNote": "National governing body for Wushu in India.",
+        "displayOrder": 3,
+        "isHidden": false
+      },
+      {
+        "id": "partner-myas",
+        "partnerName": "Ministry of Youth Affairs & Sports",
+        "partnerType": "Institutional",
+        "logoImage": "sponsors/ministry-youth-affairs-sports.webp",
+        "logoAlt": "Ministry of Youth Affairs and Sports, Government of India emblem",
+        "websiteUrl": "",
+        "shortNote": "Ministry of Youth Affairs & Sports, Government of India.",
+        "displayOrder": 4,
+        "isHidden": false
+      },
+      {
+        "id": "partner-sai",
+        "partnerName": "Sports Authority of India",
+        "partnerType": "Institutional",
+        "logoImage": "sponsors/sports-authority-of-india.webp",
+        "logoAlt": "Sports Authority of India (SAI) official logo",
+        "websiteUrl": "",
+        "shortNote": "Apex national sports body under the Ministry of Youth Affairs & Sports.",
+        "displayOrder": 5,
+        "isHidden": false
+      },
+      {
+        "id": "partner-ioc",
+        "partnerName": "International Olympic Committee",
+        "partnerType": "Institutional",
+        "logoImage": "sponsors/international-olympic-committee.webp",
+        "logoAlt": "International Olympic Committee rings emblem",
+        "websiteUrl": "",
+        "shortNote": "International Olympic Committee.",
+        "displayOrder": 6,
+        "isHidden": false
+      },
+      {
+        "id": "partner-ioa",
+        "partnerName": "Indian Olympic Association",
+        "partnerType": "Institutional",
+        "logoImage": "sponsors/indian-olympic-association.webp",
+        "logoAlt": "Indian Olympic Association official emblem",
+        "websiteUrl": "",
+        "shortNote": "National Olympic Committee representing India.",
+        "displayOrder": 7,
+        "isHidden": false
+      }
+    ]
+  },
+  "liveUpdatesConfig": {
+    "updateSource": "Automatic",
+    "automaticallyIncludeNewPublishedUpdates": true,
+    "manualItems": [
+      {
+        "id": "ticker-1",
+        "tickerMessage": "Puri Contingent Prepares for Odisha State Wushu Championship",
+        "relatedDestination": "/news",
+        "messageCategory": "News",
+        "displayPriority": 1,
+        "showInTicker": true,
+        "startDisplayDate": null,
+        "endDisplayDate": null
+      },
+      {
+        "id": "ticker-2",
+        "tickerMessage": "District Selection Trials & Sanda Conditioning Camp Open for Registration",
+        "relatedDestination": "/events",
+        "messageCategory": "Event",
+        "displayPriority": 2,
+        "showInTicker": true,
+        "startDisplayDate": null,
+        "endDisplayDate": null
+      },
+      {
+        "id": "ticker-3",
+        "tickerMessage": "Annual Athlete ID Card & WAO Registration Notice Released",
+        "relatedDestination": "/news",
+        "messageCategory": "Notice",
+        "displayPriority": 3,
+        "showInTicker": true,
+        "startDisplayDate": null,
+        "endDisplayDate": null
+      }
+    ]
+  },
+  "aboutAssociation": {
+    "headingPrimary": "Forging Champions.",
+    "headingAccent": "Honoring Tradition.",
+    "subtitle": "The official district governing body dedicated to nurturing Taolu and Sanda martial artists across Puri, Odisha.",
+    "heroImage": "about/hero-squad-formation.webp",
+    "heroImageAlt": "Puri District Wushu Association squad in disciplined formation",
+    "officialAssociationName": "Puri District Wushu Association",
+    "associationLogo": "site/emblem-logo.webp",
+    "profileEyebrow": "District Governing Body • WAO & WAI",
+    "profileHeading": "The Official Home of Wushu in Puri District",
+    "associationIntroduction": "Operating as the recognized district unit under the Wushu Association of Odisha (WAO) and aligned with the Wushu Association of India (WAI), Puri District Wushu Association governs athlete registration, coach accreditation, referee certification, and official district championships.",
+    "foundationHistoryNarrative": "Our curriculum spans both competitive Taolu (Changquan, Nanquan, Taijiquan, and traditional weaponry) and Sanda (lei tai sparring), building clear athlete pathways across Puri Sadar, Konark, Pipili, and Nimapada.",
+    "profileStats": [
+      {
+        "value": "[XX+]",
+        "label": "Dojos",
+        "accent": "text-heritage-red dark:text-temple-gold"
+      },
+      {
+        "value": "[XX+]",
+        "label": "Coaches",
+        "accent": "text-ocean-teal dark:text-temple-gold"
+      },
+      {
+        "value": "[XXX+]",
+        "label": "Athletes",
+        "accent": "text-deep-dark-teal dark:text-temple-gold"
+      }
+    ],
+    "profileImages": {
+      "primary": "about/taolu-sword-training.webp",
+      "primaryAlt": "Wushu Taolu straight sword form training inside Puri dojo",
+      "secondary": "about/sanda-padwork-coaching.webp",
+      "secondaryAlt": "Wushu Sanda padwork coaching session"
+    },
+    "mission": {
+      "eyebrow": "01 • Our Mission",
+      "title": "Grassroots to Greatness",
+      "statement": "To make structured Wushu training accessible across every block of Puri district—equipping youth with world-class Taolu and Sanda coaching, ethical sportsmanship, and competitive readiness.",
+      "points": [
+        "Block-level dojo access across Puri Sadar, Konark, Pipili & Nimapada",
+        "Structured Taolu forms and Sanda lei tai coaching",
+        "Ethical sportsmanship, character, and youth fitness"
+      ],
+      "image": "about/youth-athletes-bowing.webp",
+      "imageAlt": "Young Wushu athletes bowing in discipline at Puri dojo",
+      "imageCaption": "Grassroots Dojo Network • Puri District"
+    },
+    "vision": {
+      "eyebrow": "02 • Our Vision",
+      "title": "Odisha’s Premier Wushu Hub",
+      "statement": "To establish Puri as Odisha’s premier hub for Wushu excellence—producing national and international medalists while fostering lifelong discipline, resilience, and community pride.",
+      "points": [
+        {
+          "icon": "emoji_events",
+          "text": "Consistent state, national & international medal pipeline"
+        },
+        {
+          "icon": "verified",
+          "text": "WAO & WAI accredited referee and coaching cadre"
+        },
+        {
+          "icon": "workspace_premium",
+          "text": "A proud, lifelong martial arts culture across Puri district"
+        }
+      ],
+      "image": "about/coastal-sunset-training.webp",
+      "imageAlt": "Puri Wushu athletes training along the Puri coast at sunset",
+      "imageCaption": "State, National & International Podiums"
+    },
+    "historyMilestones": [
+      {
+        "id": "hist-1",
+        "milestoneYear": "[Year Founded]",
+        "historyMilestone": "Foundation",
+        "milestoneDescription": "Established by dedicated martial arts pioneers in Puri to unify local Wushu practitioners."
+      },
+      {
+        "id": "hist-2",
+        "milestoneYear": "[Year]",
+        "historyMilestone": "State Affiliation",
+        "milestoneDescription": "Recognized as the official district unit under the Wushu Association of Odisha."
+      },
+      {
+        "id": "hist-3",
+        "milestoneYear": "[Year]",
+        "historyMilestone": "District Championships",
+        "milestoneDescription": "Launched annual Puri District Taolu & Sanda Championships for junior and senior athletes."
+      },
+      {
+        "id": "hist-4",
+        "milestoneYear": "Present Day",
+        "historyMilestone": "National Presence",
+        "milestoneDescription": "Puri athletes consistently representing Odisha at national and international podiums."
+      }
+    ],
+    "coreValues": [
+      {
+        "coreValueTitle": "Discipline",
+        "coreValueExplanation": "Consistent daily practice and mental composure on and off the mat.",
+        "icon": "self_improvement",
+        "iconColor": "text-ocean-teal dark:text-temple-gold"
+      },
+      {
+        "coreValueTitle": "Respect",
+        "coreValueExplanation": "Honoring coaches, opponents, officials, and the martial arts lineage.",
+        "icon": "handshake",
+        "iconColor": "text-heritage-red dark:text-temple-gold"
+      },
+      {
+        "coreValueTitle": "Excellence",
+        "coreValueExplanation": "Pursuing technical precision, peak conditioning, and competitive mastery.",
+        "icon": "emoji_events",
+        "iconColor": "text-temple-gold"
+      },
+      {
+        "coreValueTitle": "Unity",
+        "coreValueExplanation": "Standing together as one Puri Wushu family across every dojo.",
+        "icon": "groups",
+        "iconColor": "text-deep-dark-teal dark:text-temple-gold"
+      }
+    ],
+    "trainingGalleryStrip": [
+      {
+        "src": "about/traditional-weapon-rack.webp",
+        "alt": "Traditional Wushu wooden weapon rack"
+      },
+      {
+        "src": "about/judges-coaches-briefing.webp",
+        "alt": "Certified Wushu judges and coaches briefing"
+      },
+      {
+        "src": "about/youth-athletes-bowing.webp",
+        "alt": "Young Wushu students performing respectful salute bow"
+      }
+    ],
+    "historySection": {
+      "eyebrow": "Our Journey",
+      "title": "History & Milestones",
+      "subtitle": "From a single training mat in Puri town to an organized district-wide martial arts movement."
+    },
+    "hierarchySection": {
+      "eyebrow": "Governance & Leadership",
+      "title": "Association Members Hierarchy",
+      "subtitle": "Organisational structure guiding Puri District Wushu Association from executive leadership to coaching and technical committees. Click any member to view full profile details."
+    },
+    "closingBanner": {
+      "heading": "Begin Your Wushu Journey in Puri",
+      "subtitle": "Open to beginners, school athletes, and competitive martial artists across Puri district.",
+      "dojosButtonLabel": "Explore Dojos",
+      "dojosDestination": "/explore-dojos",
+      "joinButtonLabel": "Join Puri Wushu",
+      "joinDestination": "/contact-us"
+    }
+  },
+  "aboutWushu": {
+    "eyebrow": "The Martial Art • IWUF & WAI Standard",
+    "sectionHeading": "About Wushu",
+    "wushuOverview": "Wushu is the modern, internationally standardized Chinese martial art governed worldwide by the International Wushu Federation (IWUF) and in India by the Wushu Association of India (WAI). Combining explosive athleticism, traditional weapon mastery, and full-contact sparring, Wushu develops balance, agility, self-defense, and lifelong discipline.",
+    "taoluDescription": "Choreographed bare-hand routines—including Changquan, Nanquan, and Taijiquan—alongside traditional weaponry (Jian, Dao, Gun, Qiang) scored on stance precision, power, and speed.",
+    "sandaDescription": "Full-contact lei tai sparring integrating crisp boxing punches, dynamic kicks, and wrestling takedowns under strict protective gear and weight-division rules.",
+    "wushuFeatureImage": "about/taolu-sword-training.webp",
+    "wushuFeatureAlt": "Wushu athlete performing Taolu sword routine",
+    "additionalWushuPhotographs": [
+      {
+        "src": "about/sanda-sparring-session.webp",
+        "alt": "Wushu Sanda lei tai sparring session"
+      },
+      {
+        "src": "about/sanda-padwork-coaching.webp",
+        "alt": "Athletes practicing Sanda kick and padwork drills"
+      }
+    ],
+    "externalWushuInformationLink": "https://www.iwuf.org",
+    "externalWushuLinkLabel": "Learn More at IWUF"
+  },
+  "brochure": {
+    "brochureTitle": "Puri District Wushu Association – Brochure",
+    "brochureCover": "about/association-brochure-cover.webp",
+    "brochureFileLink": "[Approved PDF File URL]",
+    "shortDescription": "Complete overview of Puri District Wushu Association’s governance, WAO & WAI affiliation, Taolu and Sanda training curriculum, district dojo network, and athlete registration pathway.",
+    "buttonLabel": "View Brochure"
+  },
+  "members": [
+    {
+      "id": "president",
+      "memberDisplayName": "[President Name]",
+      "designation": "President",
+      "subtitle": "Executive Head • Puri District",
+      "shortProfile": "Leads strategic governance, official representation with the Wushu Association of Odisha (WAO), and district-wide championship oversight across all Puri blocks.",
+      "memberPhotograph": "about/member-president.webp",
+      "zone": "Puri District (All Blocks)",
+      "tenure": "[2024–2028]",
+      "credentials": "WAO Executive Council Member",
+      "contact": "[president@puriwushu.org]",
+      "displayOrder": 1,
+      "showMemberProfile": true,
+      "reportsTo": null,
+      "externalReportingNote": "Wushu Association of Odisha (State Executive)"
+    },
+    {
+      "id": "vice-president",
+      "memberDisplayName": "[Vice President Name]",
+      "designation": "Vice President",
+      "subtitle": "Administration & Outreach",
+      "shortProfile": "Oversees inter-school Wushu outreach, dojo affiliation reviews, and community sports partnerships across coastal and rural blocks of Puri.",
+      "memberPhotograph": "about/member-vice-president.webp",
+      "zone": "Puri Sadar & Konark",
+      "tenure": "[2024–2028]",
+      "credentials": "Senior District Sports Administrator",
+      "contact": "[vp@puriwushu.org]",
+      "displayOrder": 2,
+      "showMemberProfile": true,
+      "reportsTo": "president"
+    },
+    {
+      "id": "general-secretary",
+      "memberDisplayName": "[Secretary Name]",
+      "designation": "Secretary",
+      "roleTitle": "General Secretary",
+      "subtitle": "State Liaison & Operations",
+      "shortProfile": "Manages athlete registration, official WAO/WAI correspondence, district championship schedules, and tournament sanctioning.",
+      "memberPhotograph": "about/member-general-secretary.webp",
+      "zone": "Puri District Headquarters",
+      "tenure": "[2024–2028]",
+      "credentials": "WAO Certified District Secretary",
+      "contact": "[secretary@puriwushu.org]",
+      "displayOrder": 3,
+      "showMemberProfile": true,
+      "reportsTo": "president"
+    },
+    {
+      "id": "treasurer",
+      "memberDisplayName": "[Treasurer Name]",
+      "designation": "Treasurer",
+      "subtitle": "Finance & Grants",
+      "shortProfile": "Handles association financial governance, championship travel grants for state/national medalists, and equipment procurement for grassroots dojos.",
+      "memberPhotograph": "about/member-treasurer.webp",
+      "zone": "Puri District",
+      "tenure": "[2024–2028]",
+      "credentials": "Certified Sports Finance Officer",
+      "contact": "[treasurer@puriwushu.org]",
+      "displayOrder": 4,
+      "showMemberProfile": true,
+      "reportsTo": "president"
+    },
+    {
+      "id": "chief-coach-taolu",
+      "memberDisplayName": "[Coach Name]",
+      "designation": "Other",
+      "roleTitle": "Chief Coach (Taolu)",
+      "subtitle": "Forms, Weaponry & Technical Curriculum",
+      "shortProfile": "Directs Changquan, Nanquan, Taijiquan, and traditional weaponry training programs, preparing junior and senior squads for state and national championships.",
+      "memberPhotograph": "about/coach-head-taolu.webp",
+      "zone": "Puri Sadar & Pipili",
+      "tenure": "[2024–2028]",
+      "credentials": "WAI NIS Certified Taolu Coach",
+      "contact": "[taolu@puriwushu.org]",
+      "displayOrder": 5,
+      "showMemberProfile": true,
+      "reportsTo": "general-secretary"
+    },
+    {
+      "id": "head-coach-sanda",
+      "memberDisplayName": "[Coach Name]",
+      "designation": "Other",
+      "roleTitle": "Head Coach (Sanda)",
+      "subtitle": "Lei Tai Combat & Conditioning",
+      "shortProfile": "Leads full-contact Sanda sparring camps, weight-division conditioning, and protective-gear safety protocols for district and state combat athletes.",
+      "memberPhotograph": "about/coach-head-sanda.webp",
+      "zone": "Puri Sadar & Nimapada",
+      "tenure": "[2024–2028]",
+      "credentials": "WAI National Sanda Coach & Judge",
+      "contact": "[sanda@puriwushu.org]",
+      "displayOrder": 6,
+      "showMemberProfile": true,
+      "reportsTo": "general-secretary"
+    },
+    {
+      "id": "technical-director",
+      "memberDisplayName": "[Director Name]",
+      "designation": "Other",
+      "roleTitle": "Technical Director",
+      "subtitle": "Referee Panel & Rules Compliance",
+      "shortProfile": "Coordinates certified referee briefings, scoring table standards, and IWUF/WAI rulebook compliance across all Puri District Wushu tournaments.",
+      "memberPhotograph": "about/official-technical-referee.webp",
+      "zone": "Puri District",
+      "tenure": "[2024–2028]",
+      "credentials": "National Grade-A Wushu Referee",
+      "contact": "[technical@puriwushu.org]",
+      "displayOrder": 7,
+      "showMemberProfile": true,
+      "reportsTo": "general-secretary"
+    },
+    {
+      "id": "joint-secretary",
+      "memberDisplayName": "[Member Name]",
+      "designation": "Executive Member",
+      "roleTitle": "Joint Secretary",
+      "subtitle": "Athlete Welfare & Grassroots Development",
+      "shortProfile": "Supports women’s wing initiatives, junior talent scouting, and block-level dojo coordination across Konark, Pipili, and Nimapada.",
+      "memberPhotograph": "about/member-womens-coordinator.webp",
+      "zone": "Konark & Nimapada",
+      "tenure": "[2024–2028]",
+      "credentials": "WAO Accredited Coordinator",
+      "contact": "[jointsec@puriwushu.org]",
+      "displayOrder": 8,
+      "showMemberProfile": true,
+      "reportsTo": "general-secretary"
+    },
+    {
+      "id": "secretary-records",
+      "memberDisplayName": "[Secretary Name]",
+      "designation": "Secretary",
+      "roleTitle": "Secretary • Records",
+      "subtitle": "Tournament Coordination & Records",
+      "shortProfile": "Coordinates district event entries, athlete eligibility verification, and official tournament documentation across Puri dojos.",
+      "memberPhotograph": "about/member-general-secretary.webp",
+      "zone": "Puri District",
+      "tenure": "[2024–2028]",
+      "credentials": "WAO District Records Officer",
+      "contact": "[records@puriwushu.org]",
+      "displayOrder": 9,
+      "showMemberProfile": true,
+      "reportsTo": "general-secretary"
+    },
+    {
+      "id": "executive-member-1",
+      "memberDisplayName": "[Exec Member Name]",
+      "designation": "Executive Member",
+      "subtitle": "School & Youth Outreach Committee",
+      "shortProfile": "Supports school-level Wushu demonstrations, sub-junior festival coordination, and parent-athlete orientation.",
+      "memberPhotograph": "about/member-executive-events.webp",
+      "zone": "Puri Sadar & Pipili",
+      "tenure": "[2024–2028]",
+      "credentials": "Executive Council Member",
+      "contact": "[exec1@puriwushu.org]",
+      "displayOrder": 10,
+      "showMemberProfile": true,
+      "reportsTo": "president"
+    },
+    {
+      "id": "executive-member-2",
+      "memberDisplayName": "[Exec Member Name]",
+      "designation": "Executive Member",
+      "subtitle": "Dojo Infrastructure & Equipment",
+      "shortProfile": "Assists with mat safety audits, protective gear distribution, and district training camp logistics.",
+      "memberPhotograph": "about/member-executive-logistics.webp",
+      "zone": "Konark & Nimapada",
+      "tenure": "[2024–2028]",
+      "credentials": "Executive Council Member",
+      "contact": "[exec2@puriwushu.org]",
+      "displayOrder": 11,
+      "showMemberProfile": true,
+      "reportsTo": "vice-president"
+    },
+    {
+      "id": "other-advisor",
+      "memberDisplayName": "[Advisor Name]",
+      "designation": "Other",
+      "roleTitle": "Other • Advisor",
+      "subtitle": "Senior Technical & Governance Advisor",
+      "shortProfile": "Provides advisory guidance on athlete welfare, medical support at championships, and long-term district sports development.",
+      "memberPhotograph": "about/advisor-sports-welfare.webp",
+      "zone": "Puri District",
+      "tenure": "[2024–2028]",
+      "credentials": "Honorary District Sports Advisor",
+      "contact": "[advisor@puriwushu.org]",
+      "displayOrder": 12,
+      "showMemberProfile": true,
+      "reportsTo": "president"
+    }
+  ],
+  "dojosPageConfig": {
+    "headingPrimary": "EXPLORE OUR DOJOS.",
+    "headingAccent": "TRAIN ACROSS PURI.",
+    "subtitle": "Discover Wushu Association of Odisha-affiliated training centres across Puri Sadar, Konark, Pipili, and Nimapada—built for disciplined Taolu forms and Sanda combat conditioning.",
+    "heroButtonLabel": "Browse Centres",
+    "heroButtonDestination": "#dojo-directory",
+    "heroImage": "dojos/hero-training-hall-mats.webp",
+    "heroImageAlt": "Flagship Puri District Wushu Association training hall with competition mats",
+    "mapSectionHeading": "Find a Dojo Near You",
+    "showDistrictMap": true,
+    "trainingStandardsImage": "dojos/training-standards-lei-tai.webp",
+    "trainingStandardsAlt": "Elevated Sanda lei tai platform and weaponry wall inside Puri Wushu training facility",
+    "trainingStandardsHeading": "Built for Championship Readiness",
+    "trainingStandardsDescription": "Every affiliated Puri Wushu dojo maintains standardized safety flooring, regulated sparring gear, and WAO-certified coaching.",
+    "trainingStandards": [
+      "Competition-grade Taolu mats & Sanda lei tai safety gear",
+      "Traditional weaponry racks for staff, broadsword & spear",
+      "Structured pathway to District & Odisha State selections"
+    ]
+  },
+  "dojos": [
+    {
+      "id": "puri-sadar",
+      "slug": "puri-sadar-central-dojo",
+      "centreName": "[Puri Sadar Central Dojo]",
+      "shortOverview": "Flagship district centre for sub-junior, junior, and senior state-team preparation.",
+      "detailedOverview": "Flagship district training headquarters for sub-junior, junior, and senior athletes preparing for Odisha State and National Wushu Championships.",
+      "address": "[Indoor Hall / Landmark, Puri Sadar, Odisha]",
+      "fullAddress": "[Indoor Hall / Landmark, Puri Sadar, Puri District, Odisha]",
+      "locationLocality": "Puri Sadar",
+      "searchKeywords": "Puri Sadar HQ Taolu Sanda Indoor Hall Flagship",
+      "cardPhotograph": "dojos/dojo-puri-sadar-hall.webp",
+      "cardAlt": "Evening Taolu and Sanda class at Puri Sadar Wushu Dojo",
+      "contactPhone": "+91-XXXXXXXXXX",
+      "contactEmail": "centre@example.org",
+      "mapLocationLink": "https://maps.google.com/?q=Puri+Sadar,Puri,Odisha",
+      "disciplinesOffered": "Both",
+      "disciplinesBadge": "Taolu & Sanda",
+      "focusBadge": "All Age Divisions",
+      "trainingDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "trainingTimings": "[6:00 AM – 8:00 AM | 5:00 PM – 7:30 PM]",
+      "batches": [
+        "Sub-Junior (U-12 / U-14): 6:00 AM – 7:30 AM",
+        "Junior & Senior Taolu: 5:00 PM – 6:30 PM",
+        "Sanda Combat Squad: 6:00 PM – 7:30 PM"
+      ],
+      "facilities": "Regulation Taolu carpet & shock-absorbent mats; Elevated Sanda lei tai training platform & guards; Full weaponry rack (staff, broadsword, spear, taiji sword)",
+      "featuredOnDirectory": true,
+      "showOnHomepage": true,
+      "showOnDistrictMap": true,
+      "mapMarkerLabel": "Puri Sadar Central Dojo HQ",
+      "mapRegionTag": "HQ",
+      "mapCoords": {
+        "x": 270,
+        "y": 315
+      },
+      "detailPageDestination": "/dojos/puri-sadar-central-dojo",
+      "displayOrder": 1,
+      "publishListing": true
+    },
+    {
+      "id": "konark",
+      "slug": "konark-coastal-wushu-centre",
+      "centreName": "[Konark Coastal Wushu Centre]",
+      "shortOverview": "Dedicated to traditional bare-hand forms, weapon routines, and foundational conditioning.",
+      "detailedOverview": "Dedicated coastal centre focused on foundational stance discipline, bare-hand Taolu routines, and beginner-friendly youth conditioning.",
+      "address": "[Training Centre Address, Konark, Puri]",
+      "fullAddress": "[Training Centre Address, Konark, Puri District, Odisha]",
+      "locationLocality": "Konark",
+      "searchKeywords": "Konark Coastal Taolu Basics Weapons Taiji Beginner",
+      "cardPhotograph": "dojos/dojo-konark-coastal.webp",
+      "cardAlt": "Sunlit coastal Wushu training hall in Konark",
+      "contactPhone": "+91-XXXXXXXXXX",
+      "contactEmail": "centre@example.org",
+      "mapLocationLink": "https://maps.google.com/?q=Konark,Puri,Odisha",
+      "disciplinesOffered": "Both",
+      "disciplinesBadge": "Taolu & Basics",
+      "focusBadge": "Beginner Friendly",
+      "trainingDays": ["Monday", "Wednesday", "Friday", "Saturday"],
+      "trainingTimings": "[6:00 AM – 7:30 AM | 4:30 PM – 6:30 PM]",
+      "batches": [
+        "Morning Fitness & Taiji: 6:00 AM – 7:30 AM",
+        "Sub-Junior Evening Batch: 4:30 PM – 5:45 PM",
+        "Junior Forms & Weapons: 5:45 PM – 6:30 PM"
+      ],
+      "facilities": "Open-air ventilated coastal training floor; Beginner safety mats & kicking shields; Junior wooden & competition practice weapons",
+      "featuredOnDirectory": true,
+      "showOnHomepage": true,
+      "showOnDistrictMap": true,
+      "mapMarkerLabel": "Konark Coastal Centre",
+      "mapRegionTag": "East",
+      "mapCoords": {
+        "x": 575,
+        "y": 265
+      },
+      "detailPageDestination": "/dojos/konark-coastal-wushu-centre",
+      "displayOrder": 2,
+      "publishListing": true
+    },
+    {
+      "id": "pipili",
+      "slug": "pipili-youth-wushu-academy",
+      "centreName": "[Pipili Youth Wushu Academy]",
+      "shortOverview": "Focused on school-age flexibility, stance discipline, and district championship readiness.",
+      "detailedOverview": "School-age development academy specializing in Sub-Junior agility, flexibility, stance discipline, and district championship readiness.",
+      "address": "[Academy Hall, Pipili, Puri District]",
+      "fullAddress": "[Academy Hall, Pipili, Puri District, Odisha]",
+      "locationLocality": "Pipili",
+      "searchKeywords": "Pipili Youth School Sub-Junior Taolu Flexibility",
+      "cardPhotograph": "dojos/dojo-pipili-youth.webp",
+      "cardAlt": "Youth Wushu stretching and basics session in Pipili",
+      "contactPhone": "+91-XXXXXXXXXX",
+      "contactEmail": "centre@example.org",
+      "mapLocationLink": "https://maps.google.com/?q=Pipili,Puri,Odisha",
+      "disciplinesOffered": "Taolu",
+      "disciplinesBadge": "Youth & Taolu",
+      "focusBadge": "Sub-Junior Focus",
+      "trainingDays": ["Tuesday", "Thursday", "Saturday", "Sunday"],
+      "trainingTimings": "[4:00 PM – 6:30 PM | Sat–Sun Morning]",
+      "batches": [
+        "Sub-Junior Beginners: 4:00 PM – 5:15 PM",
+        "Intermediate & District Squad: 5:15 PM – 6:30 PM",
+        "Weekend Special Clinic: Sat–Sun 6:30 AM – 8:30 AM"
+      ],
+      "facilities": "Padded youth acrobatics & tumbling strip; Mirror wall for stance & posture alignment; First-aid station & parent viewing gallery",
+      "featuredOnDirectory": true,
+      "showOnHomepage": true,
+      "showOnDistrictMap": true,
+      "mapMarkerLabel": "Pipili Youth Academy",
+      "mapRegionTag": "North",
+      "mapCoords": {
+        "x": 235,
+        "y": 78
+      },
+      "detailPageDestination": "/dojos/pipili-youth-wushu-academy",
+      "displayOrder": 3,
+      "publishListing": true
+    },
+    {
+      "id": "nimapada",
+      "slug": "nimapada-sanda-combat-hall",
+      "centreName": "[Nimapada Sanda Combat Hall]",
+      "shortOverview": "Equipped for Sanda kickboxing, takedown defense, padwork, and strength conditioning.",
+      "detailedOverview": "Combat-focused training hall equipped for Sanda kickboxing, takedown defense, heavy-bag padwork, and strength conditioning.",
+      "address": "[Combat Hall Address, Nimapada, Puri]",
+      "fullAddress": "[Combat Hall Address, Nimapada, Puri District, Odisha]",
+      "locationLocality": "Nimapada",
+      "searchKeywords": "Nimapada Sanda Combat Kickboxing Sparring Fitness",
+      "cardPhotograph": "dojos/dojo-nimapada-sanda.webp",
+      "cardAlt": "Sanda heavy-bag and padwork conditioning area in Nimapada",
+      "contactPhone": "+91-XXXXXXXXXX",
+      "contactEmail": "centre@example.org",
+      "mapLocationLink": "https://maps.google.com/?q=Nimapada,Puri,Odisha",
+      "disciplinesOffered": "Sanda",
+      "disciplinesBadge": "Sanda & Fitness",
+      "focusBadge": "Sanda & Sparring",
+      "trainingDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "trainingTimings": "[5:30 AM – 7:30 AM | 5:30 PM – 8:00 PM]",
+      "batches": [
+        "Morning Conditioning: 5:30 AM – 7:30 AM",
+        "Junior Sanda Fundamentals: 5:30 PM – 6:45 PM",
+        "Senior Sparring & Padwork: 6:45 PM – 8:00 PM"
+      ],
+      "facilities": "Heavy punching bags, Thai pads & focus mitts; Full Sanda protective headgear, chest guards & gloves; Interlocking EVA combat floor mats",
+      "featuredOnDirectory": false,
+      "showOnHomepage": false,
+      "showOnDistrictMap": true,
+      "mapMarkerLabel": "Nimapada Sanda Hall",
+      "mapRegionTag": "NE",
+      "mapCoords": {
+        "x": 540,
+        "y": 135
+      },
+      "detailPageDestination": "/dojos/nimapada-sanda-combat-hall",
+      "displayOrder": 4,
+      "publishListing": true
+    }
+  ],
+  "dojoCoaches": [
+    {
+      "id": "coach-puri-1",
+      "coachName": "[Head Coach Name]",
+      "coachRole": "Head Coach",
+      "trainingCentreId": "puri-sadar",
+      "disciplinesCoached": "Taolu",
+      "coachingQualification": "NIS Diploma in Wushu & WAI Level-2",
+      "coachingExperienceYears": 12,
+      "shortProfile": "Leads district Taolu bare-hand and weapon form preparation for state and national podium contenders.",
+      "coachPhotograph": "about/coach-head-taolu.webp",
+      "contactPhone": "[Private]",
+      "contactEmail": "private@example.org",
+      "showContactPhonePublicly": false,
+      "showContactEmailPublicly": false,
+      "showCoachProfile": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "coach-puri-2",
+      "coachName": "[Assistant Coach Name]",
+      "coachRole": "Assistant Coach",
+      "trainingCentreId": "puri-sadar",
+      "disciplinesCoached": "Sanda",
+      "coachingQualification": "WAO Accredited Sanda Coach & Referee",
+      "coachingExperienceYears": 9,
+      "shortProfile": "Specializes in lei tai ring strategy, takedown defense, and weight-division conditioning.",
+      "coachPhotograph": "about/coach-head-sanda.webp",
+      "contactPhone": "[Private]",
+      "contactEmail": "private@example.org",
+      "showContactPhonePublicly": false,
+      "showContactEmailPublicly": false,
+      "showCoachProfile": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "coach-konark-1",
+      "coachName": "[Konark Head Coach]",
+      "coachRole": "Head Coach",
+      "trainingCentreId": "konark",
+      "disciplinesCoached": "Both",
+      "coachingQualification": "WAO State Certified Wushu Instructor",
+      "coachingExperienceYears": 8,
+      "shortProfile": "Guides coastal athletes from foundational stances to district-level Changquan and Taijiquan forms.",
+      "coachPhotograph": "about/coach-head-taolu.webp",
+      "contactPhone": "[Private]",
+      "contactEmail": "private@example.org",
+      "showContactPhonePublicly": false,
+      "showContactEmailPublicly": false,
+      "showCoachProfile": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "coach-konark-2",
+      "coachName": "[Konark Assistant Coach]",
+      "coachRole": "Coach",
+      "trainingCentreId": "konark",
+      "disciplinesCoached": "Taolu",
+      "coachingQualification": "District Level Coaching Certificate",
+      "coachingExperienceYears": 5,
+      "shortProfile": "Focuses on youth flexibility, basic kicks, and school-level beginner onboarding.",
+      "coachPhotograph": "about/advisor-sports-welfare.webp",
+      "contactPhone": "[Private]",
+      "contactEmail": "private@example.org",
+      "showContactPhonePublicly": false,
+      "showContactEmailPublicly": false,
+      "showCoachProfile": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "coach-pipili-1",
+      "coachName": "[Pipili Head Coach]",
+      "coachRole": "Head Coach",
+      "trainingCentreId": "pipili",
+      "disciplinesCoached": "Taolu",
+      "coachingQualification": "WAI National Coaching Seminar Graduate",
+      "coachingExperienceYears": 7,
+      "shortProfile": "Mentors Sub-Junior and Junior Taolu athletes on jumping kicks, balance, and competition form execution.",
+      "coachPhotograph": "about/advisor-sports-welfare.webp",
+      "contactPhone": "[Private]",
+      "contactEmail": "private@example.org",
+      "showContactPhonePublicly": false,
+      "showContactEmailPublicly": false,
+      "showCoachProfile": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "coach-pipili-2",
+      "coachName": "[Pipili Technical Coach]",
+      "coachRole": "Assistant Coach",
+      "trainingCentreId": "pipili",
+      "disciplinesCoached": "Both",
+      "coachingQualification": "WAO District Referee & Form Judge",
+      "coachingExperienceYears": 6,
+      "shortProfile": "Oversees competition scoring rules, form deductions, and weekend technical clinics.",
+      "coachPhotograph": "about/official-technical-referee.webp",
+      "contactPhone": "[Private]",
+      "contactEmail": "private@example.org",
+      "showContactPhonePublicly": false,
+      "showContactEmailPublicly": false,
+      "showCoachProfile": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "coach-nimapada-1",
+      "coachName": "[Nimapada Head Coach]",
+      "coachRole": "Head Coach",
+      "trainingCentreId": "nimapada",
+      "disciplinesCoached": "Sanda",
+      "coachingQualification": "State Panel Sanda Coach • WAO Certified",
+      "coachingExperienceYears": 10,
+      "shortProfile": "Directs full-contact Sanda sparring, clinch throws, and tactical bout preparation for state squads.",
+      "coachPhotograph": "about/coach-head-sanda.webp",
+      "contactPhone": "[Private]",
+      "contactEmail": "private@example.org",
+      "showContactPhonePublicly": false,
+      "showContactEmailPublicly": false,
+      "showCoachProfile": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "coach-nimapada-2",
+      "coachName": "[Conditioning Coach]",
+      "coachRole": "Coach",
+      "trainingCentreId": "nimapada",
+      "disciplinesCoached": "Sanda",
+      "coachingQualification": "Certified Strength & Conditioning Trainer",
+      "coachingExperienceYears": 6,
+      "shortProfile": "Runs heavy-bag padwork, agility ladders, and weight-class endurance programming.",
+      "coachPhotograph": "about/advisor-sports-welfare.webp",
+      "contactPhone": "[Private]",
+      "contactEmail": "private@example.org",
+      "showContactPhonePublicly": false,
+      "showContactEmailPublicly": false,
+      "showCoachProfile": true,
+      "displayOrder": 2
+    }
+  ],
+  "dojoGalleryItems": [
+    {
+      "id": "dg-puri-1",
+      "dojoId": "puri-sadar",
+      "galleryItemTitle": "Evening Taolu & Sanda Floor Session",
+      "mediaThumbnail": "dojos/dojo-puri-sadar-hall.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 1
+    },
+    {
+      "id": "dg-puri-2",
+      "dojoId": "puri-sadar",
+      "galleryItemTitle": "Elevated Sanda Lei Tai Training Platform",
+      "mediaThumbnail": "dojos/training-standards-lei-tai.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 2
+    },
+    {
+      "id": "dg-puri-3",
+      "dojoId": "puri-sadar",
+      "galleryItemTitle": "Traditional Wushu Weaponry Wall",
+      "mediaThumbnail": "about/traditional-weapon-rack.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 3
+    },
+    {
+      "id": "dg-konark-1",
+      "dojoId": "konark",
+      "galleryItemTitle": "Sunlit Coastal Training Hall, Konark",
+      "mediaThumbnail": "dojos/dojo-konark-coastal.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 1
+    },
+    {
+      "id": "dg-konark-2",
+      "dojoId": "konark",
+      "galleryItemTitle": "Traditional Staff & Weaponry Practice",
+      "mediaThumbnail": "gallery/dojo-weapon-form-practice.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 2
+    },
+    {
+      "id": "dg-pipili-1",
+      "dojoId": "pipili",
+      "galleryItemTitle": "Youth Flexibility & Stance Lineup, Pipili",
+      "mediaThumbnail": "dojos/dojo-pipili-youth.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 1
+    },
+    {
+      "id": "dg-pipili-2",
+      "dojoId": "pipili",
+      "galleryItemTitle": "Sub-Junior Salutation & Discipline",
+      "mediaThumbnail": "about/youth-athletes-bowing.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 2
+    },
+    {
+      "id": "dg-nimapada-1",
+      "dojoId": "nimapada",
+      "galleryItemTitle": "Heavy-Bag & Padwork Area, Nimapada",
+      "mediaThumbnail": "dojos/dojo-nimapada-sanda.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 1
+    },
+    {
+      "id": "dg-nimapada-2",
+      "dojoId": "nimapada",
+      "galleryItemTitle": "Sanda Protective Gear Sparring",
+      "mediaThumbnail": "about/sanda-sparring-session.webp",
+      "mediaType": "Photograph",
+      "displayOrder": 2
+    }
+  ],
+  "dojoTestimonials": [
+    {
+      "id": "dt-1",
+      "dojoId": "puri-sadar",
+      "dojoName": "Puri Sadar Central Dojo",
+      "personDisplayName": "[Athlete Name]",
+      "role": "Athlete",
+      "contextLine": "Junior Taolu Squad",
+      "testimonialText": "“Structured morning and evening Taolu sessions at Puri Sadar helped me win my first Odisha State medal.”",
+      "approvedForPublication": true
+    },
+    {
+      "id": "dt-2",
+      "dojoId": "konark",
+      "dojoName": "Konark Coastal Centre",
+      "personDisplayName": "[Parent Name]",
+      "role": "Parent / Guardian",
+      "contextLine": "Sub-Junior Parent",
+      "testimonialText": "“The coastal centre welcomes beginners warmly—my daughter’s balance and confidence improved within three months.”",
+      "approvedForPublication": true
+    },
+    {
+      "id": "dt-3",
+      "dojoId": "pipili",
+      "dojoName": "Pipili Youth Academy",
+      "personDisplayName": "[Athlete Name]",
+      "role": "Athlete",
+      "contextLine": "Sub-Junior Finalist",
+      "testimonialText": "“Weekend technical clinics and stance drills at Pipili prepared our school team for district podium finishes.”",
+      "approvedForPublication": true
+    },
+    {
+      "id": "dt-4",
+      "dojoId": "nimapada",
+      "dojoName": "Nimapada Sanda Hall",
+      "personDisplayName": "[Athlete Name]",
+      "role": "Athlete",
+      "contextLine": "Senior Sanda Fighter",
+      "testimonialText": "“Proper Sanda guards, heavy-bag padwork, and tactical sparring made me ready for state-level combat bouts.”",
+      "approvedForPublication": true
+    }
+  ],
+  "newsHeroConfig": {
+    "headingPrimary": "District Updates.",
+    "headingAccent": "Every Victory Shared.",
+    "subtitle": "Official bulletins, championship notices, and training camp updates from Puri District Wushu Association.",
+    "heroImage": "news/hero-state-trials-warmup.webp",
+    "heroImageAlt": "Puri Wushu athletes warming up for state selection trials"
+  },
+  "news": [
+    {
+      "id": "state-championship",
+      "headline": "Puri Contingent Prepares for Odisha State Wushu Championship",
+      "summary": "District championship qualifiers across sub-junior, junior, and senior categories conclude with official squad rosters finalized.",
+      "fullArticleContent": [
+        "Following rigorous district-level selection trials across Puri Sadar, Konark, Pipili, and Nimapada, the Puri District Wushu Association has finalized its official contingent for the upcoming Odisha State Wushu Championship.",
+        "Athletes have been selected across sub-junior, junior, and senior categories in both Taolu (Changquan, Nanquan, Taijiquan, and weapon routines) and Sanda (lei tai weight divisions).",
+        "All selected squad members will report for mandatory pre-championship orientation, weigh-in verification, and uniform distribution at the Puri District Central Dojo prior to departure."
+      ],
+      "highlights": [
+        "Categories: Sub-Junior, Junior & Senior (Taolu and Sanda)",
+        "Affiliated Centres: Puri Sadar, Konark, Pipili & Nimapada",
+        "Reporting: WAO athlete ID cards and medical clearance required"
+      ],
+      "mainPhotograph": "news/article-state-championship-awards.webp",
+      "mainPhotoAlt": "Puri Wushu team at State Championship awards",
+      "additionalPhotographs": [
+        {
+          "src": "about/hero-squad-formation.webp",
+          "alt": "Puri District squad formation"
+        },
+        {
+          "src": "achievements/district-subjunior-trophy-2025.webp",
+          "alt": "State Championship team trophy"
+        }
+      ],
+      "publicationDate": "2026-12-10",
+      "displayDate": "[10 December 2026]",
+      "newsCategory": "Competition",
+      "filterGroup": "updates",
+      "relevantLink": "/events",
+      "videoLink": "/gallery#video-highlights",
+      "videoLabel": "Squad Orientation & Final Sparring Highlights (01:45)",
+      "videoPoster": "gallery/video-district-championship-finals.webp",
+      "authorSourceCredit": "Puri District Wushu Secretariat • Official Release",
+      "featuredArticle": true,
+      "publishArticle": true,
+      "showOnHomepage": true,
+      "relatedNoticeIds": ["notice-weigh-in", "notice-athlete-id"],
+      "relatedArticleIds": ["sanda-camp", "national-camp"]
+    },
+    {
+      "id": "sanda-camp",
+      "headline": "High-Intensity Sanda Conditioning Camp Concludes at Puri Central Hall",
+      "summary": "Two-week intensive sparring and footwork camp hosted at Puri central training hall.",
+      "fullArticleContent": [
+        "The Puri District Wushu Association successfully hosted a two-week intensive Sanda conditioning and sparring camp at the Puri central training hall.",
+        "Led by accredited district and state Sanda coaches, sessions focused on ring footwork, combination striking, takedown defense, and bout pacing under official WAI and IWUF rules.",
+        "Athletes also participated in simulated lei tai bouts officiated by certified district referees to sharpen scoring awareness ahead of state-level selections."
+      ],
+      "highlights": [
+        "Focus: Footwork, takedown defense, and lei tai bout strategy",
+        "Officiating: Live scoring drills with accredited WAO referees",
+        "Participants: Junior and senior Sanda squads across Puri"
+      ],
+      "mainPhotograph": "news/article-sanda-sparring-camp.webp",
+      "mainPhotoAlt": "Sanda sparring camp",
+      "additionalPhotographs": [
+        {
+          "src": "about/sanda-sparring-session.webp",
+          "alt": "Sanda lei tai sparring drills"
+        },
+        {
+          "src": "about/sanda-padwork-coaching.webp",
+          "alt": "Heavy padwork conditioning"
+        }
+      ],
+      "publicationDate": "2026-12-06",
+      "displayDate": "[06 December 2026]",
+      "newsCategory": "Training Camp",
+      "filterGroup": "updates",
+      "relevantLink": "/events",
+      "videoLink": "/gallery#video-highlights",
+      "videoLabel": "Lei Tai Footwork & Takedown Camp Reel (02:15)",
+      "videoPoster": "about/sanda-sparring-session.webp",
+      "authorSourceCredit": "Technical & Sanda Coaching Desk",
+      "featuredArticle": false,
+      "publishArticle": true,
+      "showOnHomepage": true,
+      "relatedNoticeIds": ["notice-camp"],
+      "relatedArticleIds": ["state-championship", "national-camp"]
+    },
+    {
+      "id": "national-camp",
+      "headline": "National Camp Selections Announced for Puri District Medalists",
+      "summary": "Selected Puri district athletes invited to join the upcoming Odisha state coaching camp.",
+      "fullArticleContent": [
+        "Several standout medalists from Puri District Wushu Association have been invited to join the upcoming Odisha state coaching camp in preparation for the National Wushu Championships.",
+        "Selection was based on consistent podium finishes at the Odisha State Wushu Championship and technical evaluations conducted by the WAO selection committee.",
+        "The association congratulates all selected athletes and their dojo coaches for upholding Puri’s proud martial arts standard."
+      ],
+      "highlights": [
+        "Selection Basis: State Championship medalists & technical trials",
+        "Disciplines: Taolu bare-hand/weapon forms & Sanda weight classes",
+        "Next Step: State squad reporting circular issued via WAO"
+      ],
+      "mainPhotograph": "news/article-national-camp-selected.webp",
+      "mainPhotoAlt": "Selected Odisha Wushu athletes at national camp",
+      "additionalPhotographs": [
+        {
+          "src": "achievements/hero-podium-celebration.webp",
+          "alt": "Selected athletes on podium"
+        },
+        {
+          "src": "about/coach-head-taolu.webp",
+          "alt": "Taolu coaching staff"
+        }
+      ],
+      "publicationDate": "2026-12-01",
+      "displayDate": "[01 December 2026]",
+      "newsCategory": "Selection",
+      "filterGroup": "announcements",
+      "relevantLink": "/achievements",
+      "videoLink": "/gallery#video-highlights",
+      "videoLabel": "National Camp Qualifiers Spotlight (01:30)",
+      "videoPoster": "gallery/video-state-podium-moments.webp",
+      "authorSourceCredit": "Wushu Association of Odisha / Puri Media Desk",
+      "featuredArticle": false,
+      "publishArticle": true,
+      "showOnHomepage": true,
+      "relatedNoticeIds": ["notice-athlete-id"],
+      "relatedArticleIds": ["state-championship", "sanda-camp"]
+    }
+  ],
+  "announcements": [
+    {
+      "id": "notice-camp",
+      "noticeTitle": "District Training Camp Notice",
+      "noticeSummary": "Reporting instructions, gear checklist, and morning/evening session schedule for selected athletes and guardians.",
+      "noticeContent": "All affiliated dojo athletes registered for the Puri District Wushu Training Camp are requested to report 20 minutes prior to their scheduled batch with training uniform, water bottle, and parent consent slip.",
+      "noticeDate": "2026-12-12",
+      "displayDate": "[12 December 2026]",
+      "noticeCategory": "Important Notice",
+      "attachmentPoster": "gallery/video-district-championship-finals.webp",
+      "relatedDocumentLink": "[Approved Notice PDF URL]",
+      "expiryDisplayUntilDate": "2027-03-31",
+      "pinToTop": true,
+      "publishNotice": true
+    },
+    {
+      "id": "notice-weigh-in",
+      "noticeTitle": "Mandatory Weigh-in & Document Verification Circular",
+      "noticeSummary": "Age proof, Aadhaar/birth certificate verification, and WAO athlete ID checks for district championship entrants.",
+      "noticeContent": "Dojo coaches must submit verified entry forms and medical fitness declarations for all Sub-Junior, Junior, and Senior competitors prior to the official weigh-in window.",
+      "noticeDate": "2026-12-11",
+      "displayDate": "[11 December 2026]",
+      "noticeCategory": "Registration",
+      "attachmentPoster": null,
+      "relatedDocumentLink": "[Approved Circular PDF URL]",
+      "expiryDisplayUntilDate": "2027-03-31",
+      "pinToTop": true,
+      "publishNotice": true
+    },
+    {
+      "id": "notice-athlete-id",
+      "noticeTitle": "Annual Athlete ID Card & WAO Registration Notice",
+      "noticeSummary": "District athletes are advised to renew annual Wushu Association of Odisha registration through their respective dojos.",
+      "noticeContent": "Updated athlete ID cards are required for participation in all district and state-level Taolu and Sanda events. Contact your head coach or the association office for submission timelines.",
+      "noticeDate": "2026-12-08",
+      "displayDate": "[08 December 2026]",
+      "noticeCategory": "Announcement",
+      "attachmentPoster": null,
+      "relatedDocumentLink": "[Approved Registration PDF URL]",
+      "expiryDisplayUntilDate": null,
+      "pinToTop": false,
+      "publishNotice": true
+    }
+  ],
+  "eventsHeroConfig": {
+    "headingPrimary": "Competitions",
+    "headingAccent": "& Camps",
+    "subtitle": "Official district championships, coaching camps, and certified seminars across Puri, Odisha.",
+    "heroImage": "events/hero-championship-arena.webp",
+    "heroImageAlt": "Indoor Wushu championship arena in India"
+  },
+  "eventCalendarConfig": {
+    "calendarHeading": "Upcoming Events & Calendar",
+    "calendarIntroduction": "Explore upcoming and past association activities across Puri district.",
+    "defaultEventFilter": "Upcoming",
+    "showCalendarView": true,
+    "showListView": true,
+    "calendarDisplayRange": "Month",
+    "emptyStateMessage": "No events to display for this selection.",
+    "defaultCursor": {
+      "year": 2026,
+      "month": 11
+    },
+    "weekdays": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+    "timeframeOptions": [
+      {
+        "value": "All",
+        "label": "All"
+      },
+      {
+        "value": "Upcoming",
+        "label": "Upcoming"
+      },
+      {
+        "value": "Past",
+        "label": "Past"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "district-championship",
+      "eventName": "Puri District Wushu Championship",
+      "shortSummary": "Annual district-level Taolu and Sanda competition across sub-junior, junior, and senior categories for all affiliated Puri dojos.",
+      "fullEventDescription": "Official annual district selection championship for Sub-Junior, Junior, and Senior athletes across Taolu forms and Sanda weight categories, governed by Wushu Association of Odisha rules.",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-21",
+      "displayDate": "[20–21 December 2026]",
+      "startTime": "09:00 AM",
+      "endTime": "05:00 PM",
+      "venueName": "[Indoor Stadium / Venue, Puri]",
+      "venueAddress": "[Indoor Sports Hall, Puri, Odisha]",
+      "mapLink": "https://maps.google.com/?q=Puri,Odisha",
+      "eventLevel": "District",
+      "eventType": "Championship",
+      "registrationInformation": "Submit dojo-endorsed entry forms and DOB/Aadhaar verification 7 days prior to weigh-in.",
+      "registrationLink": "/contact-us",
+      "poster": "events/poster-district-championship.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Published",
+      "statusBadge": "Open for Entries",
+      "showOnHomepage": true,
+      "calendarColorClass": "bg-temple-gold text-on-temple-gold",
+      "calendarDotClass": "bg-temple-gold",
+      "timeframe": "upcoming",
+      "details": {
+        "additionalEventInformation": "All athletes must carry valid WAO registration IDs and medical fitness clearance.",
+        "contactForEventEnquiries": "Association Office (Mon–Sat, 10:00 AM – 5:00 PM)",
+        "enquiryEmailPhone": "events@example.org / +91-XXXXXXXXXX",
+        "eventDetailMedia": []
+      }
+    },
+    {
+      "id": "taolu-camp",
+      "eventName": "District Taolu & Weaponry Intensive",
+      "shortSummary": "Focused technical camp covering Changquan, Nanquan, Taijiquan, and traditional straight-sword & staff routines.",
+      "fullEventDescription": "Three-day technical progression camp led by senior state-panel Taolu coaches focusing on stance transitions, jumping difficulties, and straight-sword / staff execution.",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-28",
+      "displayDate": "[26–28 December 2026] • All Age Groups",
+      "startTime": "06:30 AM",
+      "endTime": "06:00 PM",
+      "venueName": "[Konark Zone Training Hall]",
+      "venueAddress": "[Konark, Puri District, Odisha]",
+      "mapLink": "https://maps.google.com/?q=Konark,Puri,Odisha",
+      "eventLevel": "District",
+      "eventType": "Training Camp",
+      "registrationInformation": "Open to affiliated Puri district dojo students. Register through your dojo head coach.",
+      "registrationLink": "/contact-us",
+      "poster": "events/poster-taolu-training-camp.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Published",
+      "statusBadge": "Scheduled",
+      "showOnHomepage": true,
+      "calendarColorClass": "bg-deep-dark-teal text-on-deep-dark-teal",
+      "calendarDotClass": "bg-deep-dark-teal dark:bg-ocean-teal",
+      "timeframe": "upcoming",
+      "details": {
+        "additionalEventInformation": "Participants should bring practice staff/sword apparatus if available.",
+        "contactForEventEnquiries": "Coaching Coordination Desk",
+        "enquiryEmailPhone": "events@example.org / +91-XXXXXXXXXX",
+        "eventDetailMedia": []
+      }
+    },
+    {
+      "id": "referee-workshop",
+      "eventName": "Odisha Referee & Judging Workshop",
+      "shortSummary": "Accreditation and rules-update seminar for district referees, dojo instructors, and technical officials.",
+      "fullEventDescription": "Accreditation and IWUF/WAI rules-update seminar for district referees, corner judges, and senior dojo instructors. Revised schedule will be notified to registered officials.",
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "displayDate": "[Date TBA] • Coaches & Referees",
+      "startTime": "09:30 AM",
+      "endTime": "05:00 PM",
+      "venueName": "[Puri Sadar HQ Conference Hall]",
+      "venueAddress": "[Puri Sadar, Puri District, Odisha]",
+      "mapLink": "https://maps.google.com/?q=Puri+Sadar,Puri,Odisha",
+      "eventLevel": "State",
+      "eventType": "Workshop",
+      "registrationInformation": "Application open for certified coaches and existing district technical officials.",
+      "registrationLink": "/contact-us",
+      "poster": "events/poster-referee-seminar.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Cancelled",
+      "statusBadge": "Rescheduled / Cancelled Notice",
+      "showOnHomepage": false,
+      "calendarColorClass": "bg-heritage-red text-on-heritage-red",
+      "calendarDotClass": "bg-heritage-red",
+      "timeframe": "upcoming",
+      "details": {
+        "additionalEventInformation": "Currently marked for rescheduling; revised notification will appear on the News page.",
+        "contactForEventEnquiries": "Technical Committee Office",
+        "enquiryEmailPhone": "events@example.org / +91-XXXXXXXXXX",
+        "eventDetailMedia": []
+      }
+    },
+    {
+      "id": "past-district-meet",
+      "eventName": "Annual Puri District Meet",
+      "shortSummary": "Over [XX+] athletes competed across 14 weight and Taolu divisions.",
+      "fullEventDescription": "Previous annual Puri District Wushu Championship bringing together sub-junior, junior, and senior athletes from affiliated blocks.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-19",
+      "displayDate": "[Year] • Puri",
+      "startTime": "09:00 AM",
+      "endTime": "05:00 PM",
+      "venueName": "[Indoor Hall, Puri]",
+      "venueAddress": "[Puri, Odisha]",
+      "mapLink": null,
+      "eventLevel": "District",
+      "eventType": "Championship",
+      "registrationInformation": "Event concluded.",
+      "registrationLink": null,
+      "poster": "events/poster-state-championship-2025.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Published",
+      "statusBadge": "Completed",
+      "showOnHomepage": false,
+      "timeframe": "past",
+      "details": {
+        "additionalEventInformation": "Medal results archived on the Achievements page.",
+        "contactForEventEnquiries": "Association Office",
+        "enquiryEmailPhone": "events@example.org",
+        "eventDetailMedia": []
+      }
+    },
+    {
+      "id": "past-coastal-invitational",
+      "eventName": "Coastal Odisha Invitational",
+      "shortSummary": "Friendly inter-district showcase uniting Puri, Khordha, and Cuttack squads.",
+      "fullEventDescription": "Inter-district friendly Wushu invitational emphasizing sportsmanship and competitive ring experience.",
+      "startDate": "2025-09-14",
+      "endDate": "2025-09-14",
+      "displayDate": "[Year] • Coastal Zone",
+      "startTime": "09:00 AM",
+      "endTime": "04:00 PM",
+      "venueName": "[Coastal Sports Arena]",
+      "venueAddress": "[Puri District, Odisha]",
+      "mapLink": null,
+      "eventLevel": "State",
+      "eventType": "Championship",
+      "registrationInformation": "Event concluded.",
+      "registrationLink": null,
+      "poster": "events/poster-sanda-sparring-camp.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Published",
+      "statusBadge": "Completed",
+      "showOnHomepage": false,
+      "timeframe": "past",
+      "details": null
+    },
+    {
+      "id": "past-sunrise-demo",
+      "eventName": "Sunrise Wushu Demonstration",
+      "shortSummary": "Public exhibition of traditional forms celebrating martial arts fitness in Puri.",
+      "fullEventDescription": "Community morning showcase of Taijiquan, Changquan, and traditional weaponry along the Puri beachfront.",
+      "startDate": "2025-08-08",
+      "endDate": "2025-08-08",
+      "displayDate": "[Year] • Puri Beach",
+      "startTime": "06:00 AM",
+      "endTime": "08:30 AM",
+      "venueName": "[Puri Beachfront]",
+      "venueAddress": "[Puri, Odisha]",
+      "mapLink": null,
+      "eventLevel": "District",
+      "eventType": "Demonstration",
+      "registrationInformation": "Event concluded.",
+      "registrationLink": null,
+      "poster": "events/poster-beachfront-sunrise-demo.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Published",
+      "statusBadge": "Completed",
+      "showOnHomepage": false,
+      "timeframe": "past",
+      "details": null
+    },
+    {
+      "id": "past-selection-trials",
+      "eventName": "State Selection Trials",
+      "shortSummary": "District squad qualifiers for sub-junior, junior, and senior state rosters.",
+      "fullEventDescription": "Official district selection trials evaluating Taolu routines and Sanda bouts for Odisha State Championship eligibility.",
+      "startDate": "2025-07-10",
+      "endDate": "2025-07-11",
+      "displayDate": "[Year] • Puri Sadar",
+      "startTime": "08:00 AM",
+      "endTime": "05:00 PM",
+      "venueName": "[Puri Sadar Central Hall]",
+      "venueAddress": "[Puri Sadar, Odisha]",
+      "mapLink": null,
+      "eventLevel": "District",
+      "eventType": "Championship",
+      "registrationInformation": "Event concluded.",
+      "registrationLink": null,
+      "poster": "events/poster-school-awareness-camp.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Published",
+      "statusBadge": "Completed",
+      "showOnHomepage": false,
+      "timeframe": "past",
+      "details": null
+    },
+    {
+      "id": "past-summer-taolu",
+      "eventName": "Summer Taolu Intensive",
+      "shortSummary": "Multi-dojo technical clinic covering Changquan, Nanquan, and weapon forms.",
+      "fullEventDescription": "District multi-dojo summer training intensive in Konark.",
+      "startDate": "2025-05-20",
+      "endDate": "2025-05-22",
+      "displayDate": "[Year] • Konark",
+      "startTime": "06:30 AM",
+      "endTime": "05:30 PM",
+      "venueName": "[Konark Coastal Centre]",
+      "venueAddress": "[Konark, Puri]",
+      "mapLink": null,
+      "eventLevel": "District",
+      "eventType": "Training Camp",
+      "registrationInformation": "Event concluded.",
+      "registrationLink": null,
+      "poster": "events/poster-taolu-training-camp.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Published",
+      "statusBadge": "Completed",
+      "showOnHomepage": false,
+      "timeframe": "past",
+      "details": null
+    },
+    {
+      "id": "past-referee-seminar",
+      "eventName": "District Referee Seminar",
+      "shortSummary": "Rules accreditation and lei tai scoring calibration for Puri technical officials.",
+      "fullEventDescription": "District officiating calibration workshop for referees and judges.",
+      "startDate": "2025-03-15",
+      "endDate": "2025-03-15",
+      "displayDate": "[Year] • Puri",
+      "startTime": "09:30 AM",
+      "endTime": "04:30 PM",
+      "venueName": "[Puri Sadar HQ]",
+      "venueAddress": "[Puri, Odisha]",
+      "mapLink": null,
+      "eventLevel": "District",
+      "eventType": "Seminar",
+      "registrationInformation": "Event concluded.",
+      "registrationLink": null,
+      "poster": "events/poster-referee-seminar.webp",
+      "relatedPhotographs": [],
+      "eventStatus": "Published",
+      "statusBadge": "Completed",
+      "showOnHomepage": false,
+      "timeframe": "past",
+      "details": null
+    }
+  ],
+  "subEvents": [
+    {
+      "id": "sub-dc-1",
+      "parentEventId": "district-championship",
+      "subEventName": "Athlete Weigh-In & Document Verification",
+      "subEventDescription": "Mandatory Sanda weight-class check, medical clearance review, and Taolu roster confirmation.",
+      "subEventDate": "2026-12-20",
+      "displayDate": "Day 1",
+      "startTime": "07:30 AM",
+      "endTime": "09:30 AM",
+      "venueArea": "Hall B • Verification Desk",
+      "participationInformation": "All Registered Athletes & Team Coaches",
+      "displayOrder": 1
+    },
+    {
+      "id": "sub-dc-2",
+      "parentEventId": "district-championship",
+      "subEventName": "Taolu Barehand & Weapon Divisions",
+      "subEventDescription": "Changquan, Nanquan, Taijiquan, Jianshu, Daoshu, Gunshu, and Qiangshu competition rounds.",
+      "subEventDate": "2026-12-20",
+      "displayDate": "Day 1",
+      "startTime": "10:00 AM",
+      "endTime": "04:30 PM",
+      "venueArea": "Main Carpet A",
+      "participationInformation": "Sub-Junior, Junior & Senior Taolu Entrants",
+      "displayOrder": 2
+    },
+    {
+      "id": "sub-dc-3",
+      "parentEventId": "district-championship",
+      "subEventName": "Sanda Lei Tai Preliminaries & Finals",
+      "subEventDescription": "Full-contact Sanda bouts across official weight brackets followed by medal ceremonies.",
+      "subEventDate": "2026-12-21",
+      "displayDate": "Day 2",
+      "startTime": "09:00 AM",
+      "endTime": "05:00 PM",
+      "venueArea": "Lei Tai Arena",
+      "participationInformation": "Qualified District Sanda Athletes",
+      "displayOrder": 3
+    },
+    {
+      "id": "sub-tc-1",
+      "parentEventId": "taolu-camp",
+      "subEventName": "Morning Stance & Basic Conditioning",
+      "subEventDescription": "Foundational leg flexibility, balance drills, and Changquan/Nanquan transition footwork.",
+      "subEventDate": "2026-12-26",
+      "displayDate": "Day 1 – Day 3",
+      "startTime": "06:30 AM",
+      "endTime": "09:00 AM",
+      "venueArea": "Main Training Floor",
+      "participationInformation": "All Camp Participants",
+      "displayOrder": 1
+    },
+    {
+      "id": "sub-tc-2",
+      "parentEventId": "taolu-camp",
+      "subEventName": "Weapon Handling & Routine Polishing",
+      "subEventDescription": "Dedicated Daoshu, Jianshu, and Gunshu apparatus control with coach feedback.",
+      "subEventDate": "2026-12-27",
+      "displayDate": "Day 2",
+      "startTime": "03:30 PM",
+      "endTime": "06:00 PM",
+      "venueArea": "Mat 2",
+      "participationInformation": "Intermediate & Advanced Taolu Athletes",
+      "displayOrder": 2
+    },
+    {
+      "id": "sub-rw-1",
+      "parentEventId": "referee-workshop",
+      "subEventName": "IWUF Taolu & Sanda Rules Update",
+      "subEventDescription": "Review of updated deduction criteria, scoring sheets, and mat-side officiating protocol.",
+      "subEventDate": "2026-12-30",
+      "displayDate": "Revised Date TBA",
+      "startTime": "09:30 AM",
+      "endTime": "01:00 PM",
+      "venueArea": "Puri Sadar HQ Conference Hall",
+      "participationInformation": "District Referees & Senior Coaches",
+      "displayOrder": 1
+    },
+    {
+      "id": "sub-rw-2",
+      "parentEventId": "referee-workshop",
+      "subEventName": "Practical Scoring Simulation & Exam",
+      "subEventDescription": "Live bout and routine judging simulation followed by written accreditation assessment.",
+      "subEventDate": "2026-12-30",
+      "displayDate": "Revised Date TBA",
+      "startTime": "02:00 PM",
+      "endTime": "05:00 PM",
+      "venueArea": "Puri Sadar HQ Training Floor",
+      "participationInformation": "Accreditation Candidates",
+      "displayOrder": 2
+    }
+  ],
+  "achievementsHeroConfig": {
+    "headingPrimary": "Medals, Podiums &",
+    "headingAccent": "Distinction",
+    "subtitle": "Celebrating Puri Wushu athletes who have represented Odisha and India on state, national, and international stages.",
+    "heroImage": "achievements/hero-podium-celebration.webp",
+    "heroImageAlt": "Puri Wushu athletes celebrating on championship podium"
+  },
+  "medalStatsConfig": {
+    "statisticsHeading": "Medal Archive",
+    "statisticsIntroduction": "A record of podium finishes across competition levels.",
+    "displayModes": [
+      {
+        "statisticDisplayMode": "Total medals",
+        "statisticLabel": "Total Medals",
+        "displayOrder": 1
+      },
+      {
+        "statisticDisplayMode": "By medal type",
+        "statisticLabel": "Medal Breakdown",
+        "displayOrder": 2
+      },
+      {
+        "statisticDisplayMode": "By achievement level",
+        "statisticLabel": "Competitions by Level",
+        "displayOrder": 3
+      },
+      {
+        "statisticDisplayMode": "By age category",
+        "statisticLabel": "By Age Category",
+        "displayOrder": 4
+      }
+    ]
+  },
+  "achievements": [
+    {
+      "id": "ach-intl-2026-taolu",
+      "tournamentKey": "iwuf-2026",
+      "achievementTitle": "[International Wushu Championship — Gold Medal]",
+      "athleteDisplayName": "[Athlete Name]",
+      "competitionName": "[IWUF / Asian Invitational Championship]",
+      "achievementCategory": "International",
+      "ageCategory": "Senior",
+      "medalType": "Gold",
+      "disciplineType": "Taolu",
+      "disciplineEvent": "Senior Taolu Changquan & Jianshu",
+      "competitionDate": "2026-03-18",
+      "competitionLocation": "[Host Country]",
+      "achievementPhotograph": "achievements/intl-taolu-champion-2026.webp",
+      "supportingPhotographs": ["achievements/championship-medals-showcase.webp"],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "Represented the country and Puri District in Senior Changquan & Jianshu.",
+      "detailedAchievementDescription": "Verified international podium finish in Senior Taolu Changquan & Jianshu following national squad trials.",
+      "relatedNewsArticleId": "national-camp",
+      "relatedEventId": "district-championship",
+      "publishRecord": true,
+      "showOnHomepage": true,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved"
+    },
+    {
+      "id": "ach-intl-2025-sanda",
+      "tournamentKey": "south-asian-2025",
+      "achievementTitle": "[South Asian Wushu Championship — Silver Medal]",
+      "athleteDisplayName": "[Athlete Name]",
+      "competitionName": "[South Asian Wushu Championship]",
+      "achievementCategory": "International",
+      "ageCategory": "Senior",
+      "medalType": "Silver",
+      "disciplineType": "Sanda",
+      "disciplineEvent": "Senior Men 60 kg Division",
+      "competitionDate": "2025-11-22",
+      "competitionLocation": "[Host Country]",
+      "achievementPhotograph": "achievements/intl-sanda-silver-2025.webp",
+      "supportingPhotographs": [],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "Silver medalist in Senior Men 60 kg Sanda lei tai bouts.",
+      "detailedAchievementDescription": "Achieved podium distinction in Senior Men 60 kg Sanda competition after state and national qualification.",
+      "relatedNewsArticleId": "sanda-camp",
+      "relatedEventId": "past-coastal-invitational",
+      "publishRecord": true,
+      "showOnHomepage": true,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved"
+    },
+    {
+      "id": "ach-intl-2025-junior",
+      "tournamentKey": "asian-junior-2025",
+      "achievementTitle": "[Asian Junior Invitational Cup]",
+      "athleteDisplayName": "[Athlete Name]",
+      "competitionName": "[Asian Junior Invitational Cup]",
+      "achievementCategory": "International",
+      "ageCategory": "Junior",
+      "medalType": "Bronze",
+      "disciplineType": "Taolu",
+      "disciplineEvent": "Junior Taolu Squad",
+      "competitionDate": "2025-10-14",
+      "competitionLocation": "[Host City]",
+      "achievementPhotograph": "achievements/championship-medals-showcase.webp",
+      "supportingPhotographs": [],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "Puri junior athletes representing Team India on the international Wushu circuit.",
+      "detailedAchievementDescription": "Junior squad representation in international invitational Taolu competition.",
+      "relatedNewsArticleId": "national-camp",
+      "relatedEventId": "taolu-camp",
+      "publishRecord": true,
+      "showOnHomepage": false,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved",
+      "darkFeatureCard": true
+    },
+    {
+      "id": "ach-nat-2025-subjunior",
+      "tournamentKey": "sub-junior-national-2025",
+      "achievementTitle": "Sub-Junior National Wushu Championship — Gold Medal",
+      "athleteDisplayName": "[Athlete Name]",
+      "competitionName": "[Sub-Junior National Wushu Championship]",
+      "achievementCategory": "National",
+      "ageCategory": "Sub-Junior",
+      "medalType": "Gold",
+      "disciplineType": "Taolu",
+      "disciplineEvent": "Sub-Junior Changquan & Gunshu",
+      "competitionDate": "2025-08-19",
+      "competitionLocation": "[Host City]",
+      "achievementPhotograph": "about/youth-athletes-bowing.webp",
+      "supportingPhotographs": [],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "Gold medal finish in Sub-Junior Changquan & Gunshu.",
+      "detailedAchievementDescription": "Captured Gold representing Odisha after winning the state Sub-Junior Taolu selection trials.",
+      "relatedNewsArticleId": "national-camp",
+      "relatedEventId": "past-selection-trials",
+      "publishRecord": true,
+      "showOnHomepage": true,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved"
+    },
+    {
+      "id": "ach-nat-2025-senior",
+      "tournamentKey": "senior-national-2025",
+      "achievementTitle": "Senior National Wushu Championship — Gold Medal",
+      "athleteDisplayName": "[Athlete Name]",
+      "competitionName": "[Senior National Wushu Championship]",
+      "achievementCategory": "National",
+      "ageCategory": "Senior",
+      "medalType": "Gold",
+      "disciplineType": "Taolu",
+      "disciplineEvent": "Senior Nanquan & Nandao",
+      "competitionDate": "2025-07-28",
+      "competitionLocation": "[Host City]",
+      "achievementPhotograph": "achievements/national-nanquan-gold-2025.webp",
+      "supportingPhotographs": [],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "Gold medal in Senior Nanquan & Nandao forms.",
+      "detailedAchievementDescription": "Top podium finish in Senior Nanquan & Nandao at the Senior National Wushu Championship.",
+      "relatedNewsArticleId": "state-championship",
+      "relatedEventId": "district-championship",
+      "publishRecord": true,
+      "showOnHomepage": false,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved"
+    },
+    {
+      "id": "ach-nat-2025-junior",
+      "tournamentKey": "junior-national-2025",
+      "achievementTitle": "Junior National Wushu Championship — Bronze Medal",
+      "athleteDisplayName": "[Athlete Name]",
+      "competitionName": "[Junior National Wushu Championship]",
+      "achievementCategory": "National",
+      "ageCategory": "Junior",
+      "medalType": "Bronze",
+      "disciplineType": "Sanda",
+      "disciplineEvent": "Junior Girls 52 kg Sanda",
+      "competitionDate": "2025-06-15",
+      "competitionLocation": "[Host City]",
+      "achievementPhotograph": "achievements/national-junior-sanda-bronze-2025.webp",
+      "supportingPhotographs": [],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "National Bronze medalist in Junior Girls 52 kg Sanda.",
+      "detailedAchievementDescription": "Earned Bronze in Junior Girls 52 kg Sanda after strong district and state camp preparation.",
+      "relatedNewsArticleId": "sanda-camp",
+      "relatedEventId": "past-selection-trials",
+      "publishRecord": true,
+      "showOnHomepage": false,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved"
+    },
+    {
+      "id": "ach-state-2025-subjunior",
+      "tournamentKey": "sub-junior-state-2025",
+      "achievementTitle": "Odisha State Sub-Junior Wushu Meet — Gold Medal",
+      "athleteDisplayName": "[Athlete Name]",
+      "competitionName": "[Odisha State Sub-Junior Wushu Meet]",
+      "achievementCategory": "State",
+      "ageCategory": "Sub-Junior",
+      "medalType": "Gold",
+      "disciplineType": "Sanda",
+      "disciplineEvent": "Sub-Junior Boys 36 kg",
+      "competitionDate": "2025-05-10",
+      "competitionLocation": "Bhubaneswar, Odisha",
+      "achievementPhotograph": "achievements/state-taolu-gold-2025.webp",
+      "supportingPhotographs": [],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "State Gold medalist representing Puri district.",
+      "detailedAchievementDescription": "Represented Puri District at the Odisha State Sub-Junior Wushu Meet and secured Gold.",
+      "relatedNewsArticleId": "state-championship",
+      "relatedEventId": "past-district-meet",
+      "publishRecord": true,
+      "showOnHomepage": false,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved"
+    },
+    {
+      "id": "ach-state-2024-senior",
+      "tournamentKey": "odisha-state-2024",
+      "achievementTitle": "Odisha State Wushu Championship — Silver Medal",
+      "athleteDisplayName": "[Athlete Name]",
+      "competitionName": "[Odisha State Wushu Championship]",
+      "achievementCategory": "State",
+      "ageCategory": "Senior",
+      "medalType": "Silver",
+      "disciplineType": "Sanda",
+      "disciplineEvent": "Senior Men 65 kg Sanda Division",
+      "competitionDate": "2024-11-15",
+      "competitionLocation": "Bhubaneswar, Odisha",
+      "achievementPhotograph": "achievements/state-senior-sanda-silver-2024.webp",
+      "supportingPhotographs": [],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "State Silver medalist in Senior Men 65 kg Sanda.",
+      "detailedAchievementDescription": "Represented Puri District at the Odisha State Wushu Championship in Senior Men 65 kg Sanda.",
+      "relatedNewsArticleId": "sanda-camp",
+      "relatedEventId": "past-district-meet",
+      "publishRecord": true,
+      "showOnHomepage": false,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved"
+    },
+    {
+      "id": "ach-district-2025-subjunior",
+      "tournamentKey": "puri-district-2025",
+      "achievementTitle": "Puri District Sub-Junior Wushu Championship — Silver Medal",
+      "athleteDisplayName": "Puri Sub-Junior Squad",
+      "competitionName": "[Puri District Sub-Junior Wushu Championship]",
+      "achievementCategory": "District",
+      "ageCategory": "Sub-Junior",
+      "medalType": "Silver",
+      "disciplineType": "Taolu",
+      "disciplineEvent": "Sub-Junior Girls Elementary Nanquan",
+      "competitionDate": "2025-04-06",
+      "competitionLocation": "Puri, Odisha",
+      "achievementPhotograph": "achievements/district-subjunior-trophy-2025.webp",
+      "supportingPhotographs": [],
+      "certificateResultLink": "#recognitions",
+      "shortAchievementSummary": "Under-12 & Under-14 Boys & Girls — Puri Indoor Stadium.",
+      "detailedAchievementDescription": "District championship podium finish in Sub-Junior Girls Elementary Nanquan.",
+      "relatedNewsArticleId": "state-championship",
+      "relatedEventId": "past-district-meet",
+      "publishRecord": true,
+      "showOnHomepage": false,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved",
+      "darkFeatureCard": true
+    }
+  ],
+  "recognitions": [
+    {
+      "id": "wao",
+      "recognitionAffiliationName": "WAO District Unit",
+      "issuingOrganisation": "Wushu Association of Odisha (WAO)",
+      "recognitionType": "Affiliation",
+      "eyebrow": "State Governing Body",
+      "modalTitle": "WAO District Unit Certifications",
+      "description": "Official district governing unit for Puri under Wushu Association of Odisha, authorizing state qualifiers.",
+      "effectiveDate": "2024-04-01",
+      "expiryDate": "2028-03-31",
+      "evidenceCertificateImage": "achievements/recognition-certificates-plaques.webp",
+      "officialReferenceLink": "[Official Verification URL]",
+      "displayOrder": 1,
+      "publishRecognition": true,
+      "darkCard": false,
+      "icon": "verified",
+      "iconColor": "text-heritage-red dark:text-temple-gold",
+      "certificateItems": [
+        {
+          "name": "[WAO District Affiliation Certificate]",
+          "issuer": "Wushu Association of Odisha (WAO)",
+          "code": "Reg. No. [WAO/PURI/XXXX]",
+          "year": "[2024–2028]"
+        },
+        {
+          "name": "[State Championship Authorization Letter]",
+          "issuer": "Wushu Association of Odisha (WAO)",
+          "code": "Ref. [WAO/STATE/2026]",
+          "year": "[2026]"
+        }
+      ]
+    },
+    {
+      "id": "wai",
+      "recognitionAffiliationName": "WAI National Pathway",
+      "issuingOrganisation": "Wushu Association of India (WAI)",
+      "recognitionType": "Recognition",
+      "eyebrow": "National Federation",
+      "modalTitle": "WAI National Pathway Certifications",
+      "description": "Aligned with Wushu Association of India & IWUF Taolu and Sanda competition rules and registration.",
+      "effectiveDate": "2024-04-01",
+      "expiryDate": "2028-03-31",
+      "evidenceCertificateImage": "achievements/recognition-certificates-plaques.webp",
+      "officialReferenceLink": "[Official Verification URL]",
+      "displayOrder": 2,
+      "publishRecognition": true,
+      "darkCard": false,
+      "icon": "account_balance",
+      "iconColor": "text-ocean-teal dark:text-temple-gold",
+      "certificateItems": [
+        {
+          "name": "[WAI District Unit Alignment Certificate]",
+          "issuer": "Wushu Association of India (WAI)",
+          "code": "Affiliation ID [WAI/OD/PURI]",
+          "year": "[2024–2028]"
+        },
+        {
+          "name": "[IWUF Rules & Technical Compliance]",
+          "issuer": "Wushu Association of India (WAI)",
+          "code": "Taolu & Sanda Standard",
+          "year": "[2025]"
+        }
+      ]
+    },
+    {
+      "id": "sports-dept",
+      "recognitionAffiliationName": "Odisha Sports Dept.",
+      "issuingOrganisation": "Dept. of Sports & Youth Services, Odisha",
+      "recognitionType": "Recognition",
+      "eyebrow": "State Sports Recognition",
+      "modalTitle": "Odisha Sports Dept. Certifications",
+      "description": "Supporting grassroots athlete development, school talent scouting, and state-recognized merit certificates.",
+      "effectiveDate": "2025-01-01",
+      "expiryDate": null,
+      "evidenceCertificateImage": "achievements/recognition-certificates-plaques.webp",
+      "officialReferenceLink": "[Official Verification URL]",
+      "displayOrder": 3,
+      "publishRecognition": true,
+      "darkCard": false,
+      "icon": "workspace_premium",
+      "iconColor": "text-temple-gold",
+      "certificateItems": [
+        {
+          "name": "[Odisha Sports Merit & Recognition Certificate]",
+          "issuer": "Dept. of Sports & Youth Services, Odisha",
+          "code": "Grant & Merit Reg. [DSYS/XXXX]",
+          "year": "[2025]"
+        },
+        {
+          "name": "[School & Grassroots Scouting Approval]",
+          "issuer": "District Sports Office, Puri",
+          "code": "Ref. [DSO/PURI/2025]",
+          "year": "[2025]"
+        }
+      ]
+    },
+    {
+      "id": "officials",
+      "recognitionAffiliationName": "Accredited Officials",
+      "issuingOrganisation": "WAI Technical & Judging Committee",
+      "recognitionType": "Accreditation",
+      "eyebrow": "Certified Technical Panel",
+      "modalTitle": "Accredited Officials & Coaches",
+      "description": "District coaching clinics and referee panels accredited for fair scoring across all age divisions.",
+      "effectiveDate": "2025-01-01",
+      "expiryDate": null,
+      "evidenceCertificateImage": "about/judges-coaches-briefing.webp",
+      "officialReferenceLink": "[Official Verification URL]",
+      "displayOrder": 4,
+      "publishRecognition": true,
+      "darkCard": true,
+      "icon": "gavel",
+      "iconColor": "text-temple-gold",
+      "certificateItems": [
+        {
+          "name": "[WAI NIS Certified Taolu & Sanda Coaches]",
+          "issuer": "Wushu Association of India & SAI",
+          "code": "Coach Licenses [WAI/C/XXXX]",
+          "year": "[2025]"
+        },
+        {
+          "name": "[National & State Referee Accreditation]",
+          "issuer": "WAI Technical & Judging Committee",
+          "code": "Grade-A / State Referee Panel",
+          "year": "[2025]"
+        }
+      ]
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-1",
+      "spotlightDisplayName": "[Champion Name]",
+      "spotlightCategoryLevel": "Athlete • State & National",
+      "disciplineEvent": "Taolu • Changquan & Sword",
+      "profilePhotograph": "achievements/spotlight-taolu-champion.webp",
+      "shortProfileSummary": "Multi-time Odisha State gold medalist and national squad representative training out of Puri Sadar Central Dojo.",
+      "achievementHighlightBadge": "[XX State • XX National Medals]",
+      "dojoSquadLocality": "Puri Sadar Central Dojo",
+      "displayOrder": 1,
+      "publishSpotlight": true,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved",
+      "darkCard": false
+    },
+    {
+      "id": "spot-2",
+      "spotlightDisplayName": "[Champion Name]",
+      "spotlightCategoryLevel": "Athlete • National",
+      "disciplineEvent": "Sanda • Free Fighting 60 kg",
+      "profilePhotograph": "achievements/spotlight-sanda-champion.webp",
+      "shortProfileSummary": "Known for sharp takedowns and ring discipline, mentoring junior Sanda fighters across Puri district camps.",
+      "achievementHighlightBadge": "[Senior National Medalist]",
+      "dojoSquadLocality": "Nimapada Sanda Hall",
+      "displayOrder": 2,
+      "publishSpotlight": true,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved",
+      "darkCard": false
+    },
+    {
+      "id": "spot-3",
+      "spotlightDisplayName": "[Student Name]",
+      "spotlightCategoryLevel": "Student • Sub-Junior",
+      "disciplineEvent": "Rising Star • Sub-Junior",
+      "profilePhotograph": "about/taolu-sword-training.webp",
+      "shortProfileSummary": "Breakout performer in Nanquan and staff routines, earning consecutive district and state podium finishes.",
+      "achievementHighlightBadge": "[Pipili & Konark Squad]",
+      "dojoSquadLocality": "Pipili & Konark Squad",
+      "displayOrder": 3,
+      "publishSpotlight": true,
+      "publicVisibility": "Public",
+      "consentStatus": "Approved",
+      "darkCard": true
+    }
+  ],
+  "galleryHeroConfig": {
+    "headingPrimary": "Moments in",
+    "headingAccent": "Motion",
+    "subtitle": "Action photography, dojo training, championship podiums, and workshops from Puri District Wushu Association.",
+    "heroImage": "gallery/hero-taiji-sword-temple.webp",
+    "heroImageAlt": "Wushu Taiji sword form at golden hour near Puri temple stonework",
+    "sliderOne": [
+      {
+        "src": "gallery/butterfly-kick-midair.webp",
+        "alt": "Jumping butterfly kick in mid-air"
+      },
+      {
+        "src": "gallery/jianshu-sword-form-leap.webp",
+        "alt": "Taolu sword form leap"
+      },
+      {
+        "src": "events/poster-taolu-training-camp.webp",
+        "alt": "Taolu intensive training camp"
+      }
+    ],
+    "sliderTwo": [
+      {
+        "src": "gallery/sanda-leitai-side-kick.webp",
+        "alt": "Wushu Sanda lei tai side-kick exchange"
+      },
+      {
+        "src": "gallery/sanda-championship-exchange.webp",
+        "alt": "Wushu Sanda sparring action"
+      },
+      {
+        "src": "gallery/state-podium-celebration.webp",
+        "alt": "Championship podium ceremony"
+      }
+    ]
+  },
+  "albums": [
+    {
+      "id": "competitions",
+      "albumTitle": "Competitions Gallery",
+      "albumDescription": "Official action photography from Puri District and Odisha State Taolu & Sanda championships.",
+      "albumCategory": "Championships",
+      "filterKey": "competitions",
+      "coverImage": "gallery/taolu-aerial-kick-finals.webp",
+      "albumDate": "Season 2025 – 2026",
+      "relatedEventId": "district-championship",
+      "relatedEventLabel": "View Puri District Championship",
+      "displayOrder": 1,
+      "publishAlbum": true,
+      "showOnHomepage": true
+    },
+    {
+      "id": "training",
+      "albumTitle": "Training Gallery",
+      "albumDescription": "Daily dojo conditioning, weapon drills, and seasonal intensive camps across Puri affiliated centres.",
+      "albumCategory": "Training Sessions",
+      "filterKey": "training",
+      "coverImage": "gallery/dojo-weapon-form-practice.webp",
+      "albumDate": "Ongoing Dojo Sessions",
+      "relatedEventId": "taolu-camp",
+      "relatedEventLabel": "View Taolu Intensive Camp",
+      "displayOrder": 2,
+      "publishAlbum": true,
+      "showOnHomepage": true
+    },
+    {
+      "id": "achievements",
+      "albumTitle": "Achievements Gallery",
+      "albumDescription": "Podium finishes, state championship trophies, and medal-winning moments for Puri District athletes.",
+      "albumCategory": "Events",
+      "filterKey": "achievements",
+      "coverImage": "gallery/award-ceremony-trophies.webp",
+      "albumDate": "2024 – 2026 Honours",
+      "relatedEventId": "state-trials",
+      "relatedEventLabel": "View State Championship Trials",
+      "displayOrder": 3,
+      "publishAlbum": true,
+      "showOnHomepage": true
+    },
+    {
+      "id": "workshops",
+      "albumTitle": "Workshops & Clinics Gallery",
+      "albumDescription": "Referee accreditation seminars, coaching clinics, and technical rules briefings in Puri.",
+      "albumCategory": "Association Gatherings",
+      "filterKey": "workshops",
+      "coverImage": "gallery/coaches-referees-workshop.webp",
+      "albumDate": "Technical Calendar 2026",
+      "relatedEventId": "referee-clinic",
+      "relatedEventLabel": "View Referee Workshop Notice",
+      "displayOrder": 4,
+      "publishAlbum": true,
+      "showOnHomepage": true
+    }
+  ],
+  "albumMediaItems": [
+    {
+      "id": "comp-1",
+      "parentAlbumId": "competitions",
+      "mediaTitle": "Taolu Aerial Kick — State Finals",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/taolu-aerial-kick-finals.webp",
+      "caption": "Taolu Aerial Kick — State Finals",
+      "alternativeText": "Puri athlete executing an aerial jump kick on the championship carpet",
+      "mediaCredit": "Photo: PWA Media Wing",
+      "displayOrder": 1
+    },
+    {
+      "id": "comp-2",
+      "parentAlbumId": "competitions",
+      "mediaTitle": "Championship Taolu Competition Floor",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/taolu-competition-floor.webp",
+      "caption": "Championship Taolu Competition Floor",
+      "alternativeText": "Athletes performing synchronized Taolu routines on the main competition floor",
+      "mediaCredit": "Photo: Coastal Sports Desk",
+      "displayOrder": 2
+    },
+    {
+      "id": "comp-3",
+      "parentAlbumId": "competitions",
+      "mediaTitle": "Sanda Lei Tai Sparring Bout",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/sanda-leitai-sparring-bout.webp",
+      "caption": "Sanda Lei Tai Sparring Bout",
+      "alternativeText": "Two Sanda fighters exchanging strikes on the elevated Lei Tai platform",
+      "mediaCredit": "Photo: PWA Media Wing",
+      "displayOrder": 3
+    },
+    {
+      "id": "comp-4",
+      "parentAlbumId": "competitions",
+      "mediaTitle": "Taolu Sword Form Leap",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/jianshu-sword-form-leap.webp",
+      "caption": "Taolu Sword Form Leap",
+      "alternativeText": "Athlete mid-leap executing a Jianshu straight-sword form",
+      "mediaCredit": "Photo: R. Mohanty",
+      "displayOrder": 4
+    },
+    {
+      "id": "comp-5",
+      "parentAlbumId": "competitions",
+      "mediaTitle": "Sanda Championship Exchange",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/sanda-championship-exchange.webp",
+      "caption": "Sanda Championship Exchange",
+      "alternativeText": "District Sanda finalist landing a clean side-kick during state trials",
+      "mediaCredit": "Photo: PWA Media Wing",
+      "displayOrder": 5
+    },
+    {
+      "id": "train-1",
+      "parentAlbumId": "training",
+      "mediaTitle": "Dojo Weapon & Form Practice",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/dojo-weapon-form-practice.webp",
+      "caption": "Dojo Weapon & Form Practice",
+      "alternativeText": "Athletes practicing Gunshu staff and Daoshu broadsword drills inside the dojo",
+      "mediaCredit": "Photo: Puri Sadar Dojo",
+      "displayOrder": 1
+    },
+    {
+      "id": "train-2",
+      "parentAlbumId": "training",
+      "mediaTitle": "Puri District Wushu Squad Formation",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/puri-squad-formation.webp",
+      "caption": "Puri District Wushu Squad Formation",
+      "alternativeText": "Full Puri District Wushu squad standing in uniform formation after morning practice",
+      "mediaCredit": "Photo: PWA Media Wing",
+      "displayOrder": 2
+    },
+    {
+      "id": "train-3",
+      "parentAlbumId": "training",
+      "mediaTitle": "Taolu Intensive Training Camp",
+      "mediaType": "Photograph",
+      "photographFile": "events/poster-taolu-training-camp.webp",
+      "caption": "Taolu Intensive Training Camp",
+      "alternativeText": "Junior and senior athletes refining stance transitions during the Konark camp",
+      "mediaCredit": "Photo: Konark Sun Arena",
+      "displayOrder": 3
+    },
+    {
+      "id": "train-4",
+      "parentAlbumId": "training",
+      "mediaTitle": "Sanda Conditioning & Sparring",
+      "mediaType": "Photograph",
+      "photographFile": "about/sanda-sparring-session.webp",
+      "caption": "Sanda Conditioning & Sparring",
+      "alternativeText": "Sanda athletes wearing protective gear during pad-work and sparring",
+      "mediaCredit": "Photo: PWA Media Wing",
+      "displayOrder": 4
+    },
+    {
+      "id": "ach-1",
+      "parentAlbumId": "achievements",
+      "mediaTitle": "Award Ceremony with Trophies & Medals",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/award-ceremony-trophies.webp",
+      "caption": "Award Ceremony with Trophies & Medals",
+      "alternativeText": "Puri Wushu medalists holding trophies and gold medals on the stage",
+      "mediaCredit": "Photo: Odisha Wushu Press",
+      "displayOrder": 1
+    },
+    {
+      "id": "ach-2",
+      "parentAlbumId": "achievements",
+      "mediaTitle": "State Championship Podium Celebration",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/state-podium-celebration.webp",
+      "caption": "State Championship Podium Celebration",
+      "alternativeText": "Athletes celebrating on the podium after winning state medals",
+      "mediaCredit": "Photo: PWA Media Wing",
+      "displayOrder": 2
+    },
+    {
+      "id": "ach-3",
+      "parentAlbumId": "achievements",
+      "mediaTitle": "Championship Medals Showcase",
+      "mediaType": "Photograph",
+      "photographFile": "achievements/championship-medals-showcase.webp",
+      "caption": "Championship Medals Showcase",
+      "alternativeText": "Close-up of gold, silver, and bronze championship medals won by Puri athletes",
+      "mediaCredit": "Photo: PWA Archive",
+      "displayOrder": 3
+    },
+    {
+      "id": "work-1",
+      "parentAlbumId": "workshops",
+      "mediaTitle": "Coaches & Referees Technical Workshop",
+      "mediaType": "Photograph",
+      "photographFile": "gallery/coaches-referees-workshop.webp",
+      "caption": "Coaches & Referees Technical Workshop",
+      "alternativeText": "District coaches and technical officials attending a Wushu rules seminar",
+      "mediaCredit": "Photo: PWA Technical Wing",
+      "displayOrder": 1
+    },
+    {
+      "id": "work-2",
+      "parentAlbumId": "workshops",
+      "mediaTitle": "WAO Judging & Scoring Seminar",
+      "mediaType": "Photograph",
+      "photographFile": "events/poster-referee-seminar.webp",
+      "caption": "WAO Judging & Scoring Seminar",
+      "alternativeText": "Panel of referees reviewing Taolu deduction sheets during the workshop",
+      "mediaCredit": "Photo: WAO Media",
+      "displayOrder": 2
+    },
+    {
+      "id": "work-3",
+      "parentAlbumId": "workshops",
+      "mediaTitle": "Pre-Bout Referee Briefing",
+      "mediaType": "Photograph",
+      "photographFile": "about/judges-coaches-briefing.webp",
+      "caption": "Pre-Bout Referee Briefing",
+      "alternativeText": "Chief referee briefing corner judges before the start of championship bouts",
+      "mediaCredit": "Photo: PWA Media Wing",
+      "displayOrder": 3
+    },
+    {
+      "id": "vid-1",
+      "parentAlbumId": "competitions",
+      "mediaTitle": "District Championship Finals",
+      "mediaType": "Video",
+      "photographFile": "gallery/video-district-championship-finals.webp",
+      "videoLink": "#highlight-reel-1",
+      "durationLabel": "[02:45] • Taolu & Sanda",
+      "caption": "Highlight reel from District Championship finals at Puri Sadar Arena.",
+      "alternativeText": "State Championship Highlight Reel",
+      "mediaCredit": "Video: PWA Media Wing",
+      "displayOrder": 10
+    },
+    {
+      "id": "vid-2",
+      "parentAlbumId": "training",
+      "mediaTitle": "Puri Coastal Taiji Showcase",
+      "mediaType": "Video",
+      "photographFile": "gallery/video-coastal-taiji-showcase.webp",
+      "videoLink": "#highlight-reel-2",
+      "durationLabel": "[01:50] • Exhibition",
+      "caption": "Morning Taiji exhibition along Puri shoreline.",
+      "alternativeText": "Sunrise Taiji Exhibition",
+      "mediaCredit": "Video: PWA Media Wing",
+      "displayOrder": 11
+    },
+    {
+      "id": "vid-3",
+      "parentAlbumId": "achievements",
+      "mediaTitle": "Odisha State Podium Moments",
+      "mediaType": "Video",
+      "photographFile": "gallery/video-state-podium-moments.webp",
+      "videoLink": "#highlight-reel-3",
+      "durationLabel": "[03:15] • Awards",
+      "caption": "Medal ceremonies and podium moments from Odisha State Championships.",
+      "alternativeText": "Podium Celebration",
+      "mediaCredit": "Video: Odisha Wushu Press",
+      "displayOrder": 12
+    },
+    {
+      "id": "vid-4",
+      "parentAlbumId": "training",
+      "mediaTitle": "Sub-Junior Taolu Selection",
+      "mediaType": "Video",
+      "photographFile": "about/youth-athletes-bowing.webp",
+      "videoLink": "#highlight-reel-4",
+      "durationLabel": "[02:10] • Youth Squad",
+      "caption": "District Sub-Junior Taolu selection trial routines.",
+      "alternativeText": "Sub-Junior Taolu Selection Reel",
+      "mediaCredit": "Video: Pipili Dojo",
+      "displayOrder": 13
+    },
+    {
+      "id": "vid-5",
+      "parentAlbumId": "competitions",
+      "mediaTitle": "Sanda Lei Tai Sparring Camp",
+      "mediaType": "Video",
+      "photographFile": "about/sanda-sparring-session.webp",
+      "videoLink": "#highlight-reel-5",
+      "durationLabel": "[02:55] • Combat",
+      "caption": "Sparring and pad-conditioning drills at Nimapada Sanda Hall.",
+      "alternativeText": "Sanda Lei Tai Sparring Camp",
+      "mediaCredit": "Video: PWA Media Wing",
+      "displayOrder": 14
+    },
+    {
+      "id": "vid-6",
+      "parentAlbumId": "workshops",
+      "mediaTitle": "Beachfront Sunrise Demo",
+      "mediaType": "Video",
+      "photographFile": "events/poster-beachfront-sunrise-demo.webp",
+      "videoLink": "#highlight-reel-6",
+      "durationLabel": "[01:40] • Community",
+      "caption": "Community awareness demonstration held along Puri Golden Beach.",
+      "alternativeText": "Puri Beach Sunrise Wushu Demo",
+      "mediaCredit": "Video: PWA Media Wing",
+      "displayOrder": 15
+    }
+  ],
+  "siteStats": null
+}

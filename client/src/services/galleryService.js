@@ -1,5 +1,8 @@
-import { GALLERY_FILTER_OPTIONS } from '../data/galleryData.js';
-import { FEATURED_GALLERY_SLIDES, GALLERY_MASONRY_TILES } from '../data/galleryHighlightsData.js';
+import {
+  FEATURED_GALLERY_SLIDES,
+  GALLERY_FILTER_OPTIONS,
+  GALLERY_MASONRY_TILES,
+} from './publicViewConfig.js';
 import { getEventDetailsById } from './eventService.js';
 import { getPublicStore } from './publicApiStore.js';
 

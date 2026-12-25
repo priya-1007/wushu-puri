@@ -2,22 +2,22 @@ import {
   ABOUT_ASSOCIATION_DATA,
   ABOUT_WUSHU_DATA,
   ASSOCIATION_BROCHURE_DATA,
-} from '../../../client/src/data/aboutData.js';
+} from '../seed/data/aboutData.js';
 import {
   ACHIEVEMENTS_HERO_CONFIG,
   MEDAL_STATISTICS_CONFIG,
-} from '../../../client/src/data/achievementsData.js';
+} from '../seed/data/achievementsData.js';
 import {
   ADDRESS_AND_MAP,
   ASSOCIATION_CONTACT_INFO,
   CONTACT_FORM_CONFIG,
   PHONE_AND_EMAIL_LIST,
   SOCIAL_MEDIA_LINKS,
-} from '../../../client/src/data/contactData.js';
-import { DOJOS_PAGE_CONFIG } from '../../../client/src/data/dojosData.js';
-import { EVENT_CALENDAR_CONFIG, EVENTS_HERO_CONFIG } from '../../../client/src/data/eventsData.js';
-import { ASK_QUESTION_FORM_CONFIG, FAQS_HERO_CONFIG } from '../../../client/src/data/faqsData.js';
-import { GALLERY_HERO_CONFIG } from '../../../client/src/data/galleryData.js';
+} from '../seed/data/contactData.js';
+import { DOJOS_PAGE_CONFIG } from '../seed/data/dojosData.js';
+import { EVENT_CALENDAR_CONFIG, EVENTS_HERO_CONFIG } from '../seed/data/eventsData.js';
+import { ASK_QUESTION_FORM_CONFIG, FAQS_HERO_CONFIG } from '../seed/data/faqsData.js';
+import { GALLERY_HERO_CONFIG } from '../seed/data/galleryData.js';
 import {
   ABOUT_PREVIEW_CONFIG,
   ABOUT_SLIDES,
@@ -31,13 +31,13 @@ import {
   QUICK_NAV_CARDS,
   TESTIMONIALS_SECTION_CONFIG,
   WUSHU_PILLARS,
-} from '../../../client/src/data/homeData.js';
-import { NEWS_HERO_CONFIG } from '../../../client/src/data/newsData.js';
+} from '../seed/data/homeData.js';
+import { NEWS_HERO_CONFIG } from '../seed/data/newsData.js';
 import {
   RECOGNITIONS_SECTION_CONFIG,
   SPOTLIGHTS_SECTION_CONFIG,
-} from '../../../client/src/data/recognitionsAndSpotlightsData.js';
-import { FOOTER_CONFIG, NAVBAR_CONFIG } from '../../../client/src/data/siteConfigData.js';
+} from '../seed/data/recognitionsAndSpotlightsData.js';
+import { FOOTER_CONFIG, NAVBAR_CONFIG } from '../seed/data/siteConfigData.js';
 
 /**
  * Builds WebsiteSettings and all 11 One-type CMS seed records from Phase 1 data.
