@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { parseEnvConfig } from '../config/env.js';
 import { EmailOtpModel } from '../models/EmailOtpModel.js';
+import { logger } from '../utils/logger.js';
 import { createEmailDeliveryService } from './emailDeliveryService.js';
 
 export const OTP_EXPIRY_MINUTES = 10;
@@ -183,7 +184,7 @@ export function createOtpService({
       await deliveryPromise;
     } else {
       void deliveryPromise.catch((err) => {
-        console.error('[auth] Background OTP email delivery failed:', err?.message || err);
+        logger.error('[auth] Background OTP email delivery failed:', err?.message || err);
       });
     }
 

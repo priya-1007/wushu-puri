@@ -1,4 +1,5 @@
 import { parseEnvConfig } from '../config/env.js';
+import { logger as defaultLogger } from '../utils/logger.js';
 
 const RESEND_API_URL = 'https://api.resend.com/emails';
 
@@ -12,7 +13,7 @@ export function createEmailDeliveryService(options = {}) {
     mailFrom = env.mailFrom,
     nodeEnv = env.nodeEnv,
     fetchFn = globalThis.fetch,
-    logger = console,
+    logger = defaultLogger,
   } = options;
   const sendOtpEmail = async ({ to, code, purpose, expiresMinutes = 10 }) => {
     const isEmailChange = purpose === 'email_change';

@@ -105,25 +105,3 @@ export async function submitVisitorRecord(storageKey, endpointPath, payload) {
     submittedAt: new Date().toISOString(),
   };
 }
-
-/**
- * Capability-named adapter stub for media uploads (activated in future Admin CMS phase).
- */
-export async function uploadFile(fileRef, folder = 'public') {
-  const { apiBaseUrl } = getApiConfig();
-  if (!apiBaseUrl) {
-    return { ok: false, mode: 'local', folder, fileRef };
-  }
-  throw new Error('uploadFile adapter requires future Admin API configuration.');
-}
-
-/**
- * Capability-named adapter stub for server-side notifications (never expose SMTP secrets client-side).
- */
-export async function sendNotification(templateKey, recipient, data = {}) {
-  const { apiBaseUrl } = getApiConfig();
-  if (!apiBaseUrl) {
-    return { queued: false, mode: 'local', templateKey, recipient, data };
-  }
-  return { queued: true, mode: 'api', templateKey };
-}
