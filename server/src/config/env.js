@@ -23,6 +23,8 @@ export const parseEnvConfig = (sourceEnv = process.env) => ({
   authCookieName: trimEnv(sourceEnv.AUTH_COOKIE_NAME) || 'pwsa_admin_session',
   sessionIdleMinutes: toPositiveInt(sourceEnv.SESSION_IDLE_MINUTES, 30),
   sessionMaxHours: toPositiveInt(sourceEnv.SESSION_MAX_HOURS, 8),
+  resendApiKey: trimEnv(sourceEnv.RESEND_API_KEY),
+  mailFrom: trimEnv(sourceEnv.MAIL_FROM),
   cloudinary: {
     cloudName: trimEnv(sourceEnv.CLOUDINARY_CLOUD_NAME),
     apiKey: trimEnv(sourceEnv.CLOUDINARY_API_KEY),
@@ -33,6 +35,7 @@ export const parseEnvConfig = (sourceEnv = process.env) => ({
     email: trimEnv(sourceEnv.PLATFORM_ADMIN_EMAIL).toLowerCase(),
     password: trimEnv(sourceEnv.PLATFORM_ADMIN_PASSWORD),
   },
+  platformAdminNewPassword: trimEnv(sourceEnv.PLATFORM_ADMIN_NEW_PASSWORD),
 });
 
 /**

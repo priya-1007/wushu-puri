@@ -13,6 +13,7 @@ import { createUploadsRouter } from './routes/uploads.js';
 import { createUsersRouter } from './routes/users.js';
 import { createVisitorFormsRouters } from './routes/visitorForms.js';
 import { createAuthSessionService } from './services/authSessionService.js';
+import { createEmailDeliveryService } from './services/emailDeliveryService.js';
 import { createForgotPasswordService } from './services/forgotPasswordService.js';
 import { createOtpService } from './services/otpService.js';
 
@@ -20,7 +21,7 @@ import { createOtpService } from './services/otpService.js';
  * Builds the Express application with CORS, JSON body limits, and API routes.
  */
 export function createApp({
-  clientUrl = process.env.CLIENT_URL,
+  clientUrl,
   trustProxy,
   publicContentService,
   visitorFormsRouters,
@@ -36,6 +37,7 @@ export function createApp({
 } = {}) {
   const app = express();
   const envConfig = parseEnvConfig();
+  const allowedClientUrl = clientUrl ?? envConfig.clientUrl;
   const enableTrustProxy = trustProxy ?? envConfig.trustProxy;
   if (enableTrustProxy) {
     app.set('trust proxy', 1);
@@ -57,7 +59,7 @@ export function createApp({
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (origin && clientUrl && origin === clientUrl) {
+        if (origin && allowedClientUrl && origin === allowedClientUrl) {
           return callback(null, true);
         }
         return callback(null, false);
@@ -68,8 +70,13 @@ export function createApp({
   app.use(express.json({ limit: '100kb' }));
   app.use('/api/health', healthRouter);
   app.use('/api/public', createPublicRouter(publicContentService));
+  const emailDeliveryService = createEmailDeliveryService({
+    resendApiKey: envConfig.resendApiKey,
+    mailFrom: envConfig.mailFrom,
+    nodeEnv: envConfig.nodeEnv,
+  });
   const otpService = envConfig.authTokenSecret
-    ? createOtpService({ secret: envConfig.authTokenSecret })
+    ? createOtpService({ secret: envConfig.authTokenSecret, emailDeliveryService })
     : undefined;
   app.use(
     '/api/auth',
@@ -95,10 +102,19 @@ export function createApp({
   app.use('/api/enquiries', forms.enquiriesRouter);
   app.use('/api/faq-questions', forms.faqQuestionsRouter);
 
-  app.use((err, _req, res, _next) => {
+  app.use((err, req, res, _next) => {
+    if (err?.name === 'ValidationError') {
+      return res.status(400).json({ error: err.message });
+    }
+    if (err?.name === 'CastError') {
+      return res.status(404).json({ error: 'Record not found.' });
+    }
     const status = Number.isInteger(err?.statusCode) ? err.statusCode : 500;
+    if (status < 500 && String(req.headers['content-type'] || '').startsWith('multipart/')) {
+      res.setHeader('Connection', 'close');
+    }
     const message = status >= 500 ? 'Internal server error.' : err.message;
-    res.status(status).json({ error: message });
+    return res.status(status).json({ error: message });
   });
 
   return app;

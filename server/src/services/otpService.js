@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { parseEnvConfig } from '../config/env.js';
 import { EmailOtpModel } from '../models/EmailOtpModel.js';
 import { createEmailDeliveryService } from './emailDeliveryService.js';
 
@@ -108,7 +109,7 @@ export function createInMemoryOtpRepo() {
 export function createOtpService({
   otpRepo = defaultOtpRepo,
   emailDeliveryService = createEmailDeliveryService(),
-  secret = process.env.AUTH_TOKEN_SECRET,
+  secret = parseEnvConfig().authTokenSecret,
   nowFn = () => Date.now(),
   generateCodeFn = () => String(crypto.randomInt(100000, 1000000)),
 } = {}) {

@@ -208,3 +208,38 @@ export const createAdminGuardMutexMiddleware = () => (req, res, next) => {
       }),
   );
 };
+
+export const TARGET_ACCOUNT_FORBIDDEN_ERROR =
+  "You can't change an account that has permissions you don't have.";
+
+/**
+ * Loads a target staff account and enforces five-door protection, optional self-action guard,
+ * and subset-management authority before mutating user state.
+ */
+export async function loadManageableUser({
+  actor,
+  targetId,
+  operation,
+  usersRepo,
+  payload = {},
+  forbidSelfMessage = '',
+}) {
+  const targetUser = await usersRepo.findById(targetId);
+  if (!targetUser) {
+    throw new AuthorizationError('User not found.', 404);
+  }
+  assertFiveDoorProtection({ targetUser, operation, payload });
+  if (forbidSelfMessage && actor?.id === String(targetUser._id || targetUser.id)) {
+    throw new AuthorizationError(forbidSelfMessage, 400);
+  }
+  const existingRoleIds = Array.isArray(targetUser?.roleIds) ? targetUser.roleIds : [];
+  const targetPermissions = await usersRepo.resolvePermissionsForRoles(existingRoleIds);
+  const allowed =
+    targetPermissions === null
+      ? Boolean(actor?.isPlatformAdmin)
+      : canManageUser(actor, targetPermissions);
+  if (!allowed) {
+    throw new AuthorizationError(TARGET_ACCOUNT_FORBIDDEN_ERROR, 403);
+  }
+  return targetUser;
+}
