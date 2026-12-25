@@ -279,4 +279,21 @@ test('Module 2 & 3: mandatory first-login password change, duplicate email guard
   });
   assert.equal(verifyOtp.status, 200);
   assert.equal((await verifyOtp.json()).email, 'verified@puriwushu.org');
+
+  // Fix 7: user managers cannot reset their own password or alter their own roles via Users routes
+  const selfReset = await fetch(`${baseUrl}/api/users/staff_1/reset-password`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', Cookie: mgrCookie },
+    body: JSON.stringify({ newPassword: 'BypassOldPass#2026' }),
+  });
+  assert.equal(selfReset.status, 400);
+  assert.match((await selfReset.json()).error, /My Account/);
+
+  const selfUpdate = await fetch(`${baseUrl}/api/users/staff_1`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Cookie: mgrCookie },
+    body: JSON.stringify({ displayName: 'Self Change', roleIds: [] }),
+  });
+  assert.equal(selfUpdate.status, 400);
+  assert.match((await selfUpdate.json()).error, /My Account/);
 });
