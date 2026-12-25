@@ -51,8 +51,7 @@ if (isDirectExecution) {
     requirePlatformAdmin: true,
   });
 
-  const targetPassword =
-    process.env.PLATFORM_ADMIN_NEW_PASSWORD?.trim() || env.platformAdmin.password;
+  const targetPassword = env.platformAdminNewPassword || env.platformAdmin.password;
   connectDB(env.mongodbUri)
     .then(() =>
       resetPlatformAdminPassword({

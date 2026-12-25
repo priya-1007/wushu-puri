@@ -1,15 +1,19 @@
+import { parseEnvConfig } from '../config/env.js';
+
 const RESEND_API_URL = 'https://api.resend.com/emails';
 
 /**
  * Sends OTP verification codes via Resend when configured, or logs safely in local development.
  */
-export function createEmailDeliveryService({
-  resendApiKey = process.env.RESEND_API_KEY || '',
-  mailFrom = process.env.MAIL_FROM || '',
-  nodeEnv = process.env.NODE_ENV || 'development',
-  fetchFn = globalThis.fetch,
-  logger = console,
-} = {}) {
+export function createEmailDeliveryService(options = {}) {
+  const env = parseEnvConfig();
+  const {
+    resendApiKey = env.resendApiKey,
+    mailFrom = env.mailFrom,
+    nodeEnv = env.nodeEnv,
+    fetchFn = globalThis.fetch,
+    logger = console,
+  } = options;
   const sendOtpEmail = async ({ to, code, purpose, expiresMinutes = 10 }) => {
     const isEmailChange = purpose === 'email_change';
     const subject = isEmailChange

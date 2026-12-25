@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
+import { parseEnvConfig } from '../config/env.js';
 import { ALL_PERMISSION_CODES } from '../config/permissionCatalog.js';
 import { AdminUserModel } from '../models/AdminUserModel.js';
 import { RoleModel } from '../models/RoleModel.js';
@@ -106,7 +107,7 @@ export const defaultLoadLiveAdminUser = async (userId) => {
 export function createAuthSessionService({
   tokenSecret,
   cookieName = 'pwsa_admin_session',
-  nodeEnv = process.env.NODE_ENV || 'development',
+  nodeEnv = parseEnvConfig().nodeEnv,
   idleMinutes = 30,
   maxHours = 8,
   rememberDays = 7,
