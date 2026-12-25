@@ -1,5 +1,13 @@
 import { createEmptyPublicState } from './publicEmptyState.js';
 
+const pickPageHeader = (hdr = {}, fallback = {}) => ({
+  headingPrimary: hdr.headingPrimary || fallback.headingPrimary || '',
+  headingAccent: hdr.headingAccent || fallback.headingAccent || '',
+  subtitle: hdr.subtitle || fallback.subtitle || '',
+  heroImage: hdr.heroImage || fallback.heroImage || '',
+  heroImageAlt: hdr.heroImageAlt || fallback.heroImageAlt || '',
+});
+
 export function normalizeSubpageDomain(domain, payload, next, helpers) {
   const {
     formatDisplayDate,
@@ -41,11 +49,7 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
       trainingGalleryStrip: Array.isArray(rawAssoc.trainingGalleryStrip)
         ? rawAssoc.trainingGalleryStrip
         : [],
-      pageHeadingPrimary: hdr.headingPrimary || rawAssoc.pageHeadingPrimary || '',
-      pageHeadingAccent: hdr.headingAccent || rawAssoc.pageHeadingAccent || '',
-      heroSubtitle: hdr.subtitle || rawAssoc.heroSubtitle || '',
-      heroImage: hdr.heroImage || rawAssoc.heroImage || '',
-      heroImageAlt: hdr.heroImageAlt || rawAssoc.heroImageAlt || '',
+      ...pickPageHeader(hdr, rawAssoc),
     };
     next.aboutWushu = extra.aboutWushu || {};
     next.brochure = payload.brochure ? { ...payload.brochure } : {};
@@ -64,11 +68,7 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
     const hdr = payload.pageHeader || {};
     next.dojosPageConfig = {
       ...(hdr.extra || {}),
-      ...(hdr.headingPrimary ? { heroHeadingPrimary: hdr.headingPrimary } : {}),
-      ...(hdr.headingAccent ? { heroHeadingAccent: hdr.headingAccent } : {}),
-      ...(hdr.subtitle ? { heroSubtitle: hdr.subtitle } : {}),
-      ...(hdr.heroImage ? { heroImage: hdr.heroImage } : {}),
-      ...(hdr.heroImageAlt ? { heroImageAlt: hdr.heroImageAlt } : {}),
+      ...pickPageHeader(hdr, hdr.extra),
     };
     const dojosList = Array.isArray(payload.dojos) ? payload.dojos : [];
     Object.assign(next, normalizeDojoDocs(dojosList));
@@ -96,14 +96,7 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
       : [];
     next.siteStats = payload.stats ? { ...payload.stats } : null;
   } else if (domain === 'news') {
-    const hdr = payload.pageHeader || {};
-    next.newsHeroConfig = {
-      headingPrimary: hdr.headingPrimary || '',
-      headingAccent: hdr.headingAccent || '',
-      subtitle: hdr.subtitle || '',
-      heroImage: hdr.heroImage || '',
-      heroImageAlt: hdr.heroImageAlt || '',
-    };
+    next.newsHeroConfig = pickPageHeader(payload.pageHeader);
     next.news = normalizeNewsDocs(Array.isArray(payload.news) ? payload.news : []);
     next.announcements = Array.isArray(payload.announcements)
       ? payload.announcements.map((a) => ({
@@ -115,14 +108,7 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
         }))
       : [];
   } else if (domain === 'events') {
-    const hdr = payload.pageHeader || {};
-    next.eventsHeroConfig = {
-      headingPrimary: hdr.headingPrimary || '',
-      headingAccent: hdr.headingAccent || '',
-      subtitle: hdr.subtitle || '',
-      heroImage: hdr.heroImage || '',
-      heroImageAlt: hdr.heroImageAlt || '',
-    };
+    next.eventsHeroConfig = pickPageHeader(payload.pageHeader);
     next.eventCalendarConfig = payload.eventCalendar ? { ...payload.eventCalendar } : {};
     const eventsList = Array.isArray(payload.events) ? payload.events : [];
     const eventKeyByObjId = new Map(eventsList.map((e) => [String(e._id), toRecordId(e)]));
@@ -143,14 +129,7 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
           }))
       : [];
   } else if (domain === 'achievements') {
-    const hdr = payload.pageHeader || {};
-    next.achievementsHeroConfig = {
-      headingPrimary: hdr.headingPrimary || '',
-      headingAccent: hdr.headingAccent || '',
-      subtitle: hdr.subtitle || '',
-      heroImage: hdr.heroImage || '',
-      heroImageAlt: hdr.heroImageAlt || '',
-    };
+    next.achievementsHeroConfig = pickPageHeader(payload.pageHeader);
     next.medalStatsConfig = payload.medalStatsConfig ? { ...payload.medalStatsConfig } : {};
     next.achievements = Array.isArray(payload.achievements)
       ? payload.achievements.map((a) => ({
@@ -206,11 +185,7 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
             .filter((a) => a.isHidden !== true && a.coverImage)
             .map((a) => ({ src: a.coverImage, alt: a.albumTitle || 'Gallery album' }));
     next.galleryHeroConfig = {
-      headingPrimary: hdr.headingPrimary || '',
-      headingAccent: hdr.headingAccent || '',
-      subtitle: hdr.subtitle || '',
-      backgroundImage: hdr.heroImage || '',
-      backgroundAlt: hdr.heroImageAlt || '',
+      ...pickPageHeader(hdr),
       sliderOne: Array.isArray(hdr.extra?.sliderOne)
         ? hdr.extra.sliderOne
         : slideSources.slice(0, 3),
@@ -229,11 +204,7 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
     const formOpts = payload.formSettings || {};
     next.contactInfo = {
       ...(hdr.extra || {}),
-      headingPrimary: hdr.headingPrimary || '',
-      headingAccent: hdr.headingAccent || '',
-      contactIntroduction: hdr.subtitle || '',
-      heroBackgroundImage: hdr.heroImage || '',
-      heroBackgroundAlt: hdr.heroImageAlt || '',
+      ...pickPageHeader(hdr, hdr.extra),
       contactSectionHeading: hdr.extra?.contactSectionHeading || 'Association Contact Details',
       officeAssociationDisplayName: addr.officeAssociationDisplayName || '',
       officeHours: addr.officeHours || '',
@@ -258,12 +229,8 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
   } else if (domain === 'faqs') {
     const hdr = payload.pageHeader || {};
     next.faqHeroConfig = {
-      headingPrimary: hdr.headingPrimary || '',
-      headingAccent: hdr.headingAccent || '',
+      ...pickPageHeader(hdr),
       eyebrow: hdr.eyebrow || '',
-      subtitle: hdr.subtitle || '',
-      backgroundImage: hdr.heroImage || '',
-      backgroundAlt: hdr.heroImageAlt || '',
     };
     next.faqs = Array.isArray(payload.faqs)
       ? payload.faqs.map((f) => ({

@@ -257,9 +257,9 @@ test('applyPublicDomainPayload hydrates pageHeader hero configs across all 8 sub
     });
 
     const s = getPublicStore();
-    assert.equal(s.aboutAssociation.pageHeadingPrimary, 'ABOUT');
+    assert.equal(s.aboutAssociation.headingPrimary, 'ABOUT');
     assert.equal(s.aboutAssociation.heroImage, 'about/hero-squad-formation.webp');
-    assert.equal(s.dojosPageConfig.heroHeadingPrimary, 'EXPLORE');
+    assert.equal(s.dojosPageConfig.headingPrimary, 'EXPLORE');
     assert.equal(s.dojosPageConfig.heroImage, 'dojos/hero.webp');
     assert.equal(s.newsHeroConfig.headingPrimary, 'LATEST');
     assert.equal(s.newsHeroConfig.heroImage, 'news/hero.webp');
@@ -268,14 +268,14 @@ test('applyPublicDomainPayload hydrates pageHeader hero configs across all 8 sub
     assert.equal(s.achievementsHeroConfig.headingPrimary, 'PRIDE OF');
     assert.equal(s.achievementsHeroConfig.heroImage, 'achievements/hero-podium-celebration.webp');
     assert.equal(s.galleryHeroConfig.headingPrimary, 'MEDIA');
-    assert.equal(s.galleryHeroConfig.backgroundImage, 'gallery/hero.webp');
+    assert.equal(s.galleryHeroConfig.heroImage, 'gallery/hero.webp');
     assert.equal(s.galleryHeroConfig.sliderOne.length, 1);
     assert.equal(s.contactInfo.headingPrimary, 'CONTACT');
-    assert.equal(s.contactInfo.heroBackgroundImage, 'contact/hero.webp');
+    assert.equal(s.contactInfo.heroImage, 'contact/hero.webp');
     assert.equal(s.contactInfo.officeHours, 'Mon-Sat 6 AM - 8 PM');
     assert.equal(s.faqHeroConfig.headingPrimary, 'FREQUENTLY');
     assert.equal(s.faqHeroConfig.eyebrow, 'Help Desk');
-    assert.equal(s.faqHeroConfig.backgroundImage, 'about/coastal-sunset-training.webp');
+    assert.equal(s.faqHeroConfig.heroImage, 'about/coastal-sunset-training.webp');
   } finally {
     resetPublicStoreForTests();
   }

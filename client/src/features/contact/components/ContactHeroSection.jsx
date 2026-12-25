@@ -15,8 +15,8 @@ export default function ContactHeroSection({ info, children }) {
     >
       <div className="absolute inset-0 pointer-events-none hero-photo-parallax">
         <SiteImage
-          imagePath={info.heroBackgroundImage}
-          alt={info.heroBackgroundAlt}
+          imagePath={info.heroImage}
+          alt={info.heroImageAlt}
           className="w-full h-full object-cover opacity-35 hero-ken-burns"
           priority
         />
@@ -32,7 +32,7 @@ export default function ContactHeroSection({ info, children }) {
             <span className="text-temple-gold hero-gold-gleam">{info.headingAccent}</span>
           </h1>
           <p className="hero-enter-delay-1 font-body text-body-lg text-on-dark-muted max-w-prose text-pretty">
-            {info.contactIntroduction}
+            {info.subtitle}
           </p>
         </div>
 

@@ -3,9 +3,9 @@
  * Unverified official names, years, and document links remain marked placeholders.
  */
 export const ABOUT_ASSOCIATION_DATA = {
-  pageHeadingPrimary: 'Forging Champions.',
-  pageHeadingAccent: 'Honoring Tradition.',
-  heroSubtitle:
+  headingPrimary: 'Forging Champions.',
+  headingAccent: 'Honoring Tradition.',
+  subtitle:
     'The official district governing body dedicated to nurturing Taolu and Sanda martial artists across Puri, Odisha.',
   heroImage: 'about/hero-squad-formation.webp',
   heroImageAlt: 'Puri District Wushu Association squad in disciplined formation',
