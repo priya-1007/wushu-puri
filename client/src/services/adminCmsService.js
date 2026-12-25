@@ -42,11 +42,11 @@ export const toggleCmsManyVisibility = (word, id, isHidden) =>
 export const deleteCmsManyItem = (word, id) =>
   adminApiFetch(`/cms/many/${word}/${id}`, { method: 'DELETE' });
 
-export const uploadAdminPhoto = (file, { preset = 'card', folder = 'cms' } = {}) => {
+export const uploadAdminPhoto = (file, { preset = 'card', section = '', folder = 'cms' } = {}) => {
   const form = new FormData();
   form.append('file', file);
   form.append('preset', preset);
-  form.append('folder', folder);
+  form.append('section', section || folder);
   return adminApiFetch('/uploads/image', {
     method: 'POST',
     body: form,

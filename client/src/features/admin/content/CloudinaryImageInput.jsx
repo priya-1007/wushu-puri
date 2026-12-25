@@ -15,6 +15,7 @@ export default function CloudinaryImageInput({
   onChangeAlt,
   preset = 'card',
   folder = 'cms',
+  section = '',
   required = false,
   disabled = false,
 }) {
@@ -40,7 +41,7 @@ export default function CloudinaryImageInput({
 
     setUploading(true);
     try {
-      const uploaded = await uploadAdminPhoto(file, { preset, folder });
+      const uploaded = await uploadAdminPhoto(file, { preset, section: section || folder });
       onChangeImage(uploaded.url);
     } catch (err) {
       setUploadError(err.message || 'Upload failed.');
