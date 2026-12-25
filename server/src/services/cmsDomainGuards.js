@@ -216,15 +216,48 @@ const LINK_FIELD_KEYS = new Set([
   'secondaryButtonDestination',
   'ctaDestination',
   'profileUrl',
+  'url',
   'destination',
   'relatedDestination',
+]);
+
+const IMAGE_FIELD_KEYS = new Set([
+  'imageUrl',
+  'heroImage',
+  'backgroundImage',
+  'heroBackgroundImage',
+  'heroBackgroundVisual',
+  'previewImage',
+  'cardImage',
+  'brochureCover',
+  'partnersStripImage',
+  'coverImage',
+  'photographFile',
+  'photograph',
+  'image',
+  'logo',
+  'memberPhotograph',
+  'certificationImage',
+  'athletePhotograph',
+  'overviewImage',
+  'wushuImage',
+  'wushuFeatureImage',
+  'src',
 ]);
 
 export const isSafeCmsLink = (value) => {
   const trimmed = String(value || '').trim();
   if (!trimmed) return true;
   if (/^https:\/\//i.test(trimmed)) return trimmed.length > 'https://'.length;
-  return trimmed.startsWith('/') && !trimmed.startsWith('//');
+  return /^\/(?![/\\])/.test(trimmed);
+};
+
+export const isSafeCmsImage = (value) => {
+  const trimmed = String(value || '').trim();
+  if (!trimmed) return true;
+  if (/^https:\/\//i.test(trimmed)) return trimmed.length > 'https://'.length;
+  if (trimmed.startsWith('/')) return /^\/(?![/\\])/.test(trimmed);
+  return !trimmed.startsWith('\\') && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed);
 };
 
 export function validateLinkFieldsRecursive(node, pathPrefix = '') {
@@ -237,6 +270,12 @@ export function validateLinkFieldsRecursive(node, pathPrefix = '') {
     if (LINK_FIELD_KEYS.has(key) && typeof val === 'string' && !isSafeCmsLink(val)) {
       throw new CmsValidationError(
         `Link "${key}" must be a safe path starting with https:// or /.`,
+        400,
+      );
+    }
+    if (IMAGE_FIELD_KEYS.has(key) && typeof val === 'string' && !isSafeCmsImage(val)) {
+      throw new CmsValidationError(
+        `Image path "${key}" must be an https:// URL or safe asset path.`,
         400,
       );
     }

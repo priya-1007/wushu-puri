@@ -176,3 +176,35 @@ export function assertFiveDoorProtection({ targetUser = null, operation, payload
     403,
   );
 }
+
+let adminGuardLockChain = Promise.resolve();
+
+/**
+ * Serializes mutating admin user/role checks to prevent concurrent check-then-write races.
+ */
+export function withAdminGuardLock(task) {
+  const next = adminGuardLockChain.then(task, task);
+  adminGuardLockChain = next.catch(() => {});
+  return next;
+}
+
+export const createAdminGuardMutexMiddleware = () => (req, res, next) => {
+  if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') {
+    return next();
+  }
+  return void withAdminGuardLock(
+    () =>
+      new Promise((resolve) => {
+        let released = false;
+        const release = () => {
+          if (!released) {
+            released = true;
+            resolve();
+          }
+        };
+        res.once('finish', release);
+        res.once('close', release);
+        next();
+      }),
+  );
+};

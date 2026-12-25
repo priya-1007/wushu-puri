@@ -10,6 +10,7 @@ import {
   assertFiveDoorProtection,
   assertSubsetPermissions,
   canManageUser,
+  createAdminGuardMutexMiddleware,
 } from '../services/permissionService.js';
 
 const TARGET_ACCOUNT_FORBIDDEN_ERROR =
@@ -81,6 +82,7 @@ export function createUsersRouter({
 }) {
   const router = Router();
   router.use(requireAuthSession);
+  router.use(createAdminGuardMutexMiddleware());
 
   router.get('/', requirePermission('users.view'), async (req, res, next) => {
     try {
