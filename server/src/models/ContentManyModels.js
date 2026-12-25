@@ -258,7 +258,7 @@ const achievementSchema = new mongoose.Schema(
     detailedAchievementDescription: { type: String, trim: true, maxlength: 3000, default: '' },
     relatedEventId: { type: mongoose.Schema.Types.ObjectId, ref: 'Event', default: null },
     isMinor: { type: Boolean, default: false },
-    guardianConsentConfirmed: { type: Boolean, default: true },
+    guardianConsentConfirmed: { type: Boolean, default: false },
   },
   baseSchemaOptions,
 );
@@ -343,7 +343,7 @@ const spotlightSchema = new mongoose.Schema(
     achievementHighlightBadge: { type: String, trim: true, maxlength: 100, default: '' },
     dojoSquadLocality: { type: String, trim: true, maxlength: 120, default: '' },
     isMinor: { type: Boolean, default: false },
-    guardianConsentConfirmed: { type: Boolean, default: true },
+    guardianConsentConfirmed: { type: Boolean, default: false },
     darkCard: { type: Boolean, default: false },
     displayOrder: { type: Number, default: 0, min: 0 },
   },
