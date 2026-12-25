@@ -24,6 +24,9 @@ const handleCmsError = (err, res, next) => {
   return next(err);
 };
 
+export const shouldCreatedRecordStartHidden = (adminUser, word, spec) =>
+  Boolean(spec?.defaultHiddenOnCreate) || !hasPermission(adminUser, `${word}.hide`);
+
 export function createCmsRouter({ requireAuthSession }) {
   const router = Router();
   router.use(requireAuthSession);
@@ -172,7 +175,7 @@ export function createCmsRouter({ requireAuthSession }) {
       await validateDomainSpecificSave({ word, payload });
       const created = await spec.model.create({
         ...payload,
-        isHidden: Boolean(spec.defaultHiddenOnCreate),
+        isHidden: shouldCreatedRecordStartHidden(req.adminUser, word, spec),
       });
       return res.status(201).json({ item: created });
     } catch (err) {

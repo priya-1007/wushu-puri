@@ -38,6 +38,8 @@ Mandatory project rules for every AI coding agent and contributor working in thi
 8. **No `Show`, `Publish`, or `Approval` Fields:** Visibility is always controlled via `<word>.hide`. Do not add `Draft/Published`, `Show on homepage`, `Pending/Approved`, or per-field permissions.
 9. **Read-Only Visitor Messages:** Admins with `enquiries.*` / `questions.*` may ONLY view and delete submissions (`enquiries.view`, `enquiries.delete`, `questions.view`, `questions.delete`) — never create or edit visitor messages. Public endpoints enforce `5 submissions per 15 minutes per IP` (`429`), strict topic allowlist validation, and honeypot rejection.
 10. **Role Deletion Safety:** Deleting a role while users hold it prompts confirmation (`"N users currently hold this role..."`) and strips only that deleted role from affected users while keeping their accounts intact.
+11. **Stronger-Target Account & Role Guard:** Never allow an admin to edit, disable, reset the password of, or delete another user—or edit or delete a role—that holds any permission the acting admin does not personally hold (HTTP `403`).
+12. **Last-Admin Lockout Protection:** Never allow any user edit/disable/delete or role edit/delete that would drop active non-Platform-Admin coverage of `users.edit` + `roles.edit` to zero (HTTP `400`).
 
 ## 4. Content Integrity, Component & Media Rules
 - **400-Line Limit:** Every source and style file (`.js`, `.jsx`, `.css`) stays **under 400 lines**.

@@ -89,6 +89,13 @@ export default function ManyListScreen({
         </select>
       </div>
 
+      {canCreate && !canHide && (
+        <p className="rounded-lg border border-temple-gold/40 bg-temple-gold/10 px-3.5 py-2 text-xs text-on-surface dark:text-on-dark">
+          Note: New items you add start hidden (Waiting to be shown) until an admin with Hide / Show
+          makes them visible.
+        </p>
+      )}
+
       {error && (
         <div
           role="alert"
@@ -132,7 +139,7 @@ export default function ManyListScreen({
                           : 'bg-ocean-teal/15 text-ocean-teal dark:text-temple-gold'
                       }`}
                     >
-                      {item.isHidden ? 'Hidden' : 'Shown'}
+                      {item.isHidden ? 'Waiting to be shown' : 'Shown'}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right space-x-2 text-xs whitespace-nowrap">

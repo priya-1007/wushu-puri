@@ -4,7 +4,7 @@ import test from 'node:test';
 import bcrypt from 'bcryptjs';
 import { createApp } from '../src/app.js';
 import { createRequireAuthSession } from '../src/middleware/requireAuthSession.js';
-import { createCmsRouter } from '../src/routes/cmsContent.js';
+import { createCmsRouter, shouldCreatedRecordStartHidden } from '../src/routes/cmsContent.js';
 import { createAuthSessionService } from '../src/services/authSessionService.js';
 import { MANY_CMS_REGISTRY, stripDisallowedCmsFields } from '../src/services/cmsDomainGuards.js';
 
@@ -22,6 +22,24 @@ test('spotlights starts Hidden by default and stripDisallowedCmsFields removes S
   });
 
   assert.deepEqual(cleaned, { headline: 'Puri Open' });
+
+  const writerWithoutHide = { isPlatformAdmin: false, permissions: ['news.view', 'news.create'] };
+  const editorWithHide = {
+    isPlatformAdmin: false,
+    permissions: ['news.view', 'news.create', 'news.hide', 'spotlights.create', 'spotlights.hide'],
+  };
+  assert.equal(
+    shouldCreatedRecordStartHidden(writerWithoutHide, 'news', MANY_CMS_REGISTRY.news),
+    true,
+  );
+  assert.equal(
+    shouldCreatedRecordStartHidden(editorWithHide, 'news', MANY_CMS_REGISTRY.news),
+    false,
+  );
+  assert.equal(
+    shouldCreatedRecordStartHidden(editorWithHide, 'spotlights', MANY_CMS_REGISTRY.spotlights),
+    true,
+  );
 });
 
 test('visitor inbox routes reject PUT/PATCH edits and enforce view/delete permissions', async (t) => {
