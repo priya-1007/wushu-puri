@@ -273,4 +273,82 @@ export function validateOneSectionContent(word, content, ErrorClass) {
       throw new ErrorClass('Event Calendar supports only Month and List views.', 400);
     }
   }
+
+  if (word === 'association_address') {
+    validateAssociationAddressLists(content, ErrorClass);
+  }
+}
+
+function validateAssociationAddressLists(content, ErrorClass) {
+  if (content.phoneAndEmailList !== undefined) {
+    if (!Array.isArray(content.phoneAndEmailList) || content.phoneAndEmailList.length > 20) {
+      throw new ErrorClass('Phone & email channels must be a list of at most 20 items.', 400);
+    }
+    content.phoneAndEmailList.forEach((item, idx) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        throw new ErrorClass(`phoneAndEmailList[${idx}] must be an object.`, 400);
+      }
+      assertValidStringField(
+        item.contactLabel,
+        `phoneAndEmailList[${idx}].contactLabel`,
+        { required: true, maxLength: 60 },
+        ErrorClass,
+      );
+      assertValidStringField(
+        item.phoneNumber,
+        `phoneAndEmailList[${idx}].phoneNumber`,
+        { required: false, maxLength: 40 },
+        ErrorClass,
+      );
+      assertValidStringField(
+        item.emailAddress,
+        `phoneAndEmailList[${idx}].emailAddress`,
+        { required: false, maxLength: 150 },
+        ErrorClass,
+      );
+      const phone = String(item.phoneNumber || '').trim();
+      const email = String(item.emailAddress || '').trim();
+      if (!phone && !email) {
+        throw new ErrorClass(
+          `phoneAndEmailList[${idx}] requires a phone number or email address.`,
+          400,
+        );
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw new ErrorClass(`phoneAndEmailList[${idx}].emailAddress must be a valid email.`, 400);
+      }
+    });
+  }
+
+  if (content.socialMediaLinks !== undefined) {
+    if (!Array.isArray(content.socialMediaLinks) || content.socialMediaLinks.length > 20) {
+      throw new ErrorClass('Social links must be a list of at most 20 items.', 400);
+    }
+    content.socialMediaLinks.forEach((item, idx) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        throw new ErrorClass(`socialMediaLinks[${idx}] must be an object.`, 400);
+      }
+      assertValidStringField(
+        item.platform,
+        `socialMediaLinks[${idx}].platform`,
+        { required: true, maxLength: 40 },
+        ErrorClass,
+      );
+      assertValidStringField(
+        item.profileDisplayLabel,
+        `socialMediaLinks[${idx}].profileDisplayLabel`,
+        { required: false, maxLength: 80 },
+        ErrorClass,
+      );
+      assertValidStringField(
+        item.profileUrl,
+        `socialMediaLinks[${idx}].profileUrl`,
+        { required: true, maxLength: 300 },
+        ErrorClass,
+      );
+      if (!/^https:\/\/\S+$/i.test(String(item.profileUrl || '').trim())) {
+        throw new ErrorClass(`socialMediaLinks[${idx}].profileUrl must start with https://.`, 400);
+      }
+    });
+  }
 }
