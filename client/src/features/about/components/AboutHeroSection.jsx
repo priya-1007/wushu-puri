@@ -18,10 +18,10 @@ export default function AboutHeroSection({ profile }) {
         <SiteImage
           imagePath={profile.heroImage}
           alt={profile.heroImageAlt}
-          className="w-full h-full object-cover object-center opacity-50 hero-ken-burns"
+          className="w-full h-full object-cover object-center opacity-75 hero-ken-burns"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/85 to-deep-dark-teal/30 dark:from-surface-dark dark:via-surface-dark/85 dark:to-surface-dark/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/80 to-deep-dark-teal/15 dark:from-surface-dark dark:via-surface-dark/80 dark:to-surface-dark/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/65 via-transparent to-ocean-teal/20" />
       </div>
 

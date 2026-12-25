@@ -11,8 +11,8 @@ All 76 WebP images under `client/public/images/` were exported from the Google S
 | `about/association-brochure-cover.webp` | 382x512 | 512 px | 22.0 | Brochure Cover |
 | `about/coach-head-sanda.webp` | 512x512 | 512 px | 32.7 | Portrait (Member, Coach, Testimonial) |
 | `about/coach-head-taolu.webp` | 512x512 | 512 px | 31.4 | Portrait (Member, Coach, Testimonial) |
-| `about/coastal-sunset-training.webp` | 1600x894 | 1600 px | 90.4 | Full (About Vision & Banner) |
-| `about/hero-squad-formation.webp` | 1600x894 | 1600 px | 106.7 | Hero (About & FAQs) |
+| `about/coastal-sunset-training.webp` | 1600x894 | 1600 px | 90.4 | Hero (FAQs) & Vision Banner (About) |
+| `about/hero-squad-formation.webp` | 1344x756 | 1600 px | 189.0 | Hero (About Us) |
 | `about/judges-coaches-briefing.webp` | 800x597 | 800 px | 48.4 | Full (About, Gallery, Recognitions) |
 | `about/member-executive-events.webp` | 512x512 | 512 px | 22.7 | Portrait (Executive Member) |
 | `about/member-executive-logistics.webp` | 512x512 | 512 px | 17.6 | Portrait (Executive Member) |
@@ -29,7 +29,7 @@ All 76 WebP images under `client/public/images/` were exported from the Google S
 | `about/youth-athletes-bowing.webp` | 800x597 | 800 px | 52.3 | Full (About, Achievements, Gallery) |
 | `achievements/championship-medals-showcase.webp` | 800x597 | 800 px | 35.8 | Full / Gallery / Slide |
 | `achievements/district-subjunior-trophy-2025.webp` | 800x597 | 800 px | 84.4 | Full / Achievement / Slide |
-| `achievements/hero-podium-celebration.webp` | 1600x894 | 1600 px | 147.4 | Hero (Achievements) |
+| `achievements/hero-podium-celebration.webp` | 1344x756 | 1600 px | 166.7 | Hero (Achievements) |
 | `achievements/intl-sanda-silver-2025.webp` | 800x800 | 800 px | 43.6 | Card / Modal (Achievements) |
 | `achievements/intl-taolu-champion-2026.webp` | 800x800 | 800 px | 57.8 | Card / Modal (Achievements) |
 | `achievements/national-junior-sanda-bronze-2025.webp` | 800x800 | 800 px | 40.6 | Card / Modal (Achievements) |
@@ -46,7 +46,7 @@ All 76 WebP images under `client/public/images/` were exported from the Google S
 | `dojos/dojo-puri-sadar-hall.webp` | 800x597 | 800 px | 40.9 | Card & Gallery (Dojos) |
 | `dojos/hero-training-hall-mats.webp` | 1600x894 | 1600 px | 98.7 | Hero (Explore Dojos) |
 | `dojos/training-standards-lei-tai.webp` | 1600x894 | 1600 px | 103.3 | Full Section (Dojos Standards) |
-| `events/hero-championship-arena.webp` | 1600x894 | 1600 px | 146.7 | Hero (Events) |
+| `events/hero-championship-arena.webp` | 1344x756 | 1600 px | 185.1 | Hero (Events) |
 | `events/poster-beachfront-sunrise-demo.webp` | 800x597 | 800 px | 49.4 | Poster & Gallery Video |
 | `events/poster-district-championship.webp` | 800x597 | 800 px | 79.2 | Card Poster (Events) |
 | `events/poster-referee-seminar.webp` | 800x597 | 800 px | 51.6 | Poster & Gallery Photo |

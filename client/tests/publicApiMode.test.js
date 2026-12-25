@@ -156,3 +156,178 @@ test('Fix 10: AppShell SSR renders loading state in API mode rather than bundled
     await vite.close();
   }
 });
+
+test('applyPublicDomainPayload hydrates pageHeader hero configs across all 8 sub-pages', () => {
+  resetPublicStoreForTests();
+  try {
+    applyPublicDomainPayload('about', {
+      pageHeader: {
+        headingPrimary: 'ABOUT',
+        headingAccent: 'US',
+        subtitle: 'About district association.',
+        heroImage: 'about/hero-squad-formation.webp',
+        heroImageAlt: 'Squad',
+      },
+    });
+    applyPublicDomainPayload('dojos', {
+      pageHeader: {
+        headingPrimary: 'EXPLORE',
+        headingAccent: 'DOJOS',
+        subtitle: 'Find a training centre.',
+        heroImage: 'dojos/hero.webp',
+        heroImageAlt: 'Dojo mat',
+      },
+      dojos: [],
+    });
+    applyPublicDomainPayload('news', {
+      pageHeader: {
+        headingPrimary: 'LATEST',
+        headingAccent: 'NEWS',
+        subtitle: 'News updates.',
+        heroImage: 'news/hero.webp',
+        heroImageAlt: 'News photo',
+      },
+      news: [],
+      announcements: [],
+    });
+    applyPublicDomainPayload('events', {
+      pageHeader: {
+        headingPrimary: 'DISTRICT',
+        headingAccent: 'EVENTS',
+        subtitle: 'Upcoming tournaments.',
+        heroImage: 'events/hero-championship-arena.webp',
+        heroImageAlt: 'Arena',
+      },
+      events: [],
+    });
+    applyPublicDomainPayload('achievements', {
+      pageHeader: {
+        headingPrimary: 'PRIDE OF',
+        headingAccent: 'PURI',
+        subtitle: 'Medals and honours.',
+        heroImage: 'achievements/hero-podium-celebration.webp',
+        heroImageAlt: 'Podium',
+      },
+      achievements: [],
+    });
+    applyPublicDomainPayload('gallery', {
+      pageHeader: {
+        headingPrimary: 'MEDIA',
+        headingAccent: 'GALLERY',
+        subtitle: 'Photos from championships.',
+        heroImage: 'gallery/hero.webp',
+        heroImageAlt: 'Gallery backdrop',
+      },
+      albums: [
+        { _id: 'a1', seedKey: 'album-1', albumTitle: 'Camp Album', coverImage: 'gallery/c1.webp' },
+      ],
+      photos: [
+        {
+          _id: 'p1',
+          parentAlbumId: 'a1',
+          mediaTitle: 'Opening March',
+          photographFile: 'gallery/p1.webp',
+          alternativeText: 'Opening march photo',
+        },
+      ],
+    });
+    applyPublicDomainPayload('contact', {
+      pageHeader: {
+        headingPrimary: 'CONTACT',
+        headingAccent: 'US',
+        subtitle: 'Reach our office.',
+        heroImage: 'contact/hero.webp',
+        heroImageAlt: 'Contact hall',
+      },
+      associationAddress: {
+        officeAssociationDisplayName: 'Puri District Wushu Association',
+        officeHours: 'Mon-Sat 6 AM - 8 PM',
+      },
+    });
+    applyPublicDomainPayload('faqs', {
+      pageHeader: {
+        headingPrimary: 'FREQUENTLY',
+        headingAccent: 'ASKED',
+        eyebrow: 'Help Desk',
+        subtitle: 'Common questions.',
+        heroImage: 'about/coastal-sunset-training.webp',
+        heroImageAlt: 'Sunset practice',
+      },
+      faqs: [],
+    });
+
+    const s = getPublicStore();
+    assert.equal(s.aboutAssociation.pageHeadingPrimary, 'ABOUT');
+    assert.equal(s.aboutAssociation.heroImage, 'about/hero-squad-formation.webp');
+    assert.equal(s.dojosPageConfig.heroHeadingPrimary, 'EXPLORE');
+    assert.equal(s.dojosPageConfig.heroImage, 'dojos/hero.webp');
+    assert.equal(s.newsHeroConfig.headingPrimary, 'LATEST');
+    assert.equal(s.newsHeroConfig.heroImage, 'news/hero.webp');
+    assert.equal(s.eventsHeroConfig.headingPrimary, 'DISTRICT');
+    assert.equal(s.eventsHeroConfig.heroImage, 'events/hero-championship-arena.webp');
+    assert.equal(s.achievementsHeroConfig.headingPrimary, 'PRIDE OF');
+    assert.equal(s.achievementsHeroConfig.heroImage, 'achievements/hero-podium-celebration.webp');
+    assert.equal(s.galleryHeroConfig.headingPrimary, 'MEDIA');
+    assert.equal(s.galleryHeroConfig.backgroundImage, 'gallery/hero.webp');
+    assert.equal(s.galleryHeroConfig.sliderOne.length, 1);
+    assert.equal(s.contactInfo.headingPrimary, 'CONTACT');
+    assert.equal(s.contactInfo.heroBackgroundImage, 'contact/hero.webp');
+    assert.equal(s.contactInfo.officeHours, 'Mon-Sat 6 AM - 8 PM');
+    assert.equal(s.faqHeroConfig.headingPrimary, 'FREQUENTLY');
+    assert.equal(s.faqHeroConfig.eyebrow, 'Help Desk');
+    assert.equal(s.faqHeroConfig.backgroundImage, 'about/coastal-sunset-training.webp');
+  } finally {
+    resetPublicStoreForTests();
+  }
+});
+
+test('GalleryPage SSR renders cleanly when API pageHeader omits sliderOne/sliderTwo', async () => {
+  if (!globalThis.localStorage) {
+    const store = new Map();
+    globalThis.localStorage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+    };
+  }
+
+  const vite = await createServer({
+    root: CLIENT_ROOT,
+    logLevel: 'silent',
+    server: { middlewareMode: true, hmr: false },
+    appType: 'custom',
+  });
+
+  try {
+    const store = await vite.ssrLoadModule('/src/services/publicApiStore.js');
+    store.resetPublicStoreForTests();
+    store.applyPublicDomainPayload('gallery', {
+      pageHeader: {
+        headingPrimary: 'GALLERY',
+        headingAccent: 'HIGHLIGHT',
+        subtitle: 'District photo archive.',
+        heroImage: 'gallery/hero.webp',
+        heroImageAlt: 'Gallery Hero',
+      },
+      albums: [],
+      photos: [],
+    });
+    // Mark loaded via stubbed sync path isn't needed if GalleryHeroSection renders from getGalleryHero()
+    const GalleryHeroSection = (
+      await vite.ssrLoadModule('/src/features/gallery/components/GalleryHeroSection.jsx')
+    ).default;
+    const { getGalleryHeroConfig } = await vite.ssrLoadModule('/src/services/galleryService.js');
+    const html = renderToStaticMarkup(
+      React.createElement(
+        MemoryRouter,
+        null,
+        React.createElement(GalleryHeroSection, { hero: getGalleryHeroConfig() }),
+      ),
+    );
+    assert.ok(html.includes('GALLERY'));
+    assert.ok(html.includes('HIGHLIGHT'));
+    assert.ok(html.includes('District photo archive.'));
+  } finally {
+    await vite.close();
+  }
+});

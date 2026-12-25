@@ -18,10 +18,10 @@ export default function FaqsHeroSection({ hero }) {
         <SiteImage
           imagePath={hero.backgroundImage}
           alt={hero.backgroundAlt}
-          className="w-full h-full object-cover opacity-35 hero-ken-burns"
+          className="w-full h-full object-cover opacity-65 hero-ken-burns"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/85 to-deep-dark-teal/40 dark:from-surface-dark dark:via-surface-dark/85 dark:to-surface-dark/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/80 to-deep-dark-teal/20 dark:from-surface-dark dark:via-surface-dark/80 dark:to-surface-dark/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/65 via-transparent to-ocean-teal/20" />
       </div>
 
