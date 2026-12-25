@@ -1,39 +1,57 @@
 /**
- * Per-IP progressive login throttle & lockout guard after 5 failed attempts in 15 minutes (?17).
- * Keyed solely by IP (never globally locking out the Platform Admin email across unrelated IPs).
+ * Login progressive throttle & lockout guard:
+ * - Tracks failed attempts per (IP + account) and higher-ceiling per-IP bursts so a
+ *   stranger attacking another email cannot lock legitimate admins out on the same IP.
+ * - Also counts wrong passwords per account across IPs to slow down targeted brute force.
  */
 export function createLoginIpThrottle({
   maxFailedBeforeLock = 5,
+  maxIpFailures = 25,
   windowMs = 15 * 60 * 1000,
   nowFn = () => Date.now(),
   delayFn = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   maxDelayMs = 2000,
 } = {}) {
+  const attemptsByIpEmail = new Map();
   const attemptsByIp = new Map();
+  const attemptsByAccount = new Map();
 
-  const getRecentFailures = (ipKey, now) => {
+  const pruneRecent = (store, key, now) => {
     const cutoff = now - windowMs;
-    const recent = (attemptsByIp.get(ipKey) || []).filter((ts) => ts > cutoff);
-    if (recent.length > 0) attemptsByIp.set(ipKey, recent);
-    else attemptsByIp.delete(ipKey);
+    const recent = (store.get(key) || []).filter((ts) => ts > cutoff);
+    if (recent.length > 0) store.set(key, recent);
+    else store.delete(key);
     return recent;
   };
 
-  const middleware = async (req, res, next) => {
+  const extractKeys = (req) => {
     const ipKey = String(req.ip || req.socket?.remoteAddress || 'unknown');
-    const now = nowFn();
-    const recent = getRecentFailures(ipKey, now);
+    const emailKey = String(req.body?.email || '')
+      .trim()
+      .toLowerCase();
+    const pairKey = `${ipKey}::${emailKey || '_none_'}`;
+    return { ipKey, emailKey, pairKey };
+  };
 
-    if (recent.length >= maxFailedBeforeLock) {
-      const retryAfterSeconds = Math.max(1, Math.ceil((recent[0] + windowMs - now) / 1000));
+  const middleware = async (req, res, next) => {
+    const { ipKey, emailKey, pairKey } = extractKeys(req);
+    const now = nowFn();
+    const pairRecent = pruneRecent(attemptsByIpEmail, pairKey, now);
+    const ipRecent = pruneRecent(attemptsByIp, ipKey, now);
+    const accountRecent = emailKey ? pruneRecent(attemptsByAccount, emailKey, now) : [];
+
+    if (pairRecent.length >= maxFailedBeforeLock || ipRecent.length >= maxIpFailures) {
+      const oldest = pairRecent.length >= maxFailedBeforeLock ? pairRecent[0] : ipRecent[0];
+      const retryAfterSeconds = Math.max(1, Math.ceil((oldest + windowMs - now) / 1000));
       res.set('Retry-After', String(retryAfterSeconds));
       return res.status(429).json({
-        error: 'Too many failed login attempts from this IP. Please try again later.',
+        error: 'Too many failed login attempts. Please try again later.',
       });
     }
 
-    if (recent.length > 0) {
-      const backoffMs = Math.min(maxDelayMs, recent.length * 250);
+    const slowCount = Math.max(pairRecent.length, accountRecent.length);
+    if (slowCount > 0) {
+      const backoffMs = Math.min(maxDelayMs, slowCount * 250);
       await delayFn(backoffMs);
     }
 
@@ -41,19 +59,46 @@ export function createLoginIpThrottle({
   };
 
   middleware.recordFailure = (req) => {
-    const ipKey = String(req.ip || req.socket?.remoteAddress || 'unknown');
+    const { ipKey, emailKey, pairKey } = extractKeys(req);
     const now = nowFn();
-    const recent = getRecentFailures(ipKey, now);
-    recent.push(now);
-    attemptsByIp.set(ipKey, recent);
+
+    const pairRecent = pruneRecent(attemptsByIpEmail, pairKey, now);
+    pairRecent.push(now);
+    attemptsByIpEmail.set(pairKey, pairRecent);
+
+    const ipRecent = pruneRecent(attemptsByIp, ipKey, now);
+    ipRecent.push(now);
+    attemptsByIp.set(ipKey, ipRecent);
+
+    if (emailKey) {
+      const accountRecent = pruneRecent(attemptsByAccount, emailKey, now);
+      accountRecent.push(now);
+      attemptsByAccount.set(emailKey, accountRecent);
+    }
   };
 
   middleware.resetForIp = (req) => {
-    const ipKey = String(req.ip || req.socket?.remoteAddress || 'unknown');
-    attemptsByIp.delete(ipKey);
+    const { emailKey, pairKey } = extractKeys(req);
+    attemptsByIpEmail.delete(pairKey);
+    if (emailKey) {
+      attemptsByAccount.delete(emailKey);
+    }
   };
 
-  middleware.resetAll = () => attemptsByIp.clear();
+  middleware.getAccountFailureCount = (email) =>
+    pruneRecent(
+      attemptsByAccount,
+      String(email || '')
+        .trim()
+        .toLowerCase(),
+      nowFn(),
+    ).length;
+
+  middleware.resetAll = () => {
+    attemptsByIpEmail.clear();
+    attemptsByIp.clear();
+    attemptsByAccount.clear();
+  };
 
   return middleware;
 }

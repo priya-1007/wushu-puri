@@ -19,11 +19,13 @@ import { createAuthSessionService } from './services/authSessionService.js';
  */
 export function createApp({
   clientUrl = process.env.CLIENT_URL,
+  trustProxy,
   publicContentService,
   visitorFormsRouters,
   authSessionService,
   forgotPasswordService,
   loginLimiter,
+  forgotRequestLimiter,
   rolesRouter,
   usersRouter,
   uploadsRouter,
@@ -32,6 +34,10 @@ export function createApp({
 } = {}) {
   const app = express();
   const envConfig = parseEnvConfig();
+  const enableTrustProxy = trustProxy ?? envConfig.trustProxy;
+  if (enableTrustProxy) {
+    app.set('trust proxy', 1);
+  }
   const authService =
     authSessionService ||
     createAuthSessionService({
@@ -66,6 +72,7 @@ export function createApp({
       authSessionService: authService,
       requireAuthSession: requireAuthAllowPendingPassword,
       loginLimiter: loginLimiter || createLoginIpThrottle(),
+      ...(forgotRequestLimiter ? { forgotRequestLimiter } : {}),
       ...(forgotPasswordService ? { forgotPasswordService } : {}),
     }),
   );

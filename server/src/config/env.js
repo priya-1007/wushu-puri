@@ -12,6 +12,9 @@ export const parseEnvConfig = (sourceEnv = process.env) => ({
   nodeEnv: trimEnv(sourceEnv.NODE_ENV) || 'development',
   port: toPositiveInt(sourceEnv.PORT, 4000),
   clientUrl: trimEnv(sourceEnv.CLIENT_URL) || 'http://localhost:5173',
+  trustProxy:
+    trimEnv(sourceEnv.TRUST_PROXY) === '1' ||
+    trimEnv(sourceEnv.TRUST_PROXY).toLowerCase() === 'true',
   mongodbUri: trimEnv(sourceEnv.MONGODB_URI),
   authTokenSecret: trimEnv(sourceEnv.AUTH_TOKEN_SECRET),
   authCookieName: trimEnv(sourceEnv.AUTH_COOKIE_NAME) || 'pwsa_admin_session',
