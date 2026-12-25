@@ -202,9 +202,38 @@ test('RBAC enforces live subset guard, blocks privilege escalation, and strips d
     }),
   });
   assert.equal(validRoleRes.status, 201);
+  const { role: readerRole } = await validRoleRes.json();
+
+  // Fix 2: Coordinator cannot delete r_media because r_media holds permissions Coordinator lacks -> 403
+  const forbiddenDeleteMediaRes = await fetch(`${baseUrl}/api/roles/r_media?confirm=true`, {
+    method: 'DELETE',
+    headers: { Cookie: coordCookie },
+  });
+  assert.equal(forbiddenDeleteMediaRes.status, 403);
+
+  // Assign Coastal Match Reader (whose permissions Coordinator holds) to a user, then test 409 + confirm=true
+  const createReaderUserRes = await fetch(`${baseUrl}/api/users`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: coordCookie },
+    body: JSON.stringify({
+      email: 'reader@puriwushu.org',
+      displayName: 'Match Reader',
+      password: 'ReaderPass#2026',
+      roleIds: [readerRole.id],
+    }),
+  });
+  assert.equal(createReaderUserRes.status, 201);
+  const { user: readerUser } = await createReaderUserRes.json();
+
+  const readerLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'reader@puriwushu.org', password: 'ReaderPass#2026' }),
+  });
+  const readerCookie = readerLogin.headers.get('set-cookie').split(';')[0];
 
   // Deleting assigned role without confirm=true warns cleanly (409 + count)
-  const deletePromptRes = await fetch(`${baseUrl}/api/roles/r_media`, {
+  const deletePromptRes = await fetch(`${baseUrl}/api/roles/${readerRole.id}`, {
     method: 'DELETE',
     headers: { Cookie: coordCookie },
   });
@@ -212,20 +241,20 @@ test('RBAC enforces live subset guard, blocks privilege escalation, and strips d
   const promptBody = await deletePromptRes.json();
   assert.equal(promptBody.assignedUsersCount, 1);
 
-  // Deleting with confirm=true strips roleId from Volunteer while keeping Volunteer account intact!
-  const deleteConfirmRes = await fetch(`${baseUrl}/api/roles/r_media?confirm=true`, {
+  // Deleting with confirm=true strips roleId from user while keeping account intact!
+  const deleteConfirmRes = await fetch(`${baseUrl}/api/roles/${readerRole.id}?confirm=true`, {
     method: 'DELETE',
     headers: { Cookie: coordCookie },
   });
   assert.equal(deleteConfirmRes.status, 200);
-  const volUser = users.find((u) => u._id === 'u_vol');
-  assert.ok(volUser);
-  assert.deepEqual(volUser.roleIds, []);
+  const updatedReader = users.find((u) => u._id === readerUser.id);
+  assert.ok(updatedReader);
+  assert.deepEqual(updatedReader.roleIds, []);
 
-  // Immediate live effect: volunteer now holds zero permissions on next /me request
-  const volMeAfterDelete = await fetch(`${baseUrl}/api/auth/me`, {
-    headers: { Cookie: volCookie },
+  // Immediate live effect: reader now holds zero permissions on next /me request
+  const readerMeAfterDelete = await fetch(`${baseUrl}/api/auth/me`, {
+    headers: { Cookie: readerCookie },
   });
-  assert.equal(volMeAfterDelete.status, 200);
-  assert.deepEqual((await volMeAfterDelete.json()).user.permissions, []);
+  assert.equal(readerMeAfterDelete.status, 200);
+  assert.deepEqual((await readerMeAfterDelete.json()).user.permissions, []);
 });

@@ -16,7 +16,7 @@ export const hasPermission = (user, permissionCode) => {
 
 /**
  * Returns true only when the actor is Platform Admin or personally holds
- * every permission currently granted to the target account.
+ * every permission currently granted to the target account or role.
  */
 export const canManageUser = (actor, targetPermissions = []) => {
   if (!actor || actor.isActive === false) return false;
@@ -25,6 +25,75 @@ export const canManageUser = (actor, targetPermissions = []) => {
   const actorCodes = new Set(Array.isArray(actor.permissions) ? actor.permissions : []);
   return targetPermissions.every((code) => actorCodes.has(code));
 };
+
+const hasFullAdminPermissions = (permissions) =>
+  permissions.includes('users.edit') && permissions.includes('roles.edit');
+
+/**
+ * Prevents any user or role change that would drop active non-Platform-Admin coverage
+ * for users.edit + roles.edit from >= 1 down to 0.
+ */
+export function assertActiveAdminRemains(
+  users = [],
+  roles = [],
+  {
+    replaceRoleId = null,
+    nextRolePermissions = null,
+    deletedRoleId = null,
+    overrideUserId = null,
+    overrideActive = undefined,
+    overrideRoleIds = null,
+    deleteUserId = null,
+  } = {},
+) {
+  const activeUsers = users.filter((u) => !u.isPlatformAdmin && u.isActive !== false);
+  const rolePermMap = new Map(roles.map((r) => [String(r._id || r.id), r.permissions || []]));
+
+  const countAdmins = (simulate) => {
+    let count = 0;
+    for (const user of activeUsers) {
+      const uid = String(user._id || user.id);
+      if (simulate && deleteUserId && uid === String(deleteUserId)) continue;
+      if (
+        simulate &&
+        overrideUserId &&
+        uid === String(overrideUserId) &&
+        overrideActive === false
+      ) {
+        continue;
+      }
+      const rids =
+        simulate &&
+        overrideUserId &&
+        uid === String(overrideUserId) &&
+        Array.isArray(overrideRoleIds)
+          ? overrideRoleIds
+          : user.roleIds || [];
+      const perms = new Set();
+      for (const rid of rids) {
+        const key = String(rid);
+        if (simulate && deletedRoleId && key === String(deletedRoleId)) continue;
+        const list =
+          simulate &&
+          replaceRoleId &&
+          key === String(replaceRoleId) &&
+          Array.isArray(nextRolePermissions)
+            ? nextRolePermissions
+            : rolePermMap.get(key) || [];
+        for (const code of list) perms.add(code);
+      }
+      if (hasFullAdminPermissions(Array.from(perms))) count += 1;
+    }
+    return count;
+  };
+
+  if (countAdmins(false) > 0 && countAdmins(true) === 0) {
+    throw new AuthorizationError(
+      'Cannot complete this change because at least one active administrator must keep users.edit and roles.edit.',
+      400,
+    );
+  }
+}
 
 /**
  * Enforces the zero-privilege-escalation rule: non-Platform-Admin actors can assign
