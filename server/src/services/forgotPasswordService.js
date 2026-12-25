@@ -30,6 +30,7 @@ export function createForgotPasswordService({
 
     const user = await findUserByEmail(normalizedEmail);
     if (!user || user.isActive === false || user.isPlatformAdmin) {
+      console.info('[auth] Forgot-password OTP ignored for unknown, inactive, or protected email.');
       return { ok: true, status: 200, message: GENERIC_REQUEST_MESSAGE };
     }
 
@@ -39,15 +40,16 @@ export function createForgotPasswordService({
       targetUserId: user._id || user.id,
     });
     if (!issued.ok) {
-      return issued;
+      console.info(
+        `[auth] Forgot-password OTP suppressed during cooldown (${issued.retryAfterSeconds || 60}s remaining).`,
+      );
+      return { ok: true, status: 200, message: GENERIC_REQUEST_MESSAGE };
     }
 
     return {
       ok: true,
       status: 200,
       message: GENERIC_REQUEST_MESSAGE,
-      resendAfterSeconds: issued.resendAfterSeconds,
-      expiresInSeconds: issued.expiresInSeconds,
     };
   };
 

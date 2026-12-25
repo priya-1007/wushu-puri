@@ -33,8 +33,17 @@ const defaultOtpRepo = {
     const created = await EmailOtpModel.create(doc);
     return { ...doc, _id: created._id, id: String(created._id) };
   },
-  async incrementAttempts(id) {
-    await EmailOtpModel.updateOne({ _id: id }, { $inc: { attempts: 1 } });
+  async claimAttemptSlot(id, maxAttempts = OTP_MAX_ATTEMPTS, nowMs = Date.now()) {
+    return EmailOtpModel.findOneAndUpdate(
+      {
+        _id: id,
+        consumedAt: null,
+        attempts: { $lt: maxAttempts },
+        expiresAt: { $gt: new Date(nowMs) },
+      },
+      { $inc: { attempts: 1 } },
+      { returnDocument: 'after' },
+    ).lean();
   },
   async markConsumed(id, when) {
     await EmailOtpModel.updateOne({ _id: id }, { $set: { consumedAt: when } });
@@ -73,9 +82,17 @@ export function createInMemoryOtpRepo() {
       records.push(row);
       return row;
     },
-    async incrementAttempts(id) {
-      const row = records.find((r) => String(r._id) === String(id));
-      if (row) row.attempts += 1;
+    async claimAttemptSlot(id, maxAttempts = OTP_MAX_ATTEMPTS, nowMs = Date.now()) {
+      const row = records.find(
+        (r) =>
+          String(r._id) === String(id) &&
+          r.consumedAt === null &&
+          r.attempts < maxAttempts &&
+          new Date(r.expiresAt).getTime() > nowMs,
+      );
+      if (!row) return null;
+      row.attempts += 1;
+      return { ...row };
     },
     async markConsumed(id, when) {
       const row = records.find((r) => String(r._id) === String(id));
@@ -182,7 +199,8 @@ export function createOtpService({
       };
     }
 
-    if ((record.attempts || 0) >= OTP_MAX_ATTEMPTS) {
+    const claimed = await otpRepo.claimAttemptSlot(record._id, OTP_MAX_ATTEMPTS, nowMs);
+    if (!claimed) {
       return {
         ok: false,
         status: 429,
@@ -190,17 +208,16 @@ export function createOtpService({
       };
     }
 
-    const matches = safeEqualHex(hashOtpCode(cleanedCode, secret), record.codeHash);
+    const matches = safeEqualHex(hashOtpCode(cleanedCode, secret), claimed.codeHash);
     if (!matches) {
-      await otpRepo.incrementAttempts(record._id);
       return { ok: false, status: 400, error: 'Invalid verification code.' };
     }
 
     if (consume) {
-      await otpRepo.markConsumed(record._id, new Date(nowMs));
+      await otpRepo.markConsumed(claimed._id, new Date(nowMs));
     }
 
-    return { ok: true, status: 200, record };
+    return { ok: true, status: 200, record: claimed };
   };
 
   return { issueOtp, verifyOtp };

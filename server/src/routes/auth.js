@@ -7,6 +7,8 @@ export function createAuthRouter({
   requireAuthSession,
   loginLimiter,
   forgotRequestLimiter = createIpRateLimiter({ maxRequests: 5, windowMs: 15 * 60 * 1000 }),
+  forgotVerifyLimiter = createIpRateLimiter({ maxRequests: 5, windowMs: 15 * 60 * 1000 }),
+  forgotResetLimiter = createIpRateLimiter({ maxRequests: 5, windowMs: 15 * 60 * 1000 }),
   forgotPasswordService = createForgotPasswordService(),
 }) {
   const router = Router();
@@ -68,11 +70,9 @@ export function createAuthRouter({
     try {
       const result = await forgotPasswordService.requestResetOtp(req.body || {});
       if (!result.ok) {
-        return res
-          .status(result.status)
-          .json({ error: result.error, retryAfterSeconds: result.retryAfterSeconds });
+        return res.status(result.status).json({ error: result.error });
       }
-      return res.json(result);
+      return res.json({ ok: true, message: result.message });
     } catch (err) {
       return next(err);
     }
@@ -80,7 +80,9 @@ export function createAuthRouter({
 
   router.post('/forgot-password/request', ...forgotRequestHandlers);
 
-  router.post('/forgot-password/verify', async (req, res, next) => {
+  const forgotVerifyHandlers = [];
+  if (forgotVerifyLimiter) forgotVerifyHandlers.push(forgotVerifyLimiter);
+  forgotVerifyHandlers.push(async (req, res, next) => {
     try {
       const result = await forgotPasswordService.verifyResetOtp(req.body || {});
       if (!result.ok) {
@@ -91,8 +93,11 @@ export function createAuthRouter({
       return next(err);
     }
   });
+  router.post('/forgot-password/verify', ...forgotVerifyHandlers);
 
-  router.post('/forgot-password/reset', async (req, res, next) => {
+  const forgotResetHandlers = [];
+  if (forgotResetLimiter) forgotResetHandlers.push(forgotResetLimiter);
+  forgotResetHandlers.push(async (req, res, next) => {
     try {
       const result = await forgotPasswordService.completeReset(req.body || {});
       if (!result.ok) {
@@ -103,6 +108,7 @@ export function createAuthRouter({
       return next(err);
     }
   });
+  router.post('/forgot-password/reset', ...forgotResetHandlers);
 
   return router;
 }
