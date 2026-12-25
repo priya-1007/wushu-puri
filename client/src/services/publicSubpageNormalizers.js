@@ -14,14 +14,38 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
   if (domain === 'about') {
     const hdr = payload.pageHeader || {};
     const extra = hdr.extra || {};
-    const baseAssoc = extra.aboutAssociation || createEmptyPublicState().aboutAssociation;
+    const emptyAssoc = createEmptyPublicState().aboutAssociation;
+    const rawAssoc = extra.aboutAssociation || {};
     next.aboutAssociation = {
-      ...baseAssoc,
-      pageHeadingPrimary: hdr.headingPrimary || baseAssoc.pageHeadingPrimary || '',
-      pageHeadingAccent: hdr.headingAccent || baseAssoc.pageHeadingAccent || '',
-      heroSubtitle: hdr.subtitle || baseAssoc.heroSubtitle || '',
-      heroImage: hdr.heroImage || baseAssoc.heroImage || '',
-      heroImageAlt: hdr.heroImageAlt || baseAssoc.heroImageAlt || '',
+      ...emptyAssoc,
+      ...rawAssoc,
+      profileImages: { ...emptyAssoc.profileImages, ...(rawAssoc.profileImages || {}) },
+      mission: {
+        ...emptyAssoc.mission,
+        ...(rawAssoc.mission || {}),
+        points: Array.isArray(rawAssoc.mission?.points) ? rawAssoc.mission.points : [],
+      },
+      vision: {
+        ...emptyAssoc.vision,
+        ...(rawAssoc.vision || {}),
+        points: Array.isArray(rawAssoc.vision?.points) ? rawAssoc.vision.points : [],
+      },
+      historySection: { ...emptyAssoc.historySection, ...(rawAssoc.historySection || {}) },
+      hierarchySection: { ...emptyAssoc.hierarchySection, ...(rawAssoc.hierarchySection || {}) },
+      closingBanner: { ...emptyAssoc.closingBanner, ...(rawAssoc.closingBanner || {}) },
+      profileStats: Array.isArray(rawAssoc.profileStats) ? rawAssoc.profileStats : [],
+      historyMilestones: Array.isArray(rawAssoc.historyMilestones)
+        ? rawAssoc.historyMilestones
+        : [],
+      coreValues: Array.isArray(rawAssoc.coreValues) ? rawAssoc.coreValues : [],
+      trainingGalleryStrip: Array.isArray(rawAssoc.trainingGalleryStrip)
+        ? rawAssoc.trainingGalleryStrip
+        : [],
+      pageHeadingPrimary: hdr.headingPrimary || rawAssoc.pageHeadingPrimary || '',
+      pageHeadingAccent: hdr.headingAccent || rawAssoc.pageHeadingAccent || '',
+      heroSubtitle: hdr.subtitle || rawAssoc.heroSubtitle || '',
+      heroImage: hdr.heroImage || rawAssoc.heroImage || '',
+      heroImageAlt: hdr.heroImageAlt || rawAssoc.heroImageAlt || '',
     };
     next.aboutWushu = extra.aboutWushu || {};
     next.brochure = payload.brochure ? { ...payload.brochure } : {};
@@ -223,6 +247,10 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
     next.socialMediaLinks = Array.isArray(addr.socialMediaLinks) ? addr.socialMediaLinks : [];
     next.contactFormConfig = {
       ...form,
+      enquiryTopicOptions: Array.isArray(form.enquiryTopicOptions) ? form.enquiryTopicOptions : [],
+      preferredContactMethodOptions: Array.isArray(form.preferredContactMethodOptions)
+        ? form.preferredContactMethodOptions
+        : [],
       formEnabled: formOpts.contactFormEnabled ?? true,
       phoneFieldEnabled: formOpts.showPhoneFieldInContact ?? true,
       showPreferredContactMethodField: formOpts.showPreferredContactMethod ?? true,
@@ -247,6 +275,9 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
     const formOpts = payload.formSettings || {};
     next.askQuestionFormConfig = {
       ...(payload.questionForm || {}),
+      questionCategoryOptions: Array.isArray(payload.questionForm?.questionCategoryOptions)
+        ? payload.questionForm.questionCategoryOptions
+        : [],
       formEnabled: formOpts.faqFormEnabled ?? true,
       nameFieldEnabled: formOpts.showNameFieldInFaq ?? true,
       emailFieldEnabled: formOpts.showEmailFieldInFaq ?? true,
