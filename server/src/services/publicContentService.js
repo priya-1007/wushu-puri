@@ -30,6 +30,26 @@ import {
   stripHiddenRecords,
 } from './publicRecordPrivacyFilter.js';
 
+export const computeEventTimeframe = (event, referenceNow = new Date()) => {
+  const todayDay = referenceNow.toISOString().slice(0, 10);
+  const startDate = event?.startDate ? new Date(event.startDate) : null;
+  const endDate = event?.endDate ? new Date(event.endDate) : startDate;
+  const endDay =
+    endDate && !Number.isNaN(endDate.getTime()) ? endDate.toISOString().slice(0, 10) : '';
+  if (!endDay) return 'upcoming';
+  return endDay < todayDay ? 'past' : 'upcoming';
+};
+
+const decoratePublicEvents = (events = [], referenceNow = new Date()) =>
+  stripHiddenRecords(events).map((ev) => {
+    const plain = typeof ev.toJSON === 'function' ? ev.toJSON() : { ...ev };
+    return {
+      ...plain,
+      timeframe: computeEventTimeframe(plain, referenceNow),
+      eventStatus: plain.eventStatus === 'Cancelled' ? 'Cancelled' : plain.eventStatus,
+    };
+  });
+
 const toOneMap = (oneDocs = []) => {
   const map = new Map();
   for (const doc of oneDocs) {
@@ -137,7 +157,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
 
     const visibleDojos = sanitizePublicDojos(raw.dojos);
     const visibleDojoIds = new Set(visibleDojos.map((d) => String(d._id || d.seedKey)));
-    const visibleEvents = stripHiddenRecords(raw.events);
+    const visibleEvents = decoratePublicEvents(raw.events);
     const visibleEventIds = new Set(visibleEvents.map((e) => String(e._id || e.seedKey)));
     const visibleAlbums = stripHiddenRecords(raw.albums);
     const visibleAlbumIds = new Set(visibleAlbums.map((a) => String(a._id || a.seedKey)));

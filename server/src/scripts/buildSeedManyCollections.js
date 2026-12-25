@@ -249,7 +249,7 @@ export function buildSeedManyCollections() {
       isMinor: String(item.ageCategory || '')
         .toLowerCase()
         .includes('junior'),
-      guardianConsentConfirmed: item.consentStatus !== 'Pending',
+      guardianConsentConfirmed: item.consentStatus === 'Approved',
       isHidden: item.publishRecord === false,
     })),
     recognitions: ASSOCIATION_RECOGNITIONS.map((item) => ({
@@ -285,7 +285,7 @@ export function buildSeedManyCollections() {
       isMinor: String(item.spotlightCategoryLevel || '')
         .toLowerCase()
         .includes('junior'),
-      guardianConsentConfirmed: item.consentStatus !== 'Pending',
+      guardianConsentConfirmed: item.consentStatus === 'Approved',
       darkCard: Boolean(item.darkCard),
       displayOrder: item.displayOrder || 0,
       isHidden: item.publishSpotlight === false,

@@ -6,7 +6,11 @@ import {
   getArchiveFilterOptions,
   getPublishedAchievements,
 } from '../src/services/achievementService.js';
-import { getCalendarMonthData } from '../src/services/eventService.js';
+import {
+  getCalendarMonthData,
+  getUpcomingEvents,
+  getVisibleEvents,
+} from '../src/services/eventService.js';
 import {
   applyPublicDomainPayload,
   resetPublicStoreForTests,
@@ -143,5 +147,43 @@ test('API hydration updates Navbar/Footer shared sources, Calendar ISO plots, an
     false,
   );
 
+  resetPublicStoreForTests();
+});
+
+test('Fix 11: client event normalizer derives past/upcoming from endDate/server timeframe while preserving Cancelled', () => {
+  resetPublicStoreForTests();
+  applyPublicDomainPayload('events', {
+    events: [
+      {
+        _id: 'past-1',
+        eventName: 'Archived 2023 Meet',
+        startDate: '2023-02-01T00:00:00.000Z',
+        endDate: '2023-02-03T00:00:00.000Z',
+        eventStatus: 'Upcoming',
+        isHidden: false,
+      },
+      {
+        _id: 'future-cancelled',
+        eventName: 'Cancelled Seminar',
+        startDate: '2099-06-10T00:00:00.000Z',
+        endDate: '2099-06-12T00:00:00.000Z',
+        eventStatus: 'Cancelled',
+        isHidden: false,
+      },
+    ],
+  });
+
+  assert.equal(
+    getVisibleEvents({ timeframe: 'Past' })
+      .map((e) => e.id)
+      .includes('past-1'),
+    true,
+  );
+  assert.equal(
+    getUpcomingEvents().some((e) => e.id === 'past-1'),
+    false,
+  );
+  const cancelled = getUpcomingEvents().find((e) => e.id === 'future-cancelled');
+  assert.equal(cancelled?.eventStatus, 'Cancelled');
   resetPublicStoreForTests();
 });

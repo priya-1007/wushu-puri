@@ -2,7 +2,7 @@ export const stripHiddenRecords = (records = []) =>
   records.filter((record) => record && record.isHidden !== true);
 
 export const filterConsentedAthleteRecords = (records = []) =>
-  stripHiddenRecords(records).filter((record) => record.guardianConsentConfirmed !== false);
+  stripHiddenRecords(records).filter((record) => record.guardianConsentConfirmed === true);
 
 export const sanitizePublicMembers = (members = []) =>
   stripHiddenRecords(members).map((member) => {

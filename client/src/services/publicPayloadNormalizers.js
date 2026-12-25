@@ -57,15 +57,28 @@ const normalizeNewsDocs = (items = []) =>
     publishArticle: n.isHidden !== true,
   }));
 
-const normalizeEventDocs = (items = []) =>
-  items.map((e) => ({
-    ...e,
-    id: toRecordId(e),
-    startDate: toIsoDay(e.startDate),
-    endDate: toIsoDay(e.endDate || e.startDate),
-    displayDate: formatDisplayDate(e.startDate),
-    timeframe: e.eventStatus === 'Completed' ? 'past' : 'upcoming',
-  }));
+const normalizeEventDocs = (items = [], referenceNow = new Date()) => {
+  const todayDay = referenceNow.toISOString().slice(0, 10);
+  return items.map((e) => {
+    const startDay = toIsoDay(e.startDate);
+    const endDay = toIsoDay(e.endDate || e.startDate) || startDay;
+    const timeframe =
+      e.timeframe === 'past' || e.timeframe === 'upcoming'
+        ? e.timeframe
+        : endDay && endDay < todayDay
+          ? 'past'
+          : 'upcoming';
+    return {
+      ...e,
+      id: toRecordId(e),
+      startDate: startDay,
+      endDate: endDay,
+      displayDate: formatDisplayDate(e.startDate),
+      timeframe,
+      eventStatus: e.eventStatus === 'Cancelled' ? 'Cancelled' : e.eventStatus,
+    };
+  });
+};
 
 const normalizeAlbumDocs = (items = []) =>
   items.map((a) => ({

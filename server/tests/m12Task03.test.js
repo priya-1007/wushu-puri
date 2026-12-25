@@ -10,7 +10,11 @@ import {
   uploadImageAsset,
   validateImageUploadInput,
 } from '../src/services/mediaStorageService.js';
-import { createPublicContentService } from '../src/services/publicContentService.js';
+import { AchievementModel, SpotlightModel } from '../src/models/ContentManyModels.js';
+import {
+  computeEventTimeframe,
+  createPublicContentService,
+} from '../src/services/publicContentService.js';
 import {
   calculateDojoDirectoryStats,
   calculateMedalStatistics,
@@ -279,4 +283,78 @@ test('GET /api/public endpoints filter hidden records and return composed payloa
 
   const unknownRes = await fetch(`${baseUrl}/api/public/nonexistent`);
   assert.equal(unknownRes.status, 404);
+});
+
+test('Fix 11: events compute past/upcoming from endDate while keeping Cancelled status, and consent defaults false', async () => {
+  assert.equal(AchievementModel.schema.path('guardianConsentConfirmed').options.default, false);
+  assert.equal(SpotlightModel.schema.path('guardianConsentConfirmed').options.default, false);
+
+  assert.equal(filterConsentedAthleteRecords([{ _id: 'u1', isHidden: false }]).length, 0);
+  assert.equal(
+    filterConsentedAthleteRecords([{ _id: 'u2', isHidden: false, guardianConsentConfirmed: true }])
+      .length,
+    1,
+  );
+
+  const refNow = new Date('2026-12-25T10:00:00.000Z');
+  assert.equal(
+    computeEventTimeframe(
+      { startDate: '2026-12-01', endDate: '2026-12-24', eventStatus: 'Upcoming' },
+      refNow,
+    ),
+    'past',
+  );
+  assert.equal(
+    computeEventTimeframe(
+      { startDate: '2026-12-25', endDate: '2026-12-26', eventStatus: 'Upcoming' },
+      refNow,
+    ),
+    'upcoming',
+  );
+
+  const svc = createPublicContentService(async () => ({
+    settings: {},
+    oneMap: new Map(),
+    liveUpdates: [],
+    testimonials: [],
+    partners: [],
+    members: [],
+    dojos: [],
+    dojoGalleryItems: [],
+    dojoTestimonials: [],
+    events: [
+      {
+        _id: 'e-past',
+        eventName: 'Old Meet',
+        startDate: '2020-01-01T00:00:00.000Z',
+        endDate: '2020-01-02T00:00:00.000Z',
+        eventStatus: 'Upcoming',
+        isHidden: false,
+      },
+      {
+        _id: 'e-cancelled',
+        eventName: 'Cancelled Camp',
+        startDate: '2099-05-01T00:00:00.000Z',
+        endDate: '2099-05-02T00:00:00.000Z',
+        eventStatus: 'Cancelled',
+        isHidden: false,
+      },
+    ],
+    subEvents: [],
+    achievements: [],
+    recognitions: [],
+    spotlights: [],
+    news: [],
+    announcements: [],
+    albums: [],
+    galleryPhotos: [],
+    faqs: [],
+  }));
+
+  const eventsPayload = await svc.getEvents();
+  const pastEv = eventsPayload.events.find((e) => e._id === 'e-past');
+  const cancelledEv = eventsPayload.events.find((e) => e._id === 'e-cancelled');
+  assert.equal(pastEv.timeframe, 'past');
+  assert.equal(cancelledEv.timeframe, 'upcoming');
+  assert.equal(cancelledEv.eventStatus, 'Cancelled');
 });

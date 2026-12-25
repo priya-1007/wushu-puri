@@ -6,7 +6,11 @@ import SiteImage from '../../../components/common/SiteImage';
  */
 export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
   const championships = events.filter((ev) => ev.eventType === 'Championship');
-  const featured = championships[0] || events[0];
+  const featured =
+    championships.find((ev) => ev.eventStatus !== 'Cancelled') ||
+    events.find((ev) => ev.eventStatus !== 'Cancelled') ||
+    championships[0] ||
+    events[0];
 
   if (!featured) return null;
 
@@ -27,7 +31,11 @@ export default function UpcomingEventsSection({ events = [], onSelectEvent }) {
                 <span className="px-gutter-sm py-0.5 rounded bg-gold-tint text-on-temple-gold font-label text-label-md">
                   {featured.eventType}
                 </span>
-                {featured.statusBadge ? (
+                {featured.eventStatus === 'Cancelled' ? (
+                  <span className="px-gutter-sm py-0.5 rounded bg-red-tint text-heritage-red font-label text-label-sm uppercase">
+                    {featured.statusBadge || 'Cancelled'}
+                  </span>
+                ) : featured.statusBadge ? (
                   <span className="px-gutter-sm py-0.5 rounded bg-teal-tint text-deep-dark-teal font-label text-label-sm">
                     {featured.statusBadge}
                   </span>
