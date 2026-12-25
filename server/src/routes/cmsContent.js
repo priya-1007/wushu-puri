@@ -8,10 +8,21 @@ import {
   runCascadeOnDelete,
   stripDisallowedCmsFields,
   validateDomainSpecificSave,
+  validateOneSectionSave,
 } from '../services/cmsDomainGuards.js';
 import { hasPermission } from '../services/permissionService.js';
 
 const escapeRegex = (str) => String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const handleCmsError = (err, res, next) => {
+  if (err instanceof CmsValidationError || err?.name === 'ValidationError') {
+    return res.status(err.statusCode || 400).json({ error: err.message });
+  }
+  if (err?.name === 'CastError') {
+    return res.status(404).json({ error: 'Record not found.' });
+  }
+  return next(err);
+};
 
 export function createCmsRouter({ requireAuthSession }) {
   const router = Router();
@@ -44,6 +55,7 @@ export function createCmsRouter({ requireAuthSession }) {
         return res.status(403).json({ error: 'You do not have permission to edit this section.' });
       }
       const payload = stripDisallowedCmsFields(req.body?.content || {});
+      validateOneSectionSave(word, payload);
       const doc = await SiteContentOneModel.findOneAndUpdate(
         { sectionKey: word },
         { $set: { sectionKey: word, content: payload } },
@@ -51,7 +63,7 @@ export function createCmsRouter({ requireAuthSession }) {
       ).lean();
       return res.json({ sectionKey: doc.sectionKey, content: doc.content });
     } catch (err) {
-      return next(err);
+      return handleCmsError(err, res, next);
     }
   });
 
@@ -99,7 +111,7 @@ export function createCmsRouter({ requireAuthSession }) {
       if (!deleted) return res.status(404).json({ error: 'Submission not found.' });
       return res.json({ ok: true });
     } catch (err) {
-      return next(err);
+      return handleCmsError(err, res, next);
     }
   });
 
@@ -164,10 +176,7 @@ export function createCmsRouter({ requireAuthSession }) {
       });
       return res.status(201).json({ item: created });
     } catch (err) {
-      if (err instanceof CmsValidationError || err?.name === 'ValidationError') {
-        return res.status(err.statusCode || 400).json({ error: err.message });
-      }
-      return next(err);
+      return handleCmsError(err, res, next);
     }
   });
 
@@ -188,10 +197,7 @@ export function createCmsRouter({ requireAuthSession }) {
       if (!updated) return res.status(404).json({ error: 'Record not found.' });
       return res.json({ item: updated });
     } catch (err) {
-      if (err instanceof CmsValidationError || err?.name === 'ValidationError') {
-        return res.status(err.statusCode || 400).json({ error: err.message });
-      }
-      return next(err);
+      return handleCmsError(err, res, next);
     }
   });
 
@@ -210,7 +216,7 @@ export function createCmsRouter({ requireAuthSession }) {
       if (!updated) return res.status(404).json({ error: 'Record not found.' });
       return res.json({ item: updated });
     } catch (err) {
-      return next(err);
+      return handleCmsError(err, res, next);
     }
   });
 
@@ -229,7 +235,7 @@ export function createCmsRouter({ requireAuthSession }) {
       await runCascadeOnDelete(word, deleted);
       return res.json({ ok: true });
     } catch (err) {
-      return next(err);
+      return handleCmsError(err, res, next);
     }
   });
 

@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import test from 'node:test';
+import bcrypt from 'bcryptjs';
+import { createApp } from '../src/app.js';
+import { createRequireAuthSession } from '../src/middleware/requireAuthSession.js';
+import { createCmsRouter } from '../src/routes/cmsContent.js';
+import { createAuthSessionService } from '../src/services/authSessionService.js';
 import {
   validateDomainSpecificSave,
   validateMemberHierarchyCycle,
+  validateOneSectionSave,
 } from '../src/services/cmsDomainGuards.js';
 
 test('member hierarchy guard rejects self-reference and multi-hop circular chains', async () => {
@@ -73,4 +80,99 @@ test('dojo duplicate slug, completed event registration link, and out-of-range s
       }),
     /must fall within parent event dates/,
   );
+});
+
+test('Fix 9: One section validation rejects empty navbar logo, unknown fields, and partial event end-date regression; invalid ID returns 404', async (t) => {
+  // 1. Navbar logo requires imageUrl, imageAlt, organizationName
+  assert.throws(
+    () =>
+      validateOneSectionSave('navbar_logo', {
+        organizationName: 'Puri Wushu',
+        imageUrl: '',
+        imageAlt: 'Logo',
+      }),
+    /imageUrl is required/,
+  );
+
+  // 2. Rejects unknown keys on One sections
+  assert.throws(
+    () =>
+      validateOneSectionSave('footer', {
+        copyrightLegalWording: '© 2026 Puri Wushu',
+        randomInjection: 'bad',
+      }),
+    /Unsupported field/,
+  );
+
+  // 3. Partial event edit sending only endDate < saved startDate is rejected
+  await assert.rejects(
+    () =>
+      validateDomainSpecificSave({
+        word: 'events',
+        recordId: 'ev1',
+        payload: { endDate: '2026-10-01' },
+        deps: {
+          findEventById: async () => ({
+            _id: 'ev1',
+            startDate: '2026-10-10',
+            endDate: '2026-10-12',
+            eventStatus: 'Upcoming',
+          }),
+        },
+      }),
+    /Event end date cannot be earlier than start date/,
+  );
+
+  // 4. HTTP route checks: PUT /one/navbar_logo without URL gets 400; bad ObjectId gets 404 instead of 500
+  const hash = await bcrypt.hash('CmsValPass#2026', 4);
+  const authSessionService = createAuthSessionService({
+    tokenSecret: 'cms-val-secret-key-minimum-32-chars',
+    findUserForLogin: async () => ({
+      _id: 'pa_1',
+      email: 'pa@puriwushu.org',
+      passwordHash: hash,
+      isPlatformAdmin: true,
+      isActive: true,
+      tokenVersion: 0,
+    }),
+    loadLiveUserById: async () => ({
+      _id: 'pa_1',
+      id: 'pa_1',
+      email: 'pa@puriwushu.org',
+      isPlatformAdmin: true,
+      isActive: true,
+      permissions: [],
+    }),
+    touchLastLogin: async () => {},
+  });
+  const requireAuthSession = createRequireAuthSession(authSessionService);
+  const app = createApp({
+    authSessionService,
+    cmsRouter: createCmsRouter({ requireAuthSession }),
+  });
+  const server = http.createServer(app);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ email: 'pa@puriwushu.org', password: 'CmsValPass#2026' }),
+  });
+  const cookie = loginRes.headers.get('set-cookie').split(';')[0];
+
+  const badLogoRes = await fetch(`${baseUrl}/api/cms/one/navbar_logo`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json', cookie },
+    body: JSON.stringify({
+      content: { organizationName: 'Puri Wushu', imageUrl: '', imageAlt: 'Emblem' },
+    }),
+  });
+  assert.equal(badLogoRes.status, 400);
+
+  const badIdRes = await fetch(`${baseUrl}/api/cms/many/news/not-a-valid-object-id`, {
+    method: 'DELETE',
+    headers: { cookie },
+  });
+  assert.equal(badIdRes.status, 404);
 });
