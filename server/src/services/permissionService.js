@@ -15,6 +15,18 @@ export const hasPermission = (user, permissionCode) => {
 };
 
 /**
+ * Returns true only when the actor is Platform Admin or personally holds
+ * every permission currently granted to the target account.
+ */
+export const canManageUser = (actor, targetPermissions = []) => {
+  if (!actor || actor.isActive === false) return false;
+  if (actor.isPlatformAdmin) return true;
+  if (!Array.isArray(targetPermissions)) return false;
+  const actorCodes = new Set(Array.isArray(actor.permissions) ? actor.permissions : []);
+  return targetPermissions.every((code) => actorCodes.has(code));
+};
+
+/**
  * Enforces the zero-privilege-escalation rule: non-Platform-Admin actors can assign
  * only approved permission codes they already hold personally.
  */

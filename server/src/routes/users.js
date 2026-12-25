@@ -8,7 +8,20 @@ import { createOtpService } from '../services/otpService.js';
 import {
   assertFiveDoorProtection,
   assertSubsetPermissions,
+  canManageUser,
 } from '../services/permissionService.js';
+
+const TARGET_ACCOUNT_FORBIDDEN_ERROR =
+  "You can't change an account that has permissions you don't have.";
+
+const ensureActorCanManageTarget = async (actor, targetUser, usersRepo) => {
+  const existingRoleIds = Array.isArray(targetUser?.roleIds) ? targetUser.roleIds : [];
+  const targetPermissions = await usersRepo.resolvePermissionsForRoles(existingRoleIds);
+  if (targetPermissions === null) {
+    return Boolean(actor?.isPlatformAdmin);
+  }
+  return canManageUser(actor, targetPermissions);
+};
 
 const defaultUsersRepo = {
   async listUsers() {
@@ -137,7 +150,25 @@ export function createUsersRouter({
         });
       }
 
+      if (!(await ensureActorCanManageTarget(req.adminUser, targetUser, usersRepo))) {
+        return res.status(403).json({ error: TARGET_ACCOUNT_FORBIDDEN_ERROR });
+      }
+
+      const existingRoleIds = Array.isArray(targetUser.roleIds)
+        ? targetUser.roleIds.map(String)
+        : [];
       const roleIds = Array.isArray(body.roleIds) ? body.roleIds : targetUser.roleIds || [];
+      if (Array.isArray(body.roleIds)) {
+        const nextSet = new Set(roleIds.map(String));
+        const removedRoleIds = existingRoleIds.filter((roleId) => !nextSet.has(roleId));
+        if (removedRoleIds.length > 0) {
+          const removedPermissions = await usersRepo.resolvePermissionsForRoles(removedRoleIds);
+          if (removedPermissions === null || !canManageUser(req.adminUser, removedPermissions)) {
+            return res.status(403).json({ error: TARGET_ACCOUNT_FORBIDDEN_ERROR });
+          }
+        }
+      }
+
       const resolvedPermissions = await usersRepo.resolvePermissionsForRoles(roleIds);
       if (resolvedPermissions === null) {
         return res.status(400).json({ error: 'One or more selected roles do not exist.' });
@@ -186,6 +217,10 @@ export function createUsersRouter({
         });
       }
 
+      if (!(await ensureActorCanManageTarget(req.adminUser, targetUser, usersRepo))) {
+        return res.status(403).json({ error: TARGET_ACCOUNT_FORBIDDEN_ERROR });
+      }
+
       const passwordErr = validateStrongPassword(req.body?.newPassword);
       if (passwordErr) {
         return res.status(400).json({ error: passwordErr });
@@ -211,6 +246,10 @@ export function createUsersRouter({
 
       assertFiveDoorProtection({ targetUser, operation: 'toggle_active', payload: req.body });
 
+      if (!(await ensureActorCanManageTarget(req.adminUser, targetUser, usersRepo))) {
+        return res.status(403).json({ error: TARGET_ACCOUNT_FORBIDDEN_ERROR });
+      }
+
       if (req.adminUser.id === String(targetUser._id || targetUser.id)) {
         return res.status(400).json({ error: 'You cannot disable your own active account.' });
       }
@@ -234,6 +273,10 @@ export function createUsersRouter({
       }
 
       assertFiveDoorProtection({ targetUser, operation: 'delete' });
+
+      if (!(await ensureActorCanManageTarget(req.adminUser, targetUser, usersRepo))) {
+        return res.status(403).json({ error: TARGET_ACCOUNT_FORBIDDEN_ERROR });
+      }
 
       if (req.adminUser.id === String(targetUser._id || targetUser.id)) {
         return res.status(400).json({ error: 'You cannot delete your own active account.' });
