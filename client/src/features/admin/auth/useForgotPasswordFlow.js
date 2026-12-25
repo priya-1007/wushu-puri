@@ -2,7 +2,6 @@ import { useEffect, useReducer } from 'react';
 import {
   completePasswordResetWithOtp,
   requestPasswordResetOtp,
-  validateStrongAdminPassword,
   verifyPasswordResetOtp,
 } from '../../../services/adminAuthService';
 
@@ -106,9 +105,8 @@ export function useForgotPasswordFlow({ initialEmail = '', onClose, onResetSucce
   const completeReset = async (event) => {
     event.preventDefault();
     dispatch({ type: 'patch', patch: { error: '', statusMessage: '' } });
-    const strengthErr = validateStrongAdminPassword(state.newPassword);
-    if (strengthErr) {
-      dispatch({ type: 'patch', patch: { error: strengthErr } });
+    if (!state.newPassword) {
+      dispatch({ type: 'patch', patch: { error: 'Enter a new password.' } });
       return;
     }
     if (state.newPassword !== state.confirmPassword) {

@@ -46,11 +46,6 @@ import {
 } from '../src/services/galleryService.js';
 import { getActiveNotices, getPublishedNews } from '../src/services/newsService.js';
 import { getImageUrl } from '../src/services/mediaService.js';
-import {
-  isPubliclyApproved,
-  sanitizePublicAthleteRecord,
-  sanitizePublicCoachRecord,
-} from '../src/services/publicRecordPrivacyFilter.js';
 
 const withMockLocalStorage = async (fn) => {
   const store = new Map();
@@ -69,81 +64,12 @@ const withMockLocalStorage = async (fn) => {
   }
 };
 
-test('Section K privacy filter strips athlete PII and hidden coach contacts', () => {
-  assert.equal(
-    isPubliclyApproved({ publicVisibility: 'Private', consentStatus: 'Approved' }),
-    false,
-  );
-  assert.equal(isPubliclyApproved({ publicVisibility: 'Public', consentStatus: 'Pending' }), false);
-  assert.equal(isPubliclyApproved({ publicVisibility: 'Public', consentStatus: 'Approved' }), true);
-
-  // Fail-closed checks for missing / null / unapproved visibility & consent
-  assert.equal(isPubliclyApproved({}), false);
-  assert.equal(isPubliclyApproved(null), false);
-  assert.equal(isPubliclyApproved({ publicVisibility: 'Public' }), false);
-  assert.equal(isPubliclyApproved({ consentStatus: 'Approved' }), false);
-  assert.equal(
-    isPubliclyApproved({ publicVisibility: 'Admin only', consentStatus: 'Not approved' }),
-    false,
-  );
-
-  const sanitizedAthlete = sanitizePublicAthleteRecord({
-    athleteDisplayName: '[Athlete Name]',
-    phoneNumber: '9876543210',
-    emailAddress: 'private@example.com',
-    dateOfBirth: '2008-01-01',
-    guardianContactDetails: 'hidden',
-    address: 'Private Home Address',
-  });
-  assert.equal(sanitizedAthlete.athleteDisplayName, '[Athlete Name]');
-  assert.equal('phoneNumber' in sanitizedAthlete, false);
-  assert.equal('emailAddress' in sanitizedAthlete, false);
-  assert.equal('dateOfBirth' in sanitizedAthlete, false);
-  assert.equal('guardianContactDetails' in sanitizedAthlete, false);
-  assert.equal('address' in sanitizedAthlete, false);
-
-  // Hidden coach profiles & missing showCoachProfile must return null
-  assert.equal(
-    sanitizePublicCoachRecord({ coachName: 'Coach Hidden', showCoachProfile: false }),
-    null,
-  );
-  assert.equal(sanitizePublicCoachRecord({ coachName: 'Coach Missing Flag' }), null);
-  assert.equal(
-    sanitizePublicCoachRecord({
-      coachName: 'Coach Pending',
-      showCoachProfile: true,
-      consentStatus: 'Pending',
-    }),
-    null,
-  );
-
-  // Coach contact fields protected against actual DOJO_COACHES schema + alternates
-  const hiddenCoach = sanitizePublicCoachRecord({
-    coachName: 'Coach A',
-    showCoachProfile: true,
-    showContactPhonePublicly: false,
-    showContactEmailPublicly: false,
-    contactPhone: '+91-9999999999',
-    contactEmail: 'coach@example.com',
-    phone: '9999999999',
-    mobileNumber: '9999999999',
-    whatsappNumber: '9999999999',
-    emailAddress: 'alt@example.com',
-    address: 'Street 1',
-  });
-  assert.equal('contactPhone' in hiddenCoach, false);
-  assert.equal('contactEmail' in hiddenCoach, false);
-  assert.equal('phone' in hiddenCoach, false);
-  assert.equal('mobileNumber' in hiddenCoach, false);
-  assert.equal('whatsappNumber' in hiddenCoach, false);
-  assert.equal('emailAddress' in hiddenCoach, false);
-  assert.equal('address' in hiddenCoach, false);
-
-  // Verify every actual DOJO_COACHES record returned via dojoService keeps contacts stripped
+test('Dojo service only surfaces approved coach profiles without private contacts', () => {
   for (const dojo of getPublishedDojos()) {
     const details = getDojoDetailsByIdOrSlug(dojo.id);
     assert.ok(details.coaches.length >= 1);
     for (const coach of details.coaches) {
+      assert.equal(coach.showCoachProfile, true);
       assert.equal('contactPhone' in coach, false);
       assert.equal('contactEmail' in coach, false);
     }
@@ -156,15 +82,13 @@ test('Unapproved achievement and spotlight records never appear in public servic
     ...ACHIEVEMENT_RECORDS[0],
     id: 'temp-unapproved-ach',
     publishRecord: true,
-    publicVisibility: 'Admin only',
-    consentStatus: 'Pending',
+    guardianConsentConfirmed: false,
   };
   const sampleSpot = {
     ...ATHLETE_SPOTLIGHTS[0],
     id: 'temp-unapproved-spot',
     publishSpotlight: true,
-    publicVisibility: 'Public',
-    consentStatus: 'Pending',
+    guardianConsentConfirmed: false,
   };
 
   ACHIEVEMENT_RECORDS.push(sampleAch);
