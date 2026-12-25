@@ -20,6 +20,7 @@ import {
   TestimonialModel,
 } from '../models/DirectoryAndGalleryModels.js';
 import { EnquirySubmissionModel, VisitorQuestionModel } from '../models/VisitorSubmissionModels.js';
+import { validateOneSectionContent } from './cmsOneGuards.js';
 
 export class CmsValidationError extends Error {
   constructor(message, statusCode = 400) {
@@ -195,6 +196,10 @@ export async function validateMemberHierarchyCycle({
   }
 }
 
+export function validateOneSectionSave(word, content) {
+  validateOneSectionContent(word, content, CmsValidationError);
+}
+
 export async function validateDomainSpecificSave({ word, recordId = null, payload, deps = {} }) {
   if (word === 'members') {
     await validateMemberHierarchyCycle({
@@ -205,28 +210,38 @@ export async function validateDomainSpecificSave({ word, recordId = null, payloa
   }
 
   if (word === 'dojos') {
-    const slug = String(payload.slug || '')
-      .trim()
-      .toLowerCase();
-    if (!slug) throw new CmsValidationError('Dojo URL slug is required.', 400);
-    const findDojoBySlug =
-      deps.findDojoBySlug || ((s) => DojoModel.findOne({ slug: s }, { _id: 1 }).lean());
-    const existing = await findDojoBySlug(slug);
-    if (existing && String(existing._id || existing.id) !== String(recordId || '')) {
-      throw new CmsValidationError(`Dojo slug "${slug}" is already used by another centre.`, 409);
+    if (!recordId || Object.prototype.hasOwnProperty.call(payload, 'slug')) {
+      const slug = String(payload.slug || '')
+        .trim()
+        .toLowerCase();
+      if (!slug) throw new CmsValidationError('Dojo URL slug is required.', 400);
+      const findDojoBySlug =
+        deps.findDojoBySlug || ((s) => DojoModel.findOne({ slug: s }, { _id: 1 }).lean());
+      const existing = await findDojoBySlug(slug);
+      if (existing && String(existing._id || existing.id) !== String(recordId || '')) {
+        throw new CmsValidationError(`Dojo slug "${slug}" is already used by another centre.`, 409);
+      }
+      payload.slug = slug;
     }
-    payload.slug = slug;
   }
 
   if (word === 'events') {
-    const start = toUtcDay(payload.startDate);
-    const end = toUtcDay(payload.endDate || payload.startDate);
+    let merged = payload;
+    if (recordId) {
+      const findEventById = deps.findEventById || ((id) => EventModel.findById(id).lean());
+      const existing = await findEventById(recordId);
+      if (existing) {
+        merged = { ...existing, ...payload };
+      }
+    }
+    const start = toUtcDay(merged.startDate);
+    const end = toUtcDay(merged.endDate || merged.startDate);
     if (start && end && end < start) {
       throw new CmsValidationError('Event end date cannot be earlier than start date.', 400);
     }
     if (
-      (payload.eventStatus === 'Completed' || payload.eventStatus === 'Cancelled') &&
-      String(payload.registrationLink || '').trim()
+      (merged.eventStatus === 'Completed' || merged.eventStatus === 'Cancelled') &&
+      String(merged.registrationLink || '').trim()
     ) {
       throw new CmsValidationError(
         'Completed or cancelled events cannot have an active registration link.',
@@ -236,17 +251,23 @@ export async function validateDomainSpecificSave({ word, recordId = null, payloa
   }
 
   if (word === 'subevents') {
-    if (!payload.parentEventId) {
+    let merged = payload;
+    if (recordId) {
+      const findSubEventById = deps.findSubEventById || ((id) => SubEventModel.findById(id).lean());
+      const existingSub = await findSubEventById(recordId);
+      if (existingSub) merged = { ...existingSub, ...payload };
+    }
+    if (!merged.parentEventId) {
       throw new CmsValidationError('Parent event is required for a sub-event.', 400);
     }
     const findEventById =
       deps.findEventById ||
       ((id) => EventModel.findById(id, { _id: 1, startDate: 1, endDate: 1 }).lean());
-    const parentEvent = await findEventById(payload.parentEventId);
+    const parentEvent = await findEventById(merged.parentEventId);
     if (!parentEvent) {
       throw new CmsValidationError('Selected parent event does not exist.', 400);
     }
-    const subDay = toUtcDay(payload.subEventDate);
+    const subDay = toUtcDay(merged.subEventDate);
     const pStart = toUtcDay(parentEvent.startDate);
     const pEnd = toUtcDay(parentEvent.endDate || parentEvent.startDate);
     if (!subDay || subDay < pStart || subDay > pEnd) {
