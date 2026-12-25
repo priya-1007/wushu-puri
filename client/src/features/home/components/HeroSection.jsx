@@ -52,7 +52,7 @@ export default function HeroSection() {
 
       <HeroAtmosphere sectionRef={heroRef} variant="split" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-10 md:pt-12 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center min-h-[440px] lg:min-h-[480px]">
+      <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-5 md:pt-7 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center min-h-[380px] lg:min-h-[420px]">
         <div className={`${alignClass} flex flex-col gap-gutter-md`}>
           <h1 className="hero-enter hero-title-depth font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
             {hero.heroHeadingPrimary}{' '}
