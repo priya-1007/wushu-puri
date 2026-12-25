@@ -1,71 +1,17 @@
-import { useEffect, useState } from 'react';
 import { hasAdminPermission } from '../../../services/adminAccessService';
-import { deleteVisitorInboxItem, fetchVisitorInbox } from '../../../services/adminCmsService';
 import DeleteConfirmModal from '../content/DeleteConfirmModal';
+import { useVisitorInbox } from './useVisitorInbox';
 
 /**
  * Strictly read-only Visitor Inbox supporting search, 20/page pagination, view modal, and delete.
  * Administrators can never edit visitor messages.
  */
 export default function VisitorInboxPage({ word, title, subtitle, currentUser, onNotify }) {
-  const [items, setItems] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [query, setQuery] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [selectedItem, setSelectedItem] = useState(null);
-  const [deleteTarget, setDeleteTarget] = useState(null);
-  const [deleting, setDeleting] = useState(false);
+  const { state, setQuery, setPage, setSelectedItem, setDeleteTarget, confirmDelete } =
+    useVisitorInbox({ word, onNotify });
 
   const canDelete = hasAdminPermission(currentUser, `${word}.delete`);
   const isEnquiries = word === 'enquiries';
-
-  useEffect(() => {
-    let active = true;
-    fetchVisitorInbox(word, { page, q: query })
-      .then((data) => {
-        if (!active) return;
-        setItems(data.items || []);
-        setTotal(data.total || 0);
-        setTotalPages(data.totalPages || 1);
-      })
-      .catch((err) => {
-        if (active) setError(err.message || 'Unable to load inbox.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [word, page, query]);
-
-  const reload = async () => {
-    const data = await fetchVisitorInbox(word, { page, q: query });
-    setItems(data.items || []);
-    setTotal(data.total || 0);
-    setTotalPages(data.totalPages || 1);
-  };
-
-  const handleConfirmDelete = async () => {
-    if (!deleteTarget) return;
-    setDeleting(true);
-    try {
-      await deleteVisitorInboxItem(word, deleteTarget._id);
-      setDeleteTarget(null);
-      if (selectedItem?._id === deleteTarget._id) setSelectedItem(null);
-      onNotify?.('success', 'Submission deleted successfully.');
-      await reload();
-    } catch (err) {
-      const msg = err.message || 'Could not delete submission.';
-      setError(msg);
-      onNotify?.('error', msg);
-    } finally {
-      setDeleting(false);
-    }
-  };
 
   return (
     <div className="space-y-5">
@@ -73,31 +19,28 @@ export default function VisitorInboxPage({ word, title, subtitle, currentUser, o
         <h1 className="font-headline text-2xl font-bold">{title}</h1>
         <p className="text-sm text-on-surface-variant dark:text-on-dark-muted">{subtitle}</p>
         <p className="mt-1 inline-block px-2.5 py-0.5 rounded bg-sand-ivory dark:bg-surface-dark border border-outline dark:border-outline-dark font-mono text-[11px]">
-          Read-only visitor submissions ({total} total)
+          Read-only visitor submissions ({state.total} total)
         </p>
       </div>
 
       <input
         type="search"
-        value={query}
-        onChange={(e) => {
-          setPage(1);
-          setQuery(e.target.value);
-        }}
+        value={state.query}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder="Search by sender, email, topic, or message..."
         className="w-full max-w-sm rounded-lg border border-outline dark:border-outline-dark bg-surface dark:bg-surface-dark-elevated px-3.5 py-2 text-sm"
       />
 
-      {error && (
+      {state.error && (
         <div
           role="alert"
           className="rounded-lg bg-heritage-red/10 border border-heritage-red/30 p-3 text-sm text-heritage-red"
         >
-          {error}
+          {state.error}
         </div>
       )}
 
-      {loading ? (
+      {state.loading ? (
         <p className="text-sm text-on-surface-variant dark:text-on-dark-muted">
           Loading submissions...
         </p>
@@ -113,7 +56,7 @@ export default function VisitorInboxPage({ word, title, subtitle, currentUser, o
               </tr>
             </thead>
             <tbody className="divide-y divide-outline dark:divide-outline-dark">
-              {items.map((item) => (
+              {state.items.map((item) => (
                 <tr key={item._id}>
                   <td className="px-4 py-3">
                     <span className="font-medium block">
@@ -147,7 +90,7 @@ export default function VisitorInboxPage({ word, title, subtitle, currentUser, o
                   </td>
                 </tr>
               ))}
-              {items.length === 0 && (
+              {state.items.length === 0 && (
                 <tr>
                   <td
                     colSpan={4}
@@ -162,15 +105,15 @@ export default function VisitorInboxPage({ word, title, subtitle, currentUser, o
         </div>
       )}
 
-      {totalPages > 1 && (
+      {state.totalPages > 1 && (
         <div className="flex items-center justify-between text-xs">
           <span>
-            Page {page} of {totalPages}
+            Page {state.page} of {state.totalPages}
           </span>
           <div className="flex gap-2">
             <button
               type="button"
-              disabled={page <= 1}
+              disabled={state.page <= 1}
               onClick={() => setPage((p) => p - 1)}
               className="px-3 py-1 rounded border border-outline dark:border-outline-dark disabled:opacity-40"
             >
@@ -178,7 +121,7 @@ export default function VisitorInboxPage({ word, title, subtitle, currentUser, o
             </button>
             <button
               type="button"
-              disabled={page >= totalPages}
+              disabled={state.page >= state.totalPages}
               onClick={() => setPage((p) => p + 1)}
               className="px-3 py-1 rounded border border-outline dark:border-outline-dark disabled:opacity-40"
             >
@@ -188,7 +131,7 @@ export default function VisitorInboxPage({ word, title, subtitle, currentUser, o
         </div>
       )}
 
-      {selectedItem && (
+      {state.selectedItem && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="w-full max-w-lg rounded-2xl bg-surface dark:bg-surface-dark-elevated border border-outline dark:border-outline-dark p-6 space-y-4">
             <div className="flex items-center justify-between">
@@ -204,30 +147,31 @@ export default function VisitorInboxPage({ word, title, subtitle, currentUser, o
             <div className="space-y-2 text-sm">
               <p>
                 <strong>From:</strong>{' '}
-                {isEnquiries ? selectedItem.senderName : selectedItem.askerName} (
-                {isEnquiries ? selectedItem.senderEmail : selectedItem.askerEmail})
+                {isEnquiries ? state.selectedItem.senderName : state.selectedItem.askerName} (
+                {isEnquiries ? state.selectedItem.senderEmail : state.selectedItem.askerEmail})
               </p>
-              {isEnquiries && selectedItem.senderPhone && (
+              {isEnquiries && state.selectedItem.senderPhone && (
                 <p>
-                  <strong>Phone:</strong> {selectedItem.senderPhone}
+                  <strong>Phone:</strong> {state.selectedItem.senderPhone}
                 </p>
               )}
               <p>
-                <strong>Topic:</strong> {isEnquiries ? selectedItem.topic : selectedItem.category}
+                <strong>Topic:</strong>{' '}
+                {isEnquiries ? state.selectedItem.topic : state.selectedItem.category}
               </p>
               <div className="rounded-lg bg-sand-ivory/60 dark:bg-surface-dark border border-outline dark:border-outline-dark p-3 whitespace-pre-wrap text-sm">
-                {isEnquiries ? selectedItem.message : selectedItem.questionText}
+                {isEnquiries ? state.selectedItem.message : state.selectedItem.questionText}
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {deleteTarget && (
+      {state.deleteTarget && (
         <DeleteConfirmModal
-          itemName={isEnquiries ? deleteTarget.senderName : deleteTarget.askerName}
-          deleting={deleting}
-          onConfirm={handleConfirmDelete}
+          itemName={isEnquiries ? state.deleteTarget.senderName : state.deleteTarget.askerName}
+          deleting={state.deleting}
+          onConfirm={confirmDelete}
           onCancel={() => setDeleteTarget(null)}
         />
       )}
