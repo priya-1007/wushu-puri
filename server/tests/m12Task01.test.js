@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseEnvConfig, validateRequiredEnv } from '../src/config/env.js';
+import {
+  EXAMPLE_AUTH_TOKEN_SECRET,
+  parseEnvConfig,
+  validateRequiredEnv,
+} from '../src/config/env.js';
+import { createInMemoryOtpRepo, createOtpService } from '../src/services/otpService.js';
 import {
   ALL_PERMISSION_CODES,
   isValidPermissionCode,
@@ -45,6 +50,49 @@ test('validateRequiredEnv fails cleanly when MONGODB_URI or AUTH_TOKEN_SECRET is
     AUTH_TOKEN_SECRET: 'super-long-random-test-secret-key',
   });
   assert.equal(validateRequiredEnv(validConfig).port, 4000);
+
+  // Fix 5: reject example secret and short secrets regardless of NODE_ENV
+  for (const nodeEnv of ['development', 'production']) {
+    assert.throws(
+      () =>
+        validateRequiredEnv(
+          parseEnvConfig({
+            NODE_ENV: nodeEnv,
+            MONGODB_URI: 'mongodb://localhost:27017/wushu_puri_test',
+            AUTH_TOKEN_SECRET: EXAMPLE_AUTH_TOKEN_SECRET,
+          }),
+        ),
+      /AUTH_TOKEN_SECRET must be at least 32 characters/,
+    );
+    assert.throws(
+      () =>
+        validateRequiredEnv(
+          parseEnvConfig({
+            NODE_ENV: nodeEnv,
+            MONGODB_URI: 'mongodb://localhost:27017/wushu_puri_test',
+            AUTH_TOKEN_SECRET: 'abc',
+          }),
+        ),
+      /AUTH_TOKEN_SECRET must be at least 32 characters/,
+    );
+  }
+});
+
+test('Fix 5: createOtpService refuses missing secret instead of falling back to hardcoded string', async () => {
+  const prevSecret = process.env.AUTH_TOKEN_SECRET;
+  delete process.env.AUTH_TOKEN_SECRET;
+  try {
+    const svc = createOtpService({
+      otpRepo: createInMemoryOtpRepo(),
+      emailDeliveryService: { sendOtpEmail: async () => ({ delivered: true }) },
+    });
+    await assert.rejects(
+      () => svc.issueOtp({ email: 'a@b.com', purpose: 'forgot_password' }),
+      /AUTH_TOKEN_SECRET is required/,
+    );
+  } finally {
+    if (prevSecret !== undefined) process.env.AUTH_TOKEN_SECRET = prevSecret;
+  }
 });
 
 test('permission catalog excludes unapproved words, settings, and roles.hide', () => {
