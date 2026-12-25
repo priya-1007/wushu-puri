@@ -207,9 +207,6 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
         ? payload.partners.map((p) => ({
             ...p,
             id: toRecordId(p),
-            partnerSponsorName: p.partnerName,
-            websiteLink: p.websiteUrl || null,
-            showLogo: p.isHidden !== true,
           }))
         : [],
     };
