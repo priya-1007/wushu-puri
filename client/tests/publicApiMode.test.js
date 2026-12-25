@@ -331,3 +331,96 @@ test('GalleryPage SSR renders cleanly when API pageHeader omits sliderOne/slider
     await vite.close();
   }
 });
+
+test('All 9 public pages SSR render without crashing under sparse API payloads', async () => {
+  if (!globalThis.localStorage) {
+    const map = new Map();
+    globalThis.localStorage = {
+      getItem: (k) => (map.has(k) ? map.get(k) : null),
+      setItem: (k, v) => map.set(k, String(v)),
+      removeItem: (k) => map.delete(k),
+    };
+  }
+  const vite = await createServer({
+    root: CLIENT_ROOT,
+    logLevel: 'silent',
+    server: { middlewareMode: true, hmr: false },
+    appType: 'custom',
+  });
+  try {
+    const store = await vite.ssrLoadModule('/src/services/publicApiStore.js');
+    store.resetPublicStoreForTests();
+    store.applyPublicDomainPayload('site-chrome', {
+      navbarLogo: {},
+      navbar: {},
+      footer: {},
+      liveUpdates: [],
+    });
+    store.applyPublicDomainPayload('home', {
+      home: {},
+      brochure: {},
+      liveUpdates: [],
+      news: [],
+      events: [],
+      dojos: [],
+      achievements: [],
+      albums: [],
+      testimonials: [],
+      partners: [],
+      faqs: [],
+      homepageSections: [],
+    });
+    store.applyPublicDomainPayload('about', {
+      pageHeader: { headingPrimary: 'ABOUT', headingAccent: 'US' },
+      members: [],
+    });
+    store.applyPublicDomainPayload('dojos', {
+      pageHeader: { headingPrimary: 'DOJOS', headingAccent: 'PURI' },
+      dojos: [],
+    });
+    store.applyPublicDomainPayload('news', {
+      pageHeader: { headingPrimary: 'NEWS', headingAccent: 'FEED' },
+      news: [],
+      announcements: [],
+    });
+    store.applyPublicDomainPayload('events', {
+      pageHeader: { headingPrimary: 'EVENTS', headingAccent: '2026' },
+      events: [],
+    });
+    store.applyPublicDomainPayload('achievements', {
+      pageHeader: { headingPrimary: 'PRIDE', headingAccent: 'PURI' },
+      achievements: [],
+    });
+    store.applyPublicDomainPayload('gallery', {
+      pageHeader: { headingPrimary: 'GALLERY', headingAccent: 'MEDIA' },
+      albums: [],
+      photos: [],
+    });
+    store.applyPublicDomainPayload('contact', {
+      pageHeader: { headingPrimary: 'CONTACT', headingAccent: 'US' },
+    });
+    store.applyPublicDomainPayload('faqs', {
+      pageHeader: { headingPrimary: 'FAQS', headingAccent: 'HELP' },
+      faqs: [],
+    });
+    for (const [route, mod] of [
+      ['/', '/src/pages/HomePage.jsx'],
+      ['/about-us', '/src/pages/AboutUsPage.jsx'],
+      ['/news', '/src/pages/NewsPage.jsx'],
+      ['/events', '/src/pages/EventsPage.jsx'],
+      ['/achievements', '/src/pages/AchievementsPage.jsx'],
+      ['/gallery', '/src/pages/GalleryPage.jsx'],
+      ['/explore-dojos', '/src/pages/ExploreDojosPage.jsx'],
+      ['/faqs', '/src/pages/FaqsPage.jsx'],
+      ['/contact-us', '/src/pages/ContactUsPage.jsx'],
+    ]) {
+      const Page = (await vite.ssrLoadModule(mod)).default;
+      const html = renderToStaticMarkup(
+        React.createElement(MemoryRouter, { initialEntries: [route] }, React.createElement(Page)),
+      );
+      assert.ok(html.length > 500, `${route} rendered empty`);
+    }
+  } finally {
+    await vite.close();
+  }
+});

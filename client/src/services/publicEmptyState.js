@@ -86,8 +86,9 @@ export const createEmptyPublicState = () => ({
   },
   aboutAssociation: {
     profileStats: [],
-    mission: {},
-    vision: {},
+    profileImages: {},
+    mission: { points: [] },
+    vision: { points: [] },
     historyMilestones: [],
     historySection: {},
     coreValues: [],
