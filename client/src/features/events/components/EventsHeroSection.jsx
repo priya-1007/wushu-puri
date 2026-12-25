@@ -18,10 +18,10 @@ export default function EventsHeroSection({ config }) {
         <SiteImage
           imagePath={config.heroImage}
           alt={config.heroImageAlt}
-          className="w-full h-full object-cover opacity-55 hero-ken-burns"
+          className="w-full h-full object-cover opacity-75 hero-ken-burns"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/80 to-deep-dark-teal/35 dark:from-surface-dark dark:via-surface-dark/80 dark:to-surface-dark/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-deep-dark-teal via-deep-dark-teal/80 to-deep-dark-teal/15 dark:from-surface-dark dark:via-surface-dark/80 dark:to-surface-dark/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/65 via-transparent to-ocean-teal/20" />
       </div>
 

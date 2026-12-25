@@ -78,9 +78,9 @@ export default function GalleryHeroSection({ hero }) {
         <div className="lg:col-span-5 hidden lg:grid grid-cols-2 gap-gutter-md items-center hero-enter-delay-2">
           <div className="p-1 rounded-xl bg-gradient-to-br from-temple-gold via-ocean-teal to-heritage-red shadow-2xl cine-gold-border">
             <div className="relative rounded-lg overflow-hidden h-56 bg-deep-dark-teal cine-sweep cine-sweep-auto">
-              {hero.sliderOne.map((img, idx) => (
+              {(hero.sliderOne || []).map((img, idx) => (
                 <SiteImage
-                  key={img.alt}
+                  key={img.src || img.alt || idx}
                   imagePath={img.src}
                   alt={img.alt}
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
@@ -93,9 +93,9 @@ export default function GalleryHeroSection({ hero }) {
 
           <div className="p-1 rounded-xl bg-gradient-to-tr from-ocean-teal via-temple-gold to-deep-dark-teal shadow-lg translate-y-6 cine-gold-border">
             <div className="relative rounded-lg overflow-hidden h-56 bg-deep-dark-teal cine-sweep cine-sweep-auto">
-              {hero.sliderTwo.map((img, idx) => (
+              {(hero.sliderTwo || []).map((img, idx) => (
                 <SiteImage
-                  key={img.alt}
+                  key={img.src || img.alt || idx}
                   imagePath={img.src}
                   alt={img.alt}
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
