@@ -71,7 +71,11 @@ test('All 10 visitor routes, 404 fallback, Brochure rule, and global Navbar/Foot
     logLevel: 'silent',
   });
 
+  const store = await viteServer.ssrLoadModule('/src/services/publicApiStore.js');
+  store.resetPublicStoreForTests({ useBundledDemo: true });
+
   t.after(async () => {
+    store.resetPublicStoreForTests();
     await viteServer.close();
   });
 

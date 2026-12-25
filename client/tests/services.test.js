@@ -15,7 +15,12 @@ import {
   getPublishedRecognitions,
   getPublishedSpotlights,
 } from '../src/services/achievementService.js';
+import { setDataSourceModeForTests } from '../src/services/apiClient.js';
 import { getContactPageData, submitEnquiry } from '../src/services/contactService.js';
+import { resetPublicStoreForTests } from '../src/services/publicApiStore.js';
+
+// Unit tests in services.test.js validate pure client service filtering against bundled fixtures.
+resetPublicStoreForTests({ useBundledDemo: true });
 import {
   getDojoDetailsByIdOrSlug,
   getDojoTestimonials,
@@ -358,8 +363,9 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   assert.ok(badFaq.errors.consentAccepted);
 
   // Disabled-form cases
-  const origContactEnabled = CONTACT_FORM_CONFIG.formEnabled;
+  const origContactEnabled = contactData.formConfig.formEnabled;
   const origFaqEnabled = ASK_QUESTION_FORM_CONFIG.formEnabled;
+  setDataSourceModeForTests('local');
   CONTACT_FORM_CONFIG.formEnabled = false;
   ASK_QUESTION_FORM_CONFIG.formEnabled = false;
   try {
@@ -385,36 +391,42 @@ test('Contact Enquiry & FAQ Question validation handles errors, disabled forms, 
   } finally {
     CONTACT_FORM_CONFIG.formEnabled = origContactEnabled;
     ASK_QUESTION_FORM_CONFIG.formEnabled = origFaqEnabled;
+    setDataSourceModeForTests(null);
   }
 
   // Verify local demo mode shows honest notice and NEVER persists visitor PII in localStorage
-  await withMockLocalStorage(async (store) => {
-    const validEnquiry = await submitEnquiry({
-      visitorName: 'Visitor',
-      visitorEmail: 'valid@example.com',
-      visitorPhone: '9876543210',
-      enquiryTopic: 'Training Information',
-      preferredContactMethod: 'Email',
-      message: 'Interested in Wushu evening training session at Puri Sadar.',
-      privacyConsentProvided: true,
-    });
-    assert.equal(validEnquiry.ok, true);
-    assert.equal(validEnquiry.mode, 'local');
-    assert.match(validEnquiry.message, /Demo mode: this message is not sent anywhere yet/i);
-    assert.equal(store.size, 0);
+  setDataSourceModeForTests('local');
+  try {
+    await withMockLocalStorage(async (store) => {
+      const validEnquiry = await submitEnquiry({
+        visitorName: 'Visitor',
+        visitorEmail: 'valid@example.com',
+        visitorPhone: '9876543210',
+        enquiryTopic: 'Training Information',
+        preferredContactMethod: 'Email',
+        message: 'Interested in Wushu evening training session at Puri Sadar.',
+        privacyConsentProvided: true,
+      });
+      assert.equal(validEnquiry.ok, true);
+      assert.equal(validEnquiry.mode, 'local');
+      assert.match(validEnquiry.message, /Demo mode: this message is not sent anywhere yet/i);
+      assert.equal(store.size, 0);
 
-    const validFaq = await submitVisitorQuestion({
-      visitorName: 'Parent',
-      visitorEmail: 'parent@example.com',
-      questionTopic: 'Admissions & Training',
-      questionText: 'What age can children start Wushu training?',
-      consentAccepted: true,
+      const validFaq = await submitVisitorQuestion({
+        visitorName: 'Parent',
+        visitorEmail: 'parent@example.com',
+        questionTopic: 'Admissions & Training',
+        questionText: 'What age can children start Wushu training?',
+        consentAccepted: true,
+      });
+      assert.equal(validFaq.ok, true);
+      assert.equal(validFaq.mode, 'local');
+      assert.match(validFaq.message, /Demo mode: this message is not sent anywhere yet/i);
+      assert.equal(store.size, 0);
     });
-    assert.equal(validFaq.ok, true);
-    assert.equal(validFaq.mode, 'local');
-    assert.match(validFaq.message, /Demo mode: this message is not sent anywhere yet/i);
-    assert.equal(store.size, 0);
-  });
+  } finally {
+    setDataSourceModeForTests(null);
+  }
 });
 
 test('mediaService.getImageUrl resolves relative paths with base URL fallback and passthrough prefixes', () => {

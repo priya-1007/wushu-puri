@@ -226,7 +226,17 @@ test('HomePage SSR omits hidden partners section and keeps hero', async () => {
           previewLimit: 6,
         },
       ],
-      home: {},
+      home: {
+        hero: {
+          heroHeadingPrimary: 'THE SPIRIT OF WUSHU.',
+          heroHeadingAccent: 'THE PRIDE OF PURI.',
+          primaryButtonLabel: 'Explore',
+          primaryButtonDestination: '/about-us',
+        },
+        galleryPreview: {
+          sectionHeading: 'Featured Gallery Albums',
+        },
+      },
       partners: [
         {
           _id: 'p1',
@@ -263,7 +273,13 @@ test('HomePage SSR omits hidden partners section and keeps hero', async () => {
           previewLimit: 8,
         },
       ],
-      home: {},
+      home: {
+        hero: {
+          heroHeadingPrimary: 'THE SPIRIT OF WUSHU.',
+          heroHeadingAccent: 'THE PRIDE OF PURI.',
+        },
+        partnersHeading: 'Our Sponsors & Partners',
+      },
       partners: [
         {
           _id: 'p1',

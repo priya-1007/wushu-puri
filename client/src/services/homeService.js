@@ -1,9 +1,9 @@
-import { GALLERY_ALBUMS_FALLBACK } from '../data/homeData.js';
+import { isLocalDemoMode } from './apiClient.js';
 import { getLocalityOptions, getPublishedDojos } from './dojoService.js';
 import { getUpcomingEvents } from './eventService.js';
 import { getFeaturedAlbumsPreview } from './galleryService.js';
 import { getPublishedNews } from './newsService.js';
-import { getPublicStore, hasPublicDomainLoaded } from './publicApiStore.js';
+import { getPublicStore } from './publicApiStore.js';
 
 export function getHomepageSections() {
   return [...(getPublicStore().homepageSections || [])];
@@ -79,14 +79,14 @@ export function getNewsEventsPreview() {
     cards: [
       {
         title: newsEventsPreview.latestNewsLabel,
-        to: newsEventsPreview.latestNewsDestination,
+        to: newsEventsPreview.latestNewsDestination || '/news',
         image: newsEventsPreview.latestNewsImage,
         alt: newsEventsPreview.latestNewsAlt,
         featuredHeadline: featuredNews?.headline || null,
       },
       {
         title: newsEventsPreview.upcomingEventsLabel,
-        to: newsEventsPreview.upcomingEventsDestination,
+        to: newsEventsPreview.upcomingEventsDestination || '/events',
         image: newsEventsPreview.upcomingEventsImage,
         alt: newsEventsPreview.upcomingEventsAlt,
         featuredHeadline: featuredEvent?.eventName || null,
@@ -120,13 +120,9 @@ export function getGalleryPreview() {
     to: `/gallery?album=${album.id}`,
   }));
 
-  const apiLoaded = hasPublicDomainLoaded('home') || hasPublicDomainLoaded('gallery');
   return {
     ...galleryPreview,
-    albums:
-      featuredAlbums.length > 0 || apiLoaded
-        ? featuredAlbums
-        : GALLERY_ALBUMS_FALLBACK.slice(0, limit),
+    albums: isLocalDemoMode() ? featuredAlbums : featuredAlbums,
   };
 }
 
