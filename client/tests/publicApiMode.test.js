@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import test from 'node:test';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { createServer } from 'vite';
+import {
+  getApiConfig,
+  isLocalDemoMode,
+  setDataSourceModeForTests,
+} from '../src/services/apiClient.js';
+import { getAboutAssociationPreview, getHomeHero } from '../src/services/homeService.js';
+import {
+  applyPublicDomainPayload,
+  getPublicDomainError,
+  getPublicStore,
+  hasPublicDomainLoaded,
+  resetPublicStoreForTests,
+  syncPublicDomain,
+} from '../src/services/publicApiStore.js';
+import { getFooterData } from '../src/services/siteService.js';
+
+const CLIENT_ROOT = path.resolve(import.meta.dirname, '..');
+
+test('Fix 10: API mode is default and publicStore starts empty without bundled demo data', () => {
+  setDataSourceModeForTests(null);
+  resetPublicStoreForTests();
+
+  assert.equal(getApiConfig().dataSourceMode, 'api');
+  assert.equal(isLocalDemoMode(), false);
+  assert.equal(getHomeHero().heroHeadingPrimary, undefined);
+  assert.equal(getPublicStore().news.length, 0);
+  assert.equal(getPublicStore().albums.length, 0);
+  assert.equal(getPublicStore().members.length, 0);
+});
+
+test('Fix 10: applyPublicDomainPayload builds purely from API response without merging bundled fields', () => {
+  resetPublicStoreForTests();
+
+  applyPublicDomainPayload('home', {
+    home: {
+      hero: { heroHeadingPrimary: 'Custom Live Headline' },
+      aboutPreview: { sectionTitle: 'Live About Title' },
+    },
+  });
+
+  const hero = getHomeHero();
+  assert.equal(hero.heroHeadingPrimary, 'Custom Live Headline');
+  assert.equal(hero.heroHeadingAccent, undefined);
+  assert.equal(hero.supportingStatement, undefined);
+
+  const aboutPreview = getAboutAssociationPreview();
+  assert.equal(aboutPreview.sectionTitle, 'Live About Title');
+  assert.equal(aboutPreview.overviewSummary, undefined);
+
+  // Overwriting home again with cleared hero leaves heroHeadingPrimary undefined
+  applyPublicDomainPayload('home', { home: {} });
+  assert.equal(getHomeHero().heroHeadingPrimary, undefined);
+
+  applyPublicDomainPayload('site-chrome', {
+    navbarLogo: { organizationName: 'Live Puri Unit' },
+    navbar: { navigationItems: [{ label: 'News', to: '/news', displayOrder: 1 }] },
+    footer: { footerAssociationSummary: 'Official Footer Summary' },
+  });
+  const footer = getFooterData();
+  assert.equal(footer.brandTitle, 'Live Puri Unit');
+  assert.equal(footer.quickLinks.length, 1);
+  assert.equal(footer.footerAssociationSummary, 'Official Footer Summary');
+  assert.equal(footer.footerContactLines.length, 0);
+
+  resetPublicStoreForTests();
+});
+
+test('Fix 10: syncPublicDomain records error on failure, clears on retry, and PublicLoadError shows retry UI', async () => {
+  resetPublicStoreForTests();
+  const prevFetch = globalThis.fetch;
+
+  let shouldFail = true;
+  globalThis.fetch = async () => {
+    if (shouldFail) {
+      return { ok: false, status: 503, text: async () => 'Service unavailable' };
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        home: { hero: { heroHeadingPrimary: 'Recovered Headline' } },
+      }),
+    };
+  };
+
+  const vite = await createServer({
+    root: CLIENT_ROOT,
+    logLevel: 'silent',
+    server: { middlewareMode: true, hmr: false },
+    appType: 'custom',
+  });
+
+  try {
+    await syncPublicDomain('home', { force: true });
+    assert.equal(hasPublicDomainLoaded('home'), false);
+    assert.ok(getPublicDomainError('home'));
+
+    const { default: PublicLoadError } = await vite.ssrLoadModule(
+      '/src/components/common/PublicLoadError.jsx',
+    );
+    const errorHtml = renderToStaticMarkup(
+      React.createElement(PublicLoadError, { onRetry: () => {} }),
+    );
+    assert.ok(
+      errorHtml.includes('Couldn&#x27;t load the latest content') ||
+        errorHtml.includes("Couldn't load the latest content"),
+    );
+    assert.ok(errorHtml.includes('Try again'));
+
+    shouldFail = false;
+    await syncPublicDomain('home', { force: true });
+    assert.equal(hasPublicDomainLoaded('home'), true);
+    assert.equal(getPublicDomainError('home'), null);
+    assert.equal(getHomeHero().heroHeadingPrimary, 'Recovered Headline');
+  } finally {
+    await vite.close();
+    globalThis.fetch = prevFetch;
+    resetPublicStoreForTests();
+  }
+});
+
+test('Fix 10: AppShell SSR renders loading state in API mode rather than bundled fallback copy', async () => {
+  if (!globalThis.localStorage) {
+    const store = new Map();
+    globalThis.localStorage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+    };
+  }
+
+  const vite = await createServer({
+    root: CLIENT_ROOT,
+    logLevel: 'silent',
+    server: { middlewareMode: true, hmr: false },
+    appType: 'custom',
+  });
+
+  try {
+    const store = await vite.ssrLoadModule('/src/services/publicApiStore.js');
+    store.resetPublicStoreForTests();
+    const { AppShell } = await vite.ssrLoadModule('/src/App.jsx');
+    const html = renderToStaticMarkup(
+      React.createElement(MemoryRouter, { initialEntries: ['/'] }, React.createElement(AppShell)),
+    );
+    assert.ok(html.includes('Loading page...'));
+    assert.equal(html.includes('THE SPIRIT OF WUSHU.'), false);
+  } finally {
+    await vite.close();
+  }
+});

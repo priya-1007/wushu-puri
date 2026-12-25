@@ -3,9 +3,17 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/common/Footer';
 import Navbar from './components/common/Navbar';
 import PageLoading from './components/common/PageLoading';
+import PublicLoadError from './components/common/PublicLoadError';
 import ScrollEffectsManager from './components/common/ScrollEffectsManager';
 import HomePage from './pages/HomePage';
-import { usePublicDomainSync, usePublicStoreVersion } from './services/publicApiStore';
+import { isLocalDemoMode } from './services/apiClient';
+import {
+  getPublicDomainError,
+  hasPublicDomainLoaded,
+  syncPublicDomain,
+  usePublicDomainSync,
+  usePublicStoreVersion,
+} from './services/publicApiStore';
 
 const ROUTE_DOMAIN_MAP = {
   '/': 'home',
@@ -60,7 +68,7 @@ function ScrollToTop() {
   return null;
 }
 
-function AppShell() {
+export function AppShell() {
   const { pathname } = useLocation();
   usePublicStoreVersion();
   if (pathname.startsWith('/admin')) {
@@ -73,6 +81,14 @@ function AppShell() {
     );
   }
 
+  const routeDomain = resolveDomainFromPath(pathname);
+  const apiMode = !isLocalDemoMode();
+  const routeError = apiMode
+    ? getPublicDomainError(routeDomain) ||
+      (!hasPublicDomainLoaded(routeDomain) ? getPublicDomainError('site-chrome') : null)
+    : null;
+  const routeLoading = apiMode && !routeError && !hasPublicDomainLoaded(routeDomain);
+
   return (
     <>
       <PublicApiSync />
@@ -80,21 +96,32 @@ function AppShell() {
       <div className="bg-surface dark:bg-surface-dark text-on-surface dark:text-on-dark font-body min-h-screen flex flex-col antialiased transition-colors duration-state-change">
         <Navbar />
         <main className="flex-1 overflow-x-clip">
-          <Suspense fallback={<PageLoading />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about-us" element={<AboutUsPage />} />
-              <Route path="/explore-dojos" element={<ExploreDojosPage />} />
-              <Route path="/dojos/:slug" element={<ExploreDojosPage />} />
-              <Route path="/news" element={<NewsPage />} />
-              <Route path="/events" element={<EventsPage />} />
-              <Route path="/achievements" element={<AchievementsPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/faqs" element={<FaqsPage />} />
-              <Route path="/contact-us" element={<ContactUsPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
+          {routeError ? (
+            <PublicLoadError
+              onRetry={() => {
+                syncPublicDomain('site-chrome', { force: true });
+                syncPublicDomain(routeDomain, { force: true });
+              }}
+            />
+          ) : routeLoading ? (
+            <PageLoading />
+          ) : (
+            <Suspense fallback={<PageLoading />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about-us" element={<AboutUsPage />} />
+                <Route path="/explore-dojos" element={<ExploreDojosPage />} />
+                <Route path="/dojos/:slug" element={<ExploreDojosPage />} />
+                <Route path="/news" element={<NewsPage />} />
+                <Route path="/events" element={<EventsPage />} />
+                <Route path="/achievements" element={<AchievementsPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
+                <Route path="/faqs" element={<FaqsPage />} />
+                <Route path="/contact-us" element={<ContactUsPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+          )}
         </main>
         <Footer />
       </div>

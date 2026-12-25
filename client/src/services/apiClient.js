@@ -15,16 +15,39 @@ const readEnv = (key, fallback = '') => {
   return fallback;
 };
 
+let runtimeDataSourceModeOverride = null;
+
+export function setDataSourceModeForTests(mode = null) {
+  runtimeDataSourceModeOverride = mode;
+}
+
+const isViteDevEnvironment = () => {
+  try {
+    return Boolean(import.meta?.env?.DEV);
+  } catch {
+    return false;
+  }
+};
+
 export function getApiConfig() {
+  const configuredMode = readEnv('VITE_DATA_SOURCE_MODE', 'api');
+  const isDevOrTestOverride = isViteDevEnvironment() || runtimeDataSourceModeOverride !== null;
+  const resolvedMode =
+    runtimeDataSourceModeOverride ?? (isDevOrTestOverride ? configuredMode : 'api');
   return {
-    dataSourceMode: readEnv('VITE_DATA_SOURCE_MODE', 'local'),
+    dataSourceMode: resolvedMode === 'local' ? 'local' : 'api',
     apiBaseUrl: readEnv('VITE_API_BASE_URL', '').replace(/\/+$/, ''),
     mediaAssetBaseUrl: readEnv('VITE_MEDIA_ASSET_BASE_URL', '').replace(/\/+$/, ''),
     appTitle: readEnv('VITE_APP_TITLE', 'Puri District Wushu Association, Odisha'),
   };
 }
 
-export const isLocalDemoMode = () => getApiConfig().dataSourceMode !== 'api';
+export const isLocalDemoMode = () => {
+  if (runtimeDataSourceModeOverride !== null) {
+    return runtimeDataSourceModeOverride === 'local';
+  }
+  return isViteDevEnvironment() && getApiConfig().dataSourceMode === 'local';
+};
 
 export const DATA_SOURCE_MODE = getApiConfig().dataSourceMode;
 export const DEMO_SUBMISSION_NOTICE = 'Demo mode: this message is not sent anywhere yet.';

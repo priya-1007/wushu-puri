@@ -14,7 +14,7 @@ import {
 import { getFooterData, getLiveUpdates, getNavbarData } from '../src/services/siteService.js';
 
 test('About Us automatically calculates visible Dojos and Coaches counts without [XX+] placeholders', () => {
-  resetPublicStoreForTests();
+  resetPublicStoreForTests({ useBundledDemo: true });
   const initialProfile = getAssociationProfile();
   const initialDojos = initialProfile.profileStats.find((s) => s.label === 'Dojos')?.value;
   const initialCoaches = initialProfile.profileStats.find((s) => s.label === 'Coaches')?.value;
