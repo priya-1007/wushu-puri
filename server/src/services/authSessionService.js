@@ -6,6 +6,7 @@ import { RoleModel } from '../models/RoleModel.js';
 
 export const GENERIC_LOGIN_ERROR = 'Invalid email or password.';
 export const BCRYPT_ROUNDS = 12;
+const DUMMY_PASSWORD_HASH = bcrypt.hashSync('pwsa-constant-time-guard', BCRYPT_ROUNDS);
 
 export const validateStrongPassword = (password) => {
   if (typeof password !== 'string' || password.length < 12) {
@@ -197,12 +198,9 @@ export function createAuthSessionService({
       }
 
       const user = await findUserForLogin(normalizedEmail);
-      if (!user || !user.passwordHash) {
-        return { ok: false, status: 401, error: GENERIC_LOGIN_ERROR };
-      }
-
-      const passwordMatches = await bcrypt.compare(password, user.passwordHash);
-      if (!passwordMatches || user.isActive === false) {
+      const targetHash = user?.passwordHash || DUMMY_PASSWORD_HASH;
+      const passwordMatches = await bcrypt.compare(password, targetHash);
+      if (!user || !user.passwordHash || !passwordMatches || user.isActive === false) {
         return { ok: false, status: 401, error: GENERIC_LOGIN_ERROR };
       }
 

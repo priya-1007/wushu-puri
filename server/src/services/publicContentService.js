@@ -83,7 +83,26 @@ const composeFooterPayload = (oneMap) => {
   };
 };
 
-const loadAllPublicStoreData = async () => {
+const DOMAIN_ONE_KEYS = {
+  'site-chrome': ['navbar_logo', 'navbar', 'association_address', 'footer'],
+  home: ['home', 'brochure'],
+  about: ['brochure'],
+  events: ['event_calendar'],
+  achievements: ['achievement_medal_stats'],
+  contact: ['association_address', 'location', 'send_enquiry'],
+  faqs: ['question_form'],
+};
+
+const loadDomainPublicStoreData = async (domain = 'all') => {
+  const oneKeys = DOMAIN_ONE_KEYS[domain];
+  const oneQuery = oneKeys
+    ? SiteContentOneModel.find({ sectionKey: { $in: oneKeys } }).lean()
+    : domain === 'news' || domain === 'dojos' || domain === 'dojo-detail' || domain === 'gallery'
+      ? Promise.resolve([])
+      : SiteContentOneModel.find().lean();
+
+  const need = (domains) => domain === 'all' || domains.includes(domain);
+
   const [
     settingsDoc,
     oneDocs,
@@ -106,24 +125,58 @@ const loadAllPublicStoreData = async () => {
     faqs,
   ] = await Promise.all([
     WebsiteSettingsModel.findOne({ settingsKey: 'default' }).lean(),
-    SiteContentOneModel.find().lean(),
-    LiveUpdateModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    TestimonialModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    PartnerModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    AssociationMemberModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    DojoModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    DojoGalleryItemModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    DojoTestimonialModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    EventModel.find({ isHidden: false }).sort({ startDate: -1 }).lean(),
-    SubEventModel.find({ isHidden: false }).sort({ subEventDate: 1, displayOrder: 1 }).lean(),
-    AchievementModel.find({ isHidden: false }).sort({ competitionDate: -1 }).lean(),
-    RecognitionModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    SpotlightModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    NewsArticleModel.find({ isHidden: false }).sort({ publicationDate: -1 }).lean(),
-    AnnouncementModel.find({ isHidden: false }).sort({ pinToTop: -1, noticeDate: -1 }).lean(),
-    GalleryAlbumModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    GalleryPhotoModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
-    FaqItemModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean(),
+    oneQuery,
+    need(['site-chrome', 'home'])
+      ? LiveUpdateModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['home'])
+      ? TestimonialModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['home'])
+      ? PartnerModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['about'])
+      ? AssociationMemberModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['home', 'dojos', 'dojo-detail'])
+      ? DojoModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['dojos', 'dojo-detail'])
+      ? DojoGalleryItemModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['dojos', 'dojo-detail'])
+      ? DojoTestimonialModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['home', 'events'])
+      ? EventModel.find({ isHidden: false }).sort({ startDate: -1 }).lean()
+      : Promise.resolve([]),
+    need(['events'])
+      ? SubEventModel.find({ isHidden: false }).sort({ subEventDate: 1, displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['home', 'achievements'])
+      ? AchievementModel.find({ isHidden: false }).sort({ competitionDate: -1 }).lean()
+      : Promise.resolve([]),
+    need(['about', 'achievements'])
+      ? RecognitionModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['about', 'achievements'])
+      ? SpotlightModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['home', 'news'])
+      ? NewsArticleModel.find({ isHidden: false }).sort({ publicationDate: -1 }).lean()
+      : Promise.resolve([]),
+    need(['home', 'news'])
+      ? AnnouncementModel.find({ isHidden: false }).sort({ pinToTop: -1, noticeDate: -1 }).lean()
+      : Promise.resolve([]),
+    need(['home', 'gallery'])
+      ? GalleryAlbumModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['gallery'])
+      ? GalleryPhotoModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
+    need(['home', 'faqs'])
+      ? FaqItemModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
+      : Promise.resolve([]),
   ]);
 
   return {
@@ -149,9 +202,9 @@ const loadAllPublicStoreData = async () => {
   };
 };
 
-export function createPublicContentService(loadData = loadAllPublicStoreData) {
-  const buildAll = async () => {
-    const raw = await loadData();
+export function createPublicContentService(loadData = loadDomainPublicStoreData) {
+  const buildDomain = async (domain) => {
+    const raw = await loadData(domain);
     const oneMap = raw.oneMap instanceof Map ? raw.oneMap : toOneMap(raw.oneSections || []);
     const settings = raw.settings || {};
 
@@ -202,7 +255,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
 
   return {
     async getSiteChrome() {
-      const data = await buildAll();
+      const data = await buildDomain('site-chrome');
       return {
         navbarLogo: data.oneMap.get('navbar_logo') || {},
         navbar: data.oneMap.get('navbar') || {},
@@ -212,7 +265,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getHome() {
-      const data = await buildAll();
+      const data = await buildDomain('home');
       const settings = data.settings || {};
       return {
         home: data.oneMap.get('home') || {},
@@ -240,7 +293,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getAbout() {
-      const data = await buildAll();
+      const data = await buildDomain('about');
       return {
         brochure: data.oneMap.get('brochure') || {},
         members: data.members,
@@ -250,7 +303,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getNews() {
-      const data = await buildAll();
+      const data = await buildDomain('news');
       return {
         news: data.news,
         announcements: data.announcements,
@@ -258,7 +311,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getEvents() {
-      const data = await buildAll();
+      const data = await buildDomain('events');
       return {
         eventCalendar: data.oneMap.get('event_calendar') || { enabledViews: ['month', 'list'] },
         events: data.events,
@@ -267,7 +320,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getAchievements() {
-      const data = await buildAll();
+      const data = await buildDomain('achievements');
       return {
         medalStatsConfig: data.oneMap.get('achievement_medal_stats') || {},
         medalStatistics: data.medalStatistics,
@@ -279,7 +332,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getDojos() {
-      const data = await buildAll();
+      const data = await buildDomain('dojos');
       return {
         dojos: data.dojos,
         dojoGalleryItems: data.dojoGalleryItems,
@@ -289,7 +342,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getDojoBySlug(slug) {
-      const data = await buildAll();
+      const data = await buildDomain('dojo-detail');
       const dojo = data.dojos.find((d) => d.slug === slug);
       if (!dojo) return null;
       const dojoKey = String(dojo._id || dojo.seedKey);
@@ -300,7 +353,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getGallery() {
-      const data = await buildAll();
+      const data = await buildDomain('gallery');
       return {
         albums: data.albums,
         photos: data.galleryPhotos,
@@ -308,7 +361,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getContact() {
-      const data = await buildAll();
+      const data = await buildDomain('contact');
       return {
         associationAddress: data.oneMap.get('association_address') || {},
         location: data.oneMap.get('location') || {},
@@ -319,7 +372,7 @@ export function createPublicContentService(loadData = loadAllPublicStoreData) {
       };
     },
     async getFaqs() {
-      const data = await buildAll();
+      const data = await buildDomain('faqs');
       return {
         faqs: data.faqs,
         questionForm: data.oneMap.get('question_form') || {},

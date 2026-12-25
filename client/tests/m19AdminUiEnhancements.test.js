@@ -242,11 +242,18 @@ test('Module 1-7 Admin UI components render login controls, first-login modal, c
     );
     assert.ok(writerListHtml.includes('Waiting to be shown'));
     assert.ok(writerListHtml.includes('start hidden (Waiting to be shown)'));
-    const roleEditorCheck = fs.readFileSync(
-      path.join(CLIENT_ROOT, 'src', 'features', 'admin', 'access', 'RoleEditorPage.jsx'),
+    const searchFiltersCheck = fs.readFileSync(
+      path.join(
+        CLIENT_ROOT,
+        'src',
+        'features',
+        'admin',
+        'access',
+        'PermissionSearchAndFilters.jsx',
+      ),
       'utf8',
     );
-    assert.ok(roleEditorCheck.includes("'Select All'"));
+    assert.ok(searchFiltersCheck.includes("'Select All'"));
 
     const forgotHtml = renderToString(
       React.createElement(ForgotPasswordModal, { initialEmail: 'staff@puriwushu.org' }),

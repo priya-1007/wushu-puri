@@ -200,7 +200,54 @@ export function validateOneSectionSave(word, content) {
   validateOneSectionContent(word, content, CmsValidationError);
 }
 
+const LINK_FIELD_KEYS = new Set([
+  'link',
+  'relevantLink',
+  'relatedDocumentLink',
+  'mapLink',
+  'registrationLink',
+  'certificateResultLink',
+  'officialReferenceLink',
+  'websiteUrl',
+  'mapEmbedLink',
+  'brochureFileLink',
+  'joinUsButtonDestination',
+  'primaryButtonDestination',
+  'secondaryButtonDestination',
+  'ctaDestination',
+  'profileUrl',
+  'destination',
+  'relatedDestination',
+]);
+
+export const isSafeCmsLink = (value) => {
+  const trimmed = String(value || '').trim();
+  if (!trimmed) return true;
+  if (/^https:\/\//i.test(trimmed)) return trimmed.length > 'https://'.length;
+  return trimmed.startsWith('/') && !trimmed.startsWith('//');
+};
+
+export function validateLinkFieldsRecursive(node, pathPrefix = '') {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    node.forEach((item, index) => validateLinkFieldsRecursive(item, `${pathPrefix}[${index}]`));
+    return;
+  }
+  for (const [key, val] of Object.entries(node)) {
+    if (LINK_FIELD_KEYS.has(key) && typeof val === 'string' && !isSafeCmsLink(val)) {
+      throw new CmsValidationError(
+        `Link "${key}" must be a safe path starting with https:// or /.`,
+        400,
+      );
+    }
+    if (val && typeof val === 'object') {
+      validateLinkFieldsRecursive(val, pathPrefix ? `${pathPrefix}.${key}` : key);
+    }
+  }
+}
+
 export async function validateDomainSpecificSave({ word, recordId = null, payload, deps = {} }) {
+  validateLinkFieldsRecursive(payload);
   if (word === 'members') {
     await validateMemberHierarchyCycle({
       memberId: recordId,
