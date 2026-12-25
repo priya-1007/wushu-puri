@@ -26,8 +26,8 @@ export default function GalleryHeroSection({ hero }) {
     >
       <div className="absolute inset-0 hero-photo-parallax">
         <SiteImage
-          imagePath={hero.backgroundImage}
-          alt={hero.backgroundAlt}
+          imagePath={hero.heroImage}
+          alt={hero.heroImageAlt}
           className="w-full h-full object-cover opacity-55 hero-ken-burns"
           priority
         />

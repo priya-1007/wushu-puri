@@ -8,8 +8,8 @@ export const FAQS_HERO_CONFIG = {
   headingAccent: 'Questions',
   subtitle:
     'Clear answers on admissions, Taolu and Sanda training, district selection trials, affiliated dojos, and association governance.',
-  backgroundImage: 'about/coastal-sunset-training.webp',
-  backgroundAlt: 'Puri Wushu athletes training along the Puri coast at sunset',
+  heroImage: 'about/coastal-sunset-training.webp',
+  heroImageAlt: 'Puri Wushu athletes training along the Puri coast at sunset',
 };
 
 export const FAQ_CATEGORIES = [

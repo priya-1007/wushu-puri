@@ -7,8 +7,8 @@ export const GALLERY_HERO_CONFIG = {
   headingAccent: 'Motion',
   subtitle:
     'Action photography, dojo training, championship podiums, and workshops from Puri District Wushu Association.',
-  backgroundImage: 'gallery/hero-taiji-sword-temple.webp',
-  backgroundAlt: 'Wushu Taiji sword form at golden hour near Puri temple stonework',
+  heroImage: 'gallery/hero-taiji-sword-temple.webp',
+  heroImageAlt: 'Wushu Taiji sword form at golden hour near Puri temple stonework',
   sliderOne: [
     {
       src: 'gallery/butterfly-kick-midair.webp',

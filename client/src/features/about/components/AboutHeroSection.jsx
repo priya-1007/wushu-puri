@@ -30,11 +30,11 @@ export default function AboutHeroSection({ profile }) {
       <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-20 pb-20">
         <div className="max-w-2xl flex flex-col gap-gutter-md">
           <h1 className="hero-enter hero-title-depth font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
-            {profile.pageHeadingPrimary}{' '}
-            <span className="text-temple-gold hero-gold-gleam">{profile.pageHeadingAccent}</span>
+            {profile.headingPrimary}{' '}
+            <span className="text-temple-gold hero-gold-gleam">{profile.headingAccent}</span>
           </h1>
           <p className="hero-enter-delay-1 font-body text-body-lg text-on-dark-muted max-w-prose text-pretty">
-            {profile.heroSubtitle}
+            {profile.subtitle}
           </p>
         </div>
       </div>

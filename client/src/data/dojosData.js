@@ -3,9 +3,9 @@
  * Unverified centre names, addresses, and contacts remain marked placeholders.
  */
 export const DOJOS_PAGE_CONFIG = {
-  heroHeadingPrimary: 'EXPLORE OUR DOJOS.',
-  heroHeadingAccent: 'TRAIN ACROSS PURI.',
-  heroSubtitle:
+  headingPrimary: 'EXPLORE OUR DOJOS.',
+  headingAccent: 'TRAIN ACROSS PURI.',
+  subtitle:
     'Discover Wushu Association of Odisha-affiliated training centres across Puri Sadar, Konark, Pipili, and Nimapada—built for disciplined Taolu forms and Sanda combat conditioning.',
   heroButtonLabel: 'Browse Centres',
   heroButtonDestination: '#dojo-directory',
