@@ -1,8 +1,8 @@
-import { ROLL_OF_HONOR_CONFIG } from '../data/achievementsData.js';
 import {
   RECOGNITIONS_SECTION_CONFIG,
+  ROLL_OF_HONOR_CONFIG,
   SPOTLIGHTS_SECTION_CONFIG,
-} from '../data/recognitionsAndSpotlightsData.js';
+} from './publicViewConfig.js';
 import { getEventDetailsById } from './eventService.js';
 import { getNewsArticleById } from './newsService.js';
 import { getPublicStore } from './publicApiStore.js';

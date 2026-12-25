@@ -1,4 +1,4 @@
-import { FAQ_CATEGORIES } from '../data/faqsData.js';
+import { FAQ_CATEGORIES } from './publicViewConfig.js';
 import { getSubmissionModeNotice, submitVisitorRecord } from './apiClient.js';
 import { getPublicStore } from './publicApiStore.js';
 import { isValidEmailAddress } from './visitorInputValidation.js';
