@@ -1,5 +1,8 @@
 const trimEnv = (value) => (typeof value === 'string' ? value.trim() : '');
 
+export const EXAMPLE_AUTH_TOKEN_SECRET = 'change-this-to-a-long-random-secret-string';
+export const MIN_AUTH_TOKEN_SECRET_LENGTH = 32;
+
 const toPositiveInt = (value, fallback) => {
   const parsed = Number.parseInt(trimEnv(value), 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
@@ -66,6 +69,15 @@ export const validateRequiredEnv = (
     throw new Error(
       `Missing required environment variable(s): ${missing.join(', ')}. Configure them in server/.env.`,
     );
+  }
+
+  if (requireAuthSecret) {
+    const secret = String(config.authTokenSecret || '');
+    if (secret === EXAMPLE_AUTH_TOKEN_SECRET || secret.length < MIN_AUTH_TOKEN_SECRET_LENGTH) {
+      throw new Error(
+        `AUTH_TOKEN_SECRET must be at least ${MIN_AUTH_TOKEN_SECRET_LENGTH} characters and cannot use the example value.`,
+      );
+    }
   }
 
   return config;

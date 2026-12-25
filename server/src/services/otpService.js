@@ -6,11 +6,12 @@ export const OTP_EXPIRY_MINUTES = 10;
 export const OTP_RESEND_COOLDOWN_SECONDS = 60;
 export const OTP_MAX_ATTEMPTS = 5;
 
-const hashOtpCode = (code, secret = 'pwsa-otp-salt') =>
-  crypto
-    .createHmac('sha256', String(secret || 'pwsa-otp-salt'))
-    .update(String(code))
-    .digest('hex');
+const hashOtpCode = (code, secret) => {
+  if (!secret || typeof secret !== 'string' || !secret.trim()) {
+    throw new Error('OTP hashing secret is required.');
+  }
+  return crypto.createHmac('sha256', secret).update(String(code)).digest('hex');
+};
 
 const safeEqualHex = (hexA, hexB) => {
   const bufA = Buffer.from(String(hexA || ''), 'utf8');
@@ -107,11 +108,18 @@ export function createInMemoryOtpRepo() {
 export function createOtpService({
   otpRepo = defaultOtpRepo,
   emailDeliveryService = createEmailDeliveryService(),
-  secret = process.env.AUTH_TOKEN_SECRET || 'pwsa-otp-secret',
+  secret = process.env.AUTH_TOKEN_SECRET,
   nowFn = () => Date.now(),
   generateCodeFn = () => String(crypto.randomInt(100000, 1000000)),
 } = {}) {
+  const requireSecret = () => {
+    if (!secret || typeof secret !== 'string' || !secret.trim()) {
+      throw new Error('AUTH_TOKEN_SECRET is required for OTP verification.');
+    }
+    return secret;
+  };
   const issueOtp = async ({ email, purpose, targetUserId = null, newEmail = null }) => {
+    const activeSecret = requireSecret();
     const normalizedEmail = String(email || '')
       .trim()
       .toLowerCase();
@@ -149,7 +157,7 @@ export function createOtpService({
       purpose,
       targetUserId,
       newEmail: newEmail ? String(newEmail).trim().toLowerCase() : null,
-      codeHash: hashOtpCode(code, secret),
+      codeHash: hashOtpCode(code, activeSecret),
       expiresAt,
       resendAvailableAt,
       attempts: 0,
@@ -172,6 +180,7 @@ export function createOtpService({
   };
 
   const verifyOtp = async ({ email, purpose, code, targetUserId = null, consume = false }) => {
+    const activeSecret = requireSecret();
     const normalizedEmail = String(email || '')
       .trim()
       .toLowerCase();
@@ -208,7 +217,7 @@ export function createOtpService({
       };
     }
 
-    const matches = safeEqualHex(hashOtpCode(cleanedCode, secret), claimed.codeHash);
+    const matches = safeEqualHex(hashOtpCode(cleanedCode, activeSecret), claimed.codeHash);
     if (!matches) {
       return { ok: false, status: 400, error: 'Invalid verification code.' };
     }

@@ -13,6 +13,8 @@ import { createUploadsRouter } from './routes/uploads.js';
 import { createUsersRouter } from './routes/users.js';
 import { createVisitorFormsRouters } from './routes/visitorForms.js';
 import { createAuthSessionService } from './services/authSessionService.js';
+import { createForgotPasswordService } from './services/forgotPasswordService.js';
+import { createOtpService } from './services/otpService.js';
 
 /**
  * Builds the Express application with CORS, JSON body limits, and API routes.
@@ -66,6 +68,9 @@ export function createApp({
   app.use(express.json({ limit: '100kb' }));
   app.use('/api/health', healthRouter);
   app.use('/api/public', createPublicRouter(publicContentService));
+  const otpService = envConfig.authTokenSecret
+    ? createOtpService({ secret: envConfig.authTokenSecret })
+    : undefined;
   app.use(
     '/api/auth',
     createAuthRouter({
@@ -73,11 +78,16 @@ export function createApp({
       requireAuthSession: requireAuthAllowPendingPassword,
       loginLimiter: loginLimiter || createLoginIpThrottle(),
       ...(forgotRequestLimiter ? { forgotRequestLimiter } : {}),
-      ...(forgotPasswordService ? { forgotPasswordService } : {}),
+      forgotPasswordService:
+        forgotPasswordService ||
+        (otpService ? createForgotPasswordService({ otpService }) : undefined),
     }),
   );
   app.use('/api/roles', rolesRouter || createRolesRouter({ requireAuthSession }));
-  app.use('/api/users', usersRouter || createUsersRouter({ requireAuthSession }));
+  app.use(
+    '/api/users',
+    usersRouter || createUsersRouter({ requireAuthSession, ...(otpService ? { otpService } : {}) }),
+  );
   app.use('/api/uploads', uploadsRouter || createUploadsRouter({ requireAuthSession }));
   app.use('/api/cms', cmsRouter || createCmsRouter({ requireAuthSession }));
   app.use('/api/settings', settingsRouter || createSettingsRouter({ requireAuthSession }));
