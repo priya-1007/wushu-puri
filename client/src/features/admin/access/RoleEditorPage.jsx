@@ -1,24 +1,12 @@
-import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  createAdminRole,
-  fetchAdminRoleById,
-  fetchPermissionCatalog,
-  hasAdminPermission,
-  updateAdminRole,
-} from '../../../services/adminAccessService';
+import { hasAdminPermission } from '../../../services/adminAccessService';
 import PermissionGroupAccordion from './PermissionGroupAccordion';
 import PermissionSearchAndFilters from './PermissionSearchAndFilters';
 import {
   groupAndFilterPermissionScreens,
   PERMISSION_FILTER_CATEGORIES,
 } from './permissionGrouping';
-
-const isReservedPlatformRoleName = (value) =>
-  String(value || '')
-    .trim()
-    .toLowerCase()
-    .replace(/[\s_-]+/g, ' ') === 'platform admin';
+import { useRoleEditor } from './useRoleEditor';
 
 /**
  * Group-wise, searchable, filterable card-based Permission Management screen for custom roles.
@@ -28,120 +16,17 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
   const navigate = useNavigate();
   const isNew = !id;
 
-  const [screens, setScreens] = useState([]);
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [selectedPermissions, setSelectedPermissions] = useState(new Set());
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [expandedGroups, setExpandedGroups] = useState(() => new Set());
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
+  const {
+    state,
+    setField,
+    setExpandedGroups,
+    toggleCode,
+    toggleGroupAll,
+    toggleGroupExpand,
+    saveRole,
+  } = useRoleEditor({ id, isNew, currentUser, onNotify, navigate });
 
-  useEffect(() => {
-    let active = true;
-    const load = async () => {
-      setLoading(true);
-      try {
-        const catalogRes = await fetchPermissionCatalog();
-        const loadedScreens = catalogRes.screens || [];
-        if (active) {
-          setScreens(loadedScreens);
-          setExpandedGroups(
-            new Set(groupAndFilterPermissionScreens(loadedScreens).map((group) => group.key)),
-          );
-        }
-        if (!isNew) {
-          const roleRes = await fetchAdminRoleById(id);
-          if (active && roleRes.role) {
-            setName(roleRes.role.name || '');
-            setDescription(roleRes.role.description || '');
-            setSelectedPermissions(new Set(roleRes.role.permissions || []));
-          }
-        }
-      } catch (err) {
-        if (active) setError(err.message || 'Unable to load permission catalog.');
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
-    load();
-    return () => {
-      active = false;
-    };
-  }, [id, isNew]);
-
-  const toggleCode = (code) => {
-    if (!hasAdminPermission(currentUser, code)) return;
-    setSelectedPermissions((prev) => {
-      const next = new Set(prev);
-      if (next.has(code)) next.delete(code);
-      else next.add(code);
-      return next;
-    });
-  };
-
-  const toggleGroupAll = (codes, shouldEnable) => {
-    setSelectedPermissions((prev) => {
-      const next = new Set(prev);
-      for (const code of codes) {
-        if (!hasAdminPermission(currentUser, code)) continue;
-        if (shouldEnable) next.add(code);
-        else next.delete(code);
-      }
-      return next;
-    });
-  };
-
-  const toggleGroupExpand = (groupKey) => {
-    setExpandedGroups((prev) => {
-      const next = new Set(prev);
-      if (next.has(groupKey)) next.delete(groupKey);
-      else next.add(groupKey);
-      return next;
-    });
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError('');
-    if (name.trim().length < 2) {
-      setError('Role name must be at least 2 characters.');
-      return;
-    }
-    if (isReservedPlatformRoleName(name)) {
-      const msg = 'Platform Admin is a protected system role and cannot be created or modified.';
-      setError(msg);
-      onNotify?.('error', msg);
-      return;
-    }
-
-    setSaving(true);
-    try {
-      const payload = {
-        name: name.trim(),
-        description: description.trim(),
-        permissions: Array.from(selectedPermissions),
-      };
-      if (isNew) {
-        await createAdminRole(payload);
-        onNotify?.('success', 'Role and permissions created successfully.');
-      } else {
-        await updateAdminRole(id, payload);
-        onNotify?.('success', 'Permissions updated successfully.');
-      }
-      navigate('/admin/roles', { replace: true });
-    } catch (err) {
-      const msg = err.message || 'Permission update failed.';
-      setError(msg);
-      onNotify?.('error', msg);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  if (loading) {
+  if (state.loading) {
     return (
       <p className="text-sm text-on-surface-variant dark:text-on-dark-muted">
         Loading permission cards...
@@ -149,26 +34,27 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
     );
   }
 
-  const filteredGroups = groupAndFilterPermissionScreens(screens, {
-    category: activeCategory,
-    searchQuery,
+  const filteredGroups = groupAndFilterPermissionScreens(state.screens, {
+    category: state.activeCategory,
+    searchQuery: state.searchQuery,
   });
 
   const showProtectedSettingsNotice =
     Boolean(currentUser?.isPlatformAdmin) &&
-    activeCategory === 'settings' &&
-    (!searchQuery.trim() ||
+    state.activeCategory === 'settings' &&
+    (!state.searchQuery.trim() ||
       'website settings platform admin configuration theme'.includes(
-        searchQuery.trim().toLowerCase(),
+        state.searchQuery.trim().toLowerCase(),
       ));
 
   const visibleCategories = currentUser?.isPlatformAdmin
     ? PERMISSION_FILTER_CATEGORIES
     : PERMISSION_FILTER_CATEGORIES.filter((cat) => cat.key !== 'settings');
 
-  const isFiltering = Boolean(searchQuery.trim()) || activeCategory !== 'all';
+  const isFiltering = Boolean(state.searchQuery.trim()) || state.activeCategory !== 'all';
   const allGroupsExpanded =
-    filteredGroups.length > 0 && filteredGroups.every((group) => expandedGroups.has(group.key));
+    filteredGroups.length > 0 &&
+    filteredGroups.every((group) => state.expandedGroups.has(group.key));
   const visibleGrantableCodes = filteredGroups.flatMap((group) =>
     group.cards.flatMap((card) =>
       card.actions
@@ -178,14 +64,12 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
   );
   const allVisibleSelected =
     visibleGrantableCodes.length > 0 &&
-    visibleGrantableCodes.every((code) => selectedPermissions.has(code));
+    visibleGrantableCodes.every((code) => state.selectedPermissions.has(code));
 
   const handleToggleAllGroups = () => {
-    if (allGroupsExpanded) {
-      setExpandedGroups(new Set());
-      return;
-    }
-    setExpandedGroups(new Set(filteredGroups.map((group) => group.key)));
+    setExpandedGroups(
+      allGroupsExpanded ? new Set() : new Set(filteredGroups.map((group) => group.key)),
+    );
   };
 
   return (
@@ -193,7 +77,7 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-ocean-teal dark:text-temple-gold">
-            {isNew ? 'Create Custom Role' : `Editing Role: ${name || 'Role'}`}
+            {isNew ? 'Create Custom Role' : `Editing Role: ${state.name || 'Role'}`}
           </p>
           <h1 className="font-headline text-2xl font-bold mt-0.5">Permission Management</h1>
           <p className="text-xs text-on-surface-variant dark:text-on-dark-muted mt-1">
@@ -209,7 +93,7 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
         </Link>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+      <form onSubmit={saveRole} className="space-y-5" noValidate>
         <div className="rounded-xl bg-surface dark:bg-surface-dark-elevated border border-outline dark:border-outline-dark p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-label font-medium">Role Name *</span>
@@ -218,8 +102,8 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
               required
               minLength={2}
               maxLength={60}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              value={state.name}
+              onChange={(e) => setField('name', e.target.value)}
               placeholder="e.g. Media Volunteer or News Editor"
               className="rounded-lg border border-outline dark:border-outline-dark bg-sand-ivory/40 dark:bg-surface-dark px-3 py-2 text-on-surface dark:text-on-dark"
             />
@@ -229,8 +113,8 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
             <input
               type="text"
               maxLength={300}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={state.description}
+              onChange={(e) => setField('description', e.target.value)}
               placeholder="Short summary of staff responsibilities"
               className="rounded-lg border border-outline dark:border-outline-dark bg-sand-ivory/40 dark:bg-surface-dark px-3 py-2 text-on-surface dark:text-on-dark"
             />
@@ -238,11 +122,11 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
         </div>
 
         <PermissionSearchAndFilters
-          searchQuery={searchQuery}
-          onChangeSearch={setSearchQuery}
+          searchQuery={state.searchQuery}
+          onChangeSearch={(value) => setField('searchQuery', value)}
           visibleCategories={visibleCategories}
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
+          activeCategory={state.activeCategory}
+          onSelectCategory={(value) => setField('activeCategory', value)}
           visibleGrantableCodes={visibleGrantableCodes}
           allVisibleSelected={allVisibleSelected}
           onToggleAllVisible={() => toggleGroupAll(visibleGrantableCodes, !allVisibleSelected)}
@@ -270,12 +154,12 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
             <p className="text-xs text-on-surface-variant dark:text-on-dark-muted">
               Try another keyword or clear your active search and category filter.
             </p>
-            {searchQuery && (
+            {state.searchQuery && (
               <button
                 type="button"
                 onClick={() => {
-                  setSearchQuery('');
-                  setActiveCategory('all');
+                  setField('searchQuery', '');
+                  setField('activeCategory', 'all');
                 }}
                 className="px-3.5 py-1.5 rounded-lg bg-ocean-teal text-white text-xs font-label"
               >
@@ -289,9 +173,9 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
               <PermissionGroupAccordion
                 key={group.key}
                 group={group}
-                isExpanded={isFiltering || expandedGroups.has(group.key)}
+                isExpanded={isFiltering || state.expandedGroups.has(group.key)}
                 onToggleExpand={toggleGroupExpand}
-                selectedPermissions={selectedPermissions}
+                selectedPermissions={state.selectedPermissions}
                 currentUser={currentUser}
                 onToggleCode={toggleCode}
                 onToggleGroupAll={toggleGroupAll}
@@ -300,22 +184,22 @@ export default function RoleEditorPage({ currentUser, onNotify }) {
           </div>
         )}
 
-        {error && (
+        {state.error && (
           <p role="alert" className="text-sm text-heritage-red">
-            {error}
+            {state.error}
           </p>
         )}
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <button
             type="submit"
-            disabled={saving}
+            disabled={state.saving}
             className="px-5 py-2.5 rounded-lg bg-ocean-teal text-white text-sm font-label font-semibold hover:opacity-90 disabled:opacity-60"
           >
-            {saving ? 'Saving...' : isNew ? 'Create Role' : 'Save Role Changes'}
+            {state.saving ? 'Saving...' : isNew ? 'Create Role' : 'Save Role Changes'}
           </button>
           <span className="text-xs font-mono text-on-surface-variant dark:text-on-dark-muted">
-            {selectedPermissions.size} permissions selected
+            {state.selectedPermissions.size} permissions selected
           </span>
           <Link
             to="/admin/roles"
