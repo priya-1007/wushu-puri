@@ -179,9 +179,35 @@ test('Fix 2: role helper gets 403 cutting or deleting stronger role, and last fu
   assert.equal(deleteRes.status, 403);
   assert.ok(ctx.roles.find((r) => r._id === 'r_assoc'));
 
-  // Even Platform Admin cannot leave zero active non-Platform-Admin accounts with users.edit + roles.edit.
+  // Non-Platform-Admin Association Admin still cannot strip their own admin role and lock out admins.
+  const assocCookie = await ctx.signIn('assoc@puriwushu.org');
+  const assocSelfStripRes = await fetch(`${ctx.baseUrl}/api/roles/r_assoc`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json', cookie: assocCookie },
+    body: JSON.stringify({
+      name: 'Association Admin',
+      permissions: ALL_PERMISSION_CODES.filter((c) => c !== 'roles.edit'),
+    }),
+  });
+  assert.equal(assocSelfStripRes.status, 400);
+
+  // Platform Admin skips the last-admin check so a stolen Association Admin account can be turned off immediately.
   const paCookie = await ctx.signIn('pa@puriwushu.org');
-  const dropPermRes = await fetch(`${ctx.baseUrl}/api/roles/r_assoc`, {
+  const disableLastAdminRes = await fetch(`${ctx.baseUrl}/api/users/assoc_1/visibility`, {
+    method: 'PATCH',
+    headers: { 'content-type': 'application/json', cookie: paCookie },
+    body: JSON.stringify({ isActive: false }),
+  });
+  assert.equal(disableLastAdminRes.status, 200);
+
+  const reenableRes = await fetch(`${ctx.baseUrl}/api/users/assoc_1/visibility`, {
+    method: 'PATCH',
+    headers: { 'content-type': 'application/json', cookie: paCookie },
+    body: JSON.stringify({ isActive: true }),
+  });
+  assert.equal(reenableRes.status, 200);
+
+  const dropPermByPaRes = await fetch(`${ctx.baseUrl}/api/roles/r_assoc`, {
     method: 'PUT',
     headers: { 'content-type': 'application/json', cookie: paCookie },
     body: JSON.stringify({
@@ -189,25 +215,11 @@ test('Fix 2: role helper gets 403 cutting or deleting stronger role, and last fu
       permissions: ALL_PERMISSION_CODES.filter((c) => c !== 'roles.edit'),
     }),
   });
-  assert.equal(dropPermRes.status, 400);
+  assert.equal(dropPermByPaRes.status, 200);
 
-  const stripLastAdminRes = await fetch(`${ctx.baseUrl}/api/users/assoc_1`, {
-    method: 'PUT',
-    headers: { 'content-type': 'application/json', cookie: paCookie },
-    body: JSON.stringify({ displayName: 'District Head', roleIds: [] }),
-  });
-  assert.equal(stripLastAdminRes.status, 400);
-
-  const disableLastAdminRes = await fetch(`${ctx.baseUrl}/api/users/assoc_1/visibility`, {
-    method: 'PATCH',
-    headers: { 'content-type': 'application/json', cookie: paCookie },
-    body: JSON.stringify({ isActive: false }),
-  });
-  assert.equal(disableLastAdminRes.status, 400);
-
-  const deleteLastAdminRes = await fetch(`${ctx.baseUrl}/api/users/assoc_1`, {
+  const deleteLastAdminByPaRes = await fetch(`${ctx.baseUrl}/api/users/assoc_1`, {
     method: 'DELETE',
     headers: { cookie: paCookie },
   });
-  assert.equal(deleteLastAdminRes.status, 400);
+  assert.equal(deleteLastAdminByPaRes.status, 200);
 });

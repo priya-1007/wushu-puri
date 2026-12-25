@@ -128,7 +128,11 @@ export function createUsersRouter({
       }
       assertSubsetPermissions(req.adminUser, resolvedPermissions);
 
-      if (typeof usersRepo.getAdminGuardSnapshot === 'function' && Array.isArray(body.roleIds)) {
+      if (
+        !req.adminUser?.isPlatformAdmin &&
+        typeof usersRepo.getAdminGuardSnapshot === 'function' &&
+        Array.isArray(body.roleIds)
+      ) {
         const snapshot = await usersRepo.getAdminGuardSnapshot();
         assertActiveAdminRemains(snapshot.users, snapshot.roles, {
           overrideUserId: req.params.id,
@@ -194,7 +198,11 @@ export function createUsersRouter({
       }
       assertSubsetPermissions(req.adminUser, resolvedPermissions);
 
-      if (typeof usersRepo.getAdminGuardSnapshot === 'function' && Array.isArray(body.roleIds)) {
+      if (
+        !req.adminUser?.isPlatformAdmin &&
+        typeof usersRepo.getAdminGuardSnapshot === 'function' &&
+        Array.isArray(body.roleIds)
+      ) {
         const snapshot = await usersRepo.getAdminGuardSnapshot();
         assertActiveAdminRemains(snapshot.users, snapshot.roles, {
           overrideUserId: req.params.id,
@@ -282,7 +290,11 @@ export function createUsersRouter({
       }
 
       const nextActive = Boolean(req.body?.isActive);
-      if (typeof usersRepo.getAdminGuardSnapshot === 'function' && !nextActive) {
+      if (
+        !req.adminUser?.isPlatformAdmin &&
+        typeof usersRepo.getAdminGuardSnapshot === 'function' &&
+        !nextActive
+      ) {
         const snapshot = await usersRepo.getAdminGuardSnapshot();
         assertActiveAdminRemains(snapshot.users, snapshot.roles, {
           overrideUserId: req.params.id,
@@ -317,7 +329,10 @@ export function createUsersRouter({
         return res.status(400).json({ error: 'You cannot delete your own active account.' });
       }
 
-      if (typeof usersRepo.getAdminGuardSnapshot === 'function') {
+      if (
+        !req.adminUser?.isPlatformAdmin &&
+        typeof usersRepo.getAdminGuardSnapshot === 'function'
+      ) {
         const snapshot = await usersRepo.getAdminGuardSnapshot();
         assertActiveAdminRemains(snapshot.users, snapshot.roles, {
           deleteUserId: req.params.id,
