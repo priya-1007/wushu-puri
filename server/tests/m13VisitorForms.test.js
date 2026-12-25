@@ -81,7 +81,7 @@ const startFormsTestServer = async () => {
   };
 };
 
-test('POST /api/enquiries validates allowlist topic, phone, email, escapes HTML, and enforces 5/15m rate limit', async (t) => {
+test('POST /api/enquiries validates allowlist topic, phone, email, saves raw text, and enforces 5/15m rate limit', async (t) => {
   const { baseUrl, savedEnquiries, close } = await startFormsTestServer();
   t.after(close);
 
@@ -126,18 +126,19 @@ test('POST /api/enquiries validates allowlist topic, phone, email, escapes HTML,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        visitorName: '<b>Priya</b>',
+        visitorName: "O'Brien & Co",
         visitorEmail: 'priya@example.com',
         visitorPhone: '9876543210',
         enquiryTopic: 'General Enquiry',
-        message: 'Hello, I want to know morning batch timings.',
+        message: 'Mon & Wed classes? Age <10 ok? Tom & Jerry <3',
         privacyConsentProvided: true,
       }),
     });
     assert.equal(okRes.status, 201);
   }
   assert.equal(savedEnquiries.length, 3);
-  assert.equal(savedEnquiries[0].senderName, '&lt;b&gt;Priya&lt;/b&gt;');
+  assert.equal(savedEnquiries[0].senderName, "O'Brien & Co");
+  assert.equal(savedEnquiries[0].message, 'Mon & Wed classes? Age <10 ok? Tom & Jerry <3');
 
   // 6th request within 15m triggers 429
   const limitedRes = await fetch(`${baseUrl}/api/enquiries`, {
