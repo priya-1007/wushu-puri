@@ -49,9 +49,9 @@ export default function SponsorsSection() {
         <div className="rounded-2xl border border-outline/80 dark:border-outline-dark bg-sand-ivory/40 dark:bg-surface-dark/60 p-3 sm:p-4">
           <div className="flex flex-wrap justify-center items-stretch gap-3">
             {visibleItems.map((partner) => {
-              const name = partner.partnerSponsorName || partner.partnerName;
-              const safeUrl = isSafeExternalUrl(partner.websiteLink || partner.websiteUrl)
-                ? (partner.websiteLink || partner.websiteUrl).trim()
+              const name = partner.partnerName;
+              const safeUrl = isSafeExternalUrl(partner.websiteUrl)
+                ? partner.websiteUrl.trim()
                 : '';
 
               const cardInner = (

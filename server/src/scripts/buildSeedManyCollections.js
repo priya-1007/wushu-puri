@@ -103,20 +103,17 @@ export function buildSeedManyCollections() {
       displayOrder: item.displayOrder || 0,
       isHidden: item.showTestimonialOnHomepage === false,
     })),
-    partners: PARTNERS_AND_SPONSORS.items.map((item, idx) => {
-      const partnerName = item.partnerSponsorName || item.partnerName || item.name;
-      return {
-        seedKey: item.id || `partner-${idx + 1}`,
-        partnerName,
-        partnerType: item.partnerType || 'Sponsor',
-        logoImage: item.logoImage || item.logo || '',
-        logoAlt: item.logoAlt || partnerName,
-        websiteUrl: item.websiteLink || item.websiteUrl || '',
-        shortNote: item.shortNote || '',
-        displayOrder: item.displayOrder || idx + 1,
-        isHidden: item.showLogo === false,
-      };
-    }),
+    partners: PARTNERS_AND_SPONSORS.items.map((item, idx) => ({
+      seedKey: item.id || `partner-${idx + 1}`,
+      partnerName: item.partnerName,
+      partnerType: item.partnerType || 'Sponsor',
+      logoImage: item.logoImage || '',
+      logoAlt: item.logoAlt || item.partnerName,
+      websiteUrl: item.websiteUrl || '',
+      shortNote: item.shortNote || '',
+      displayOrder: item.displayOrder || idx + 1,
+      isHidden: Boolean(item.isHidden),
+    })),
     members: ASSOCIATION_MEMBERS.map((item) => ({
       seedKey: item.id,
       memberDisplayName: item.memberDisplayName,

@@ -58,6 +58,11 @@ test('homepageSections isVisible false is preserved and gates only that section'
     getPartnersAndSponsors().items.map((item) => item.id),
     ['partner-visible'],
   );
+  const [visiblePartner] = getPartnersAndSponsors().items;
+  assert.equal(visiblePartner.partnerName, 'Visible Partner');
+  assert.equal('partnerSponsorName' in visiblePartner, false);
+  assert.equal('websiteLink' in visiblePartner, false);
+  assert.equal('showLogo' in visiblePartner, false);
   resetPublicStoreForTests();
 });
 

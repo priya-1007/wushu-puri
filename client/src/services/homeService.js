@@ -150,7 +150,7 @@ export function getHomeTestimonialsSection() {
 export function getPartnersAndSponsors() {
   const { partnersAndSponsors } = getPublicStore();
   const visiblePartners = (partnersAndSponsors.items || [])
-    .filter((item) => item.showLogo !== false && item.isHidden !== true)
+    .filter((item) => item.isHidden !== true)
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .slice(0, getHomepageSectionPreviewLimit('partners', Infinity));
   return {
