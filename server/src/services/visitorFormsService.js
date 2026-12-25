@@ -17,14 +17,7 @@ const DEFAULT_FAQ_CATEGORIES = Object.freeze([
   'Safety & Conduct',
 ]);
 
-export const sanitizeVisitorText = (value) =>
-  String(value || '')
-    .trim()
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+export const sanitizeVisitorText = (value) => String(value || '').trim();
 
 export const isStrictEmail = (rawEmail) => {
   const value = String(rawEmail || '').trim();
