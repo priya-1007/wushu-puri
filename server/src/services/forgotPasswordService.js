@@ -38,6 +38,7 @@ export function createForgotPasswordService({
       email: normalizedEmail,
       purpose: 'forgot_password',
       targetUserId: user._id || user.id,
+      awaitEmail: false,
     });
     if (!issued.ok) {
       console.info(

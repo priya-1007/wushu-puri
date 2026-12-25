@@ -118,7 +118,13 @@ export function createOtpService({
     }
     return secret;
   };
-  const issueOtp = async ({ email, purpose, targetUserId = null, newEmail = null }) => {
+  const issueOtp = async ({
+    email,
+    purpose,
+    targetUserId = null,
+    newEmail = null,
+    awaitEmail = true,
+  }) => {
     const activeSecret = requireSecret();
     const normalizedEmail = String(email || '')
       .trim()
@@ -164,12 +170,21 @@ export function createOtpService({
       consumedAt: null,
     });
 
-    await emailDeliveryService.sendOtpEmail({
-      to: normalizedEmail,
-      code,
-      purpose,
-      expiresMinutes: OTP_EXPIRY_MINUTES,
-    });
+    const deliveryPromise = Promise.resolve(
+      emailDeliveryService.sendOtpEmail({
+        to: normalizedEmail,
+        code,
+        purpose,
+        expiresMinutes: OTP_EXPIRY_MINUTES,
+      }),
+    );
+    if (awaitEmail) {
+      await deliveryPromise;
+    } else {
+      void deliveryPromise.catch((err) => {
+        console.error('[auth] Background OTP email delivery failed:', err?.message || err);
+      });
+    }
 
     return {
       ok: true,

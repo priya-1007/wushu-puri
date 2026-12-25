@@ -8,6 +8,7 @@ import {
   assertFiveDoorProtection,
   assertSubsetPermissions,
   canManageUser,
+  createAdminGuardMutexMiddleware,
   hasPermission,
 } from '../services/permissionService.js';
 
@@ -78,6 +79,7 @@ const defaultRolesRepo = {
 export function createRolesRouter({ requireAuthSession, rolesRepo = defaultRolesRepo }) {
   const router = Router();
   router.use(requireAuthSession);
+  router.use(createAdminGuardMutexMiddleware());
 
   router.get('/catalog', (req, res) => {
     const canInspect =
