@@ -211,13 +211,13 @@ test('Module 1-7 Admin UI components render login controls, first-login modal, c
               word: 'albums',
               title: 'Gallery Albums',
               subtitle: 'Photo album folders.',
-              actions: ['view', 'create', 'edit'],
+              actions: ['view', 'create', 'edit', 'hide'],
             },
           ],
         },
         isExpanded: true,
         onToggleExpand: () => {},
-        selectedPermissions: new Set(['albums.view']),
+        selectedPermissions: new Set(['albums.view', 'albums.create']),
         currentUser: { isPlatformAdmin: true, permissions: [] },
         onToggleCode: () => {},
         onToggleGroupAll: () => {},
@@ -226,6 +226,22 @@ test('Module 1-7 Admin UI components render login controls, first-login modal, c
     assert.ok(accordionHtml.includes('Gallery Albums'));
     assert.ok(accordionHtml.includes('albums.view'));
     assert.ok(accordionHtml.includes('Select All'));
+    assert.ok(accordionHtml.includes('Waiting to be shown'));
+
+    const { default: ManyListScreen } = await vite.ssrLoadModule(
+      '/src/features/admin/content/ManyListScreen.jsx',
+    );
+    const writerListHtml = renderToString(
+      React.createElement(ManyListScreen, {
+        title: 'News Articles',
+        word: 'news',
+        currentUser: { isPlatformAdmin: false, permissions: ['news.view', 'news.create'] },
+        items: [{ _id: 'n1', headline: 'Draft Story', isHidden: true }],
+        columns: [{ key: 'headline', label: 'Headline' }],
+      }),
+    );
+    assert.ok(writerListHtml.includes('Waiting to be shown'));
+    assert.ok(writerListHtml.includes('start hidden (Waiting to be shown)'));
     const roleEditorCheck = fs.readFileSync(
       path.join(CLIENT_ROOT, 'src', 'features', 'admin', 'access', 'RoleEditorPage.jsx'),
       'utf8',

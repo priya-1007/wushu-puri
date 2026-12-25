@@ -129,6 +129,19 @@ export default function PermissionGroupAccordion({
                       );
                     })}
                   </div>
+                  {card.actions.includes('create') && card.actions.includes('hide') && (
+                    <p
+                      className={`text-[11px] leading-snug ${
+                        selectedPermissions.has(`${card.word}.create`) &&
+                        !selectedPermissions.has(`${card.word}.hide`)
+                          ? 'text-temple-gold-deep dark:text-temple-gold font-medium'
+                          : 'text-on-surface-variant dark:text-on-dark-muted'
+                      }`}
+                    >
+                      Without Hide / Show, new items start hidden (&ldquo;Waiting to be
+                      shown&rdquo;) until enabled by a user with Hide / Show.
+                    </p>
+                  )}
                 </div>
               </article>
             );
