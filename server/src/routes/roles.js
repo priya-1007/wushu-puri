@@ -180,7 +180,10 @@ export function createRolesRouter({ requireAuthSession, rolesRepo = defaultRoles
       }
       assertSubsetPermissions(req.adminUser, permissions);
 
-      if (typeof rolesRepo.getAdminGuardSnapshot === 'function') {
+      if (
+        !req.adminUser?.isPlatformAdmin &&
+        typeof rolesRepo.getAdminGuardSnapshot === 'function'
+      ) {
         const snapshot = await rolesRepo.getAdminGuardSnapshot();
         assertActiveAdminRemains(snapshot.users, snapshot.roles, {
           replaceRoleId: req.params.id,
@@ -216,7 +219,10 @@ export function createRolesRouter({ requireAuthSession, rolesRepo = defaultRoles
         });
       }
 
-      if (typeof rolesRepo.getAdminGuardSnapshot === 'function') {
+      if (
+        !req.adminUser?.isPlatformAdmin &&
+        typeof rolesRepo.getAdminGuardSnapshot === 'function'
+      ) {
         const snapshot = await rolesRepo.getAdminGuardSnapshot();
         assertActiveAdminRemains(snapshot.users, snapshot.roles, {
           deletedRoleId: req.params.id,
