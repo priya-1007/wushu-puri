@@ -25,23 +25,23 @@ export default function HeroSection() {
     >
       <div className="absolute inset-0 pointer-events-none overflow-hidden flex justify-end hero-photo-parallax">
         <div
-          className="relative w-full lg:w-[64%] h-full pb-10 md:pb-14"
+          className="relative w-full lg:w-[74%] h-full"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 28%, black 100%)',
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 18%, black 34%, black 100%)',
             maskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 28%, black 100%)',
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 18%, black 34%, black 100%)',
           }}
         >
           <SiteImage
             imagePath={hero.heroBackgroundVisual}
             alt={hero.heroBackgroundAlt}
-            className="w-full h-full object-cover object-center lg:object-contain lg:object-right hero-ken-burns"
+            className="w-full h-full object-cover object-[72%_20%] hero-ken-burns"
             priority
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/75 via-transparent to-ocean-teal/20"
+            className="absolute inset-0 bg-gradient-to-t from-deep-dark-teal/75 via-transparent to-transparent"
           />
           <div
             aria-hidden="true"
@@ -52,7 +52,7 @@ export default function HeroSection() {
 
       <HeroAtmosphere sectionRef={heroRef} variant="split" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-20 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center min-h-[480px] lg:min-h-[520px]">
+      <div className="relative z-10 max-w-7xl mx-auto px-page-margin pt-10 md:pt-12 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center min-h-[440px] lg:min-h-[480px]">
         <div className={`${alignClass} flex flex-col gap-gutter-md`}>
           <h1 className="hero-enter hero-title-depth font-display text-display-xl-mobile md:text-display-xl text-on-deep-dark-teal uppercase text-balance">
             {hero.heroHeadingPrimary}{' '}
