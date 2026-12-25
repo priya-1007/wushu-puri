@@ -178,3 +178,32 @@ test('POST /api/faq-questions validates allowlist, saves question privately, and
   assert.equal(publicFaqs.faqs.length, 1);
   assert.equal(publicFaqs.faqs[0].question, 'Static FAQ');
 });
+
+test('submitEnquiry ignores and clears visitorPhone when showPhoneFieldInContact is false', async () => {
+  const savedEnquiries = [];
+  const svc = createVisitorFormsService({
+    loadConfig: async () => ({
+      formSettings: { contactFormEnabled: true, showPhoneFieldInContact: false },
+      sectionContent: {},
+    }),
+    enquiryModel: {
+      create: async (doc) => {
+        savedEnquiries.push(doc);
+        return { _id: 'e-no-phone', ...doc, createdAt: new Date() };
+      },
+    },
+    questionModel: { create: async () => ({}) },
+  });
+
+  const res = await svc.submitEnquiry({
+    visitorName: 'Arjun',
+    visitorEmail: 'arjun@example.com',
+    visitorPhone: 'invalid-phone-ignored',
+    enquiryTopic: 'General Enquiry',
+    message: 'Interested in junior admissions batch timings in Puri.',
+    privacyConsentProvided: true,
+  });
+  assert.equal(res.status, 201);
+  assert.equal(savedEnquiries.length, 1);
+  assert.equal(savedEnquiries[0].senderPhone, '');
+});

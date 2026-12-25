@@ -79,7 +79,8 @@ export function createVisitorFormsService({
       const email = String(body.visitorEmail || '')
         .trim()
         .toLowerCase();
-      const phone = String(body.visitorPhone || '').trim();
+      const phoneEnabled = formSettings.showPhoneFieldInContact !== false;
+      const phone = phoneEnabled ? String(body.visitorPhone || '').trim() : '';
       const topic = String(body.enquiryTopic || '').trim();
       const preferredMethod = sanitizeVisitorText(body.preferredContactMethod || '');
       const message = sanitizeVisitorText(body.message);
@@ -90,11 +91,7 @@ export function createVisitorFormsService({
       if (!isStrictEmail(email)) {
         errors.visitorEmail = 'Please enter a valid email address (e.g. name@example.com).';
       }
-      if (
-        formSettings.showPhoneFieldInContact !== false &&
-        phone &&
-        !isStrictTenDigitPhone(phone)
-      ) {
+      if (phoneEnabled && phone && !isStrictTenDigitPhone(phone)) {
         errors.visitorPhone = 'Please enter an exact 10-digit mobile number (digits only).';
       }
       if (!allowedTopics.includes(topic)) {

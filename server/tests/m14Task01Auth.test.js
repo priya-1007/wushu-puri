@@ -125,4 +125,13 @@ test('cookie auth enforces HttpOnly SameSite=Lax, idle timeout (30m), max lifeti
   assert.equal(logoutRes.status, 200);
   const replayRes = await fetch(`${baseUrl}/api/auth/me`, { headers: { Cookie: cookie4 } });
   assert.equal(replayRes.status, 401);
+
+  // Unknown email fails generically without throwing and runs dummy hash compare path cleanly
+  const unknownEmailRes = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'nobody@puriwushu.org', password: 'WrongPassword1!' }),
+  });
+  assert.equal(unknownEmailRes.status, 401);
+  assert.equal((await unknownEmailRes.json()).error, 'Invalid email or password.');
 });

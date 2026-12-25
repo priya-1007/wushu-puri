@@ -358,3 +358,55 @@ test('Fix 11: events compute past/upcoming from endDate while keeping Cancelled 
   assert.equal(cancelledEv.timeframe, 'upcoming');
   assert.equal(cancelledEv.eventStatus, 'Cancelled');
 });
+
+test('createPublicContentService passes scoped domain identifier to loader per page endpoint', async () => {
+  const seenDomains = [];
+  const svc = createPublicContentService(async (domain) => {
+    seenDomains.push(domain);
+    return {
+      settings: {},
+      oneMap: new Map(),
+      liveUpdates: [],
+      testimonials: [],
+      partners: [],
+      members: [],
+      dojos: [],
+      dojoGalleryItems: [],
+      dojoTestimonials: [],
+      events: [],
+      subEvents: [],
+      achievements: [],
+      recognitions: [],
+      spotlights: [],
+      news: [],
+      announcements: [],
+      albums: [],
+      galleryPhotos: [],
+      faqs: [],
+    };
+  });
+
+  await svc.getSiteChrome();
+  await svc.getHome();
+  await svc.getAbout();
+  await svc.getNews();
+  await svc.getEvents();
+  await svc.getAchievements();
+  await svc.getDojos();
+  await svc.getGallery();
+  await svc.getContact();
+  await svc.getFaqs();
+
+  assert.deepEqual(seenDomains, [
+    'site-chrome',
+    'home',
+    'about',
+    'news',
+    'events',
+    'achievements',
+    'dojos',
+    'gallery',
+    'contact',
+    'faqs',
+  ]);
+});

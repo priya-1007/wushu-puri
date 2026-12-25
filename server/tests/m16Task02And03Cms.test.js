@@ -7,7 +7,9 @@ import { createRequireAuthSession } from '../src/middleware/requireAuthSession.j
 import { createCmsRouter } from '../src/routes/cmsContent.js';
 import { createAuthSessionService } from '../src/services/authSessionService.js';
 import {
+  isSafeCmsLink,
   validateDomainSpecificSave,
+  validateLinkFieldsRecursive,
   validateMemberHierarchyCycle,
   validateOneSectionSave,
 } from '../src/services/cmsDomainGuards.js';
@@ -175,4 +177,19 @@ test('Fix 9: One section validation rejects empty navbar logo, unknown fields, a
     headers: { cookie },
   });
   assert.equal(badIdRes.status, 404);
+});
+
+test('CMS URL validator accepts https:// and /... paths and blocks javascript/http/protocol-relative links', () => {
+  assert.equal(isSafeCmsLink(''), true);
+  assert.equal(isSafeCmsLink('https://puriwushu.org/register'), true);
+  assert.equal(isSafeCmsLink('/contact-us'), true);
+  assert.equal(isSafeCmsLink('javascript:alert(1)'), false);
+  assert.equal(isSafeCmsLink('data:text/html,<script>'), false);
+  assert.equal(isSafeCmsLink('http://insecure.example.com'), false);
+  assert.equal(isSafeCmsLink('//evil.example.com'), false);
+
+  assert.throws(
+    () => validateLinkFieldsRecursive({ navigationItems: [{ destination: 'javascript:void(0)' }] }),
+    /must be a safe path starting with https:\/\/ or \//,
+  );
 });

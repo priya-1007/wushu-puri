@@ -8,6 +8,7 @@ import {
   runCascadeOnDelete,
   stripDisallowedCmsFields,
   validateDomainSpecificSave,
+  validateLinkFieldsRecursive,
   validateOneSectionSave,
 } from '../services/cmsDomainGuards.js';
 import { hasPermission } from '../services/permissionService.js';
@@ -59,6 +60,7 @@ export function createCmsRouter({ requireAuthSession }) {
       }
       const payload = stripDisallowedCmsFields(req.body?.content || {});
       validateOneSectionSave(word, payload);
+      validateLinkFieldsRecursive(payload);
       const doc = await SiteContentOneModel.findOneAndUpdate(
         { sectionKey: word },
         { $set: { sectionKey: word, content: payload } },
