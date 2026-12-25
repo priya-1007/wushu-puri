@@ -2,7 +2,11 @@ const ONE_SECTION_RULES = Object.freeze({
   home: {
     allowedKeys: [
       'hero',
+      'quickNavCards',
       'aboutPreview',
+      'aboutSlides',
+      'aboutWushuPreview',
+      'achievementSlides',
       'wushuPillars',
       'achievementsPreview',
       'galleryPreview',
@@ -30,6 +34,34 @@ const ONE_SECTION_RULES = Object.freeze({
         previewText: { maxLength: 400 },
         previewImage: { maxLength: 300 },
         previewImageAlt: { maxLength: 200 },
+      },
+      aboutWushuPreview: {
+        sectionHeading: { maxLength: 100 },
+        sectionSubtitle: { maxLength: 300 },
+        eyebrow: { maxLength: 80 },
+        cardHeading: { maxLength: 120 },
+        introductoryText: { maxLength: 600 },
+        wushuImage: { maxLength: 300 },
+        buttonLabel: { maxLength: 60 },
+        buttonDestination: { maxLength: 150 },
+      },
+    },
+    arrayRules: {
+      quickNavCards: {
+        cardTitle: { maxLength: 80 },
+        cardDescription: { maxLength: 240 },
+        ctaLabel: { maxLength: 40 },
+        cardDestination: { maxLength: 150 },
+        cardImage: { maxLength: 300 },
+        alt: { maxLength: 200 },
+      },
+      aboutSlides: {
+        src: { maxLength: 300 },
+        alt: { maxLength: 200 },
+      },
+      achievementSlides: {
+        src: { maxLength: 300 },
+        alt: { maxLength: 200 },
       },
     },
   },
@@ -265,6 +297,29 @@ export function validateOneSectionContent(word, content, ErrorClass) {
       for (const [nestedKey, spec] of Object.entries(nestedFields)) {
         assertValidStringField(groupVal[nestedKey], `${groupKey}.${nestedKey}`, spec, ErrorClass);
       }
+    }
+  }
+
+  if (rules.arrayRules) {
+    for (const [arrayKey, itemFields] of Object.entries(rules.arrayRules)) {
+      const listVal = content[arrayKey];
+      if (listVal === undefined) continue;
+      if (!Array.isArray(listVal)) {
+        throw new ErrorClass(`${arrayKey} must be a list.`, 400);
+      }
+      listVal.forEach((item, index) => {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) {
+          throw new ErrorClass(`${arrayKey}[${index}] must be an object.`, 400);
+        }
+        for (const [fieldKey, spec] of Object.entries(itemFields)) {
+          assertValidStringField(
+            item[fieldKey],
+            `${arrayKey}[${index}].${fieldKey}`,
+            spec,
+            ErrorClass,
+          );
+        }
+      });
     }
   }
 

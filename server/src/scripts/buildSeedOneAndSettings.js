@@ -242,7 +242,17 @@ export function buildSeedOneAndSettings() {
           partnersStripAlt: PARTNERS_AND_SPONSORS.stripAlt,
         },
       },
-      { sectionKey: 'brochure', content: ASSOCIATION_BROCHURE_DATA },
+      {
+        sectionKey: 'brochure',
+        content: {
+          ...ASSOCIATION_BROCHURE_DATA,
+          brochureFileLink: /^\[.*\]$/.test(
+            String(ASSOCIATION_BROCHURE_DATA.brochureFileLink || '').trim(),
+          )
+            ? ''
+            : ASSOCIATION_BROCHURE_DATA.brochureFileLink,
+        },
+      },
       { sectionKey: 'achievement_medal_stats', content: MEDAL_STATISTICS_CONFIG },
       {
         sectionKey: 'event_calendar',
