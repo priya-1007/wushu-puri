@@ -78,3 +78,53 @@ test('DirectUrlPermissionGuard blocks non-Platform-Admin access to /admin/settin
     await vite.close();
   }
 });
+
+test('Contact Address schema renders phone/email channels and social links editors via SSR', async () => {
+  const vite = await createServer({
+    root: CLIENT_ROOT,
+    logLevel: 'silent',
+    server: { middlewareMode: true },
+    appType: 'custom',
+  });
+
+  try {
+    const React = await import('react');
+    const { renderToString } = await import('react-dom/server');
+    const { ONE_SCREENS } = await vite.ssrLoadModule(
+      '/src/features/admin/layout/adminScreenRegistry.js',
+    );
+    const contactScreen = ONE_SCREENS.find((s) => s.to === '/admin/cms/association_address');
+    assert.ok(contactScreen?.schema?.renderExtraSection);
+
+    const html = renderToString(
+      contactScreen.schema.renderExtraSection({
+        content: {
+          phoneAndEmailList: [
+            {
+              id: 'c1',
+              contactLabel: 'Secretariat Phone',
+              phoneNumber: '+91-9876543210',
+              emailAddress: null,
+              showContact: true,
+            },
+          ],
+          socialMediaLinks: [
+            {
+              id: 's1',
+              platform: 'Instagram',
+              profileUrl: 'https://www.instagram.com/puriwushu',
+              showLink: true,
+            },
+          ],
+        },
+        setContent: () => {},
+      }),
+    );
+    assert.ok(html.includes('Phone &amp; Email Channels'));
+    assert.ok(html.includes('Official Social Links'));
+    assert.ok(html.includes('+91-9876543210'));
+    assert.ok(html.includes('https://www.instagram.com/puriwushu'));
+  } finally {
+    await vite.close();
+  }
+});

@@ -1,4 +1,5 @@
 import { createElement } from 'react';
+import ContactChannelsEditor from '../content/ContactChannelsEditor';
 import NavbarRouteLabelsEditor from '../content/NavbarRouteLabelsEditor';
 import {
   ACHIEVEMENT_MEDAL_STATS_ONE_SCHEMA,
@@ -63,7 +64,10 @@ export const ONE_SCREENS = [
     label: 'Contact Address',
     to: '/admin/cms/association_address',
     perm: 'association_address.view',
-    schema: ASSOCIATION_ADDRESS_ONE_SCHEMA,
+    schema: {
+      ...ASSOCIATION_ADDRESS_ONE_SCHEMA,
+      renderExtraSection: (props) => createElement(ContactChannelsEditor, props),
+    },
   },
   {
     label: 'Map Location',
