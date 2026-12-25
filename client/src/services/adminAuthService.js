@@ -62,14 +62,3 @@ export const completePasswordResetWithOtp = ({ email, otp, newPassword }) =>
     method: 'POST',
     body: JSON.stringify({ email, otp, newPassword }),
   });
-
-export const validateStrongAdminPassword = (password) => {
-  if (typeof password !== 'string' || password.length < 12) {
-    return 'Password must be at least 12 characters long.';
-  }
-  if (!/[a-z]/.test(password)) return 'Password must include a lowercase letter.';
-  if (!/[A-Z]/.test(password)) return 'Password must include an uppercase letter.';
-  if (!/[0-9]/.test(password)) return 'Password must include a number.';
-  if (!/[^A-Za-z0-9]/.test(password)) return 'Password must include a symbol.';
-  return '';
-};

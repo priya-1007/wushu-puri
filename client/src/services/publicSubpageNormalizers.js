@@ -137,8 +137,6 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
           id: toRecordId(a),
           competitionDate: toIsoDay(a.competitionDate),
           publishRecord: a.isHidden !== true,
-          publicVisibility: 'Public',
-          consentStatus: a.guardianConsentConfirmed === false ? 'Pending' : 'Approved',
         }))
       : [];
     next.recognitions = Array.isArray(payload.recognitions)
@@ -153,8 +151,6 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
           ...s,
           id: toRecordId(s),
           publishSpotlight: s.isHidden !== true,
-          publicVisibility: 'Public',
-          consentStatus: s.guardianConsentConfirmed === false ? 'Pending' : 'Approved',
         }))
       : [];
   } else if (domain === 'gallery') {

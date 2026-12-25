@@ -1,8 +1,5 @@
 import { useState } from 'react';
-import {
-  changeOwnAdminPassword,
-  validateStrongAdminPassword,
-} from '../../../services/adminAuthService';
+import { changeOwnAdminPassword } from '../../../services/adminAuthService';
 import { ACTION_LABELS, groupGrantedPermissionsByCard } from '../access/permissionGrouping';
 import PasswordField from './PasswordField';
 
@@ -22,9 +19,8 @@ export default function MyAccountPage({ currentUser, onLogout, onNotify }) {
     setError('');
     setSuccess('');
 
-    const complexityError = validateStrongAdminPassword(newPassword);
-    if (complexityError) {
-      setError(complexityError);
+    if (!newPassword) {
+      setError('Enter a new password.');
       return;
     }
     if (newPassword !== confirmPassword) {

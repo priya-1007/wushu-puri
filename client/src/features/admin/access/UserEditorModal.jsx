@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { canAssignPermissionsSubset } from '../../../services/adminAccessService';
-import { validateStrongAdminPassword } from '../../../services/adminAuthService';
 import PasswordField from '../auth/PasswordField';
 import EmailChangeOtpSection from './EmailChangeOtpSection';
 
@@ -68,9 +67,8 @@ export default function UserEditorModal({
     }
 
     if (mode === 'create' || mode === 'reset-password') {
-      const strengthError = validateStrongAdminPassword(password);
-      if (strengthError) {
-        setError(strengthError);
+      if (!password) {
+        setError('Password is required.');
         return;
       }
     }

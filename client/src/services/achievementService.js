@@ -6,7 +6,6 @@ import {
 import { getEventDetailsById } from './eventService.js';
 import { getNewsArticleById } from './newsService.js';
 import { getPublicStore } from './publicApiStore.js';
-import { isPubliclyApproved, sanitizePublicAthleteRecord } from './publicRecordPrivacyFilter.js';
 
 const deriveYear = (dateStr) => {
   if (!dateStr) return '';
@@ -41,15 +40,16 @@ export function getPublishedAchievements(filters = {}) {
 
   return (achievements || [])
     .filter(
-      (rec) => rec.publishRecord !== false && rec.isHidden !== true && isPubliclyApproved(rec),
+      (rec) =>
+        rec.publishRecord !== false &&
+        rec.isHidden !== true &&
+        rec.guardianConsentConfirmed !== false,
     )
-    .map((rec) =>
-      sanitizePublicAthleteRecord({
-        ...rec,
-        tournamentKey: rec.tournamentKey || rec.relatedEventId || rec.competitionName,
-        competitionYear: deriveYear(rec.competitionDate),
-      }),
-    )
+    .map((rec) => ({
+      ...rec,
+      tournamentKey: rec.tournamentKey || rec.relatedEventId || rec.competitionName,
+      competitionYear: deriveYear(rec.competitionDate),
+    }))
     .filter((rec) => (level === 'all' ? true : rec.achievementCategory === level))
     .filter((rec) => (ageGroup === 'all' ? true : rec.ageCategory === ageGroup))
     .filter((rec) => (discipline === 'all' ? true : rec.disciplineType === discipline))
@@ -147,8 +147,12 @@ export function getPublishedSpotlights() {
   return {
     config: SPOTLIGHTS_SECTION_CONFIG,
     items: (spotlights || [])
-      .filter((s) => s.publishSpotlight !== false && s.isHidden !== true && isPubliclyApproved(s))
-      .map(sanitizePublicAthleteRecord)
+      .filter(
+        (s) =>
+          s.publishSpotlight !== false &&
+          s.isHidden !== true &&
+          s.guardianConsentConfirmed !== false,
+      )
       .sort((a, b) => a.displayOrder - b.displayOrder),
   };
 }

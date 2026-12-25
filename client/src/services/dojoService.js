@@ -1,5 +1,4 @@
 import { getPublicStore } from './publicApiStore.js';
-import { sanitizePublicCoachRecord } from './publicRecordPrivacyFilter.js';
 
 export function getDojosPageConfig() {
   const { dojosPageConfig } = getPublicStore();
@@ -49,9 +48,7 @@ export function getPublishedDojos({ locality = 'all', query = '' } = {}) {
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .map((dojo) => {
       const leadCoach = (dojoCoaches || [])
-        .filter((c) => c.trainingCentreId === dojo.id)
-        .map(sanitizePublicCoachRecord)
-        .filter(Boolean)
+        .filter((c) => c.trainingCentreId === dojo.id && c.showCoachProfile === true)
         .sort((a, b) => a.displayOrder - b.displayOrder)[0];
 
       return {
@@ -70,9 +67,7 @@ export function getDojoDetailsByIdOrSlug(idOrSlug) {
   if (!dojo) return null;
 
   const coaches = (dojoCoaches || [])
-    .filter((c) => c.trainingCentreId === dojo.id)
-    .map(sanitizePublicCoachRecord)
-    .filter(Boolean)
+    .filter((c) => c.trainingCentreId === dojo.id && c.showCoachProfile === true)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const gallery = (dojoGalleryItems || [])
