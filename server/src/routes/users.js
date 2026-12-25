@@ -6,6 +6,7 @@ import { RoleModel } from '../models/RoleModel.js';
 import { BCRYPT_ROUNDS, validateStrongPassword } from '../services/authSessionService.js';
 import { createOtpService } from '../services/otpService.js';
 import {
+  assertActiveAdminRemains,
   assertFiveDoorProtection,
   assertSubsetPermissions,
   canManageUser,
@@ -61,6 +62,16 @@ const defaultUsersRepo = {
   },
   updateUser: (id, update) => AdminUserModel.updateOne({ _id: id }, update),
   deleteUser: (id) => AdminUserModel.deleteOne({ _id: id }),
+  async getAdminGuardSnapshot() {
+    const [users, roles] = await Promise.all([
+      AdminUserModel.find(
+        { isPlatformAdmin: false, isActive: true },
+        { isPlatformAdmin: 1, isActive: 1, roleIds: 1 },
+      ).lean(),
+      RoleModel.find({}, { permissions: 1 }).lean(),
+    ]);
+    return { users, roles };
+  },
 };
 
 export function createUsersRouter({
@@ -116,6 +127,14 @@ export function createUsersRouter({
         return res.status(400).json({ error: 'One or more selected roles do not exist.' });
       }
       assertSubsetPermissions(req.adminUser, resolvedPermissions);
+
+      if (typeof usersRepo.getAdminGuardSnapshot === 'function' && Array.isArray(body.roleIds)) {
+        const snapshot = await usersRepo.getAdminGuardSnapshot();
+        assertActiveAdminRemains(snapshot.users, snapshot.roles, {
+          overrideUserId: req.params.id,
+          overrideRoleIds: roleIds,
+        });
+      }
 
       const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
       const user = await usersRepo.createUser({
@@ -174,6 +193,14 @@ export function createUsersRouter({
         return res.status(400).json({ error: 'One or more selected roles do not exist.' });
       }
       assertSubsetPermissions(req.adminUser, resolvedPermissions);
+
+      if (typeof usersRepo.getAdminGuardSnapshot === 'function' && Array.isArray(body.roleIds)) {
+        const snapshot = await usersRepo.getAdminGuardSnapshot();
+        assertActiveAdminRemains(snapshot.users, snapshot.roles, {
+          overrideUserId: req.params.id,
+          overrideRoleIds: roleIds,
+        });
+      }
 
       const setFields = {};
       if (typeof body.displayName === 'string' && body.displayName.trim()) {
@@ -255,6 +282,14 @@ export function createUsersRouter({
       }
 
       const nextActive = Boolean(req.body?.isActive);
+      if (typeof usersRepo.getAdminGuardSnapshot === 'function' && !nextActive) {
+        const snapshot = await usersRepo.getAdminGuardSnapshot();
+        assertActiveAdminRemains(snapshot.users, snapshot.roles, {
+          overrideUserId: req.params.id,
+          overrideActive: false,
+        });
+      }
+
       await usersRepo.updateUser(req.params.id, {
         $set: { isActive: nextActive, disabledAt: nextActive ? null : new Date() },
         $inc: { tokenVersion: 1 },
@@ -280,6 +315,13 @@ export function createUsersRouter({
 
       if (req.adminUser.id === String(targetUser._id || targetUser.id)) {
         return res.status(400).json({ error: 'You cannot delete your own active account.' });
+      }
+
+      if (typeof usersRepo.getAdminGuardSnapshot === 'function') {
+        const snapshot = await usersRepo.getAdminGuardSnapshot();
+        assertActiveAdminRemains(snapshot.users, snapshot.roles, {
+          deleteUserId: req.params.id,
+        });
       }
 
       await usersRepo.deleteUser(req.params.id);

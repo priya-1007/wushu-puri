@@ -4,8 +4,10 @@ import { requirePermission } from '../middleware/requirePermission.js';
 import { AdminUserModel } from '../models/AdminUserModel.js';
 import { RoleModel } from '../models/RoleModel.js';
 import {
+  assertActiveAdminRemains,
   assertFiveDoorProtection,
   assertSubsetPermissions,
+  canManageUser,
   hasPermission,
 } from '../services/permissionService.js';
 
@@ -57,6 +59,16 @@ const defaultRolesRepo = {
       : null;
   },
   countAssignedUsers: (roleId) => AdminUserModel.countDocuments({ roleIds: roleId }),
+  async getAdminGuardSnapshot() {
+    const [users, roles] = await Promise.all([
+      AdminUserModel.find(
+        { isPlatformAdmin: false, isActive: true },
+        { isPlatformAdmin: 1, isActive: 1, roleIds: 1 },
+      ).lean(),
+      RoleModel.find({}, { permissions: 1 }).lean(),
+    ]);
+    return { users, roles };
+  },
   async deleteRoleAndStripUsers(roleId) {
     await AdminUserModel.updateMany({ roleIds: roleId }, { $pull: { roleIds: roleId } });
     await RoleModel.deleteOne({ _id: roleId });
@@ -152,6 +164,12 @@ export function createRolesRouter({ requireAuthSession, rolesRepo = defaultRoles
       const body = req.body || {};
       assertFiveDoorProtection({ operation: 'edit_role', payload: body });
 
+      if (!canManageUser(req.adminUser, existing.permissions || [])) {
+        return res.status(403).json({
+          error: "You can't change a role that has permissions you don't have.",
+        });
+      }
+
       const name = typeof body.name === 'string' ? body.name.trim() : existing.name;
       const description =
         typeof body.description === 'string' ? body.description.trim() : existing.description || '';
@@ -161,6 +179,14 @@ export function createRolesRouter({ requireAuthSession, rolesRepo = defaultRoles
         return res.status(400).json({ error: 'Role name must be 2 to 60 characters.' });
       }
       assertSubsetPermissions(req.adminUser, permissions);
+
+      if (typeof rolesRepo.getAdminGuardSnapshot === 'function') {
+        const snapshot = await rolesRepo.getAdminGuardSnapshot();
+        assertActiveAdminRemains(snapshot.users, snapshot.roles, {
+          replaceRoleId: req.params.id,
+          nextRolePermissions: permissions,
+        });
+      }
 
       const duplicate = await rolesRepo.findByNameLower(name.toLowerCase());
       if (duplicate && String(duplicate._id || duplicate.id) !== String(req.params.id)) {
@@ -183,6 +209,19 @@ export function createRolesRouter({ requireAuthSession, rolesRepo = defaultRoles
     try {
       const existing = await rolesRepo.findById(req.params.id);
       if (!existing) return res.status(404).json({ error: 'Role not found.' });
+
+      if (!canManageUser(req.adminUser, existing.permissions || [])) {
+        return res.status(403).json({
+          error: "You can't delete a role that has permissions you don't have.",
+        });
+      }
+
+      if (typeof rolesRepo.getAdminGuardSnapshot === 'function') {
+        const snapshot = await rolesRepo.getAdminGuardSnapshot();
+        assertActiveAdminRemains(snapshot.users, snapshot.roles, {
+          deletedRoleId: req.params.id,
+        });
+      }
 
       const assignedUsersCount = await rolesRepo.countAssignedUsers(req.params.id);
       if (assignedUsersCount > 0 && req.query.confirm !== 'true') {
