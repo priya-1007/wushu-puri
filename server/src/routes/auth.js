@@ -1,10 +1,12 @@
 import { Router } from 'express';
+import { createIpRateLimiter } from '../middleware/rateLimiter.js';
 import { createForgotPasswordService } from '../services/forgotPasswordService.js';
 
 export function createAuthRouter({
   authSessionService,
   requireAuthSession,
   loginLimiter,
+  forgotRequestLimiter = createIpRateLimiter({ maxRequests: 5, windowMs: 15 * 60 * 1000 }),
   forgotPasswordService = createForgotPasswordService(),
 }) {
   const router = Router();
@@ -61,7 +63,7 @@ export function createAuthRouter({
   });
 
   const forgotRequestHandlers = [];
-  if (loginLimiter) forgotRequestHandlers.push(loginLimiter);
+  if (forgotRequestLimiter) forgotRequestHandlers.push(forgotRequestLimiter);
   forgotRequestHandlers.push(async (req, res, next) => {
     try {
       const result = await forgotPasswordService.requestResetOtp(req.body || {});
