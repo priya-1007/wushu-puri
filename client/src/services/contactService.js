@@ -2,7 +2,7 @@ import { getSubmissionModeNotice, submitVisitorRecord } from './apiClient.js';
 import { getPublicStore } from './publicApiStore.js';
 import { isValidEmailAddress } from './visitorInputValidation.js';
 
-export const ENQUIRIES_STORAGE_KEY = 'pwa_enquiries';
+const ENQUIRIES_STORAGE_KEY = 'pwa_enquiries';
 
 export function getFormModeNotice() {
   return getSubmissionModeNotice();
@@ -28,9 +28,7 @@ export function getContactPageData() {
   };
 }
 
-export { isValidEmailAddress };
-
-export function validateEnquiryPayload(payload, config = getPublicStore().contactFormConfig) {
+function validateEnquiryPayload(payload, config = getPublicStore().contactFormConfig) {
   const errors = {};
 
   if (!payload.visitorName || !payload.visitorName.trim()) {

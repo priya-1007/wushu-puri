@@ -17,7 +17,7 @@ export default function NewsEventsPreviewSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
           {preview.cards.map((item) => (
             <Link
-              key={item.title}
+              key={item.to}
               to={item.to}
               data-reveal-item
               className="group motion-card rounded-xl overflow-hidden shadow-md bg-deep-dark-teal border border-transparent hover:border-temple-gold flex flex-col h-full"

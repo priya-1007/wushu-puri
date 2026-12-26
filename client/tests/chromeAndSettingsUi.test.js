@@ -88,7 +88,6 @@ test('Contact Address schema renders phone/email channels and social links edito
   });
 
   try {
-    const React = await import('react');
     const { renderToString } = await import('react-dom/server');
     const { ONE_SCREENS } = await vite.ssrLoadModule(
       '/src/features/admin/layout/adminScreenRegistry.js',
