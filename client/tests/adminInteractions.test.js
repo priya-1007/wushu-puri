@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { createServer } from 'vite';
 
-const CLIENT_ROOT = path.resolve(import.meta.dirname, '..');
+const CLIENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function mountJsdomGlobals() {
   const dom = new JSDOM('<!doctype html><html><body></body></html>', {
