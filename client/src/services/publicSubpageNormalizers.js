@@ -60,7 +60,6 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
             ...m,
             id: toRecordId(m),
             reportsTo: m.reportsTo ? idByObjectId.get(String(m.reportsTo)) || null : null,
-            showMemberProfile: m.isHidden !== true,
           }));
         })()
       : [];
@@ -91,7 +90,6 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
           ...t,
           id: toRecordId(t),
           dojoId: dojoSeedByObjId.get(String(t.dojoId)) || String(t.dojoId),
-          approvedForPublication: t.isHidden !== true,
         }))
       : [];
     next.siteStats = payload.stats ? { ...payload.stats } : null;
@@ -104,7 +102,6 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
           id: toRecordId(a),
           noticeDate: toIsoDay(a.noticeDate),
           displayDate: formatDisplayDate(a.noticeDate),
-          publishNotice: a.isHidden !== true,
         }))
       : [];
   } else if (domain === 'events') {
@@ -136,21 +133,18 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
           ...a,
           id: toRecordId(a),
           competitionDate: toIsoDay(a.competitionDate),
-          publishRecord: a.isHidden !== true,
         }))
       : [];
     next.recognitions = Array.isArray(payload.recognitions)
       ? payload.recognitions.map((r) => ({
           ...r,
           id: toRecordId(r),
-          publishRecognition: r.isHidden !== true,
         }))
       : [];
     next.spotlights = Array.isArray(payload.spotlights)
       ? payload.spotlights.map((s) => ({
           ...s,
           id: toRecordId(s),
-          publishSpotlight: s.isHidden !== true,
         }))
       : [];
   } else if (domain === 'gallery') {
@@ -232,7 +226,6 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
       ? payload.faqs.map((f) => ({
           ...f,
           id: toRecordId(f),
-          publishAnswer: f.isHidden !== true,
         }))
       : [];
     const formOpts = payload.formSettings || {};

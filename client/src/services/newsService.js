@@ -1,7 +1,7 @@
 import { getPublicStore } from './publicApiStore.js';
 
 const isNoticeActive = (notice, now = new Date()) => {
-  if (notice.publishNotice === false) return false;
+  if (notice.isHidden === true) return false;
   if (notice.expiryDisplayUntilDate) {
     const expiry = new Date(notice.expiryDisplayUntilDate);
     expiry.setHours(23, 59, 59, 999);
@@ -29,7 +29,7 @@ export function getPublishedNews({ category = 'all', query = '' } = {}) {
   const normalizedQuery = query.trim().toLowerCase();
 
   return (news || [])
-    .filter((article) => article.publishArticle !== false)
+    .filter((article) => article.isHidden !== true)
     .filter((article) => {
       if (category === 'all') return true;
       if (category === 'announcements') return article.filterGroup === 'announcements';
@@ -90,14 +90,14 @@ export function getActiveNotices({ category = 'all', query = '' } = {}) {
 export function getNewsArticleById(id) {
   if (!id) return null;
   const { news, announcements } = getPublicStore();
-  const article = (news || []).find((a) => a.publishArticle !== false && a.id === id);
+  const article = (news || []).find((a) => a.isHidden !== true && a.id === id);
   if (!article) return null;
 
   const relatedNotices = (announcements || []).filter(
     (n) => isNoticeActive(n) && (article.relatedNoticeIds || []).includes(n.id),
   );
   const relatedArticles = (news || []).filter(
-    (a) => a.publishArticle !== false && (article.relatedArticleIds || []).includes(a.id),
+    (a) => a.isHidden !== true && (article.relatedArticleIds || []).includes(a.id),
   );
 
   return {

@@ -39,12 +39,7 @@ export function getPublishedAchievements(filters = {}) {
   const normalizedQuery = query.trim().toLowerCase();
 
   return (achievements || [])
-    .filter(
-      (rec) =>
-        rec.publishRecord !== false &&
-        rec.isHidden !== true &&
-        rec.guardianConsentConfirmed !== false,
-    )
+    .filter((rec) => rec.isHidden !== true && rec.guardianConsentConfirmed !== false)
     .map((rec) => ({
       ...rec,
       tournamentKey: rec.tournamentKey || rec.relatedEventId || rec.competitionName,
@@ -147,12 +142,7 @@ export function getPublishedSpotlights() {
   return {
     config: SPOTLIGHTS_SECTION_CONFIG,
     items: (spotlights || [])
-      .filter(
-        (s) =>
-          s.publishSpotlight !== false &&
-          s.isHidden !== true &&
-          s.guardianConsentConfirmed !== false,
-      )
+      .filter((s) => s.isHidden !== true && s.guardianConsentConfirmed !== false)
       .sort((a, b) => a.displayOrder - b.displayOrder),
   };
 }
@@ -162,7 +152,7 @@ export function getPublishedRecognitions() {
   return {
     config: RECOGNITIONS_SECTION_CONFIG,
     items: (recognitions || [])
-      .filter((r) => r.publishRecognition !== false && r.isHidden !== true)
+      .filter((r) => r.isHidden !== true)
       .sort((a, b) => a.displayOrder - b.displayOrder),
   };
 }

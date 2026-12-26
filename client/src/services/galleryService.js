@@ -14,8 +14,7 @@ const resolveHighlightMedia = (mediaItemId) => {
   if (!mediaItem) return null;
 
   const album = (albums || []).find(
-    (item) =>
-      item.id === mediaItem.parentAlbumId && item.publishAlbum !== false && item.isHidden !== true,
+    (item) => item.id === mediaItem.parentAlbumId && item.isHidden !== true,
   );
   if (!album) return null;
 
@@ -50,7 +49,7 @@ export function getPublishedAlbums(filterKey = 'all') {
   const { albums } = getPublicStore();
   return (albums || [])
     .filter((album) => {
-      if (album.publishAlbum === false || album.isHidden === true) return false;
+      if (album.isHidden === true) return false;
       if (filterKey && filterKey !== 'all') {
         return album.filterKey === filterKey || album.albumCategory === filterKey;
       }
@@ -60,16 +59,12 @@ export function getPublishedAlbums(filterKey = 'all') {
 }
 
 export function getFeaturedAlbumsPreview(limit = 4) {
-  return getPublishedAlbums()
-    .filter((album) => album.showOnHomepage !== false)
-    .slice(0, limit);
+  return getPublishedAlbums().slice(0, limit);
 }
 
 export function getAlbumWithMedia(albumId) {
   const { albums, albumMediaItems } = getPublicStore();
-  const album = (albums || []).find(
-    (item) => item.id === albumId && item.publishAlbum !== false && item.isHidden !== true,
-  );
+  const album = (albums || []).find((item) => item.id === albumId && item.isHidden !== true);
   if (!album) return null;
 
   const photos = (albumMediaItems || [])

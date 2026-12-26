@@ -89,13 +89,13 @@ export function getLiveUpdates({
   }
 
   const configuredItems = (liveUpdatesConfig.manualItems || [])
-    .filter((item) => item.showInTicker !== false && isWithinDisplayWindow(item, now))
+    .filter((item) => item.isHidden !== true && isWithinDisplayWindow(item, now))
     .map((item) => ({
       id: item.id,
-      text: item.tickerMessage,
-      to: item.relatedDestination || '/news',
-      category: item.messageCategory,
-      priority: item.displayPriority ?? 99,
+      text: item.title,
+      to: item.link || '/news',
+      category: item.category || 'General',
+      priority: item.displayOrder ?? 99,
     }));
 
   const merged = items.length > 0 ? [...items, ...configuredItems] : configuredItems;

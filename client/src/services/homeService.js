@@ -5,11 +5,11 @@ import { getFeaturedAlbumsPreview } from './galleryService.js';
 import { getPublishedNews } from './newsService.js';
 import { getPublicStore } from './publicApiStore.js';
 
-export function getHomepageSections() {
+function getHomepageSections() {
   return [...(getPublicStore().homepageSections || [])];
 }
 
-export function getHomepageSection(sectionKey) {
+function getHomepageSection(sectionKey) {
   return getHomepageSections().find((section) => section.sectionKey === sectionKey) || null;
 }
 
@@ -19,7 +19,7 @@ export function isHomepageSectionVisible(sectionKey) {
   return section.isVisible !== false;
 }
 
-export function getHomepageSectionPreviewLimit(sectionKey, fallback) {
+function getHomepageSectionPreviewLimit(sectionKey, fallback) {
   const section = getHomepageSection(sectionKey);
   const limit = Number(section?.previewLimit);
   if (section && Number.isFinite(limit) && limit >= 1) return Math.floor(limit);
@@ -72,8 +72,8 @@ export function getDiscoverPuriWushuData() {
 
 export function getNewsEventsPreview() {
   const { newsEventsPreview } = getPublicStore();
-  const featuredNews = getPublishedNews().find((a) => a.showOnHomepage) || getPublishedNews()[0];
-  const featuredEvent = getUpcomingEvents().find((e) => e.showOnHomepage) || getUpcomingEvents()[0];
+  const featuredNews = getPublishedNews().find((a) => a.featuredArticle) || getPublishedNews()[0];
+  const featuredEvent = getUpcomingEvents()[0];
   return {
     ...newsEventsPreview,
     cards: [
@@ -129,7 +129,7 @@ export function getGalleryPreview() {
 export function getHomeTestimonialsSlides() {
   const { homeTestimonials } = getPublicStore();
   const visible = (homeTestimonials || [])
-    .filter((item) => item.showTestimonialOnHomepage !== false && item.isHidden !== true)
+    .filter((item) => item.isHidden !== true)
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .slice(0, getHomepageSectionPreviewLimit('testimonials', Infinity));
   const groups = [];

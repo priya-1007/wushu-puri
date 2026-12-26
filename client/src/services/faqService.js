@@ -3,7 +3,7 @@ import { getSubmissionModeNotice, submitVisitorRecord } from './apiClient.js';
 import { getPublicStore } from './publicApiStore.js';
 import { isValidEmailAddress } from './visitorInputValidation.js';
 
-export const FAQ_QUESTIONS_STORAGE_KEY = 'pwa_submitted_questions';
+const FAQ_QUESTIONS_STORAGE_KEY = 'pwa_submitted_questions';
 
 export function getFormModeNotice() {
   return getSubmissionModeNotice();
@@ -23,7 +23,7 @@ export function getPublishedFaqs({ category = 'all', query = '' } = {}) {
 
   return (faqs || [])
     .filter((item) => {
-      if (item.publishAnswer === false || item.isHidden === true) return false;
+      if (item.isHidden === true) return false;
       if (category && category !== 'all' && item.faqCategory !== category) {
         return false;
       }
@@ -40,7 +40,7 @@ export function getQuestionFormConfig() {
   return { ...getPublicStore().askQuestionFormConfig };
 }
 
-export function validateVisitorQuestion(payload, config = getQuestionFormConfig()) {
+function validateVisitorQuestion(payload, config = getQuestionFormConfig()) {
   const errors = {};
 
   if (config.nameFieldEnabled && (!payload.visitorName || !payload.visitorName.trim())) {

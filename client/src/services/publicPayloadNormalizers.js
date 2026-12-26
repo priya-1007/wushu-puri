@@ -41,10 +41,6 @@ const normalizeDojoDocs = (rawDojos = []) => {
     return {
       ...doc,
       id,
-      publishListing: doc.isHidden !== true,
-      featuredOnDirectory: doc.isHidden !== true,
-      showOnHomepage: doc.isHidden !== true,
-      showOnDistrictMap: Boolean(doc.mapCoords),
     };
   });
   return { dojos, dojoCoaches: coaches };
@@ -56,7 +52,6 @@ const normalizeNewsDocs = (items = []) =>
     id: toRecordId(n),
     publicationDate: toIsoDay(n.publicationDate),
     displayDate: formatDisplayDate(n.publicationDate),
-    publishArticle: n.isHidden !== true,
   }));
 
 const normalizeEventDocs = (items = [], referenceNow = new Date()) => {
@@ -87,8 +82,6 @@ const normalizeAlbumDocs = (items = []) =>
     ...a,
     id: toRecordId(a),
     filterKey: toUiAlbumFilterKey(a.albumCategory),
-    publishAlbum: a.isHidden !== true,
-    showOnHomepage: a.isHidden !== true,
   }));
 
 const extractHomepageSections = (payload = {}) => {
@@ -161,12 +154,8 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
         payload.automaticallyIncludeNewPublishedUpdates ?? true,
       manualItems: Array.isArray(payload.liveUpdates)
         ? payload.liveUpdates.map((item) => ({
+            ...item,
             id: toRecordId(item),
-            tickerMessage: item.title,
-            relatedDestination: item.link || '/news',
-            messageCategory: item.category || 'General',
-            displayPriority: item.displayOrder || 0,
-            showInTicker: item.isHidden !== true,
           }))
         : [],
     };
@@ -196,7 +185,6 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
       ? payload.testimonials.map((t) => ({
           ...t,
           id: toRecordId(t),
-          showTestimonialOnHomepage: t.isHidden !== true,
         }))
       : [];
     next.partnersAndSponsors = {
