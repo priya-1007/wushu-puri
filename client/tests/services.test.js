@@ -81,13 +81,13 @@ test('Unapproved achievement and spotlight records never appear in public servic
   const sampleAch = {
     ...ACHIEVEMENT_RECORDS[0],
     id: 'temp-unapproved-ach',
-    publishRecord: true,
+    isHidden: false,
     guardianConsentConfirmed: false,
   };
   const sampleSpot = {
     ...ATHLETE_SPOTLIGHTS[0],
     id: 'temp-unapproved-spot',
-    publishSpotlight: true,
+    isHidden: false,
     guardianConsentConfirmed: false,
   };
 
@@ -191,18 +191,18 @@ test('Dojos, News, Events & Gallery services exclude unpublished items and filte
   assert.equal(getGalleryMasonryTiles('all').length, 6);
   assert.equal(getGalleryMasonryTiles('competitions').length, 2);
 
-  // Verify unpublished news, notices, albums, draft events, and unapproved testimonials are excluded
-  NEWS_ARTICLES.push({ ...NEWS_ARTICLES[0], id: 'temp-draft-news', publishArticle: false });
+  // Verify hidden news, notices, albums, draft events, and hidden testimonials are excluded
+  NEWS_ARTICLES.push({ ...NEWS_ARTICLES[0], id: 'temp-draft-news', isHidden: true });
   ANNOUNCEMENTS_NOTICES.push({
     ...ANNOUNCEMENTS_NOTICES[0],
     id: 'temp-hidden-notice',
-    publishNotice: false,
+    isHidden: true,
   });
-  GALLERY_ALBUMS.push({ ...GALLERY_ALBUMS[0], id: 'temp-hidden-album', publishAlbum: false });
+  GALLERY_ALBUMS.push({ ...GALLERY_ALBUMS[0], id: 'temp-hidden-album', isHidden: true });
   DOJO_TESTIMONIALS.push({
     ...DOJO_TESTIMONIALS[0],
     id: 'temp-unapproved-testi',
-    approvedForPublication: false,
+    isHidden: true,
   });
   EVENT_RECORDS.push({ ...EVENT_RECORDS[0], id: 'temp-draft-event', eventStatus: 'Draft' });
   try {

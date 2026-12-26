@@ -40,7 +40,7 @@ export function getBrochureData() {
   return { ...getPublicStore().brochure };
 }
 
-export function getSupervisorLabel(member, allMembers = getPublicStore().members) {
+function getSupervisorLabel(member, allMembers = getPublicStore().members) {
   if (!member) return '';
   if (!member.reportsTo) {
     return member.externalReportingNote || 'Top-Level Executive Role';
@@ -53,7 +53,7 @@ export function getSupervisorLabel(member, allMembers = getPublicStore().members
 export function getHierarchyTree() {
   const allMembers = getPublicStore().members || [];
   const sortedVisible = allMembers
-    .filter((member) => member.showMemberProfile !== false)
+    .filter((member) => member.isHidden !== true)
     .sort((a, b) => a.displayOrder - b.displayOrder);
   const visible = sortedVisible.map((member) => ({
     ...member,
