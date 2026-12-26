@@ -4,7 +4,7 @@ import { createEmptyPublicState } from './publicEmptyState.js';
 import { createInitialPublicState } from './publicInitialState.js';
 import { normalizeDomainPayload } from './publicPayloadNormalizers.js';
 
-export const PUBLIC_SYNC_TTL_MS = 30000;
+const PUBLIC_SYNC_TTL_MS = 30000;
 
 let publicStore = isLocalDemoMode() ? createInitialPublicState() : createEmptyPublicState();
 const listeners = new Set();
@@ -23,9 +23,6 @@ export const hasPublicDomainLoaded = (domain) => loadedDomains.has(domain);
 
 export const getPublicDomainError = (domain) => errorByDomain.get(domain) || null;
 
-export const isPublicDomainLoading = (domain) =>
-  !isLocalDemoMode() && !loadedDomains.has(domain) && !errorByDomain.has(domain);
-
 export const resetPublicStoreForTests = ({ useBundledDemo = false } = {}) => {
   publicStore = useBundledDemo ? createInitialPublicState() : createEmptyPublicState();
   loadedDomains.clear();
@@ -34,7 +31,7 @@ export const resetPublicStoreForTests = ({ useBundledDemo = false } = {}) => {
   errorByDomain.clear();
 };
 
-export function invalidatePublicDomain(domain) {
+function invalidatePublicDomain(domain) {
   loadedDomains.delete(domain);
   loadedAtByDomain.delete(domain);
   errorByDomain.delete(domain);

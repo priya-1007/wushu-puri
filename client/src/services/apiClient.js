@@ -49,8 +49,7 @@ export const isLocalDemoMode = () => {
   return isViteDevEnvironment() && getApiConfig().dataSourceMode === 'local';
 };
 
-export const DATA_SOURCE_MODE = getApiConfig().dataSourceMode;
-export const DEMO_SUBMISSION_NOTICE = 'Demo mode: this message is not sent anywhere yet.';
+const DEMO_SUBMISSION_NOTICE = 'Demo mode: this message is not sent anywhere yet.';
 
 /**
  * Returns the local demo notice when forms are not wired to a backend API, or ''.
