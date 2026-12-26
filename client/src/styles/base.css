@@ -6,10 +6,30 @@ html.dark {
   color-scheme: dark;
 }
 
-html.dark input,
+html.dark input:not([type='checkbox']):not([type='radio']),
 html.dark select,
 html.dark textarea {
   color: #f4f7f8;
+}
+
+/* Keep checkbox/radio ticks legible against dark mode backgrounds (@tailwindcss/forms uses white fill). */
+html.dark input[type='checkbox'],
+html.dark input[type='radio'] {
+  background-color: #141d22;
+  border-color: #5c7680;
+  color: #1a7a8a;
+  accent-color: #e5a94c;
+}
+
+html.dark input[type='checkbox']:checked,
+html.dark input[type='checkbox']:checked:hover,
+html.dark input[type='checkbox']:checked:focus,
+html.dark input[type='radio']:checked,
+html.dark input[type='radio']:checked:hover,
+html.dark input[type='radio']:checked:focus {
+  background-color: #1a7a8a;
+  border-color: #e5a94c;
+  color: #1a7a8a;
 }
 
 html.dark select option {
