@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { AdminUserModel } from '../models/AdminUserModel.js';
+import { logger } from '../utils/logger.js';
 import { BCRYPT_ROUNDS, validateStrongPassword } from './authSessionService.js';
 import { createOtpService } from './otpService.js';
 
@@ -30,7 +31,7 @@ export function createForgotPasswordService({
 
     const user = await findUserByEmail(normalizedEmail);
     if (!user || user.isActive === false || user.isPlatformAdmin) {
-      console.info('[auth] Forgot-password OTP ignored for unknown, inactive, or protected email.');
+      logger.info('[auth] Forgot-password OTP ignored for unknown, inactive, or protected email.');
       return { ok: true, status: 200, message: GENERIC_REQUEST_MESSAGE };
     }
 
@@ -41,7 +42,7 @@ export function createForgotPasswordService({
       awaitEmail: false,
     });
     if (!issued.ok) {
-      console.info(
+      logger.info(
         `[auth] Forgot-password OTP suppressed during cooldown (${issued.retryAfterSeconds || 60}s remaining).`,
       );
       return { ok: true, status: 200, message: GENERIC_REQUEST_MESSAGE };

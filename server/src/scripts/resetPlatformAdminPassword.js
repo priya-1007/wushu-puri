@@ -5,6 +5,7 @@ import { connectDB } from '../config/db.js';
 import { parseEnvConfig, validateRequiredEnv } from '../config/env.js';
 import { AdminUserModel } from '../models/AdminUserModel.js';
 import { BCRYPT_ROUNDS, validateStrongPassword } from '../services/authSessionService.js';
+import { logger } from '../utils/logger.js';
 
 /**
  * Resets the sole protected Platform Admin password cleanly via server CLI.
@@ -59,9 +60,9 @@ if (isDirectExecution) {
         newPassword: targetPassword,
       }),
     )
-    .then((result) => console.log(`Platform Admin password reset for ${result.email}`))
+    .then((result) => logger.info(`Platform Admin password reset for ${result.email}`))
     .catch((err) => {
-      console.error('resetPlatformAdminPassword failed:', err.message);
+      logger.error('resetPlatformAdminPassword failed:', err.message);
       process.exitCode = 1;
     })
     .finally(() => mongoose.disconnect());
