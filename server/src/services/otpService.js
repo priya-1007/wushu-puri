@@ -52,7 +52,12 @@ const defaultOtpRepo = {
     await EmailOtpModel.updateOne({ _id: id, attempts: { $gt: 0 } }, { $inc: { attempts: -1 } });
   },
   async markConsumed(id, when) {
-    await EmailOtpModel.updateOne({ _id: id }, { $set: { consumedAt: when } });
+    const updated = await EmailOtpModel.findOneAndUpdate(
+      { _id: id, consumedAt: null },
+      { $set: { consumedAt: when } },
+      { returnDocument: 'after' },
+    ).lean();
+    return Boolean(updated);
   },
 };
 
@@ -105,8 +110,10 @@ export function createInMemoryOtpRepo() {
       if (row && row.attempts > 0) row.attempts -= 1;
     },
     async markConsumed(id, when) {
-      const row = records.find((r) => String(r._id) === String(id));
-      if (row) row.consumedAt = when;
+      const row = records.find((r) => String(r._id) === String(id) && r.consumedAt === null);
+      if (!row) return false;
+      row.consumedAt = when;
+      return true;
     },
   };
 }
@@ -127,6 +134,20 @@ export function createOtpService({
     }
     return secret;
   };
+  const issueLocks = new Map();
+  const withIssueLock = async (key, task) => {
+    const prev = issueLocks.get(key) || Promise.resolve();
+    const run = prev.then(task, task);
+    const guard = run.catch(() => {});
+    issueLocks.set(key, guard);
+    try {
+      return await run;
+    } finally {
+      if (issueLocks.get(key) === guard) {
+        issueLocks.delete(key);
+      }
+    }
+  };
   const issueOtp = async ({
     email,
     purpose,
@@ -138,69 +159,72 @@ export function createOtpService({
     const normalizedEmail = String(email || '')
       .trim()
       .toLowerCase();
-    const nowMs = nowFn();
+    const lockKey = `${normalizedEmail}::${purpose}::${targetUserId || ''}`;
+    return withIssueLock(lockKey, async () => {
+      const nowMs = nowFn();
 
-    const latest = await otpRepo.findLatestActive({
-      email: normalizedEmail,
-      purpose,
-      targetUserId,
-    });
-    if (
-      latest &&
-      latest.resendAvailableAt &&
-      new Date(latest.resendAvailableAt).getTime() > nowMs
-    ) {
-      const retryAfterSeconds = Math.ceil(
-        (new Date(latest.resendAvailableAt).getTime() - nowMs) / 1000,
-      );
-      return {
-        ok: false,
-        status: 429,
-        retryAfterSeconds,
-        error: `Please wait ${retryAfterSeconds} seconds before requesting a new code.`,
-      };
-    }
-
-    await otpRepo.invalidatePrevious({ email: normalizedEmail, purpose, targetUserId });
-
-    const code = String(generateCodeFn());
-    const expiresAt = new Date(nowMs + OTP_EXPIRY_MINUTES * 60 * 1000);
-    const resendAvailableAt = new Date(nowMs + OTP_RESEND_COOLDOWN_SECONDS * 1000);
-
-    await otpRepo.createRecord({
-      email: normalizedEmail,
-      purpose,
-      targetUserId,
-      newEmail: newEmail ? String(newEmail).trim().toLowerCase() : null,
-      codeHash: hashOtpCode(code, activeSecret),
-      expiresAt,
-      resendAvailableAt,
-      attempts: 0,
-      consumedAt: null,
-    });
-
-    const deliveryPromise = Promise.resolve(
-      emailDeliveryService.sendOtpEmail({
-        to: normalizedEmail,
-        code,
+      const latest = await otpRepo.findLatestActive({
+        email: normalizedEmail,
         purpose,
-        expiresMinutes: OTP_EXPIRY_MINUTES,
-      }),
-    );
-    if (awaitEmail) {
-      await deliveryPromise;
-    } else {
-      void deliveryPromise.catch((err) => {
-        logger.error('[auth] Background OTP email delivery failed:', err?.message || err);
+        targetUserId,
       });
-    }
+      if (
+        latest &&
+        latest.resendAvailableAt &&
+        new Date(latest.resendAvailableAt).getTime() > nowMs
+      ) {
+        const retryAfterSeconds = Math.ceil(
+          (new Date(latest.resendAvailableAt).getTime() - nowMs) / 1000,
+        );
+        return {
+          ok: false,
+          status: 429,
+          retryAfterSeconds,
+          error: `Please wait ${retryAfterSeconds} seconds before requesting a new code.`,
+        };
+      }
 
-    return {
-      ok: true,
-      status: 200,
-      expiresInSeconds: OTP_EXPIRY_MINUTES * 60,
-      resendAfterSeconds: OTP_RESEND_COOLDOWN_SECONDS,
-    };
+      await otpRepo.invalidatePrevious({ email: normalizedEmail, purpose, targetUserId });
+
+      const code = String(generateCodeFn());
+      const expiresAt = new Date(nowMs + OTP_EXPIRY_MINUTES * 60 * 1000);
+      const resendAvailableAt = new Date(nowMs + OTP_RESEND_COOLDOWN_SECONDS * 1000);
+
+      await otpRepo.createRecord({
+        email: normalizedEmail,
+        purpose,
+        targetUserId,
+        newEmail: newEmail ? String(newEmail).trim().toLowerCase() : null,
+        codeHash: hashOtpCode(code, activeSecret),
+        expiresAt,
+        resendAvailableAt,
+        attempts: 0,
+        consumedAt: null,
+      });
+
+      const deliveryPromise = Promise.resolve(
+        emailDeliveryService.sendOtpEmail({
+          to: normalizedEmail,
+          code,
+          purpose,
+          expiresMinutes: OTP_EXPIRY_MINUTES,
+        }),
+      );
+      if (awaitEmail) {
+        await deliveryPromise;
+      } else {
+        void deliveryPromise.catch((err) => {
+          logger.error('[auth] Background OTP email delivery failed:', err?.message || err);
+        });
+      }
+
+      return {
+        ok: true,
+        status: 200,
+        expiresInSeconds: OTP_EXPIRY_MINUTES * 60,
+        resendAfterSeconds: OTP_RESEND_COOLDOWN_SECONDS,
+      };
+    });
   };
 
   const verifyOtp = async ({ email, purpose, code, targetUserId = null, consume = false }) => {
@@ -247,7 +271,10 @@ export function createOtpService({
     }
 
     if (consume) {
-      await otpRepo.markConsumed(claimed._id, new Date(nowMs));
+      const consumed = await otpRepo.markConsumed(claimed._id, new Date(nowMs));
+      if (consumed === false) {
+        return { ok: false, status: 400, error: 'Invalid or expired verification code.' };
+      }
     } else if (typeof otpRepo.releaseAttemptSlot === 'function') {
       await otpRepo.releaseAttemptSlot(claimed._id);
     }

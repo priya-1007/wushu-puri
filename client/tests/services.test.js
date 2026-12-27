@@ -45,7 +45,7 @@ import {
   getVideoHighlights,
 } from '../src/services/galleryService.js';
 import { getActiveNotices, getPublishedNews } from '../src/services/newsService.js';
-import { getImageUrl } from '../src/services/mediaService.js';
+import { getImageUrl, isSafeExternalUrl } from '../src/services/mediaService.js';
 
 const withMockLocalStorage = async (fn) => {
   const store = new Map();
@@ -369,4 +369,12 @@ test('mediaService.getImageUrl resolves relative paths with base URL fallback an
   );
   assert.equal(getImageUrl('/assets/emblem-logo-123.png'), '/assets/emblem-logo-123.png');
   assert.equal(getImageUrl('data:image/png;base64,abc'), 'data:image/png;base64,abc');
+  assert.equal(isSafeExternalUrl('https://puriwushu.org/guide.pdf'), true);
+  assert.equal(isSafeExternalUrl('/about-us'), true);
+  assert.equal(isSafeExternalUrl('http://insecure.example.com'), false);
+  assert.equal(isSafeExternalUrl('//evil.example.com'), false);
+  assert.equal(isSafeExternalUrl('/\\evil.example.com'), false);
+  assert.equal(isSafeExternalUrl('javascript:alert(1)//.pdf'), false);
+  assert.equal(isSafeExternalUrl('https://'), false);
+  assert.equal(isSafeExternalUrl('https://puriwushu.org/\tpath'), false);
 });

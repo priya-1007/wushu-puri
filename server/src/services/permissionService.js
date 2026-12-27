@@ -188,26 +188,31 @@ export function withAdminGuardLock(task) {
   return next;
 }
 
-export const createAdminGuardMutexMiddleware = () => (req, res, next) => {
-  if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') {
-    return next();
-  }
-  return void withAdminGuardLock(
-    () =>
-      new Promise((resolve) => {
-        let released = false;
-        const release = () => {
-          if (!released) {
-            released = true;
-            resolve();
-          }
-        };
-        res.once('finish', release);
-        res.once('close', release);
-        next();
-      }),
-  );
-};
+export const createAdminGuardMutexMiddleware =
+  ({ lockTimeoutMs = 10_000 } = {}) =>
+  (req, res, next) => {
+    if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') {
+      return next();
+    }
+    return void withAdminGuardLock(
+      () =>
+        new Promise((resolve) => {
+          let released = false;
+          const timer = setTimeout(() => release(), lockTimeoutMs);
+          if (typeof timer.unref === 'function') timer.unref();
+          const release = () => {
+            if (!released) {
+              released = true;
+              clearTimeout(timer);
+              resolve();
+            }
+          };
+          res.once('finish', release);
+          res.once('close', release);
+          next();
+        }),
+    );
+  };
 
 export const TARGET_ACCOUNT_FORBIDDEN_ERROR =
   "You can't change an account that has permissions you don't have.";

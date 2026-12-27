@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { isSafeExternalUrl } from '../../services/mediaService';
 import { getFooterData } from '../../services/siteService';
 import SiteImage from './SiteImage';
 
@@ -66,21 +67,23 @@ export default function Footer() {
         <div className="flex flex-col gap-gutter-sm">
           <h3 className="font-headline text-label-lg text-temple-gold uppercase">Follow Us</h3>
           <div className="flex items-center gap-gutter-md pt-gutter-xs">
-            {footer.socialLinks.map((social) => (
-              <a
-                key={social.platform}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.platform}
-                title={social.label}
-                className="w-9 h-9 rounded-full bg-surface-dark-elevated border border-outline-dark flex items-center justify-center text-on-deep-dark-teal hover:bg-temple-gold hover:text-on-temple-gold hover:-translate-y-0.5 active:scale-95 transition-all"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d={SOCIAL_ICON_PATHS[social.platform] || SOCIAL_ICON_PATHS.Instagram} />
-                </svg>
-              </a>
-            ))}
+            {footer.socialLinks
+              .filter((social) => isSafeExternalUrl(social.url))
+              .map((social) => (
+                <a
+                  key={social.platform}
+                  href={social.url.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.platform}
+                  title={social.label}
+                  className="w-9 h-9 rounded-full bg-surface-dark-elevated border border-outline-dark flex items-center justify-center text-on-deep-dark-teal hover:bg-temple-gold hover:text-on-temple-gold hover:-translate-y-0.5 active:scale-95 transition-all"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={SOCIAL_ICON_PATHS[social.platform] || SOCIAL_ICON_PATHS.Instagram} />
+                  </svg>
+                </a>
+              ))}
           </div>
         </div>
       </div>

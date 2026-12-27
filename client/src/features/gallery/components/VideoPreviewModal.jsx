@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ModalShell from '../../../components/common/ModalShell';
 import SiteImage from '../../../components/common/SiteImage';
+import { isSafeExternalUrl } from '../../../services/mediaService';
 
 /**
  * Interactive video highlight preview modal supporting play/pause simulation,
@@ -22,8 +23,7 @@ export default function VideoPreviewModal({ videos = [], activeIndex, onSelectIn
     return () => clearInterval(timer);
   }, [activeVideo, isPlaying]);
 
-  const hasExternalVideo =
-    typeof activeVideo?.videoLink === 'string' && /^https?:\/\//i.test(activeVideo.videoLink);
+  const hasExternalVideo = isSafeExternalUrl(activeVideo?.videoLink);
 
   const handleStep = (delta) => {
     if (!videos.length || activeIndex === null) return;
@@ -107,7 +107,7 @@ export default function VideoPreviewModal({ videos = [], activeIndex, onSelectIn
             </div>
             {hasExternalVideo && (
               <a
-                href={activeVideo.videoLink}
+                href={activeVideo.videoLink.trim()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-label text-label-md text-ocean-teal dark:text-temple-gold hover:underline"

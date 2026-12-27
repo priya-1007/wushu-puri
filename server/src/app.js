@@ -36,6 +36,7 @@ export function createApp({
   settingsRouter,
 } = {}) {
   const app = express();
+  const envConfig = parseEnvConfig();
   app.disable('x-powered-by');
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -43,9 +44,12 @@ export function createApp({
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     res.setHeader('Cross-Origin-Resource-Policy', 'same-site');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+    if (envConfig.nodeEnv === 'production') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
     next();
   });
-  const envConfig = parseEnvConfig();
   const allowedClientUrl = clientUrl ?? envConfig.clientUrl;
   const enableTrustProxy = trustProxy ?? envConfig.trustProxy;
   if (enableTrustProxy) {
@@ -117,6 +121,9 @@ export function createApp({
     }
     if (err?.name === 'CastError') {
       return res.status(404).json({ error: 'Record not found.' });
+    }
+    if (err?.code === 11000) {
+      return res.status(409).json({ error: 'A record with this unique value already exists.' });
     }
     const status = Number.isInteger(err?.statusCode) ? err.statusCode : 500;
     if (status < 500 && String(req.headers['content-type'] || '').startsWith('multipart/')) {

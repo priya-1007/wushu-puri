@@ -324,3 +324,59 @@ test('verifyResetOtp rejects disabled users and preserves reset slot after valid
   });
   assert.equal(resetOk.status, 200);
 });
+
+test('concurrent OTP issue enforces cooldown and concurrent OTP consume succeeds only once', async () => {
+  const baseRepo = createInMemoryOtpRepo();
+  const otpRepo = {
+    ...baseRepo,
+    async findLatestActive(args) {
+      await new Promise((r) => setTimeout(r, 10));
+      return baseRepo.findLatestActive(args);
+    },
+    async claimAttemptSlot(id, maxAttempts, nowMs) {
+      await new Promise((r) => setTimeout(r, 10));
+      return baseRepo.claimAttemptSlot(id, maxAttempts, nowMs);
+    },
+  };
+  let sentCount = 0;
+  const otpService = createOtpService({
+    otpRepo,
+    secret: 'test-otp-atomic-consume-32-chars!!',
+    generateCodeFn: () => '731942',
+    emailDeliveryService: {
+      sendOtpEmail: async () => {
+        sentCount += 1;
+        return { delivered: true };
+      },
+    },
+  });
+
+  const issueResults = await Promise.all([
+    otpService.issueOtp({ email: 'staff@puriwushu.org', purpose: 'forgot_password' }),
+    otpService.issueOtp({ email: 'staff@puriwushu.org', purpose: 'forgot_password' }),
+  ]);
+  assert.deepEqual(issueResults.map((r) => r.status).sort(), [200, 429]);
+  assert.equal(sentCount, 1);
+
+  const consumeResults = await Promise.all([
+    otpService.verifyOtp({
+      email: 'staff@puriwushu.org',
+      purpose: 'forgot_password',
+      code: '731942',
+      consume: true,
+    }),
+    otpService.verifyOtp({
+      email: 'staff@puriwushu.org',
+      purpose: 'forgot_password',
+      code: '731942',
+      consume: true,
+    }),
+  ]);
+  const consumeStatuses = consumeResults.map((r) => r.status).sort();
+  assert.equal(consumeStatuses[0], 200);
+  assert.ok(consumeStatuses[1] === 400 || consumeStatuses[1] === 429);
+
+  // Direct atomic replay guard on markConsumed returns false on second call
+  const recordId = baseRepo.records[0]._id;
+  assert.equal(await baseRepo.markConsumed(recordId, new Date()), false);
+});

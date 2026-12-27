@@ -166,7 +166,12 @@ const loadDomainPublicStoreData = async (domain = 'all') => {
       ? NewsArticleModel.find({ isHidden: false }).sort({ publicationDate: -1 }).lean()
       : Promise.resolve([]),
     need(['home', 'news'])
-      ? AnnouncementModel.find({ isHidden: false }).sort({ pinToTop: -1, noticeDate: -1 }).lean()
+      ? AnnouncementModel.find({
+          isHidden: false,
+          $or: [{ expiryDisplayUntilDate: null }, { expiryDisplayUntilDate: { $gte: new Date() } }],
+        })
+          .sort({ pinToTop: -1, noticeDate: -1 })
+          .lean()
       : Promise.resolve([]),
     need(['home', 'gallery'])
       ? GalleryAlbumModel.find({ isHidden: false }).sort({ displayOrder: 1 }).lean()
@@ -244,7 +249,11 @@ export function createPublicContentService(loadData = loadDomainPublicStoreData)
       recognitions: stripHiddenRecords(raw.recognitions),
       spotlights: visibleSpotlights,
       news: visibleNews,
-      announcements: stripHiddenRecords(raw.announcements),
+      announcements: stripHiddenRecords(raw.announcements).filter((notice) => {
+        if (!notice.expiryDisplayUntilDate) return true;
+        const expiryMs = new Date(notice.expiryDisplayUntilDate).getTime();
+        return Number.isNaN(expiryMs) || expiryMs >= Date.now();
+      }),
       albums: visibleAlbums,
       galleryPhotos: stripHiddenRecords(raw.galleryPhotos).filter((photo) =>
         visibleAlbumIds.has(String(photo.parentAlbumId)),

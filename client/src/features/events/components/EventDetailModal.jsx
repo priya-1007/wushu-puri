@@ -1,4 +1,5 @@
 import Button from '../../../components/common/Button';
+import { isSafeExternalUrl } from '../../../services/mediaService';
 import ModalShell from '../../../components/common/ModalShell';
 
 /**
@@ -65,9 +66,9 @@ export default function EventDetailModal({ event, onClose }) {
             <strong className="text-on-surface dark:text-on-dark">Venue:</strong>{' '}
             {event.venueAddress || event.venueName}
           </span>
-          {event.mapLink ? (
+          {isSafeExternalUrl(event.mapLink) ? (
             <a
-              href={event.mapLink}
+              href={event.mapLink.trim()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-label text-label-md text-ocean-teal dark:text-temple-gold hover:underline"

@@ -1,3 +1,5 @@
+import { isSafeExternalUrl } from '../../../services/mediaService';
+
 /**
  * Association Contact Details card showing office hours, address, phone/email rows, and socials.
  */
@@ -85,18 +87,20 @@ export default function ContactDetailsCard({ info, addressAndMap, contacts = [],
               Official Channels
             </span>
             <div className="flex flex-wrap items-center gap-gutter-md">
-              {socials.map((soc) => (
-                <a
-                  key={soc.id}
-                  href={soc.profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={soc.profileDisplayLabel || soc.platform}
-                  className="px-gutter-md py-2 rounded-lg bg-deep-dark-teal text-on-deep-dark-teal font-label text-label-md hover:bg-temple-gold hover:text-on-temple-gold transition-colors"
-                >
-                  {soc.platform}
-                </a>
-              ))}
+              {socials
+                .filter((soc) => isSafeExternalUrl(soc.profileUrl))
+                .map((soc) => (
+                  <a
+                    key={soc.id}
+                    href={soc.profileUrl.trim()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={soc.profileDisplayLabel || soc.platform}
+                    className="px-gutter-md py-2 rounded-lg bg-deep-dark-teal text-on-deep-dark-teal font-label text-label-md hover:bg-temple-gold hover:text-on-temple-gold transition-colors"
+                  >
+                    {soc.platform}
+                  </a>
+                ))}
             </div>
           </div>
         )}

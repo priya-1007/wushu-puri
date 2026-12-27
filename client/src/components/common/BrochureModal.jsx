@@ -1,3 +1,4 @@
+import { isSafeExternalUrl } from '../../services/mediaService';
 import ModalShell from './ModalShell';
 import SiteImage from './SiteImage';
 
@@ -7,9 +8,7 @@ import SiteImage from './SiteImage';
 export default function BrochureModal({ isOpen, onClose, brochure }) {
   if (!brochure) return null;
 
-  const hasValidLink =
-    brochure.brochureFileLink &&
-    (brochure.brochureFileLink.startsWith('http') || brochure.brochureFileLink.endsWith('.pdf'));
+  const hasValidLink = isSafeExternalUrl(brochure.brochureFileLink);
 
   return (
     <ModalShell
@@ -44,7 +43,7 @@ export default function BrochureModal({ isOpen, onClose, brochure }) {
           </div>
           <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
             <a
-              href={hasValidLink ? brochure.brochureFileLink : '#'}
+              href={hasValidLink ? brochure.brochureFileLink.trim() : '#'}
               target={hasValidLink ? '_blank' : undefined}
               rel={hasValidLink ? 'noopener noreferrer' : undefined}
               onClick={(event) => {

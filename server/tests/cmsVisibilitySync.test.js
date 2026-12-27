@@ -132,3 +132,47 @@ test('getHome returns homepageSections verbatim and slices previews by previewLi
   assert.equal(home.partners.length, 1);
   assert.equal(home.partners[0].partnerName, 'One');
 });
+
+test('getNews filters out expired announcements while keeping null and future expiry notices', async () => {
+  const service = createPublicContentService(async () => ({
+    settings: {},
+    oneMap: new Map(),
+    liveUpdates: [],
+    testimonials: [],
+    partners: [],
+    members: [],
+    dojos: [],
+    dojoGalleryItems: [],
+    dojoTestimonials: [],
+    events: [],
+    subEvents: [],
+    achievements: [],
+    recognitions: [],
+    spotlights: [],
+    news: [],
+    announcements: [
+      { _id: 'a_none', noticeTitle: 'No Expiry', isHidden: false, expiryDisplayUntilDate: null },
+      {
+        _id: 'a_future',
+        noticeTitle: 'Future',
+        isHidden: false,
+        expiryDisplayUntilDate: new Date(Date.now() + 86_400_000).toISOString(),
+      },
+      {
+        _id: 'a_past',
+        noticeTitle: 'Expired',
+        isHidden: false,
+        expiryDisplayUntilDate: new Date(Date.now() - 86_400_000).toISOString(),
+      },
+    ],
+    albums: [],
+    galleryPhotos: [],
+    faqs: [],
+  }));
+
+  const newsPayload = await service.getNews();
+  assert.deepEqual(
+    newsPayload.announcements.map((a) => a._id),
+    ['a_none', 'a_future'],
+  );
+});

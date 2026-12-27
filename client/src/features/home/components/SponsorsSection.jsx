@@ -1,8 +1,5 @@
 import { getPartnersAndSponsors } from '../../../services/homeService';
-import { getImageUrl } from '../../../services/mediaService';
-
-const isSafeExternalUrl = (url) =>
-  typeof url === 'string' && (/^https?:\/\//i.test(url.trim()) || url.trim().startsWith('/'));
+import { getImageUrl, isSafeExternalUrl } from '../../../services/mediaService';
 
 /**
  * Computes balanced desktop column count (max 7 per row) so adding or hiding
@@ -83,7 +80,7 @@ export default function SponsorsSection() {
               const cardSizeClass = `w-[calc(50%_-_6px)] sm:w-[calc(25%_-_9px)] ${desktopWidthClass}`;
 
               if (safeUrl) {
-                const isExternal = /^https?:\/\//i.test(safeUrl);
+                const isExternal = /^https:\/\//i.test(safeUrl);
                 return (
                   <a
                     key={partner.id}

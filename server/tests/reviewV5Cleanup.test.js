@@ -14,6 +14,7 @@ import {
   isSafeCmsLink,
   validateLinkFieldsRecursive,
 } from '../src/services/cmsDomainGuards.js';
+import { createAdminGuardMutexMiddleware } from '../src/services/permissionService.js';
 import { createForgotPasswordService } from '../src/services/forgotPasswordService.js';
 import { createInMemoryOtpRepo, createOtpService } from '../src/services/otpService.js';
 
@@ -179,4 +180,32 @@ test('Concurrent last-admin disable requests serialize so one succeeds and the s
   const statuses = [res1.status, res2.status].sort((a, b) => a - b);
   assert.deepEqual(statuses, [200, 400]);
   assert.equal(users.filter((u) => u.isActive).length, 1);
+});
+
+test('createAdminGuardMutexMiddleware releases stalled locks after lockTimeoutMs', async () => {
+  const { EventEmitter } = await import('node:events');
+  const middleware = createAdminGuardMutexMiddleware({ lockTimeoutMs: 40 });
+  const req = { method: 'PATCH' };
+  const stalledRes = new EventEmitter();
+  const nextRes = new EventEmitter();
+
+  let firstEntered = false;
+  middleware(req, stalledRes, () => {
+    firstEntered = true;
+    // Deliberately never emits finish/close to simulate a hung request
+  });
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(firstEntered, true);
+
+  let secondEntered = false;
+  const startedAt = Date.now();
+  await new Promise((resolve) => {
+    middleware(req, nextRes, () => {
+      secondEntered = true;
+      nextRes.emit('finish');
+      resolve();
+    });
+  });
+  assert.equal(secondEntered, true);
+  assert.ok(Date.now() - startedAt >= 25);
 });
