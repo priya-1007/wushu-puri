@@ -8,6 +8,7 @@ export function createLoginIpThrottle({
   maxFailedBeforeLock = 5,
   maxIpFailures = 25,
   windowMs = 15 * 60 * 1000,
+  maxKeys = 10_000,
   nowFn = () => Date.now(),
   delayFn = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   maxDelayMs = 2000,
@@ -22,6 +23,23 @@ export function createLoginIpThrottle({
     if (recent.length > 0) store.set(key, recent);
     else store.delete(key);
     return recent;
+  };
+
+  const setBounded = (store, key, value, now) => {
+    if (!store.has(key) && store.size >= maxKeys) {
+      const cutoff = now - windowMs;
+      for (const [entryKey, list] of store) {
+        const recent = list.filter((ts) => ts > cutoff);
+        if (recent.length > 0) store.set(entryKey, recent);
+        else store.delete(entryKey);
+      }
+      while (store.size >= maxKeys) {
+        const oldestKey = store.keys().next().value;
+        if (oldestKey === undefined) break;
+        store.delete(oldestKey);
+      }
+    }
+    store.set(key, value);
   };
 
   const extractKeys = (req) => {
@@ -64,16 +82,16 @@ export function createLoginIpThrottle({
 
     const pairRecent = pruneRecent(attemptsByIpEmail, pairKey, now);
     pairRecent.push(now);
-    attemptsByIpEmail.set(pairKey, pairRecent);
+    setBounded(attemptsByIpEmail, pairKey, pairRecent, now);
 
     const ipRecent = pruneRecent(attemptsByIp, ipKey, now);
     ipRecent.push(now);
-    attemptsByIp.set(ipKey, ipRecent);
+    setBounded(attemptsByIp, ipKey, ipRecent, now);
 
     if (emailKey) {
       const accountRecent = pruneRecent(attemptsByAccount, emailKey, now);
       accountRecent.push(now);
-      attemptsByAccount.set(emailKey, accountRecent);
+      setBounded(attemptsByAccount, emailKey, accountRecent, now);
     }
   };
 
