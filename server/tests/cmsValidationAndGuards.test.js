@@ -226,24 +226,47 @@ test('CMS URL validator accepts https:// and /... paths and blocks javascript/ht
   );
   assert.throws(
     () => validateLinkFieldsRecursive({ cardPhotograph: 'http://evil.example.com/a.png' }),
-    /must be an https:\/\/ URL or safe asset path/,
+    /Cloudinary URL, \/images\/ path, or safe asset path/,
   );
   assert.throws(
     () => validateLinkFieldsRecursive({ coachPhotograph: 'java\tscript:alert(1)' }),
-    /must be an https:\/\/ URL or safe asset path/,
+    /Cloudinary URL, \/images\/ path, or safe asset path/,
   );
   assert.throws(
     () => validateLinkFieldsRecursive({ logoImage: 'javascript:alert(1)' }),
-    /must be an https:\/\/ URL or safe asset path/,
+    /Cloudinary URL, \/images\/ path, or safe asset path/,
   );
   assert.throws(
     () => validateLinkFieldsRecursive({ mainPhotograph: '//evil.example.com/news.webp' }),
-    /must be an https:\/\/ URL or safe asset path/,
+    /Cloudinary URL, \/images\/ path, or safe asset path/,
   );
   assert.throws(
     () => validateLinkFieldsRecursive({ faviconUrl: 'javascript:alert(1)' }),
-    /must be an https:\/\/ URL or safe asset path/,
+    /Cloudinary URL, \/images\/ path, or safe asset path/,
   );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ heroImage: 'https://stranger.example.com/pic.jpg' }),
+    /Cloudinary URL, \/images\/ path, or safe asset path/,
+  );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ heroImage: '/admin/secret.png' }),
+    /Cloudinary URL, \/images\/ path, or safe asset path/,
+  );
+  assert.equal(isSafeCmsImage('https://evil.example.com/photo.png'), false);
+  assert.equal(
+    isSafeCmsImage('https://res.cloudinary.com/othercloud/image/upload/x.webp', {
+      cloudinaryCloudName: 'mycloud',
+    }),
+    false,
+  );
+  assert.equal(
+    isSafeCmsImage('https://res.cloudinary.com/mycloud/image/upload/x.webp', {
+      cloudinaryCloudName: 'mycloud',
+    }),
+    true,
+  );
+  assert.equal(isSafeCmsImage('/images/hero/banner.webp'), true);
+  assert.equal(isSafeCmsImage('/images/../secret.webp'), false);
   assert.equal(isSafeCmsLink('java\tscript:alert(1)'), false);
   assert.equal(isSafeCmsImage('java\tscript:alert(1)'), false);
   assert.equal(isSafeCmsImage('java script:alert(1)'), false);

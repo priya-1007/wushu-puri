@@ -33,7 +33,7 @@ export const PHONE_AND_EMAIL_LIST = [
   {
     id: 'contact-phone',
     contactLabel: 'Phone Number',
-    phoneNumber: '+91-XXXXXXXXXX',
+    phoneNumber: '+91-6752-220000',
     emailAddress: null,
     preferredContactMethod: 'Phone Call',
     displayOrder: 1,
