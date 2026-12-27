@@ -1,6 +1,7 @@
 import Button from '../../../components/common/Button';
 import PageHero from '../../../components/common/PageHero';
 import SiteImage from '../../../components/common/SiteImage';
+import { isSafeExternalUrl } from '../../../services/mediaService';
 
 /**
  * Explore Dojos Hero banner with featured hall visual and curved Temple-Gold wave.
@@ -19,7 +20,17 @@ export default function DojosHeroSection({ config }) {
       showAccentBar
       headerActions={
         <div className="hero-enter-delay-2 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-          <Button href={config.heroButtonDestination} variant="primaryLg" icon="arrow_downward">
+          <Button
+            href={
+              isSafeExternalUrl(config.heroButtonDestination) ||
+              (typeof config.heroButtonDestination === 'string' &&
+                config.heroButtonDestination.trim().startsWith('#'))
+                ? config.heroButtonDestination.trim()
+                : '#dojos-directory'
+            }
+            variant="primaryLg"
+            icon="arrow_downward"
+          >
             {config.heroButtonLabel}
           </Button>
         </div>

@@ -1,3 +1,5 @@
+import { isSafeExternalUrl } from '../../../services/mediaService';
+
 /**
  * Interactive Puri District Dojo Locator SVG map synced with locality selection.
  */
@@ -14,8 +16,11 @@ export default function DistrictMapSection({
       ? mapConfig.dojos.find((d) => d.locationLocality === selectedLocality)
       : null;
 
-  const activeMapUrl = activeDojo
+  const rawMapUrl = activeDojo
     ? activeDojo.mapLocationLink
+    : 'https://maps.google.com/?q=Puri,Odisha';
+  const activeMapUrl = isSafeExternalUrl(rawMapUrl)
+    ? rawMapUrl.trim()
     : 'https://maps.google.com/?q=Puri,Odisha';
   const activeMapLabel = activeDojo ? activeDojo.mapMarkerLabel : 'Puri District, Odisha';
 
