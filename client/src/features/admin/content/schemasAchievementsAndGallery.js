@@ -207,12 +207,7 @@ export const ALBUMS_SCHEMA = {
       label: 'Album Category',
       type: 'select',
       required: true,
-      options: [
-        'Championships',
-        'Training Camps',
-        'Grading & Seminars',
-        'Community & Demonstrations',
-      ],
+      dynamicCategoryOptions: true,
     },
     { key: 'albumDate', label: 'Album Date', type: 'date', required: true },
     { key: 'albumDescription', label: 'Description', type: 'textarea', maxLength: 400 },

@@ -25,13 +25,13 @@ export default function Footer() {
           <div className="flex items-center gap-gutter-sm">
             <div className="w-10 h-10 rounded-full overflow-hidden border border-temple-gold bg-deep-dark-teal shrink-0 hover:shadow-[0_0_14px_rgba(229,169,76,0.4)] transition-shadow duration-300">
               <SiteImage
-                imagePath={footer.footerLogo}
-                alt={footer.footerLogoAlt}
+                imagePath={footer.imageUrl}
+                alt={footer.imageAlt}
                 className="w-full h-full object-cover scale-[1.45]"
               />
             </div>
             <span className="font-headline text-title-md text-on-deep-dark-teal">
-              {footer.brandTitle}
+              {footer.organizationName}
             </span>
           </div>
           <p className="font-body text-body-sm text-on-dark-muted">

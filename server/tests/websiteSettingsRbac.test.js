@@ -199,7 +199,7 @@ test('Website Settings rejects non-Platform-Admin users holding all assignable p
   assert.equal(chromeRes.status, 200);
   const chrome = await chromeRes.json();
   assert.equal(
-    chrome.footer.footerLogo,
+    chrome.footer.imageUrl,
     'https://res.cloudinary.com/demo/image/upload/new-emblem.webp',
   );
   assert.equal(chrome.footer.quickLinks[1].label, 'Training Centres');

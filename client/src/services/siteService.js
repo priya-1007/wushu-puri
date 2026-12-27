@@ -21,9 +21,9 @@ export function getNavbarData() {
   const moreLinks = visibleItems.filter((item) => item.parentNavigationItem === 'More');
 
   return {
-    associationLogo: navbarConfig.associationLogo,
-    associationLogoAlt: navbarConfig.associationLogoAlt,
-    associationNameInNavbar: navbarConfig.associationNameInNavbar,
+    imageUrl: navbarConfig.imageUrl,
+    imageAlt: navbarConfig.imageAlt,
+    organizationName: navbarConfig.organizationName,
     associationLocationSubtext: navbarConfig.associationLocationSubtext,
     primaryLinks,
     moreLinks,

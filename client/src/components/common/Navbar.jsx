@@ -33,7 +33,7 @@ export default function Navbar() {
   const handleShare = async () => {
     const shareData = {
       title: document.title,
-      text: `${navData.associationNameInNavbar} — The Spirit of Wushu. The Pride of Puri.`,
+      text: `${navData.organizationName} — The Spirit of Wushu. The Pride of Puri.`,
       url: window.location.href,
     };
     try {
@@ -71,14 +71,14 @@ export default function Navbar() {
         >
           <div className="w-10 h-10 min-[1160px]:w-11 min-[1160px]:h-11 rounded-full overflow-hidden border-2 border-temple-gold bg-deep-dark-teal shrink-0 hover:shadow-[0_0_14px_rgba(229,169,76,0.45)] transition-shadow duration-300">
             <SiteImage
-              imagePath={navData.associationLogo}
-              alt={navData.associationLogoAlt}
+              imagePath={navData.imageUrl}
+              alt={navData.imageAlt}
               className="w-full h-full object-cover scale-[1.45]"
             />
           </div>
           <div className="flex flex-col min-w-0">
             <span className="font-headline text-label-sm sm:text-[13px] min-[1160px]:text-label-lg leading-tight text-on-deep-dark-teal tracking-wide uppercase lg:max-w-[195px] min-[1160px]:max-w-[225px]">
-              {navData.associationNameInNavbar}
+              {navData.organizationName}
             </span>
             <span className="font-mono text-mono-sm text-temple-gold uppercase truncate">
               {navData.associationLocationSubtext}

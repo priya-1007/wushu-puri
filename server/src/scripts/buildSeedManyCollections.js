@@ -42,13 +42,6 @@ const normalizePhotoList = (items = [], fallbackAlt = 'Association photograph') 
     )
     .filter((entry) => entry.url);
 
-const mapAlbumCategory = (rawCategory) => {
-  if (rawCategory === 'Training Sessions') return 'Training Camps';
-  if (rawCategory === 'Events') return 'Community & Demonstrations';
-  if (rawCategory === 'Association Gatherings') return 'Grading & Seminars';
-  return 'Championships';
-};
-
 const mapEventStatus = (event) => {
   if (event.eventStatus === 'Cancelled') return 'Cancelled';
   if (event.timeframe === 'past') return 'Completed';
@@ -326,7 +319,7 @@ export function buildSeedManyCollections() {
       slug: item.id,
       albumTitle: item.albumTitle,
       albumDescription: item.albumDescription || '',
-      albumCategory: mapAlbumCategory(item.albumCategory),
+      albumCategory: item.albumCategory || 'Championships',
       coverImage: item.coverImage,
       coverAlt: item.albumTitle,
       albumDate: toIsoDate(item.albumDate),

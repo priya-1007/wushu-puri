@@ -57,7 +57,13 @@ export function createCmsController({ cmsRepo }) {
       const limit = 20;
       const q = String(req.query.q || '').trim();
       const { items, total } = await cmsRepo.listInbox(spec, { page, limit, q });
-      return res.json({ items, total, page, totalPages: Math.max(1, Math.ceil(total / limit)) });
+      return res.json({
+        items,
+        total,
+        page,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+        ...(spec.categoryOptions ? { categoryOptions: [...spec.categoryOptions] } : {}),
+      });
     },
 
     async deleteInboxItem(req, res) {
@@ -95,7 +101,13 @@ export function createCmsController({ cmsRepo }) {
         parentId: parentId || undefined,
         q: String(req.query.q || '').trim(),
       });
-      return res.json({ items, total, page, totalPages: Math.max(1, Math.ceil(total / limit)) });
+      return res.json({
+        items,
+        total,
+        page,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+        ...(spec.categoryOptions ? { categoryOptions: [...spec.categoryOptions] } : {}),
+      });
     },
 
     async createMany(req, res) {

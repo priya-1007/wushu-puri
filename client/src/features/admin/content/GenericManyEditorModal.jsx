@@ -9,6 +9,7 @@ export default function GenericManyEditorModal({
   formValues,
   setFormValues,
   parentOptions = [],
+  categoryOptions = [],
   saveError = '',
   saving = false,
   onSave,
@@ -62,7 +63,11 @@ export default function GenericManyEditorModal({
               );
             }
 
-            const options = field.dynamicParentOptions ? parentOptions : field.options;
+            const options = field.dynamicParentOptions
+              ? parentOptions
+              : field.dynamicCategoryOptions
+                ? categoryOptions
+                : field.options;
             return (
               <label key={field.key} className="flex flex-col gap-1 text-sm">
                 <span className="font-label font-medium">

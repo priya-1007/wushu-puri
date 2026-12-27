@@ -20,6 +20,7 @@ import {
   TestimonialModel,
 } from '../models/DirectoryAndGalleryModels.js';
 import { SiteContentOneModel } from '../models/SiteContentOneModel.js';
+import { GALLERY_CATEGORIES } from '../models/DirectoryAndGalleryModels.js';
 import { WebsiteSettingsModel } from '../models/WebsiteSettingsModel.js';
 import {
   calculateDojoDirectoryStats,
@@ -73,9 +74,9 @@ const composeFooterPayload = (oneMap) => {
 
   return {
     ...footer,
-    footerLogo: logo.imageUrl || '',
-    footerLogoAlt: logo.imageAlt || '',
-    brandTitle: logo.organizationName || '',
+    imageUrl: logo.imageUrl || '',
+    imageAlt: logo.imageAlt || '',
+    organizationName: logo.organizationName || '',
     quickLinks: navbar.navigationItems || [],
     formattedAddress: address.formattedAddress || '',
     phoneAndEmailList: (address.phoneAndEmailList || []).filter((c) => c.showContact !== false),
@@ -366,6 +367,7 @@ export function createPublicContentService(loadData = loadDomainPublicStoreData)
       return {
         albums: data.albums,
         photos: data.galleryPhotos,
+        albumCategories: [...GALLERY_CATEGORIES],
         pageHeader: (data.settings.pageHeaders || []).find((h) => h.pageKey === 'gallery') || {},
       };
     },

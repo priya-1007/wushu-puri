@@ -64,7 +64,7 @@ test('Fix 10: applyPublicDomainPayload builds purely from API response without m
     footer: { footerAssociationSummary: 'Official Footer Summary' },
   });
   const footer = getFooterData();
-  assert.equal(footer.brandTitle, 'Live Puri Unit');
+  assert.equal(footer.organizationName, 'Live Puri Unit');
   assert.equal(footer.quickLinks.length, 1);
   assert.equal(footer.footerAssociationSummary, 'Official Footer Summary');
   assert.equal(footer.footerContactLines.length, 0);

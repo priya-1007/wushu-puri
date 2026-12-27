@@ -93,9 +93,9 @@
     }
   ],
   "navbarConfig": {
-    "associationLogo": "site/emblem-logo.webp",
-    "associationLogoAlt": "Puri District Wushu Association official emblem",
-    "associationNameInNavbar": "Puri District Wushu Association",
+    "imageUrl": "site/emblem-logo.webp",
+    "imageAlt": "Puri District Wushu Association official emblem",
+    "organizationName": "Puri District Wushu Association",
     "associationLocationSubtext": "Odisha, India",
     "navbarAnnouncementLabel": "Latest Updates",
     "headerMessage": "",
@@ -180,9 +180,9 @@
     ]
   },
   "footerConfig": {
-    "brandTitle": "Puri Wushu",
-    "footerLogo": "site/emblem-logo.webp",
-    "footerLogoAlt": "Puri Wushu emblem",
+    "organizationName": "Puri Wushu",
+    "imageUrl": "site/emblem-logo.webp",
+    "imageAlt": "Puri Wushu emblem",
     "footerAssociationSummary": "Official District Wushu Association for Puri, Odisha. Affiliated with Wushu Association of Odisha.",
     "footerLinkGroupHeading": "Quick Links",
     "quickLinks": [
@@ -2535,13 +2535,18 @@
       }
     ]
   },
+  "albumCategories": [
+    "Championships",
+    "Training Camps",
+    "Grading & Seminars",
+    "Community & Demonstrations"
+  ],
   "albums": [
     {
       "id": "competitions",
       "albumTitle": "Competitions Gallery",
       "albumDescription": "Official action photography from Puri District and Odisha State Taolu & Sanda championships.",
       "albumCategory": "Championships",
-      "filterKey": "competitions",
       "coverImage": "gallery/taolu-aerial-kick-finals.webp",
       "albumDate": "Season 2025 – 2026",
       "relatedEventId": "district-championship",
@@ -2553,8 +2558,7 @@
       "id": "training",
       "albumTitle": "Training Gallery",
       "albumDescription": "Daily dojo conditioning, weapon drills, and seasonal intensive camps across Puri affiliated centres.",
-      "albumCategory": "Training Sessions",
-      "filterKey": "training",
+      "albumCategory": "Training Camps",
       "coverImage": "gallery/dojo-weapon-form-practice.webp",
       "albumDate": "Ongoing Dojo Sessions",
       "relatedEventId": "taolu-camp",
@@ -2566,8 +2570,7 @@
       "id": "achievements",
       "albumTitle": "Achievements Gallery",
       "albumDescription": "Podium finishes, state championship trophies, and medal-winning moments for Puri District athletes.",
-      "albumCategory": "Events",
-      "filterKey": "achievements",
+      "albumCategory": "Community & Demonstrations",
       "coverImage": "gallery/award-ceremony-trophies.webp",
       "albumDate": "2024 – 2026 Honours",
       "relatedEventId": "state-trials",
@@ -2579,8 +2582,7 @@
       "id": "workshops",
       "albumTitle": "Workshops & Clinics Gallery",
       "albumDescription": "Referee accreditation seminars, coaching clinics, and technical rules briefings in Puri.",
-      "albumCategory": "Association Gatherings",
-      "filterKey": "workshops",
+      "albumCategory": "Grading & Seminars",
       "coverImage": "gallery/coaches-referees-workshop.webp",
       "albumDate": "Technical Calendar 2026",
       "relatedEventId": "referee-clinic",

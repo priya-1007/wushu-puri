@@ -14,13 +14,6 @@ const toIsoDay = (value) => {
   return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
 };
 
-const toUiAlbumFilterKey = (category) => {
-  if (category === 'Training Camps') return 'Training Sessions';
-  if (category === 'Community & Demonstrations') return 'Events';
-  if (category === 'Grading & Seminars') return 'Association Gatherings';
-  return category || 'Championships';
-};
-
 const toRecordId = (doc) => String(doc?.seedKey || doc?.slug || doc?._id || doc?.id || '');
 
 const normalizeDojoDocs = (rawDojos = []) => {
@@ -81,7 +74,6 @@ const normalizeAlbumDocs = (items = []) =>
   items.map((a) => ({
     ...a,
     id: toRecordId(a),
-    filterKey: toUiAlbumFilterKey(a.albumCategory),
   }));
 
 const extractHomepageSections = (payload = {}) => {
@@ -115,18 +107,18 @@ export function normalizeDomainPayload(domain, payload, prev, loadedDomains) {
     const footer = payload.footer || {};
     next.navbarConfig = {
       ...nav,
-      associationLogo: logo.imageUrl || '',
-      associationLogoAlt: logo.imageAlt || '',
-      associationNameInNavbar: logo.organizationName || '',
+      imageUrl: logo.imageUrl || '',
+      imageAlt: logo.imageAlt || '',
+      organizationName: logo.organizationName || '',
       showHeaderMessage: Boolean(nav.headerMessage),
       showJoinUsButton: Boolean(nav.joinUsButtonLabel),
       navigationItems: Array.isArray(nav.navigationItems) ? nav.navigationItems : [],
     };
     next.footerConfig = {
       ...footer,
-      footerLogo: footer.footerLogo || logo.imageUrl || '',
-      footerLogoAlt: footer.footerLogoAlt || logo.imageAlt || '',
-      brandTitle: footer.brandTitle || logo.organizationName || '',
+      imageUrl: footer.imageUrl || logo.imageUrl || '',
+      imageAlt: footer.imageAlt || logo.imageAlt || '',
+      organizationName: footer.organizationName || logo.organizationName || '',
       quickLinks: footer.quickLinks?.length
         ? footer.quickLinks
         : nav.navigationItems?.length

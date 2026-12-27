@@ -69,6 +69,7 @@ export default function GenericManyManager({ config, currentUser, cmsService, on
         formValues={state.formValues}
         setFormValues={setFormValues}
         parentOptions={state.parentOptions}
+        categoryOptions={state.categoryOptions}
         saveError={state.saveError}
         saving={state.saving}
         onSave={saveRecord}

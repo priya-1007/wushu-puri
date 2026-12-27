@@ -46,14 +46,6 @@ export const FAQ_CATEGORIES = [
   'Governance & Affiliation',
 ];
 
-export const GALLERY_FILTER_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'training', label: 'Training' },
-  { value: 'competitions', label: 'Competitions' },
-  { value: 'achievements', label: 'Achievements' },
-  { value: 'workshops', label: 'Workshops' },
-];
-
 export const FEATURED_GALLERY_SLIDES = [
   {
     mediaItemId: 'comp-1',

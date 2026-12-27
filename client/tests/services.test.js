@@ -189,7 +189,7 @@ test('Dojos, News, Events & Gallery services exclude unpublished items and filte
   assert.ok(getVideoHighlights().length === 6);
   assert.equal(getFeaturedActionSlides().length, 4);
   assert.equal(getGalleryMasonryTiles('all').length, 6);
-  assert.equal(getGalleryMasonryTiles('competitions').length, 2);
+  assert.equal(getGalleryMasonryTiles('Championships').length, 2);
 
   // Verify hidden news, notices, albums, draft events, and hidden testimonials are excluded
   NEWS_ARTICLES.push({ ...NEWS_ARTICLES[0], id: 'temp-draft-news', isHidden: true });

@@ -39,14 +39,6 @@ export const GALLERY_HERO_CONFIG = {
   ],
 };
 
-export const GALLERY_FILTER_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'training', label: 'Training' },
-  { value: 'competitions', label: 'Competitions' },
-  { value: 'achievements', label: 'Achievements' },
-  { value: 'workshops', label: 'Workshops' },
-];
-
 export const GALLERY_ALBUMS = [
   {
     id: 'competitions',
@@ -54,7 +46,6 @@ export const GALLERY_ALBUMS = [
     albumDescription:
       'Official action photography from Puri District and Odisha State Taolu & Sanda championships.',
     albumCategory: 'Championships',
-    filterKey: 'competitions',
     coverImage: 'gallery/taolu-aerial-kick-finals.webp',
     albumDate: 'Season 2025 – 2026',
     relatedEventId: 'district-championship',
@@ -68,8 +59,7 @@ export const GALLERY_ALBUMS = [
     albumTitle: 'Training Gallery',
     albumDescription:
       'Daily dojo conditioning, weapon drills, and seasonal intensive camps across Puri affiliated centres.',
-    albumCategory: 'Training Sessions',
-    filterKey: 'training',
+    albumCategory: 'Training Camps',
     coverImage: 'gallery/dojo-weapon-form-practice.webp',
     albumDate: 'Ongoing Dojo Sessions',
     relatedEventId: 'taolu-camp',
@@ -83,8 +73,7 @@ export const GALLERY_ALBUMS = [
     albumTitle: 'Achievements Gallery',
     albumDescription:
       'Podium finishes, state championship trophies, and medal-winning moments for Puri District athletes.',
-    albumCategory: 'Events',
-    filterKey: 'achievements',
+    albumCategory: 'Community & Demonstrations',
     coverImage: 'gallery/award-ceremony-trophies.webp',
     albumDate: '2024 – 2026 Honours',
     relatedEventId: 'state-trials',
@@ -98,8 +87,7 @@ export const GALLERY_ALBUMS = [
     albumTitle: 'Workshops & Clinics Gallery',
     albumDescription:
       'Referee accreditation seminars, coaching clinics, and technical rules briefings in Puri.',
-    albumCategory: 'Association Gatherings',
-    filterKey: 'workshops',
+    albumCategory: 'Grading & Seminars',
     coverImage: 'gallery/coaches-referees-workshop.webp',
     albumDate: 'Technical Calendar 2026',
     relatedEventId: 'referee-clinic',
