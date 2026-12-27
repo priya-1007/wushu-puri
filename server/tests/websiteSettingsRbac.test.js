@@ -186,6 +186,14 @@ test('Website Settings rejects non-Platform-Admin users holding all assignable p
   assert.equal(paPutSettings.status, 200);
   assert.equal((await paPutSettings.json()).settings.layoutMode, 'compact');
 
+  // Platform Admin cannot save unsafe faviconUrl schemes
+  const badFaviconRes = await fetch(`${baseUrl}/api/settings`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Cookie: paCookie },
+    body: JSON.stringify({ faviconUrl: 'javascript:alert(1)' }),
+  });
+  assert.equal(badFaviconRes.status, 400);
+
   // Shared site-chrome dynamically composes Footer emblem, Quick Links, and Contact from canonical sources
   const chromeRes = await fetch(`${baseUrl}/api/public/site-chrome`);
   assert.equal(chromeRes.status, 200);

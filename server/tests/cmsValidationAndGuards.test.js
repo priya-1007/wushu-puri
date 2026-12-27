@@ -7,6 +7,7 @@ import { createRequireAuthSession } from '../src/middleware/requireAuthSession.j
 import { createCmsRouter } from '../src/routes/cmsContent.js';
 import { createAuthSessionService } from '../src/services/authSessionService.js';
 import {
+  isSafeCmsImage,
   isSafeCmsLink,
   validateDomainSpecificSave,
   validateLinkFieldsRecursive,
@@ -192,4 +193,39 @@ test('CMS URL validator accepts https:// and /... paths and blocks javascript/ht
     () => validateLinkFieldsRecursive({ navigationItems: [{ destination: 'javascript:void(0)' }] }),
     /must be a safe path starting with https:\/\/ or \//,
   );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ mapLocationLink: 'javascript:void(0)' }),
+    /must be a safe path starting with https:\/\/ or \//,
+  );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ buttonDestination: '//evil.example.com' }),
+    /must be a safe path starting with https:\/\/ or \//,
+  );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ cardDestination: 'http://insecure.example.com' }),
+    /must be a safe path starting with https:\/\/ or \//,
+  );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ cardPhotograph: 'http://evil.example.com/a.png' }),
+    /must be an https:\/\/ URL or safe asset path/,
+  );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ coachPhotograph: 'java\tscript:alert(1)' }),
+    /must be an https:\/\/ URL or safe asset path/,
+  );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ logoImage: 'javascript:alert(1)' }),
+    /must be an https:\/\/ URL or safe asset path/,
+  );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ mainPhotograph: '//evil.example.com/news.webp' }),
+    /must be an https:\/\/ URL or safe asset path/,
+  );
+  assert.throws(
+    () => validateLinkFieldsRecursive({ faviconUrl: 'javascript:alert(1)' }),
+    /must be an https:\/\/ URL or safe asset path/,
+  );
+  assert.equal(isSafeCmsLink('java\tscript:alert(1)'), false);
+  assert.equal(isSafeCmsImage('java\tscript:alert(1)'), false);
+  assert.equal(isSafeCmsImage('java script:alert(1)'), false);
 });

@@ -3,6 +3,16 @@ import ModalShell from '../../../components/common/ModalShell';
 import DojoFacilityGallerySlider from './DojoFacilityGallerySlider';
 import SiteImage from '../../../components/common/SiteImage';
 
+const hasSafeMapHref = (value) => {
+  if (typeof value !== 'string') return false;
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) return false;
+  }
+  const trimmed = value.trim();
+  return /^https:\/\//i.test(trimmed) || /^\/(?![/\\])/.test(trimmed);
+};
+
 /**
  * Full Dojo & Coach Info Modal displaying schedule, coaching staff, facilities, and gallery.
  */
@@ -124,9 +134,9 @@ export default function DojoDetailModal({ dojo, onClose }) {
             <span className="font-mono text-mono-sm text-ocean-teal dark:text-temple-gold">
               Contact: {dojo.contactPhone} • {dojo.contactEmail}
             </span>
-            {dojo.mapLocationLink ? (
+            {hasSafeMapHref(dojo.mapLocationLink) ? (
               <a
-                href={dojo.mapLocationLink}
+                href={dojo.mapLocationLink.trim()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-label text-label-md text-heritage-red dark:text-temple-gold hover:underline pt-0.5 self-start"
