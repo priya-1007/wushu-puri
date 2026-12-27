@@ -4,7 +4,12 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import PageLoading from '../../components/common/PageLoading';
 import { fetchCurrentAdminUser, logoutAdminUser } from '../../services/adminAuthService';
-import * as adminCmsService from '../../services/adminCmsService';
+import {
+  createCmsManyItem,
+  deleteCmsManyItem,
+  toggleCmsManyVisibility,
+  updateCmsManyItem,
+} from '../../services/adminCmsService';
 import { notifyAdmin } from '../../services/adminToastService';
 import AdminDashboardPage from './AdminDashboardPage';
 import RoleEditorPage from './access/RoleEditorPage';
@@ -26,6 +31,13 @@ import {
 } from './layout/adminScreenRegistry';
 import DirectUrlPermissionGuard from './layout/DirectUrlPermissionGuard';
 import PlatformSettingsPage from './settings/PlatformSettingsPage';
+
+const MANY_CMS_SERVICE = {
+  createCmsManyItem,
+  updateCmsManyItem,
+  toggleCmsManyVisibility,
+  deleteCmsManyItem,
+};
 
 /**
  * Root router for /admin/* screens enforcing live cookie auth, first-login password lock, dark theme, and permissions.
@@ -174,7 +186,7 @@ export default function AdminRoutesApp() {
                             <GenericManyManager
                               config={schema}
                               currentUser={currentUser}
-                              cmsService={adminCmsService}
+                              cmsService={MANY_CMS_SERVICE}
                               onNotify={notifyAdmin}
                             />
                           </DirectUrlPermissionGuard>

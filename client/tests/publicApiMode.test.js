@@ -146,9 +146,13 @@ test('Fix 10: AppShell SSR renders loading state in API mode rather than bundled
   try {
     const store = await vite.ssrLoadModule('/src/services/publicApiStore.js');
     store.resetPublicStoreForTests();
-    const { AppShell } = await vite.ssrLoadModule('/src/App.jsx');
+    const { default: PublicAppShell } = await vite.ssrLoadModule('/src/PublicAppShell.jsx');
     const html = renderToStaticMarkup(
-      React.createElement(MemoryRouter, { initialEntries: ['/'] }, React.createElement(AppShell)),
+      React.createElement(
+        MemoryRouter,
+        { initialEntries: ['/'] },
+        React.createElement(PublicAppShell),
+      ),
     );
     assert.ok(html.includes('Loading page...'));
     assert.equal(html.includes('THE SPIRIT OF WUSHU.'), false);

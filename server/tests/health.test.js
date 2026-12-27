@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import test from 'node:test';
-import { createApp } from '../src/app.js';
+import { createApp, formatMongooseValidationError } from '../src/app.js';
 
 const startTestServer = async (clientUrl = 'http://localhost:5173') => {
   const app = createApp({ clientUrl });
@@ -64,6 +64,60 @@ test('central error handler maps MongoDB duplicate-key code 11000 to HTTP 409', 
   assert.equal(missingRes.status, 404);
   const missingBody = await missingRes.json();
   assert.match(missingBody.error, /endpoint not found/i);
+});
+
+test('Mongoose ValidationError formats one plain sentence per field without raw Path text', async (t) => {
+  const formatted = formatMongooseValidationError({
+    name: 'ValidationError',
+    message:
+      'NewsArticle validation failed: headline: Path `headline` is required., displayOrder: Path `displayOrder` (-1) is less than minimum allowed value (0).',
+    errors: {
+      headline: {
+        path: 'headline',
+        kind: 'required',
+        message: 'Path `headline` is required.',
+      },
+      displayOrder: {
+        path: 'displayOrder',
+        kind: 'min',
+        message: 'Path `displayOrder` (-1) is less than minimum allowed value (0).',
+      },
+      summary: {
+        path: 'summary',
+        kind: 'user defined',
+        message: 'Summary cannot be blank',
+      },
+    },
+  });
+  assert.equal(
+    formatted,
+    'Headline is required. Display order is smaller than the allowed minimum. Summary cannot be blank.',
+  );
+
+  const app = createApp({
+    publicContentService: {
+      getHome: async () => {
+        const err = new Error('Partner validation failed: albumCategory: invalid enum');
+        err.name = 'ValidationError';
+        err.errors = {
+          albumCategory: {
+            path: 'albumCategory',
+            kind: 'enum',
+            message: '`Other` is not a valid enum value for path `albumCategory`.',
+          },
+        };
+        throw err;
+      },
+    },
+  });
+  const server = http.createServer(app);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+
+  const res = await fetch(`http://127.0.0.1:${server.address().port}/api/public/home`);
+  assert.equal(res.status, 400);
+  const body = await res.json();
+  assert.equal(body.error, 'Album category has an unsupported option.');
 });
 
 test('CORS allows configured CLIENT_URL and omits header for other origins', async (t) => {
