@@ -190,7 +190,7 @@ export function createOtpService({
       const expiresAt = new Date(nowMs + OTP_EXPIRY_MINUTES * 60 * 1000);
       const resendAvailableAt = new Date(nowMs + OTP_RESEND_COOLDOWN_SECONDS * 1000);
 
-      await otpRepo.createRecord({
+      const created = await otpRepo.createRecord({
         email: normalizedEmail,
         purpose,
         targetUserId,
@@ -211,7 +211,12 @@ export function createOtpService({
         }),
       );
       if (awaitEmail) {
-        await deliveryPromise;
+        try {
+          await deliveryPromise;
+        } catch (err) {
+          await otpRepo.markConsumed(created._id, new Date(nowFn())).catch(() => {});
+          throw err;
+        }
       } else {
         void deliveryPromise.catch((err) => {
           logger.error('[auth] Background OTP email delivery failed:', err?.message || err);
