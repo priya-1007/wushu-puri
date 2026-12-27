@@ -30,6 +30,35 @@ test('GET /api/health returns status ok without needing a real database', async 
   assert.equal(response.headers.get('x-frame-options'), 'DENY');
   assert.equal(response.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
   assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-site');
+  assert.equal(
+    response.headers.get('content-security-policy'),
+    "default-src 'none'; frame-ancestors 'none'",
+  );
+});
+
+test('central error handler maps MongoDB duplicate-key code 11000 to HTTP 409', async (t) => {
+  const app = createApp({
+    publicContentService: {
+      getDomain: async () => {
+        const err = new Error('E11000 duplicate key');
+        err.code = 11000;
+        throw err;
+      },
+      getHome: async () => {
+        const err = new Error('E11000 duplicate key');
+        err.code = 11000;
+        throw err;
+      },
+    },
+  });
+  const server = http.createServer(app);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+
+  const res = await fetch(`http://127.0.0.1:${server.address().port}/api/public/home`);
+  assert.equal(res.status, 409);
+  const body = await res.json();
+  assert.match(body.error, /unique value already exists/i);
 });
 
 test('CORS allows configured CLIENT_URL and omits header for other origins', async (t) => {
