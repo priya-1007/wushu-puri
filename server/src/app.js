@@ -16,6 +16,7 @@ import { createAuthSessionService } from './services/authSessionService.js';
 import { createEmailDeliveryService } from './services/emailDeliveryService.js';
 import { createForgotPasswordService } from './services/forgotPasswordService.js';
 import { createOtpService } from './services/otpService.js';
+import { logger } from './utils/logger.js';
 
 /**
  * Builds the Express application with CORS, JSON body limits, and API routes.
@@ -115,6 +116,10 @@ export function createApp({
   app.use('/api/enquiries', forms.enquiriesRouter);
   app.use('/api/faq-questions', forms.faqQuestionsRouter);
 
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
   app.use((err, req, res, _next) => {
     if (err?.name === 'ValidationError') {
       return res.status(400).json({ error: err.message });
@@ -126,6 +131,9 @@ export function createApp({
       return res.status(409).json({ error: 'A record with this unique value already exists.' });
     }
     const status = Number.isInteger(err?.statusCode) ? err.statusCode : 500;
+    if (status >= 500) {
+      logger.error(`[api] ${req.method} ${req.originalUrl}:`, err?.stack || err?.message || err);
+    }
     if (status < 500 && String(req.headers['content-type'] || '').startsWith('multipart/')) {
       res.setHeader('Connection', 'close');
     }

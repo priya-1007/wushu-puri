@@ -59,6 +59,11 @@ test('central error handler maps MongoDB duplicate-key code 11000 to HTTP 409', 
   assert.equal(res.status, 409);
   const body = await res.json();
   assert.match(body.error, /unique value already exists/i);
+
+  const missingRes = await fetch(`http://127.0.0.1:${server.address().port}/api/does-not-exist`);
+  assert.equal(missingRes.status, 404);
+  const missingBody = await missingRes.json();
+  assert.match(missingBody.error, /endpoint not found/i);
 });
 
 test('CORS allows configured CLIENT_URL and omits header for other origins', async (t) => {
