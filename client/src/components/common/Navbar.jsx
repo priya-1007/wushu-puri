@@ -11,13 +11,23 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const navData = getNavbarData();
 
-  const [isDark, setIsDark] = useState(() => localStorage.getItem('pwa-theme') === 'dark');
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem('pwa-theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
   const [copied, setCopied] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
-    localStorage.setItem('pwa-theme', isDark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('pwa-theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors in restricted browser environments
+    }
   }, [isDark]);
 
   const handleShare = async () => {
