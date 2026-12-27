@@ -38,6 +38,7 @@ export function createEmailDeliveryService(options = {}) {
           subject,
           text: `${heading}\n\n${bodyText}`,
         }),
+        signal: AbortSignal.timeout(10_000),
       });
       if (!response.ok) {
         const detail = await response.text().catch(() => '');

@@ -121,7 +121,11 @@ export async function uploadImageAsset(
   form.append('signature', signature);
 
   const endpoint = `https://api.cloudinary.com/v1_1/${cloudinaryConfig.cloudName}/image/upload`;
-  const response = await fetchFn(endpoint, { method: 'POST', body: form });
+  const response = await fetchFn(endpoint, {
+    method: 'POST',
+    body: form,
+    signal: AbortSignal.timeout(15_000),
+  });
   if (!response.ok) {
     throw new MediaValidationError('Image upload failed at storage provider.', 502);
   }
