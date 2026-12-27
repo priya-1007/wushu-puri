@@ -1,8 +1,4 @@
-import {
-  FEATURED_GALLERY_SLIDES,
-  GALLERY_FILTER_OPTIONS,
-  GALLERY_MASONRY_TILES,
-} from './publicViewConfig.js';
+import { FEATURED_GALLERY_SLIDES, GALLERY_MASONRY_TILES } from './publicViewConfig.js';
 import { getEventDetailsById } from './eventService.js';
 import { getPublicStore } from './publicApiStore.js';
 
@@ -30,7 +26,7 @@ const resolveHighlightMedia = (mediaItemId) => {
   const photoIndex = albumPhotos.findIndex((item) => item.id === mediaItem.id);
   return {
     albumId: album.id,
-    category: album.filterKey || album.albumCategory,
+    category: album.albumCategory,
     photoIndex: photoIndex >= 0 ? photoIndex : 0,
     src: mediaItem.photographFile,
     alt: mediaItem.alternativeText || mediaItem.mediaTitle,
@@ -42,16 +38,31 @@ export function getGalleryHeroConfig() {
 }
 
 export function getGalleryCategoryOptions() {
-  return [...GALLERY_FILTER_OPTIONS];
+  const { albumCategories, albums } = getPublicStore();
+  const categories =
+    Array.isArray(albumCategories) && albumCategories.length > 0
+      ? albumCategories
+      : [
+          ...new Set(
+            (albums || [])
+              .filter((album) => album.isHidden !== true && album.albumCategory)
+              .map((album) => album.albumCategory),
+          ),
+        ];
+
+  return [
+    { value: 'all', label: 'All' },
+    ...categories.map((category) => ({ value: category, label: category })),
+  ];
 }
 
-export function getPublishedAlbums(filterKey = 'all') {
+export function getPublishedAlbums(category = 'all') {
   const { albums } = getPublicStore();
   return (albums || [])
     .filter((album) => {
       if (album.isHidden === true) return false;
-      if (filterKey && filterKey !== 'all') {
-        return album.filterKey === filterKey || album.albumCategory === filterKey;
+      if (category && category !== 'all') {
+        return album.albumCategory === category;
       }
       return true;
     })
@@ -116,7 +127,7 @@ export function getFeaturedActionSlides() {
   }).filter(Boolean);
 }
 
-export function getGalleryMasonryTiles(filterKey = 'all') {
+export function getGalleryMasonryTiles(category = 'all') {
   return GALLERY_MASONRY_TILES.map((tile) => {
     const resolved = resolveHighlightMedia(tile.mediaItemId);
     if (!resolved) return null;
@@ -132,5 +143,5 @@ export function getGalleryMasonryTiles(filterKey = 'all') {
     };
   })
     .filter(Boolean)
-    .filter((tile) => !filterKey || filterKey === 'all' || tile.category === filterKey);
+    .filter((tile) => !category || category === 'all' || tile.category === category);
 }

@@ -152,6 +152,9 @@ export function normalizeSubpageDomain(domain, payload, next, helpers) {
     const albumsList = Array.isArray(payload.albums) ? payload.albums : [];
     const albumIdByObjId = new Map(albumsList.map((a) => [String(a._id), toRecordId(a)]));
     next.albums = normalizeAlbumDocs(albumsList);
+    next.albumCategories = Array.isArray(payload.albumCategories)
+      ? payload.albumCategories.filter((c) => typeof c === 'string' && c.trim())
+      : [];
     const visibleAlbumIds = new Set(
       albumsList.filter((a) => a.isHidden !== true).map((a) => String(a._id)),
     );

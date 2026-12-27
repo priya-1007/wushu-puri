@@ -42,6 +42,7 @@ const initialState = {
   status: 'all',
   parentId: '',
   parentOptions: [],
+  categoryOptions: [],
   loading: true,
   error: '',
   editingItem: null,
@@ -92,6 +93,7 @@ export function useManyRecords({ config, cmsService, onNotify }) {
           items: data.items || [],
           total: data.total || 0,
           totalPages: data.totalPages || 1,
+          categoryOptions: data.categoryOptions || [],
           loading: false,
         },
       });
@@ -127,6 +129,7 @@ export function useManyRecords({ config, cmsService, onNotify }) {
             total: data.total || 0,
             totalPages: data.totalPages || 1,
             parentOptions: parents || [],
+            categoryOptions: data.categoryOptions || [],
             loading: false,
           },
         });

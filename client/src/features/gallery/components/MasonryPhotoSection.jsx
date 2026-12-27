@@ -30,7 +30,7 @@ export default function MasonryPhotoSection({
         />
 
         <div className="grid grid-cols-1 md:grid-cols-12 md:auto-rows-[256px] gap-gutter-md">
-          {(showAll || activeCategory === 'competitions') && (
+          {(showAll || activeCategory === 'Championships') && (
             <FeaturedActionSlider slides={featuredSlides} onOpenAlbum={onOpenAlbum} />
           )}
 

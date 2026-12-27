@@ -5,9 +5,9 @@
 export const createEmptyPublicState = () => ({
   homepageSections: [],
   navbarConfig: {
-    associationLogo: '',
-    associationLogoAlt: '',
-    associationNameInNavbar: 'Puri District Wushu Association',
+    imageUrl: '',
+    imageAlt: '',
+    organizationName: 'Puri District Wushu Association',
     associationLocationSubtext: '',
     navbarAnnouncementLabel: '',
     headerMessage: '',
@@ -19,9 +19,9 @@ export const createEmptyPublicState = () => ({
     navigationItems: [],
   },
   footerConfig: {
-    footerLogo: '',
-    footerLogoAlt: '',
-    brandTitle: 'Puri Wushu',
+    imageUrl: '',
+    imageAlt: '',
+    organizationName: 'Puri Wushu',
     footerAssociationSummary: '',
     footerLinkGroupHeading: 'Quick Links',
     quickLinks: [],
@@ -61,6 +61,7 @@ export const createEmptyPublicState = () => ({
     questionCategoryOptions: [],
   },
   faqs: [],
+  albumCategories: [],
   heroConfig: {},
   quickNavCards: [],
   aboutPreview: {},

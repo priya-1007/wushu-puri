@@ -75,8 +75,8 @@ test('API hydration updates Navbar/Footer shared sources, Calendar ISO plots, an
 
   const navbar = getNavbarData();
   const footer = getFooterData();
-  assert.equal(navbar.associationLogo, 'https://res.cloudinary.com/demo/image/upload/logo.webp');
-  assert.equal(footer.footerLogo, navbar.associationLogo);
+  assert.equal(navbar.imageUrl, 'https://res.cloudinary.com/demo/image/upload/logo.webp');
+  assert.equal(footer.imageUrl, navbar.imageUrl);
   assert.equal(footer.quickLinks.length, 1);
 
   applyPublicDomainPayload('events', {

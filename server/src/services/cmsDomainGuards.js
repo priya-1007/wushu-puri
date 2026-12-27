@@ -14,6 +14,7 @@ import {
   DojoGalleryItemModel,
   DojoModel,
   DojoTestimonialModel,
+  GALLERY_CATEGORIES,
   GalleryAlbumModel,
   GalleryPhotoModel,
   PartnerModel,
@@ -111,6 +112,7 @@ export const MANY_CMS_REGISTRY = Object.freeze({
     model: GalleryAlbumModel,
     searchFields: ['albumTitle', 'albumCategory'],
     defaultSort: { displayOrder: 1, albumDate: -1 },
+    categoryOptions: GALLERY_CATEGORIES,
   },
   gallery_photos: {
     model: GalleryPhotoModel,

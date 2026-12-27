@@ -273,8 +273,18 @@ test('GET /api/public endpoints filter hidden records and return composed payloa
   const chromeRes = await fetch(`${baseUrl}/api/public/site-chrome`);
   assert.equal(chromeRes.status, 200);
   const chromeBody = await chromeRes.json();
-  assert.equal(chromeBody.footer.footerLogo, 'common/logo.webp');
+  assert.equal(chromeBody.footer.imageUrl, 'common/logo.webp');
   assert.equal(chromeBody.footer.quickLinks.length, 1);
+
+  const galleryRes = await fetch(`${baseUrl}/api/public/gallery`);
+  assert.equal(galleryRes.status, 200);
+  const galleryBody = await galleryRes.json();
+  assert.deepEqual(galleryBody.albumCategories, [
+    'Championships',
+    'Training Camps',
+    'Grading & Seminars',
+    'Community & Demonstrations',
+  ]);
 
   const dojoOk = await fetch(`${baseUrl}/api/public/dojos/puri-stadium`);
   assert.equal(dojoOk.status, 200);

@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { baseSchemaOptions, sharedVisibilityAndSeedFields } from './modelHelpers.js';
 
-const GALLERY_CATEGORIES = Object.freeze([
+export const GALLERY_CATEGORIES = Object.freeze([
   'Championships',
   'Training Camps',
   'Grading & Seminars',
