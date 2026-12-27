@@ -6,16 +6,32 @@ import { normalizeDomainPayload } from './publicPayloadNormalizers.js';
 
 const PUBLIC_SYNC_TTL_MS = 30000;
 
-let publicStore = isLocalDemoMode() ? createInitialPublicState() : createEmptyPublicState();
+let publicStore = createEmptyPublicState();
 const listeners = new Set();
 const loadedDomains = new Set();
 const loadedAtByDomain = new Map();
 const inflightDomains = new Map();
 const errorByDomain = new Map();
+let demoStatePromise = null;
 
 const notify = () => {
   for (const listener of listeners) listener();
 };
+
+const ensureDemoStateLoaded = () => {
+  if (!isLocalDemoMode()) return Promise.resolve();
+  if (!demoStatePromise) {
+    demoStatePromise = createInitialPublicState().then((snapshot) => {
+      publicStore = snapshot;
+      notify();
+    });
+  }
+  return demoStatePromise;
+};
+
+if (isLocalDemoMode()) {
+  void ensureDemoStateLoaded();
+}
 
 export const getPublicStore = () => publicStore;
 
@@ -23,13 +39,20 @@ export const hasPublicDomainLoaded = (domain) => loadedDomains.has(domain);
 
 export const getPublicDomainError = (domain) => errorByDomain.get(domain) || null;
 
-export const resetPublicStoreForTests = ({ useBundledDemo = false } = {}) => {
-  publicStore = useBundledDemo ? createInitialPublicState() : createEmptyPublicState();
+export function resetPublicStoreForTests({ useBundledDemo = false } = {}) {
+  demoStatePromise = null;
   loadedDomains.clear();
   loadedAtByDomain.clear();
   inflightDomains.clear();
   errorByDomain.clear();
-};
+  if (!useBundledDemo) {
+    publicStore = createEmptyPublicState();
+    return Promise.resolve();
+  }
+  return createInitialPublicState().then((snapshot) => {
+    publicStore = snapshot;
+  });
+}
 
 function invalidatePublicDomain(domain) {
   loadedDomains.delete(domain);
@@ -64,7 +87,7 @@ const isDomainFresh = (domain) => {
 };
 
 export async function syncPublicDomain(domain, { force = false } = {}) {
-  if (isLocalDemoMode()) return undefined;
+  if (isLocalDemoMode()) return ensureDemoStateLoaded();
   if (!force && isDomainFresh(domain)) return undefined;
   if (inflightDomains.has(domain)) return inflightDomains.get(domain);
 

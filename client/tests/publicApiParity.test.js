@@ -17,8 +17,8 @@ import {
 } from '../src/services/publicApiStore.js';
 import { getFooterData, getLiveUpdates, getNavbarData } from '../src/services/siteService.js';
 
-test('About Us automatically calculates visible Dojos and Coaches counts without [XX+] placeholders', () => {
-  resetPublicStoreForTests({ useBundledDemo: true });
+test('About Us automatically calculates visible Dojos and Coaches counts without [XX+] placeholders', async () => {
+  await resetPublicStoreForTests({ useBundledDemo: true });
   const initialProfile = getAssociationProfile();
   const initialDojos = initialProfile.profileStats.find((s) => s.label === 'Dojos')?.value;
   const initialCoaches = initialProfile.profileStats.find((s) => s.label === 'Coaches')?.value;
