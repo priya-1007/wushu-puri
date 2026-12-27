@@ -362,10 +362,12 @@ export function createPublicContentService(loadData = loadDomainPublicStoreData)
     },
     async getContact() {
       const data = await buildDomain('contact');
+      const { enquiryEmailRecipient: _internalRecipient, ...publicSendEnquiryForm } =
+        data.oneMap.get('send_enquiry') || {};
       return {
         associationAddress: data.oneMap.get('association_address') || {},
         location: data.oneMap.get('location') || {},
-        sendEnquiryForm: data.oneMap.get('send_enquiry') || {},
+        sendEnquiryForm: publicSendEnquiryForm,
         contactOptions: data.settings.contactOptions || {},
         formSettings: data.settings.formSettings || {},
         pageHeader: (data.settings.pageHeaders || []).find((h) => h.pageKey === 'contact') || {},
