@@ -265,3 +265,62 @@ test('Fix 4: 20 concurrent OTP guesses check at most 5 and /verify + /reset enfo
   });
   assert.equal(blockedReset.status, 429);
 });
+
+test('verifyResetOtp rejects disabled users and preserves reset slot after valid 5th-attempt verify', async () => {
+  const users = [
+    {
+      _id: 'u_staff',
+      email: 'editor@puriwushu.org',
+      isPlatformAdmin: false,
+      isActive: true,
+      passwordHash: 'old',
+      tokenVersion: 0,
+    },
+  ];
+  const otpService = createOtpService({
+    otpRepo: createInMemoryOtpRepo(),
+    secret: 'test-otp-verify-reset-slot-32chars!',
+    generateCodeFn: () => '482913',
+    emailDeliveryService: { sendOtpEmail: async () => ({ delivered: true }) },
+  });
+  const forgotService = createForgotPasswordService({
+    otpService,
+    findUserByEmail: async (email) => users.find((u) => u.email === email) || null,
+    updateUserPasswordHash: async (uid, passwordHash) => {
+      const user = users.find((u) => u._id === uid);
+      if (user) user.passwordHash = passwordHash;
+    },
+  });
+
+  await forgotService.requestResetOtp({ email: 'editor@puriwushu.org' });
+
+  // Disabled account cannot verify even an already-issued OTP
+  users[0].isActive = false;
+  const disabledVerify = await forgotService.verifyResetOtp({
+    email: 'editor@puriwushu.org',
+    otp: '482913',
+  });
+  assert.equal(disabledVerify.status, 400);
+
+  // Active account: 4 wrong guesses + 1 valid verify still allows immediate reset
+  users[0].isActive = true;
+  for (let i = 0; i < 4; i += 1) {
+    const wrong = await forgotService.verifyResetOtp({
+      email: 'editor@puriwushu.org',
+      otp: '111111',
+    });
+    assert.equal(wrong.status, 400);
+  }
+  const fifthValid = await forgotService.verifyResetOtp({
+    email: 'editor@puriwushu.org',
+    otp: '482913',
+  });
+  assert.equal(fifthValid.status, 200);
+
+  const resetOk = await forgotService.completeReset({
+    email: 'editor@puriwushu.org',
+    otp: '482913',
+    newPassword: 'RecoveredStaff#2026',
+  });
+  assert.equal(resetOk.status, 200);
+});

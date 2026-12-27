@@ -62,10 +62,15 @@ export function createForgotPasswordService({
     if (!EMAIL_PATTERN.test(normalizedEmail)) {
       return { ok: false, status: 400, error: 'Enter a valid email address.' };
     }
+    const user = await findUserByEmail(normalizedEmail);
+    if (!user || user.isActive === false || user.isPlatformAdmin) {
+      return { ok: false, status: 400, error: 'Invalid or expired verification code.' };
+    }
     const verification = await otpService.verifyOtp({
       email: normalizedEmail,
       purpose: 'forgot_password',
       code: otp,
+      targetUserId: user._id || user.id,
       consume: false,
     });
     if (!verification.ok) {
