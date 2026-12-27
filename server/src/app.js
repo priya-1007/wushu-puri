@@ -21,6 +21,44 @@ import { logger } from './utils/logger.js';
 /**
  * Builds the Express application with CORS, JSON body limits, and API routes.
  */
+const toFieldLabel = (path = '') => {
+  const leaf = String(path).split('.').pop() || 'Field';
+  const words = leaf
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/_/g, ' ')
+    .trim()
+    .toLowerCase();
+  return words ? words.replace(/^./, (c) => c.toUpperCase()) : 'Field';
+};
+
+const ensureSentence = (text) => {
+  const trimmed = String(text || '').trim();
+  if (!trimmed) return '';
+  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+};
+
+export const formatMongooseValidationError = (err) => {
+  const entries = Object.values(err?.errors || {});
+  if (entries.length === 0) {
+    return ensureSentence(err?.message || 'Please check the entered fields and try again.');
+  }
+  const sentences = entries.map((fieldErr) => {
+    const msg = String(fieldErr?.message || '').trim();
+    const label = toFieldLabel(fieldErr?.path);
+    if (msg && !/^Path\s+`/i.test(msg) && !/is not a valid enum value for path/i.test(msg)) {
+      return ensureSentence(msg);
+    }
+    if (fieldErr?.kind === 'required') return `${label} is required.`;
+    if (fieldErr?.kind === 'maxlength') return `${label} is too long.`;
+    if (fieldErr?.kind === 'minlength') return `${label} is too short.`;
+    if (fieldErr?.kind === 'min') return `${label} is smaller than the allowed minimum.`;
+    if (fieldErr?.kind === 'max') return `${label} is larger than the allowed maximum.`;
+    if (fieldErr?.kind === 'enum') return `${label} has an unsupported option.`;
+    return `${label} has an invalid value.`;
+  });
+  return [...new Set(sentences)].join(' ');
+};
+
 export function createApp({
   clientUrl,
   trustProxy,
@@ -122,7 +160,7 @@ export function createApp({
 
   app.use((err, req, res, _next) => {
     if (err?.name === 'ValidationError') {
-      return res.status(400).json({ error: err.message });
+      return res.status(400).json({ error: formatMongooseValidationError(err) });
     }
     if (err?.name === 'CastError') {
       return res.status(404).json({ error: 'Record not found.' });
