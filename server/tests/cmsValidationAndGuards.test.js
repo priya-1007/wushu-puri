@@ -37,6 +37,20 @@ test('member hierarchy guard rejects self-reference and multi-hop circular chain
 
   // Valid acyclic change passes cleanly
   await validateMemberHierarchyCycle({ memberId: 'm3', reportsTo: null, findMemberById });
+
+  // Chain exceeding 30 levels is rejected explicitly instead of stopping silently
+  await assert.rejects(
+    () =>
+      validateMemberHierarchyCycle({
+        memberId: 'm_new',
+        reportsTo: 'node_0',
+        findMemberById: async (id) => {
+          const idx = Number(String(id).replace('node_', ''));
+          return { _id: id, reportsTo: `node_${idx + 1}` };
+        },
+      }),
+    /maximum supported depth/,
+  );
 });
 
 test('dojo duplicate slug, completed event registration link, and out-of-range subevent date are rejected', async () => {
@@ -178,6 +192,11 @@ test('Fix 9: One section validation rejects empty navbar logo, unknown fields, a
     headers: { cookie },
   });
   assert.equal(badIdRes.status, 404);
+
+  const badParentRes = await fetch(`${baseUrl}/api/cms/many/subevents?parentId=not-an-object-id`, {
+    headers: { cookie },
+  });
+  assert.equal(badParentRes.status, 400);
 });
 
 test('CMS URL validator accepts https:// and /... paths and blocks javascript/http/protocol-relative links', () => {

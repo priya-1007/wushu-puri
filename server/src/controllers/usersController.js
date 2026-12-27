@@ -65,14 +65,6 @@ export function createUsersController({ usersRepo, otpService }) {
       }
       assertSubsetPermissions(req.adminUser, resolvedPermissions);
 
-      if (Array.isArray(body.roleIds)) {
-        await assertActiveAdminFloor({
-          actor: req.adminUser,
-          usersRepo,
-          check: { overrideUserId: req.params.id, overrideRoleIds: roleIds },
-        });
-      }
-
       const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
       const user = await usersRepo.createUser({
         email,
@@ -184,7 +176,10 @@ export function createUsersController({ usersRepo, otpService }) {
         forbidSelfMessage: 'You cannot disable your own active account.',
       });
 
-      const nextActive = Boolean(req.body?.isActive);
+      if (typeof req.body?.isActive !== 'boolean') {
+        return res.status(400).json({ error: 'isActive must be a boolean value.' });
+      }
+      const nextActive = req.body.isActive;
       if (!nextActive) {
         await assertActiveAdminFloor({
           actor: req.adminUser,

@@ -194,6 +194,9 @@ export async function validateMemberHierarchyCycle({
     }
     cursor = parent.reportsTo ? String(parent.reportsTo) : '';
   }
+  if (cursor) {
+    throw new CmsValidationError('Hierarchy exceeds maximum supported depth (30 levels).', 400);
+  }
 }
 
 export function validateOneSectionSave(word, content) {

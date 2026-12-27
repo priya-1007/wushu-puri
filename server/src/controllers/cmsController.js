@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { ONE_WORDS } from '../config/permissionCatalog.js';
 import {
   INBOX_REGISTRY,
@@ -83,11 +84,15 @@ export function createCmsController({ cmsRepo }) {
         100,
         Math.max(1, Number.parseInt(String(req.query.limit || '20'), 10) || 20),
       );
+      const parentId = req.query.parentId ? String(req.query.parentId).trim() : '';
+      if (spec.parentField && parentId && !mongoose.isValidObjectId(parentId)) {
+        return res.status(400).json({ error: 'Invalid parentId filter.' });
+      }
       const { items, total } = await cmsRepo.listMany(spec, {
         page,
         limit,
         status: req.query.status,
-        parentId: req.query.parentId,
+        parentId: parentId || undefined,
         q: String(req.query.q || '').trim(),
       });
       return res.json({ items, total, page, totalPages: Math.max(1, Math.ceil(total / limit)) });
