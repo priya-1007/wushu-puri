@@ -1,4 +1,3 @@
-import { isLocalDemoMode } from './apiClient.js';
 import { getLocalityOptions, getPublishedDojos } from './dojoService.js';
 import { getUpcomingEvents } from './eventService.js';
 import { getFeaturedAlbumsPreview } from './galleryService.js';
@@ -122,7 +121,7 @@ export function getGalleryPreview() {
 
   return {
     ...galleryPreview,
-    albums: isLocalDemoMode() ? featuredAlbums : featuredAlbums,
+    albums: featuredAlbums,
   };
 }
 

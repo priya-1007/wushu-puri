@@ -23,8 +23,8 @@ import {
 } from '../models/DirectoryAndGalleryModels.js';
 import { SiteContentOneModel } from '../models/SiteContentOneModel.js';
 import { WebsiteSettingsModel } from '../models/WebsiteSettingsModel.js';
-
-const BCRYPT_ROUNDS = 12;
+import { BCRYPT_ROUNDS } from './authSessionService.js';
+import { isStrictEmail } from './visitorFormsService.js';
 
 /**
  * Bootstraps the sole protected Platform Admin account idempotently.
@@ -38,7 +38,7 @@ export async function seedPlatformAdminAccount({
   const normalizedEmail = String(email || '')
     .trim()
     .toLowerCase();
-  if (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+  if (!isStrictEmail(normalizedEmail)) {
     throw new Error('A valid PLATFORM_ADMIN_EMAIL is required.');
   }
   if (typeof password !== 'string' || password.length < 12) {

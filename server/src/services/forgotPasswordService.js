@@ -3,11 +3,10 @@ import { AdminUserModel } from '../models/AdminUserModel.js';
 import { logger } from '../utils/logger.js';
 import { BCRYPT_ROUNDS, validateStrongPassword } from './authSessionService.js';
 import { createOtpService } from './otpService.js';
+import { isStrictEmail } from './visitorFormsService.js';
 
 const GENERIC_REQUEST_MESSAGE =
   'If an active staff account is registered with this email, a 6-digit verification code has been sent.';
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Handles staff Forgot Password OTP requests, verification, and password replacement.
@@ -25,7 +24,7 @@ export function createForgotPasswordService({
     const normalizedEmail = String(email || '')
       .trim()
       .toLowerCase();
-    if (!EMAIL_PATTERN.test(normalizedEmail)) {
+    if (!isStrictEmail(normalizedEmail)) {
       return { ok: false, status: 400, error: 'Enter a valid email address.' };
     }
 
@@ -59,7 +58,7 @@ export function createForgotPasswordService({
     const normalizedEmail = String(email || '')
       .trim()
       .toLowerCase();
-    if (!EMAIL_PATTERN.test(normalizedEmail)) {
+    if (!isStrictEmail(normalizedEmail)) {
       return { ok: false, status: 400, error: 'Enter a valid email address.' };
     }
     const user = await findUserByEmail(normalizedEmail);
@@ -83,7 +82,7 @@ export function createForgotPasswordService({
     const normalizedEmail = String(email || '')
       .trim()
       .toLowerCase();
-    if (!EMAIL_PATTERN.test(normalizedEmail)) {
+    if (!isStrictEmail(normalizedEmail)) {
       return { ok: false, status: 400, error: 'Enter a valid email address.' };
     }
 

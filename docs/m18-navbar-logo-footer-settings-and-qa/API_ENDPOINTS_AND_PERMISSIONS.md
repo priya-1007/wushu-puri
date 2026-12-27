@@ -59,7 +59,7 @@ Every protected endpoint authenticates via HTTP-only cookie session (`requireAut
 | `PUT` | `/api/cms/many/:word/:id` | `<word>.edit` + domain validators | Updates Many record fields |
 | `PATCH` | `/api/cms/many/:word/:id/visibility` | `<word>.hide` | Toggles public visibility (`isHidden`) |
 | `DELETE` | `/api/cms/many/:word/:id` | `<word>.delete` | Deletes record and runs parent-child cascades |
-| `GET` | `/api/cms/inboxes/:word` | `<word>.view` | Read-only list for `enquiries` / `faq_questions` |
+| `GET` | `/api/cms/inboxes/:word` | `<word>.view` | Read-only list for `enquiries` / `questions` |
 | `DELETE` | `/api/cms/inboxes/:word/:id` | `<word>.delete` | Deletes inbox submission |
 | `POST` | `/api/uploads/image` | `<section>.create` or `<section>.edit` (photo sections) | Validates magic bytes, 5 MB/2 MB cap, and uploads to Cloudinary |
 | `GET` / `PUT` | `/api/settings` | Platform Admin only (`requirePlatformAdmin`) | Manages theme, typography, layout, section visibility & form options |
