@@ -110,4 +110,53 @@ test('association_address rejects non-https social links and invalid contact cha
       }),
     CmsValidationError,
   );
+
+  assert.throws(
+    () =>
+      validateOneSectionSave('association_address', {
+        ...baseAddress,
+        phoneAndEmailList: [
+          {
+            id: 'c1',
+            contactLabel: 'Non-digit Phone',
+            phoneNumber: 'call me maybe',
+            emailAddress: null,
+          },
+        ],
+      }),
+    /digits, spaces, \+, and -/,
+  );
+
+  assert.throws(
+    () =>
+      validateOneSectionSave('association_address', {
+        ...baseAddress,
+        phoneAndEmailList: [
+          {
+            id: 'c1',
+            contactLabel: 'Office Phone',
+            phoneNumber: '+91 98765-43210',
+            emailAddress: null,
+            unknownNested: 'x'.repeat(200),
+          },
+        ],
+      }),
+    /Unsupported field/,
+  );
+
+  assert.throws(
+    () =>
+      validateOneSectionSave('association_address', {
+        ...baseAddress,
+        socialMediaLinks: [
+          {
+            id: 's1',
+            platform: 'Instagram',
+            profileUrl: 'https://www.instagram.com/puriwushu',
+            extraJunk: 'bad',
+          },
+        ],
+      }),
+    /Unsupported field/,
+  );
 });

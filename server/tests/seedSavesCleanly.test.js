@@ -50,4 +50,20 @@ test('Home array and nested limits reject oversized fields while accepting seede
       }),
     CmsValidationError,
   );
+  assert.throws(
+    () =>
+      validateOneSectionSave('home', {
+        ...home,
+        hero: { ...home.hero, injectedNestedBlob: 'x'.repeat(50000) },
+      }),
+    /Unsupported field/,
+  );
+  assert.throws(
+    () =>
+      validateOneSectionSave('home', {
+        ...home,
+        quickNavCards: [{ ...home.quickNavCards[0], injectedNestedField: 'bad' }],
+      }),
+    /Unsupported field/,
+  );
 });

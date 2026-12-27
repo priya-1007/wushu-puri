@@ -1,3 +1,5 @@
+import { parseEnvConfig } from '../config/env.js';
+
 export class CmsValidationError extends Error {
   constructor(message, statusCode = 400) {
     super(message);
@@ -104,15 +106,28 @@ export const isSafeCmsLink = (value) => {
   return /^\/(?![/\\])/.test(trimmed);
 };
 
-export const isSafeCmsImage = (value) => {
+export const isSafeCmsImage = (
+  value,
+  { cloudinaryCloudName = parseEnvConfig().cloudinary.cloudName } = {},
+) => {
   const raw = String(value || '');
   const trimmed = raw.trim();
   if (!trimmed) return true;
   if (hasControlChars(raw)) return false;
-  if (/^https:\/\//i.test(trimmed)) return isValidHttpsUrl(trimmed);
-  if (trimmed.startsWith('/')) return /^\/(?![/\\])/.test(trimmed);
+  if (/^https:\/\//i.test(trimmed)) {
+    if (!isValidHttpsUrl(trimmed)) return false;
+    const parsed = new URL(trimmed);
+    if (parsed.hostname !== 'res.cloudinary.com') return false;
+    return cloudinaryCloudName
+      ? parsed.pathname.startsWith(`/${cloudinaryCloudName}/image/upload/`)
+      : /^\/[a-zA-Z0-9_-]+\/image\/upload\/.+/.test(parsed.pathname);
+  }
+  if (trimmed.includes('..') || trimmed.startsWith('\\')) return false;
+  if (trimmed.startsWith('/')) {
+    return /^\/images\/[^\s\\]+$/.test(trimmed);
+  }
   const collapsed = trimmed.replace(/\s+/g, '');
-  return !trimmed.startsWith('\\') && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(collapsed);
+  return !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(collapsed) && !trimmed.startsWith('//');
 };
 
 const isPhotoArrayItemPath = (pathPrefix) => {
@@ -135,7 +150,7 @@ export function validateLinkFieldsRecursive(node, pathPrefix = '', depth = 0) {
     if (key === 'url' && isPhotoArrayItemPath(pathPrefix) && typeof val === 'string') {
       if (!isSafeCmsImage(val)) {
         throw new CmsValidationError(
-          `Image path "${key}" must be an https:// URL or safe asset path.`,
+          `Image path "${key}" must be a Cloudinary URL, /images/ path, or safe asset path.`,
           400,
         );
       }
@@ -149,7 +164,7 @@ export function validateLinkFieldsRecursive(node, pathPrefix = '', depth = 0) {
     }
     if (IMAGE_FIELD_KEYS.has(key) && typeof val === 'string' && !isSafeCmsImage(val)) {
       throw new CmsValidationError(
-        `Image path "${key}" must be an https:// URL or safe asset path.`,
+        `Image path "${key}" must be a Cloudinary URL, /images/ path, or safe asset path.`,
         400,
       );
     }

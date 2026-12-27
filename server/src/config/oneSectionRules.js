@@ -28,12 +28,20 @@ export const ONE_SECTION_RULES = Object.freeze({
         supportingStatement: { maxLength: 260 },
         heroBackgroundVisual: { maxLength: 300 },
         heroBackgroundAlt: { maxLength: 200 },
+        primaryButtonLabel: { maxLength: 60 },
+        primaryButtonDestination: { maxLength: 150 },
+        secondaryButtonLabel: { maxLength: 60 },
+        secondaryButtonDestination: { maxLength: 150 },
+        heroTextAlignment: { maxLength: 40 },
+        showSecondaryButton: { type: 'boolean' },
       },
       aboutPreview: {
         sectionHeading: { maxLength: 100 },
         previewText: { maxLength: 400 },
         previewImage: { maxLength: 300 },
         previewImageAlt: { maxLength: 200 },
+        buttonLabel: { maxLength: 60 },
+        buttonDestination: { maxLength: 150 },
       },
       aboutWushuPreview: {
         sectionHeading: { maxLength: 100 },
@@ -45,15 +53,51 @@ export const ONE_SECTION_RULES = Object.freeze({
         buttonLabel: { maxLength: 60 },
         buttonDestination: { maxLength: 150 },
       },
+      achievementsPreview: {
+        sectionHeading: { maxLength: 120 },
+        subtitle: { maxLength: 300 },
+        viewAllButtonLabel: { maxLength: 60 },
+        viewAllDestination: { maxLength: 150 },
+        numberOfItemsToShow: { type: 'number', min: 1, max: 24 },
+      },
+      galleryPreview: {
+        eyebrow: { maxLength: 80 },
+        sectionHeading: { maxLength: 120 },
+        subtitle: { maxLength: 300 },
+        viewAllButtonLabel: { maxLength: 60 },
+        viewAllDestination: { maxLength: 150 },
+        numberOfItemsToShow: { type: 'number', min: 1, max: 24 },
+      },
+      newsEventsPreview: {
+        sectionHeading: { maxLength: 120 },
+        latestNewsLabel: { maxLength: 80 },
+        latestNewsDestination: { maxLength: 150 },
+        latestNewsImage: { maxLength: 300 },
+        latestNewsAlt: { maxLength: 200 },
+        upcomingEventsLabel: { maxLength: 80 },
+        upcomingEventsDestination: { maxLength: 150 },
+        upcomingEventsImage: { maxLength: 300 },
+        upcomingEventsAlt: { maxLength: 200 },
+        numberOfItemsToShow: { type: 'number', min: 1, max: 24 },
+      },
+      testimonialsHeading: {
+        eyebrow: { maxLength: 80 },
+        title: { maxLength: 120 },
+        subtitle: { maxLength: 300 },
+        sectionHeading: { maxLength: 120 },
+      },
     },
     arrayRules: {
       quickNavCards: {
+        id: { maxLength: 60 },
         cardTitle: { maxLength: 80 },
         cardDescription: { maxLength: 240 },
         ctaLabel: { maxLength: 40 },
         cardDestination: { maxLength: 150 },
         cardImage: { maxLength: 300 },
         alt: { maxLength: 200 },
+        displayOrder: { type: 'number', min: 0, max: 999 },
+        showCard: { type: 'boolean' },
       },
       aboutSlides: {
         src: { maxLength: 300 },
@@ -62,6 +106,12 @@ export const ONE_SECTION_RULES = Object.freeze({
       achievementSlides: {
         src: { maxLength: 300 },
         alt: { maxLength: 200 },
+      },
+      wushuPillars: {
+        icon: { maxLength: 60 },
+        title: { maxLength: 100 },
+        pillarName: { maxLength: 100 },
+        description: { maxLength: 400 },
       },
     },
   },
@@ -90,6 +140,9 @@ export const ONE_SECTION_RULES = Object.freeze({
       heading: 120,
       description: 500,
     },
+    stringArrayRules: {
+      highlights: { maxItems: 20, maxItemLength: 200 },
+    },
   },
   achievement_medal_stats: {
     allowedKeys: ['statisticsHeading', 'statisticsIntroduction', 'displayModes'],
@@ -97,6 +150,13 @@ export const ONE_SECTION_RULES = Object.freeze({
     stringLimits: {
       statisticsHeading: 120,
       statisticsIntroduction: 350,
+    },
+    arrayRules: {
+      displayModes: {
+        statisticDisplayMode: { maxLength: 60 },
+        statisticLabel: { maxLength: 80 },
+        displayOrder: { type: 'number', min: 0, max: 999 },
+      },
     },
   },
   event_calendar: {
@@ -116,6 +176,11 @@ export const ONE_SECTION_RULES = Object.freeze({
       calendarIntroduction: 350,
       defaultEventFilter: 60,
       emptyStateMessage: 200,
+    },
+    booleanKeys: ['enableMonthView', 'enableListView'],
+    stringArrayRules: {
+      enabledViews: { maxItems: 10, maxItemLength: 20 },
+      weekdays: { maxItems: 7, maxItemLength: 20 },
     },
   },
   association_address: {
@@ -171,6 +236,10 @@ export const ONE_SECTION_RULES = Object.freeze({
       confirmationMessage: 240,
       privacyConsentWording: 300,
     },
+    stringArrayRules: {
+      enquiryTopicOptions: { maxItems: 30, maxItemLength: 80 },
+      preferredContactMethodOptions: { maxItems: 20, maxItemLength: 60 },
+    },
   },
   question_form: {
     allowedKeys: [
@@ -186,6 +255,9 @@ export const ONE_SECTION_RULES = Object.freeze({
       formHeading: 100,
       formInstruction: 300,
       confirmationMessage: 240,
+    },
+    stringArrayRules: {
+      questionCategoryOptions: { maxItems: 30, maxItemLength: 80 },
     },
   },
   navbar: {
@@ -206,9 +278,13 @@ export const ONE_SECTION_RULES = Object.freeze({
     },
     arrayRules: {
       navigationItems: {
+        id: { maxLength: 60 },
         label: { required: true, maxLength: 40 },
         destination: { required: false, maxLength: 100 },
         to: { required: false, maxLength: 100 },
+        displayOrder: { type: 'number', min: 0, max: 999 },
+        showNavigationItem: { type: 'boolean' },
+        parentNavigationItem: { maxLength: 60 },
       },
     },
   },
