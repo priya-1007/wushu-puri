@@ -8,8 +8,7 @@ import {
   loadManageableUser,
   TARGET_ACCOUNT_FORBIDDEN_ERROR,
 } from '../services/permissionService.js';
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { isStrictEmail } from '../services/visitorFormsService.js';
 
 const assertActiveAdminFloor = async ({ actor, usersRepo, check }) => {
   if (actor?.isPlatformAdmin || typeof usersRepo.getAdminGuardSnapshot !== 'function') {
@@ -43,7 +42,7 @@ export function createUsersController({ usersRepo, otpService }) {
       const password = String(body.password || '');
       const roleIds = Array.isArray(body.roleIds) ? body.roleIds : [];
 
-      if (!email || !EMAIL_PATTERN.test(email)) {
+      if (!email || !isStrictEmail(email)) {
         return res.status(400).json({ error: 'Enter a valid email address.' });
       }
       if (!displayName) {
@@ -64,14 +63,6 @@ export function createUsersController({ usersRepo, otpService }) {
         return res.status(400).json({ error: 'One or more selected roles do not exist.' });
       }
       assertSubsetPermissions(req.adminUser, resolvedPermissions);
-
-      if (Array.isArray(body.roleIds)) {
-        await assertActiveAdminFloor({
-          actor: req.adminUser,
-          usersRepo,
-          check: { overrideUserId: req.params.id, overrideRoleIds: roleIds },
-        });
-      }
 
       const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
       const user = await usersRepo.createUser({
@@ -184,7 +175,10 @@ export function createUsersController({ usersRepo, otpService }) {
         forbidSelfMessage: 'You cannot disable your own active account.',
       });
 
-      const nextActive = Boolean(req.body?.isActive);
+      if (typeof req.body?.isActive !== 'boolean') {
+        return res.status(400).json({ error: 'isActive must be a boolean value.' });
+      }
+      const nextActive = req.body.isActive;
       if (!nextActive) {
         await assertActiveAdminFloor({
           actor: req.adminUser,
@@ -236,7 +230,7 @@ export function createUsersController({ usersRepo, otpService }) {
         payload: { email: newEmail },
       });
 
-      if (!newEmail || !EMAIL_PATTERN.test(newEmail)) {
+      if (!newEmail || !isStrictEmail(newEmail)) {
         return res.status(400).json({ error: 'Enter a valid new email address.' });
       }
       if (newEmail === String(targetUser.email || '').toLowerCase()) {
@@ -284,7 +278,7 @@ export function createUsersController({ usersRepo, otpService }) {
         payload: { email: newEmail },
       });
 
-      if (!newEmail || !EMAIL_PATTERN.test(newEmail)) {
+      if (!newEmail || !isStrictEmail(newEmail)) {
         return res.status(400).json({ error: 'Enter a valid new email address.' });
       }
       const existing = await usersRepo.findByEmail(newEmail);

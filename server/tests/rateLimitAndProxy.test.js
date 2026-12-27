@@ -132,3 +132,28 @@ test('Fix 3: trustProxy=true isolates distinct X-Forwarded-For clients and slows
   });
   assert.equal(paRes.status, 200);
 });
+
+test('createIpRateLimiter evicts expired and oldest entries to stay within maxKeys', () => {
+  let now = 1_000_000;
+  const limiter = createIpRateLimiter({
+    maxRequests: 5,
+    windowMs: 1000,
+    maxKeys: 3,
+    nowFn: () => now,
+  });
+  const makeRes = () => ({
+    set() {},
+    status() {
+      return { json() {} };
+    },
+  });
+
+  for (let i = 1; i <= 6; i += 1) {
+    limiter({ ip: `10.0.0.${i}` }, makeRes(), () => {});
+  }
+  assert.ok(limiter.size() <= 3);
+
+  now += 5000;
+  limiter({ ip: '10.0.0.99' }, makeRes(), () => {});
+  assert.ok(limiter.size() <= 3);
+});

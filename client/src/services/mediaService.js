@@ -1,15 +1,6 @@
 import { getApiConfig } from './apiClient.js';
 
-const PASSTHROUGH_PREFIXES = [
-  'http://',
-  'https://',
-  'data:',
-  'blob:',
-  '/assets/',
-  '/src/',
-  '/@',
-  '/images/',
-];
+const PASSTHROUGH_PREFIXES = ['https://', 'data:', 'blob:', '/assets/', '/src/', '/@', '/images/'];
 
 /**
  * Resolves a stored media path (e.g. 'home/hero-golden-duel-motion.webp')
