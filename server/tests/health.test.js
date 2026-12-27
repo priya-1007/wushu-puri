@@ -25,6 +25,11 @@ test('GET /api/health returns status ok without needing a real database', async 
   const body = await response.json();
   assert.equal(body.status, 'ok');
   assert.equal(body.db, 'disconnected');
+  assert.equal(response.headers.get('x-powered-by'), null);
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(response.headers.get('x-frame-options'), 'DENY');
+  assert.equal(response.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-site');
 });
 
 test('CORS allows configured CLIENT_URL and omits header for other origins', async (t) => {
