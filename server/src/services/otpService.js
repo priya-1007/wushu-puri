@@ -48,6 +48,9 @@ const defaultOtpRepo = {
       { returnDocument: 'after' },
     ).lean();
   },
+  async releaseAttemptSlot(id) {
+    await EmailOtpModel.updateOne({ _id: id, attempts: { $gt: 0 } }, { $inc: { attempts: -1 } });
+  },
   async markConsumed(id, when) {
     await EmailOtpModel.updateOne({ _id: id }, { $set: { consumedAt: when } });
   },
@@ -96,6 +99,10 @@ export function createInMemoryOtpRepo() {
       if (!row) return null;
       row.attempts += 1;
       return { ...row };
+    },
+    async releaseAttemptSlot(id) {
+      const row = records.find((r) => String(r._id) === String(id));
+      if (row && row.attempts > 0) row.attempts -= 1;
     },
     async markConsumed(id, when) {
       const row = records.find((r) => String(r._id) === String(id));
@@ -241,6 +248,8 @@ export function createOtpService({
 
     if (consume) {
       await otpRepo.markConsumed(claimed._id, new Date(nowMs));
+    } else if (typeof otpRepo.releaseAttemptSlot === 'function') {
+      await otpRepo.releaseAttemptSlot(claimed._id);
     }
 
     return { ok: true, status: 200, record: claimed };

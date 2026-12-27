@@ -21,14 +21,14 @@ import {
 } from '../models/DirectoryAndGalleryModels.js';
 import { EnquirySubmissionModel, VisitorQuestionModel } from '../models/VisitorSubmissionModels.js';
 import { validateOneSectionContent } from './cmsOneGuards.js';
+import {
+  CmsValidationError,
+  isSafeCmsImage,
+  isSafeCmsLink,
+  validateLinkFieldsRecursive,
+} from './cmsUrlGuards.js';
 
-export class CmsValidationError extends Error {
-  constructor(message, statusCode = 400) {
-    super(message);
-    this.name = 'CmsValidationError';
-    this.statusCode = statusCode;
-  }
-}
+export { CmsValidationError, isSafeCmsImage, isSafeCmsLink, validateLinkFieldsRecursive };
 
 export const MANY_CMS_REGISTRY = Object.freeze({
   live_updates: {
@@ -198,91 +198,6 @@ export async function validateMemberHierarchyCycle({
 
 export function validateOneSectionSave(word, content) {
   validateOneSectionContent(word, content, CmsValidationError);
-}
-
-const LINK_FIELD_KEYS = new Set([
-  'link',
-  'relevantLink',
-  'relatedDocumentLink',
-  'mapLink',
-  'registrationLink',
-  'certificateResultLink',
-  'officialReferenceLink',
-  'websiteUrl',
-  'mapEmbedLink',
-  'brochureFileLink',
-  'joinUsButtonDestination',
-  'primaryButtonDestination',
-  'secondaryButtonDestination',
-  'ctaDestination',
-  'profileUrl',
-  'url',
-  'destination',
-  'relatedDestination',
-]);
-
-const IMAGE_FIELD_KEYS = new Set([
-  'imageUrl',
-  'heroImage',
-  'backgroundImage',
-  'heroBackgroundImage',
-  'heroBackgroundVisual',
-  'previewImage',
-  'cardImage',
-  'brochureCover',
-  'partnersStripImage',
-  'coverImage',
-  'photographFile',
-  'photograph',
-  'image',
-  'logo',
-  'memberPhotograph',
-  'certificationImage',
-  'athletePhotograph',
-  'overviewImage',
-  'wushuImage',
-  'wushuFeatureImage',
-  'src',
-]);
-
-export const isSafeCmsLink = (value) => {
-  const trimmed = String(value || '').trim();
-  if (!trimmed) return true;
-  if (/^https:\/\//i.test(trimmed)) return trimmed.length > 'https://'.length;
-  return /^\/(?![/\\])/.test(trimmed);
-};
-
-export const isSafeCmsImage = (value) => {
-  const trimmed = String(value || '').trim();
-  if (!trimmed) return true;
-  if (/^https:\/\//i.test(trimmed)) return trimmed.length > 'https://'.length;
-  if (trimmed.startsWith('/')) return /^\/(?![/\\])/.test(trimmed);
-  return !trimmed.startsWith('\\') && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed);
-};
-
-export function validateLinkFieldsRecursive(node, pathPrefix = '') {
-  if (!node || typeof node !== 'object') return;
-  if (Array.isArray(node)) {
-    node.forEach((item, index) => validateLinkFieldsRecursive(item, `${pathPrefix}[${index}]`));
-    return;
-  }
-  for (const [key, val] of Object.entries(node)) {
-    if (LINK_FIELD_KEYS.has(key) && typeof val === 'string' && !isSafeCmsLink(val)) {
-      throw new CmsValidationError(
-        `Link "${key}" must be a safe path starting with https:// or /.`,
-        400,
-      );
-    }
-    if (IMAGE_FIELD_KEYS.has(key) && typeof val === 'string' && !isSafeCmsImage(val)) {
-      throw new CmsValidationError(
-        `Image path "${key}" must be an https:// URL or safe asset path.`,
-        400,
-      );
-    }
-    if (val && typeof val === 'object') {
-      validateLinkFieldsRecursive(val, pathPrefix ? `${pathPrefix}.${key}` : key);
-    }
-  }
 }
 
 export async function validateDomainSpecificSave({ word, recordId = null, payload, deps = {} }) {

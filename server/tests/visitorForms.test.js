@@ -207,3 +207,26 @@ test('submitEnquiry ignores and clears visitorPhone when showPhoneFieldInContact
   assert.equal(savedEnquiries.length, 1);
   assert.equal(savedEnquiries[0].senderPhone, '');
 });
+
+test('getContact strips internal enquiryEmailRecipient from public sendEnquiryForm payload', async () => {
+  const svc = createPublicContentService(async () => ({
+    settings: {},
+    oneSections: [
+      {
+        sectionKey: 'send_enquiry',
+        content: {
+          formHeading: 'Send Enquiry',
+          enquiryEmailRecipient: 'internal-secretariat@puriwushu.org',
+          enquiryTopicOptions: ['General Enquiry'],
+        },
+      },
+    ],
+  }));
+
+  const contact = await svc.getContact();
+  assert.equal(contact.sendEnquiryForm.formHeading, 'Send Enquiry');
+  assert.equal(
+    Object.prototype.hasOwnProperty.call(contact.sendEnquiryForm, 'enquiryEmailRecipient'),
+    false,
+  );
+});
