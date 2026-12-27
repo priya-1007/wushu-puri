@@ -1,3 +1,4 @@
+import { isSafeExternalUrl } from '../../../services/mediaService';
 import Button from '../../../components/common/Button';
 import SiteImage from '../../../components/common/SiteImage';
 
@@ -56,10 +57,10 @@ export default function AboutWushuSection({ wushu }) {
               </div>
             </div>
 
-            {wushu.externalWushuInformationLink ? (
+            {isSafeExternalUrl(wushu.externalWushuInformationLink) ? (
               <div className="pt-gutter-xs">
                 <Button
-                  href={wushu.externalWushuInformationLink}
+                  href={wushu.externalWushuInformationLink.trim()}
                   target="_blank"
                   rel="noopener noreferrer"
                   icon="open_in_new"

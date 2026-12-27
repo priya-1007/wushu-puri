@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { isSafeExternalUrl } from '../../../services/mediaService';
 
 /**
  * Location / Map card displaying Puri District Headquarters address and directions link.
@@ -19,9 +20,9 @@ export default function LocationMapSection({ addressAndMap }) {
             </h2>
             <p className="font-body text-body-md text-on-dark-muted">{addressAndMap.description}</p>
             <div className="pt-gutter-xs flex flex-wrap gap-gutter-sm">
-              {addressAndMap.mapEmbedLink && (
+              {isSafeExternalUrl(addressAndMap.mapEmbedLink) && (
                 <a
-                  href={addressAndMap.mapEmbedLink}
+                  href={addressAndMap.mapEmbedLink.trim()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-temple-gold text-on-temple-gold font-label text-label-lg hover:opacity-90 transition-opacity"

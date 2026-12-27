@@ -1,17 +1,8 @@
 import Button from '../../../components/common/Button';
 import ModalShell from '../../../components/common/ModalShell';
+import { isSafeExternalUrl } from '../../../services/mediaService';
 import DojoFacilityGallerySlider from './DojoFacilityGallerySlider';
 import SiteImage from '../../../components/common/SiteImage';
-
-const hasSafeMapHref = (value) => {
-  if (typeof value !== 'string') return false;
-  for (let i = 0; i < value.length; i += 1) {
-    const code = value.charCodeAt(i);
-    if (code <= 0x1f || code === 0x7f) return false;
-  }
-  const trimmed = value.trim();
-  return /^https:\/\//i.test(trimmed) || /^\/(?![/\\])/.test(trimmed);
-};
 
 /**
  * Full Dojo & Coach Info Modal displaying schedule, coaching staff, facilities, and gallery.
@@ -134,7 +125,7 @@ export default function DojoDetailModal({ dojo, onClose }) {
             <span className="font-mono text-mono-sm text-ocean-teal dark:text-temple-gold">
               Contact: {dojo.contactPhone} • {dojo.contactEmail}
             </span>
-            {hasSafeMapHref(dojo.mapLocationLink) ? (
+            {isSafeExternalUrl(dojo.mapLocationLink) ? (
               <a
                 href={dojo.mapLocationLink.trim()}
                 target="_blank"

@@ -1,13 +1,12 @@
 import ModalShell from '../../../components/common/ModalShell';
 import SiteImage from '../../../components/common/SiteImage';
+import { isSafeExternalUrl } from '../../../services/mediaService';
 
 /**
  * Official recognition & affiliation certificate viewer modal.
  */
 export default function CertificationModal({ recognition, onClose }) {
-  const hasExternalUrl =
-    typeof recognition?.officialReferenceLink === 'string' &&
-    /^https?:\/\//i.test(recognition.officialReferenceLink);
+  const hasExternalUrl = isSafeExternalUrl(recognition?.officialReferenceLink);
 
   return (
     <ModalShell
@@ -88,7 +87,7 @@ export default function CertificationModal({ recognition, onClose }) {
               </span>
               {hasExternalUrl ? (
                 <a
-                  href={recognition.officialReferenceLink}
+                  href={recognition.officialReferenceLink.trim()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-label text-label-md text-ocean-teal dark:text-temple-gold hover:underline"
