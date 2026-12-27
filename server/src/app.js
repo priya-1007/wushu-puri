@@ -3,6 +3,8 @@ import express from 'express';
 import { parseEnvConfig } from './config/env.js';
 import { createLoginIpThrottle } from './middleware/loginThrottle.js';
 import { createRequireAuthSession } from './middleware/requireAuthSession.js';
+import { defaultAuditLogRepo } from './repositories/auditLogRepository.js';
+import { createAuditLogsRouter } from './routes/auditLogs.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createCmsRouter } from './routes/cmsContent.js';
 import healthRouter from './routes/health.js';
@@ -12,6 +14,7 @@ import { createSettingsRouter } from './routes/settings.js';
 import { createUploadsRouter } from './routes/uploads.js';
 import { createUsersRouter } from './routes/users.js';
 import { createVisitorFormsRouters } from './routes/visitorForms.js';
+import { createAuditMiddleware } from './services/auditLogService.js';
 import { createAuthSessionService } from './services/authSessionService.js';
 import { createEmailDeliveryService } from './services/emailDeliveryService.js';
 import { createForgotPasswordService } from './services/forgotPasswordService.js';
@@ -73,6 +76,8 @@ export function createApp({
   uploadsRouter,
   cmsRouter,
   settingsRouter,
+  auditRepo = defaultAuditLogRepo,
+  auditLogsRouter,
 } = {}) {
   const app = express();
   const envConfig = parseEnvConfig();
@@ -120,6 +125,7 @@ export function createApp({
     }),
   );
   app.use(express.json({ limit: '100kb' }));
+  app.use(createAuditMiddleware({ auditRepo }));
   app.use('/api/health', healthRouter);
   app.use('/api/public', createPublicRouter(publicContentService));
   const emailDeliveryService = createEmailDeliveryService({
@@ -150,6 +156,10 @@ export function createApp({
   app.use('/api/uploads', uploadsRouter || createUploadsRouter({ requireAuthSession }));
   app.use('/api/cms', cmsRouter || createCmsRouter({ requireAuthSession }));
   app.use('/api/settings', settingsRouter || createSettingsRouter({ requireAuthSession }));
+  app.use(
+    '/api/audit-logs',
+    auditLogsRouter || createAuditLogsRouter({ requireAuthSession, auditRepo }),
+  );
   const forms = visitorFormsRouters || createVisitorFormsRouters();
   app.use('/api/enquiries', forms.enquiriesRouter);
   app.use('/api/faq-questions', forms.faqQuestionsRouter);

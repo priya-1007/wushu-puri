@@ -29,6 +29,7 @@ test('sidebar groups and permission checks filter strictly by permission codes a
 
   const allLabels = navGroups.flatMap((g) => g.items.map((i) => i.label));
   assert.deepEqual(allLabels, ['Dashboard', 'Albums', 'My Account']);
+  assert.equal(allLabels.includes('Audit Log'), false);
   assert.equal(hasAdminPermission(volunteer, 'settings.edit'), false);
 
   const platformAdmin = { id: 'pa', isPlatformAdmin: true, isActive: true, permissions: [] };
@@ -36,6 +37,7 @@ test('sidebar groups and permission checks filter strictly by permission codes a
   const paLabels = paGroups.flatMap((g) => g.items.map((i) => i.label));
   assert.ok(paLabels.includes('Dashboard'));
   assert.ok(paLabels.includes('Website Settings'));
+  assert.ok(paLabels.includes('Audit Log'));
   assert.ok(paLabels.includes('Roles'));
   assert.ok(paLabels.includes('Users'));
   assert.ok(paLabels.includes('My Account'));
@@ -95,6 +97,42 @@ test('DirectUrlPermissionGuard renders exact unauthorized message and permits au
       ),
     );
     assert.ok(allowedHtml.includes('Secret Roles Panel'));
+
+    const { default: PlatformAuditLogPage } = await vite.ssrLoadModule(
+      '/src/features/admin/settings/PlatformAuditLogPage.jsx',
+    );
+    const deniedAuditHtml = renderToString(
+      React.createElement(
+        MemoryRouter,
+        null,
+        React.createElement(
+          Guard,
+          {
+            currentUser: { isPlatformAdmin: false, permissions: ['users.view', 'roles.view'] },
+            requirePlatformAdmin: true,
+          },
+          React.createElement(PlatformAuditLogPage),
+        ),
+      ),
+    );
+    assert.ok(
+      deniedAuditHtml.includes('You don&#x27;t have permission to view this page.') ||
+        deniedAuditHtml.includes("You don't have permission to view this page."),
+    );
+    assert.equal(deniedAuditHtml.includes('Platform-Admin activity trail'), false);
+
+    const allowedAuditHtml = renderToString(
+      React.createElement(
+        MemoryRouter,
+        null,
+        React.createElement(
+          Guard,
+          { currentUser: { isPlatformAdmin: true, permissions: [] }, requirePlatformAdmin: true },
+          React.createElement(PlatformAuditLogPage),
+        ),
+      ),
+    );
+    assert.ok(allowedAuditHtml.includes('Audit Log'));
   } finally {
     await vite.close();
   }

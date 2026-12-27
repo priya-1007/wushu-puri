@@ -68,3 +68,11 @@ export const updatePlatformSettings = (payload) =>
     method: 'PUT',
     body: JSON.stringify(payload),
   });
+
+export const fetchAuditLogs = ({ page = 1, module = 'all', outcome = 'all', q = '' } = {}) => {
+  const params = new URLSearchParams({ page: String(page), limit: '25' });
+  if (module && module !== 'all') params.set('module', module);
+  if (outcome && outcome !== 'all') params.set('outcome', outcome);
+  if (q.trim()) params.set('q', q.trim());
+  return adminApiFetch(`/audit-logs?${params.toString()}`);
+};
