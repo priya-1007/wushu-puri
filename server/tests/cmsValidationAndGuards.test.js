@@ -247,4 +247,30 @@ test('CMS URL validator accepts https:// and /... paths and blocks javascript/ht
   assert.equal(isSafeCmsLink('java\tscript:alert(1)'), false);
   assert.equal(isSafeCmsImage('java\tscript:alert(1)'), false);
   assert.equal(isSafeCmsImage('java script:alert(1)'), false);
+  assert.equal(isSafeCmsLink('https://'), false);
+  assert.equal(isSafeCmsLink('https://bad host/path'), false);
+
+  // Photo-array .url accepts safe relative asset paths and rejects unsafe schemes
+  validateLinkFieldsRecursive({ additionalPhotographs: [{ url: 'news/photo.webp', alt: 'OK' }] });
+  assert.throws(
+    () =>
+      validateLinkFieldsRecursive({
+        additionalPhotographs: [{ url: 'javascript:alert(1)', alt: 'Bad' }],
+      }),
+    /safe asset path/,
+  );
+
+  // navbar navigationItems.to is validated
+  assert.throws(
+    () =>
+      validateLinkFieldsRecursive({
+        navigationItems: [{ label: 'Bad', to: 'javascript:alert(1)' }],
+      }),
+    /safe path/,
+  );
+
+  // Deeply nested objects fail cleanly instead of overflowing stack
+  let deep = { leaf: 'ok' };
+  for (let i = 0; i < 20; i += 1) deep = { child: deep };
+  assert.throws(() => validateLinkFieldsRecursive(deep), /maximum supported depth/);
 });

@@ -204,6 +204,13 @@ export const ONE_SECTION_RULES = Object.freeze({
       joinUsButtonLabel: 40,
       joinUsButtonDestination: 100,
     },
+    arrayRules: {
+      navigationItems: {
+        label: { required: true, maxLength: 40 },
+        destination: { required: false, maxLength: 100 },
+        to: { required: false, maxLength: 100 },
+      },
+    },
   },
   navbar_logo: {
     allowedKeys: ['organizationName', 'imageUrl', 'imageAlt'],
