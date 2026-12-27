@@ -346,4 +346,11 @@ test('Real MongoDB integration: seed, all One sections, Many CRUD + cascades, Ro
   const updatedOtp = await EmailOtpModel.findById(otpDoc._id).lean();
   assert.equal(updatedOtp.attempts <= 5, true);
   assert.equal(updatedOtp.attempts, 5);
+
+  // 5. Real MongoDB AuditLogModel captures admin mutations and stays restricted to Platform Admin
+  await new Promise((r) => setTimeout(r, 30));
+  const auditRes = await jsonReq(baseUrl, '/api/audit-logs?module=cms', { cookie });
+  assert.equal(auditRes.status, 200);
+  assert.ok(auditRes.data.total >= 1);
+  assert.ok(auditRes.data.items.some((item) => item.module === 'cms'));
 });

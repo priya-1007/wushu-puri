@@ -30,6 +30,7 @@ import {
   ONE_SCREENS,
 } from './layout/adminScreenRegistry';
 import DirectUrlPermissionGuard from './layout/DirectUrlPermissionGuard';
+import PlatformAuditLogPage from './settings/PlatformAuditLogPage';
 import PlatformSettingsPage from './settings/PlatformSettingsPage';
 
 const MANY_CMS_SERVICE = {
@@ -253,6 +254,14 @@ export default function AdminRoutesApp() {
                       element={
                         <DirectUrlPermissionGuard currentUser={currentUser} requirePlatformAdmin>
                           <PlatformSettingsPage onNotify={notifyAdmin} />
+                        </DirectUrlPermissionGuard>
+                      }
+                    />
+                    <Route
+                      path="audit-log"
+                      element={
+                        <DirectUrlPermissionGuard currentUser={currentUser} requirePlatformAdmin>
+                          <PlatformAuditLogPage />
                         </DirectUrlPermissionGuard>
                       }
                     />

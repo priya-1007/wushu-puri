@@ -45,6 +45,7 @@ export function buildAdminNavGroups(
   if (user?.isPlatformAdmin) {
     const platformItems = filterItems(user, [
       { label: 'Website Settings', to: '/admin/settings', platformAdminOnly: true },
+      { label: 'Audit Log', to: '/admin/audit-log', platformAdminOnly: true },
     ]);
     groups.push({ heading: 'Platform Admin', items: platformItems });
   }
