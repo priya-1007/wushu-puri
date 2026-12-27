@@ -3,7 +3,7 @@ import test from 'node:test';
 import { getPublicStore, resetPublicStoreForTests } from '../src/services/publicApiStore.js';
 
 // Unit tests in services.test.js validate pure client service filtering against local demo fixtures.
-resetPublicStoreForTests({ useBundledDemo: true });
+await resetPublicStoreForTests({ useBundledDemo: true });
 const DEMO_STORE = getPublicStore();
 const ACHIEVEMENT_RECORDS = DEMO_STORE.achievements;
 const CONTACT_FORM_CONFIG = DEMO_STORE.contactFormConfig;
