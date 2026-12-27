@@ -7,13 +7,14 @@ const buildApiUrl = (path) => {
 };
 
 export async function adminApiFetch(path, options = {}) {
+  const { headers, ...rest } = options;
   const response = await fetch(buildApiUrl(path), {
+    ...rest,
     credentials: 'include',
     headers: {
-      ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
-      ...(options.headers || {}),
+      ...(rest.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
+      ...(headers || {}),
     },
-    ...options,
   });
 
   const payload = await response.json().catch(() => ({}));

@@ -379,4 +379,30 @@ test('concurrent OTP issue enforces cooldown and concurrent OTP consume succeeds
   // Direct atomic replay guard on markConsumed returns false on second call
   const recordId = baseRepo.records[0]._id;
   assert.equal(await baseRepo.markConsumed(recordId, new Date()), false);
+
+  // Synchronous email failure releases cooldown so retry succeeds immediately
+  let failNext = true;
+  const retryOtpService = createOtpService({
+    otpRepo: createInMemoryOtpRepo(),
+    secret: 'test-otp-retry-after-fail-32chars!',
+    generateCodeFn: () => '554433',
+    emailDeliveryService: {
+      sendOtpEmail: async () => {
+        if (failNext) {
+          failNext = false;
+          throw new Error('Resend timeout');
+        }
+        return { delivered: true };
+      },
+    },
+  });
+  await assert.rejects(
+    () => retryOtpService.issueOtp({ email: 'admin@puriwushu.org', purpose: 'email_change' }),
+    /Resend timeout/,
+  );
+  const retryOk = await retryOtpService.issueOtp({
+    email: 'admin@puriwushu.org',
+    purpose: 'email_change',
+  });
+  assert.equal(retryOk.status, 200);
 });
